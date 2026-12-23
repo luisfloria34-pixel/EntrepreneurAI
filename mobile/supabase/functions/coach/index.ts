@@ -1,0 +1,36 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+const LANG: Record<string, string> = { de: "German", en: "English", fr: "French", es: "Spanish", pt: "Brazilian Portuguese" };
+
+Deno.serve(async (req) => {
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const token = req.headers.get("Authorization")?.replace("Bearer ", "") ?? "";
+  const { data: { user } } = await admin.auth.getUser(token);
+  if (!user) return json({ error: "unauthorized" }, 401);
+
+  const { data: p } = await admin.from("profiles").select("*").eq("id", user.id).single();
+  if (!p?.ai_consent_at) return json({ error: "consent_required" }, 403);
+  if (!p.age_band || (p.age_band === "under16" && !p.parent_consent_at)) return json({ error: "parent_required" }, 403);
+
+  const body = await req.json().catch(() => null);
+  const messages = Array.isArray(body?.messages) ? body.messages.slice(-10) : [];
+  const clean = messages
+    .filter((m: any) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .map((m: any) => ({ role: m.role, content: m.content.slice(0, 800) }));
+  if (!clean.length) return json({ error: "empty" }, 400);
+
+  const { data: left, error } = await admin.rpc("use_coach", { p_user: user.id });
+  if (error) return json({ error: "server" }, 500);
+  if (left < 0) return json({ error: "limit" }, 429);
+
+  const system = `You are ${JSON.stringify(p.coach_name)}, a business coach for complete beginners. Answer in ${LANG[p.locale] ?? "English"}. Max 3 short sentences, simple words, one next step. Never promise income. No investment, legal or tax advice; point to a professional. Refuse illegal, adult or dangerous topics. Users may be minors: suggest involving parents before selling or spending money.`;
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${Deno.env.get("GROQ_API_KEY")}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: Deno.env.get("GROQ_MODEL") ?? "openai/gpt-oss-120b", messages: [{ role: "system", content: system }, ...clean], max_completion_tokens: 700, reasoning_effort: "low" }),
+  });
+  if (!res.ok) return json({ error: "ai_unavailable" }, 502);
+  const data = await res.json();
+  return json({ reply: data.choices?.[0]?.message?.content ?? "", left });
+});
