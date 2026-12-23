@@ -3,50 +3,71 @@ import * as Crypto from 'expo-crypto';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Platform } from 'react-native';
+import { redirectUrl, signInWithGoogle } from '../src/lib/auth';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
 import { Button, H, Input, Logo, P, Screen } from '../src/ui';
 
 export default function Save() {
-  const { t, ageBand } = useStore();
-  const signin = useLocalSearchParams<{ mode?: string }>().mode === 'signin';
+  const { t } = useStore();
+  const [signin, setSignin] = useState(useLocalSearchParams<{ mode?: string }>().mode === 'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState('');
-  const after = () => (ageBand || signin ? router.replace('/(tabs)') : router.replace('/age'));
+  const [busy, setBusy] = useState(false);
+  const done = () => router.replace('/');
+  const validMail = /^\S+@\S+\.\S+$/.test(email.trim());
 
-  const byEmail = async () => {
+  const run = (job: () => Promise<void>) => async () => {
     if (!supabase) return setMsg(t('error'));
-    const creds = { email: email.trim(), password };
-    const { data, error } = signin ? await supabase.auth.signInWithPassword(creds) : await supabase.auth.signUp(creds);
-    if (error) return setMsg(t('error'));
-    if (!data.session) return setMsg(t('checkMail'));
-    after();
+    setBusy(true); setMsg('');
+    try { await job(); } catch { setMsg(t('error')); } finally { setBusy(false); }
   };
-  const byApple = async () => {
-    if (!supabase) return setMsg(t('error'));
+
+  const byEmail = run(async () => {
+    const creds = { email: email.trim(), password };
+    const { data, error } = signin
+      ? await supabase!.auth.signInWithPassword(creds)
+      : await supabase!.auth.signUp({ ...creds, options: { emailRedirectTo: redirectUrl() } });
+    if (error) return setMsg(t(error.code === 'invalid_credentials' ? 'badLogin' : error.code === 'email_not_confirmed' ? 'notConfirmed' : error.code === 'user_already_exists' ? 'exists' : 'error'));
+    if (!data.session) return setMsg(t('checkMail'));
+    done();
+  });
+  const reset = run(async () => {
+    const { error } = await supabase!.auth.resetPasswordForEmail(email.trim(), { redirectTo: redirectUrl('?type=recovery') });
+    setMsg(t(error ? 'error' : 'resetSent'));
+  });
+  const byGoogle = run(async () => {
+    const r = await signInWithGoogle();
+    if (r === 'ok') return done();
+    if (r !== 'cancel') setMsg(t(r === 'off' ? 'providerOff' : 'error'));
+  });
+  const byApple = run(async () => {
     try {
       const raw = Crypto.randomUUID();
       const nonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, raw);
-      const c = await AppleAuthentication.signInAsync({ requestedScopes: [], nonce });
-      const { error } = await supabase.auth.signInWithIdToken({ provider: 'apple', token: c.identityToken!, nonce: raw });
-      if (error) return setMsg(t('error'));
-      after();
-    } catch (e: any) { if (e?.code !== 'ERR_REQUEST_CANCELED') setMsg(t('error')); }
-  };
+      const c = await AppleAuthentication.signInAsync({ requestedScopes: [AppleAuthentication.AppleAuthenticationScope.EMAIL], nonce });
+      const { error } = await supabase!.auth.signInWithIdToken({ provider: 'apple', token: c.identityToken!, nonce: raw });
+      if (error) return setMsg(t('providerOff'));
+      done();
+    } catch (e: any) { if (e?.code !== 'ERR_REQUEST_CANCELED') throw e; }
+  });
 
   return (
     <Screen footer={<>
-      {Platform.OS === 'ios' ? <Button title={t('apple')} onPress={byApple} /> : null}
-      <Button title={signin ? t('signin') : t('register')} disabled={!email.includes('@') || password.length < 8} onPress={byEmail} />
-      <Button ghost title={t('later')} onPress={() => router.replace(signin ? '/' : '/(tabs)')} />
+      <Button title={signin ? t('signin') : t('register')} disabled={busy || !validMail || password.length < (signin ? 1 : 8)} onPress={byEmail} />
+      {Platform.OS === 'ios' ? <Button ghost title={t('apple')} disabled={busy} onPress={byApple} /> : null}
+      <Button ghost title={t('google')} disabled={busy} onPress={byGoogle} />
+      <Button ghost title={t('later')} onPress={() => router.replace('/')} />
     </>}>
-      <Logo size={72} />
+      <Logo size={64} />
       <H>{signin ? t('signin') : t('saveStreak')}</H>
       {signin ? null : <P dim>{t('saveSub')}</P>}
-      <Input placeholder={t('email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-      <Input placeholder={t('password')} value={password} onChangeText={setPassword} secureTextEntry />
+      <Input placeholder={t('email')} value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} keyboardType="email-address" autoComplete="email" />
+      <Input placeholder={t('password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete={signin ? 'current-password' : 'new-password'} />
       {msg ? <P>{msg}</P> : null}
+      {signin ? <Button ghost title={t('forgot')} disabled={busy || !validMail} onPress={reset} /> : null}
+      <Button ghost title={t(signin ? 'toSignup' : 'toSignin')} onPress={() => { setSignin(!signin); setMsg(''); }} />
     </Screen>
   );
 }

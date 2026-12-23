@@ -25,7 +25,7 @@ const initial: Local = {
 };
 
 type Store = Local & {
-  ready: boolean; session: Session | null; parentOk: boolean;
+  ready: boolean; synced: boolean; session: Session | null; parentOk: boolean;
   t: (k: Key | string) => string;
   set: (p: Partial<Local>) => void;
   complete: (mission: number, proofPath?: string) => Promise<void>;
@@ -39,38 +39,43 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [parentOk, setParentOk] = useState(false);
+  const [syncedId, setSyncedId] = useState<string | null>(null);
+  const [authReady, setAuthReady] = useState(!supabase);
 
   useEffect(() => {
     AsyncStorage.getItem('state').then((v) => { if (v) setS({ ...initial, ...JSON.parse(v) }); }).catch(() => {}).finally(() => setReady(true));
-    const sub = supabase?.auth.onAuthStateChange((_e, x) => setSession(x));
+    const sub = supabase?.auth.onAuthStateChange((_e, x) => { setSession(x); setAuthReady(true); });
     return () => sub?.data.subscription.unsubscribe();
   }, []);
   useEffect(() => { if (ready) AsyncStorage.setItem('state', JSON.stringify(s)).catch(() => {}); }, [s, ready]);
 
-  // after sign-in: push guest progress once, then take the server state
+  // after sign-in: a new account receives the guest progress, an existing one wins over the device
   useEffect(() => {
     if (!supabase || !session || !ready) return;
     const db = supabase;
     (async () => {
       const id = session.user.id;
-      const { data: p } = await db.from('profiles').select('*').eq('id', id).single();
-      if (!p) return;
-      await db.from('profiles').update({
-        coach_name: s.coachName, locale: s.lang,
-        ...(s.model && !p.business_model ? { business_model: s.model } : {}),
-        ...(s.ageBand && !p.age_band ? { age_band: s.ageBand } : {}),
-      }).eq('id', id);
-      const { data: c } = await db.from('completions').select('mission');
-      const have = new Set((c ?? []).map((r) => r.mission));
-      for (const m of s.done) if (!have.has(m)) await db.rpc('complete_mission', { p_mission: m, p_day: dayKey() });
+      const { data: p, error } = await db.from('profiles').select('*').eq('id', id).single();
+      if (error || !p) return;
+      const fresh = !p.business_model && p.xp === 0;
+      if (fresh) {
+        await db.from('profiles').update({
+          coach_name: s.coachName, locale: s.lang,
+          ...(s.model ? { business_model: s.model } : {}),
+          ...(s.ageBand && !p.age_band ? { age_band: s.ageBand } : {}),
+        }).eq('id', id);
+        for (const m of s.done) await db.rpc('complete_mission', { p_mission: m, p_day: dayKey() });
+      }
       const { data: n } = await db.from('profiles').select('*').eq('id', id).single();
+      const { data: c } = await db.from('completions').select('mission');
       if (!n) return;
       setParentOk(!!n.parent_consent_at);
       setS((x) => ({
-        ...x, xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band ?? x.ageBand,
-        aiConsent: !!n.ai_consent_at, done: [...new Set([...x.done, ...have])] as number[],
+        ...x, xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name,
+        lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
+        aiConsent: !!n.ai_consent_at, done: (c ?? []).map((r) => r.mission as number),
       }));
-    })();
+    })().catch(() => {}).finally(() => setSyncedId(session.user.id));
   }, [session?.user.id, ready]);
 
   const set = (p: Partial<Local>) => {
@@ -101,8 +106,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await supabase?.auth.signOut({ scope: 'local' });
     setS({ ...initial, lang: s.lang });
     setParentOk(false);
+    setSyncedId(null);
   };
 
   const t = (k: string) => (LANGS[s.lang] as Record<string, string>)[k] ?? k;
-  return <Ctx.Provider value={{ ...s, ready, session, parentOk, t, set, complete, reset }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, parentOk, t, set, complete, reset }}>{children}</Ctx.Provider>;
 }

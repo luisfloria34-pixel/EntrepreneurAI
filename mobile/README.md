@@ -16,10 +16,11 @@ Expo app (iOS + Android), Supabase backend. Languages: de, en, fr, es, pt.
 ## Open before release
 - [ ] Revoke the old Groq key (was bundled in v1)
 - [ ] Sign in with Apple: token revocation on account deletion
-- [ ] Google sign-in (optional), password reset, data export
+- [ ] Supabase Auth: redirect URLs `entrepreneurai://**` (+ `exp://**` for testing only)
+- [ ] Supabase Auth: Google client id/secret, Apple client ids `com.luisfloria.entrepreneurai,host.exp.Exponent` (remove host.exp.Exponent before release)
 - [ ] Parent consent: manual today (set profiles.parent_consent_at)
 - [ ] Home screen widgets (iOS, Android)
-- [ ] Intro animation and remaining design screens
+- [ ] Remaining design screens
 - [ ] Fill blocked_words, moderate reports
 - [ ] RevenueCat products: entitlements `plus`, `pro`
 - [ ] Legal texts checked by a lawyer; native speaker check of fr/es/pt

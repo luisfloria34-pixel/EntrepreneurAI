@@ -32,7 +32,7 @@ export default function Community() {
   );
 
   const canPost = ageBand === '16plus' || (ageBand === 'under16' && parentOk);
-  const run = async (q: PromiseLike<{ error: unknown }>, ok = '') => { const { error } = await q; setNote(error ? t('error') : ok); load(); return !error; };
+  const run = async (q: PromiseLike<{ error: unknown }>, ok = '') => { const { error } = await q; setNote(error ? t((error as { message?: string }).message === 'contact_data' ? 'contactData' : 'error') : ok); load(); return !error; };
 
   return (
     <Screen footer={canPost ? <>

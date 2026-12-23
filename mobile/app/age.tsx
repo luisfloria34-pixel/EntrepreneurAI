@@ -8,9 +8,9 @@ import { Button, H, P, Screen } from '../src/ui';
 export default function Age() {
   const { t, set } = useStore();
   const [young, setYoung] = useState(false);
-  const choose = (ageBand: 'under16' | '16plus') => { set({ ageBand }); ageBand === 'under16' ? setYoung(true) : router.replace('/(tabs)'); };
+  const choose = (ageBand: 'under16' | '16plus') => { set({ ageBand }); ageBand === 'under16' ? setYoung(true) : router.replace('/'); };
   if (young) return (
-    <Screen footer={<Button title={t('next')} onPress={() => router.replace('/(tabs)')} />}>
+    <Screen footer={<Button title={t('next')} onPress={() => router.replace('/')} />}>
       <H>{t('parentTitle')}</H>
       <P>{t('parentText')}</P>
       <Button ghost title={OPERATOR.email} onPress={() => Linking.openURL(`mailto:${OPERATOR.email}`)} />

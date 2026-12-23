@@ -40,6 +40,19 @@ export function Option({ title, onPress, on }: { title: string; onPress: () => v
   );
 }
 
+const BARS = [
+  'M262 256H832L762 384H262Q232 384 232 354V286Q232 256 262 256Z',
+  'M262 448H712L642 576H262Q232 576 232 546V478Q232 448 262 448Z',
+  'M262 640H592L522 768H262Q232 768 232 738V670Q232 640 262 640Z',
+];
+/** one bar of the logo, for the intro animation */
+export const LogoBar = ({ index }: { index: number }) => (
+  <Svg width={150} height={32} viewBox={`232 ${256 + index * 192} 600 128`}>
+    <Defs><Grad id={`b${index}`} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#FFF" /><Stop offset="0.46" stopColor="#8F96A2" /><Stop offset="0.62" stopColor="#F6F7F9" /><Stop offset="1" stopColor="#868D99" /></Grad></Defs>
+    <Path fill={`url(#b${index})`} d={BARS[index]} />
+  </Svg>
+);
+
 export const Input = (p: TextInputProps) => <TextInput placeholderTextColor={C.sub} {...p} style={[st.opt, st.p, p.style]} />;
 
 export const Logo = ({ size = 96 }: { size?: number }) => (

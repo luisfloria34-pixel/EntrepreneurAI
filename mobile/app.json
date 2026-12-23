@@ -39,7 +39,9 @@
           "imageWidth": 200,
           "backgroundColor": "#05070F"
         }
-      ]
+      ],
+      "expo-web-browser",
+      "expo-font"
     ],
     "scheme": "entrepreneurai",
     "backgroundColor": "#03040A",
