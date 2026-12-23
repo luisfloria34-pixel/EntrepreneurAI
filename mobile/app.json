@@ -48,6 +48,9 @@
     "backgroundColor": "#03040A",
     "experiments": {
       "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     }
   }
 }

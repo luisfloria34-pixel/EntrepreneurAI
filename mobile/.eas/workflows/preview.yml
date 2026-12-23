@@ -1,0 +1,8 @@
+name: Preview update
+jobs:
+  update:
+    type: update
+    params:
+      branch: preview
+      platform: all
+      message: preview
