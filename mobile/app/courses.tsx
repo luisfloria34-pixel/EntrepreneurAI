@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { courseInfo } from '../src/content';
 import { doneInCourse, MISSIONS, MODELS, type Model } from '../src/lib/logic';
+import { videoFor } from '../src/video';
 import { useStore } from '../src/lib/store';
 import { Button, C, Card, P, Screen, Segments, Title } from '../src/ui';
 
@@ -23,6 +24,7 @@ export default function Courses() {
                 {m === model ? <P small bold style={{ color: C.warn }}>{t('activeCourse')}</P> : null}
               </View>
               <P dim small>{c.short}</P>
+              {videoFor(m, lang, 1) ? <P small bold>▶ {t('withVideos')}</P> : null}
               <Segments count={MISSIONS} filled={n} height={6} silver />
               <P dim small>{t('progressOf').replace('{a}', String(n)).replace('{b}', String(MISSIONS))}</P>
             </Pressable>

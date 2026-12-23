@@ -474,5 +474,19 @@
 "g16": "Testkunde",
 "g16d": "Erste Person, die dein Angebot ausprobiert.",
 "g17": "Call-to-Action",
-"g17d": "Sag klar, was jemand als Nächstes tun soll."
+"g17d": "Sag klar, was jemand als Nächstes tun soll.",
+"play": "Starten",
+"pause": "Pause",
+"resume": "Weiterlernen",
+"fromStart": "Von vorne",
+"soundOn": "Ton an",
+"soundOff": "Ton aus",
+"videoHint": "Video zum Mitmachen. Querformat.",
+"videoDone": "Stark gemacht!",
+"mistakesN": "Fehler: {n}. Jetzt kommt deine Mission.",
+"watch": "Video ansehen",
+"readOnly": "Lieber kurz testen",
+"tooHigh": "Zu teuer. Das bleibt liegen.",
+"tooLow": "Zu niedrig. Schieb höher.",
+"withVideos": "Mit Videos"
 }

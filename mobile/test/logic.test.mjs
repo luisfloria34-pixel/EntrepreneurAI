@@ -37,3 +37,15 @@ test('all languages complete', () => {
   for (const l of ['en', 'fr', 'es', 'pt']) assert.deepEqual(Object.keys(load(l)).sort(), keys);
   W.forEach((q, i) => q.forEach((_, j) => assert.ok(load('de')[`q${i}a${j}`])));
 });
+
+test('videos: every reselling mission, answers differ, prices reachable', async () => {
+  const { RESELLING_DE: v } = await import('../src/video/reselling.de.ts');
+  assert.deepEqual(Object.keys(v).map(Number), courseMissions('R'));
+  for (const steps of Object.values(v)) {
+    assert.ok(steps.some((s) => s[0] === 'ask'));
+    for (const s of steps) {
+      if (s[0] === 'ask') assert.equal(new Set(s.slice(2, 5)).size, 3);
+      if (s[0] === 'price') assert.ok(s[2] <= s[5] && s[5] <= s[6] && s[6] <= s[3] && !(s[4] >= s[5] && s[4] <= s[6]));
+    }
+  }
+});

@@ -474,5 +474,19 @@
 "g16": "Test customer",
 "g16d": "First person to try your offer.",
 "g17": "Call to action",
-"g17d": "Say clearly what to do next."
+"g17d": "Say clearly what to do next.",
+"play": "Play",
+"pause": "Pause",
+"resume": "Continue",
+"fromStart": "From the start",
+"soundOn": "Sound on",
+"soundOff": "Sound off",
+"videoHint": "A video you take part in. Landscape.",
+"videoDone": "Well done!",
+"mistakesN": "Mistakes: {n}. Now your mission.",
+"watch": "Watch video",
+"readOnly": "Take the quick test",
+"tooHigh": "Too high. It will not sell.",
+"tooLow": "Too low. Go higher.",
+"withVideos": "With videos"
 }

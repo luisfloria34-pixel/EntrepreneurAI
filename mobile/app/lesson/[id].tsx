@@ -6,6 +6,7 @@ import { Animated, Easing, Image, Pressable, View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../../src/bon';
 import { courseInfo, lesson, position } from '../../src/content';
 import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
+import { videoFor } from '../../src/video';
 import { useStore } from '../../src/lib/store';
 import { supabase } from '../../src/lib/supabase';
 import { Button, C, Card, goBack, H, Icon, Input, Option, P, Screen, Title } from '../../src/ui';
@@ -14,11 +15,12 @@ const RIGHT = 0; // options[0] is correct; the display order rotates
 
 export default function Lesson() {
   const { t, lang, model, complete, session, done, streak, lastDay } = useStore();
-  const n = Number(useLocalSearchParams<{ id: string }>().id) || 1;
+  const params = useLocalSearchParams<{ id: string; step?: string }>();
+  const n = Number(params.id) || 1;
   const course = model ?? 'L';
   const l = lesson(lang, n, t) ?? lesson(lang, 1, t)!;
   const nr = position(course, n) || n % 100;
-  const [step, setStep] = useState<'learn' | 'quiz' | 'task' | 'done'>('learn');
+  const [step, setStep] = useState<'learn' | 'quiz' | 'task' | 'done'>(params.step === 'task' ? 'task' : 'learn');
   const [answer, setAnswer] = useState<number | null>(null);
   const [photo, setPhoto] = useState<ImagePicker.ImagePickerAsset | null>(null);
   const [note, setNote] = useState('');
@@ -80,7 +82,10 @@ export default function Lesson() {
   );
 
   if (step === 'learn') return (
-    <Screen back footer={<Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>
+    <Screen back footer={videoFor(course, lang, n) ? <>
+      <Button title={`▶  ${t('watch')}`} onPress={() => router.push(`/video/${n}`)} />
+      <Button variant="link" title={t('readOnly')} onPress={() => setStep('quiz')} />
+    </> : <Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>
       <H>{l.title}</H>
       <Card><P style={{ fontSize: 20, lineHeight: 29 }}>{l.learn}</P></Card>
       <Card><P bold>{t('example')}</P><P dim>{l.example}</P></Card>
@@ -97,7 +102,7 @@ export default function Lesson() {
     </Screen>
   );
   return (
-    <Screen back={() => setStep('quiz')} gap={14} footer={<Button title={t('sendProof')} disabled={busy || (!photo && note.trim().length < 3)} onPress={finish} />}>
+    <Screen back={params.step === 'task' ? true : () => setStep('quiz')} gap={14} footer={<Button title={t('sendProof')} disabled={busy || (!photo && note.trim().length < 3)} onPress={finish} />}>
       <P dim small>{t('mission').toUpperCase()} {nr}</P>
       <Title size={34}>{t('proofTitle')}</Title>
       <P>{l.task}</P>

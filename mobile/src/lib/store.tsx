@@ -22,17 +22,18 @@ type Local = {
   name: string; tone: number;
   goal: Goal | null; remindHour: number | null; goalSeen: string | null;
   avatar: string; coachAvatar: string; earnings: Earning[]; proofs: Record<number, string>;
+  videoPos: Record<number, number>; // last step of a video, -1 = watched
 };
 export type Earning = { id: number; day: string; amount: number; note: string };
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone', 'videoPos'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const device = getLocales()[0]?.languageCode ?? 'en';
 const initial: Local = {
   lang: (device in LANGS ? device : 'en') as Lang, coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {},
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoPos: {},
 };
 
 type Store = Local & {

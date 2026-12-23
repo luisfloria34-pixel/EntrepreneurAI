@@ -474,5 +474,19 @@
 "g16": "Cliente teste",
 "g16d": "Primeira pessoa que testa.",
 "g17": "Chamada para ação",
-"g17d": "Diga o próximo passo."
+"g17d": "Diga o próximo passo.",
+"play": "Começar",
+"pause": "Pausar",
+"resume": "Continuar",
+"fromStart": "Do começo",
+"soundOn": "Som ligado",
+"soundOff": "Som desligado",
+"videoHint": "Vídeo interativo. Na horizontal.",
+"videoDone": "Muito bem!",
+"mistakesN": "Erros: {n}. Agora sua missão.",
+"watch": "Ver vídeo",
+"readOnly": "Fazer o teste",
+"tooHigh": "Caro demais. Vai encalhar.",
+"tooLow": "Baixo demais. Suba.",
+"withVideos": "Com vídeos"
 }
