@@ -1,26 +1,31 @@
 import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
-import { MISSIONS } from '../../src/lib/logic';
+import { courseInfo, lesson, position } from '../../src/content';
+import { courseMissions, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
 import { C, P, Screen, Silver, Title } from '../../src/ui';
 
 const INDENT = [30, 90, 120, 70, 20];
 
 export default function Paths() {
-  const { t, done } = useStore();
-  const all = Array.from({ length: MISSIONS }, (_, i) => i + 1);
-  const next = all.find((m) => !done.includes(m));
+  const { t, lang, done, model } = useStore();
+  const course = model ?? 'L';
+  const all = courseMissions(course);
+  const next = nextMission(course, done);
   const banner = (m: number, active: boolean) => (
     <Pressable key={m} accessibilityRole="button" disabled={m !== next && !done.includes(m)} onPress={() => router.push(`/lesson/${m}`)} style={{ backgroundColor: '#12244A', borderRadius: 20, paddingBottom: 5, opacity: active || done.includes(m) ? 1 : 0.55 }}>
       <View style={{ backgroundColor: active ? C.navy : '#152449', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14 }}>
-        <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{t('unit').replace('{n}', String(m))}{done.includes(m) ? '  ✓' : ''}</Text>
-        <Text style={{ color: C.text, fontSize: 20, fontWeight: '800' }}>{t(`l${m}t`)}</Text>
+        <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{t('unit').replace('{n}', String(position(course, m)))}{done.includes(m) ? '  ✓' : ''}</Text>
+        <Text style={{ color: C.text, fontSize: 20, fontWeight: '800' }}>{lesson(lang, m, t)?.title}</Text>
       </View>
     </Pressable>
   );
   return (
     <Screen tabs gap={14}>
       <Title>{t('tabPaths')}</Title>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, paddingVertical: 6 }}>
+        <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>
+      </Pressable>
       {all.map((m) => m !== next ? banner(m, false) : (
         <View key={m} style={{ gap: 26 }}>
           {banner(m, true)}

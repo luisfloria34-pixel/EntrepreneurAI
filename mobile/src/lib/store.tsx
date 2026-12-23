@@ -7,7 +7,8 @@ import en from '../i18n/en.json';
 import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
-import { dayKey, nextStreak, type Model } from './logic';
+import { dayKey, nextStreak, type Goal, type Model } from './logic';
+import { scheduleReminders } from './remind';
 import { supabase } from './supabase';
 import { seen } from './seen';
 
@@ -19,11 +20,19 @@ type Local = {
   lang: Lang; coachName: string; model: Model | null; ageBand: 'under16' | '16plus' | null;
   done: number[]; streak: number; lastDay: string | null; xp: number; aiConsent: boolean;
   name: string; tone: number;
+  goal: Goal | null; remindHour: number | null; goalSeen: string | null;
+  avatar: string; coachAvatar: string; earnings: Earning[]; proofs: Record<number, string>;
 };
+export type Earning = { id: number; day: string; amount: number; note: string };
+
+// parts of the state that are stored together in profiles.extra
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone'] as const;
+const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const device = getLocales()[0]?.languageCode ?? 'en';
 const initial: Local = {
   lang: (device in LANGS ? device : 'en') as Lang, coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {},
 };
 
 type Store = Local & {
@@ -65,15 +74,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           coach_name: s.coachName, locale: s.lang,
           ...(s.model ? { business_model: s.model } : {}),
           ...(s.ageBand && !p.age_band ? { age_band: s.ageBand } : {}),
+          extra: extraOf(s),
         }).eq('id', id);
         for (const m of s.done) await db.rpc('complete_mission', { p_mission: m, p_day: dayKey() });
       }
       const { data: n } = await db.from('profiles').select('*').eq('id', id).single();
-      const { data: c } = await db.from('completions').select('mission');
+      const { data: c } = await db.from('completions').select('mission, day');
       if (!n) return;
       setParentOk(!!n.parent_consent_at);
       setS((x) => ({
-        ...x, xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name, name: n.display_name ?? '',
+        ...x, ...(n.extra ?? {}), proofs: Object.fromEntries((c ?? []).map((r) => [r.mission, r.day])), xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name, name: n.display_name ?? '',
         lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
         aiConsent: !!n.ai_consent_at, done: (c ?? []).map((r) => r.mission as number),
       }));
@@ -90,6 +100,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (p.ageBand) row.age_band = p.ageBand;
       if (p.model) row.business_model = p.model;
       if (p.aiConsent !== undefined) row.ai_consent_at = p.aiConsent ? new Date().toISOString() : null;
+      if (EXTRA.some((k) => p[k] !== undefined)) row.extra = extraOf({ ...s, ...p });
       if (Object.keys(row).length) supabase.from('profiles').update(row).eq('id', session.user.id).then(() => {});
     }
   };
@@ -101,12 +112,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (error) throw error;
     }
     setS((x) => x.done.includes(mission) ? x : {
-      ...x, done: [...x.done, mission], xp: x.xp + 50, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day,
+      ...x, done: [...x.done, mission], xp: x.xp + 50, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day, proofs: { ...x.proofs, [mission]: day },
     });
   };
 
   const reset = async () => {
     await supabase?.auth.signOut({ scope: 'local' });
+    await scheduleReminders(null, null, '', '');
     setS({ ...initial, lang: s.lang });
     setParentOk(false);
     setSyncedId(null);
@@ -114,5 +126,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const t = (k: string) => (LANGS[s.lang] as Record<string, string>)[k] ?? k;
+
+  // renew the scheduled reminders on start and whenever goal, time or language change
+  useEffect(() => { if (ready) scheduleReminders(s.goal, s.remindHour, t('notifTitle'), t('notifBody')); }, [ready, s.goal, s.remindHour, s.lang]);
   return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, parentOk, t, set, complete, reset }}>{children}</Ctx.Provider>;
 }

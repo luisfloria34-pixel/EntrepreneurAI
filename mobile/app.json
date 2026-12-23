@@ -41,7 +41,15 @@
         }
       ],
       "expo-web-browser",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#03040A",
+          "enableRemoteNotifications": false
+        }
+      ],
+      "expo-sharing"
     ],
     "scheme": "entrepreneurai",
     "backgroundColor": "#03040A",

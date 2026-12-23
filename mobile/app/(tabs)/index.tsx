@@ -1,17 +1,29 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
+import { Avatar } from '../../src/avatars';
+import { courseInfo, lesson, position } from '../../src/content';
+import { GoalCard } from '../../src/goalcard';
+import { dayKey, doneInCourse, liveStreak, MISSIONS, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, P, Screen, Segments, Silver, Title } from '../../src/ui';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, set } = useStore();
+  const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
   const live = liveStreak(streak, lastDay, today);
   const doneToday = lastDay === today;
-  const next = Array.from({ length: MISSIONS }, (_, i) => i + 1).find((m) => !done.includes(m));
-  const left = MISSIONS - done.length;
+  const next = nextMission(course, done);
+  const nextLesson = next ? lesson(lang, next, t) : null;
+  const finished = doneInCourse(course, done);
+  const left = MISSIONS - finished;
+
+  // once a day the goal comes first
+  useFocusEffect(useCallback(() => {
+    if (goal && goalSeen !== today) { set({ goalSeen: today }); router.push('/today'); }
+  }, [goal, goalSeen, today]));
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i, 12);
@@ -28,7 +40,7 @@ export default function Today() {
             <Flame /><Text style={{ color: C.soft, fontWeight: '800' }}>{live}</Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel={t('tabProfile')} onPress={() => router.push('/profile')} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: C.soft, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: '#FFF', fontWeight: '800', fontSize: 16 }}>{(name || 'E').slice(0, 1).toUpperCase()}</Text>
+            <Avatar id={avatar} size={40} />
           </Pressable>
         </View>
       </View>
@@ -52,18 +64,22 @@ export default function Today() {
           </View>
         ))}
       </View>
-      {next ? (
+      <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 28, backgroundColor: 'rgba(20,34,72,0.85)' }}>
+        <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>
+      </Pressable>
+      {next && nextLesson ? (
         <Card style={{ padding: 18, gap: 12 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-            <P dim small style={{ flex: 1 }}>{t(`l${next}t`)} · {t('stepOf').replace('{a}', String(next)).replace('{b}', String(MISSIONS))}</P>
+            <P dim small style={{ flex: 1 }}>{nextLesson.title} · {t('stepOf').replace('{a}', String(position(course, next))).replace('{b}', String(MISSIONS))}</P>
             <P dim small>{t('min10')}</P>
           </View>
-          <H size={24}>{t(`l${next}k`)}</H>
-          <Segments count={MISSIONS} filled={done.length} height={6} silver />
+          <H size={24}>{nextLesson.task}</H>
+          <Segments count={MISSIONS} filled={finished} height={6} silver />
           <Button pill title={t('continueBtn')} onPress={() => router.push(`/lesson/${next}`)} />
           <Button variant="link" title={t('seePlan')} onPress={() => router.push('/plan')} />
         </Card>
       ) : <Card><P>{t('allDone')}</P></Card>}
+      <GoalCard />
       <Pressable accessibilityRole="button" onPress={() => router.push('/chat')} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 15, borderRadius: 28, borderWidth: 2, borderColor: C.navy }}>
         <P dim>{t('askName').replace('{n}', coachName)}</P><Icon name="chat" size={20} color={C.soft} />
       </Pressable>

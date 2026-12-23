@@ -8,7 +8,7 @@ import { Button, Option, P, Rows, Screen, Title } from '../src/ui';
 const NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', pt: 'Português' };
 
 export default function Settings() {
-  const { t, lang, set, session, aiConsent, reset, coachName } = useStore();
+  const { t, lang, set, session, aiConsent, reset, coachName, goal, remindHour } = useStore();
   const [msg, setMsg] = useState('');
   const [langs, setLangs] = useState(false);
 
@@ -53,6 +53,8 @@ export default function Settings() {
       <P dim small>{t('appSec')}</P>
       <Rows items={[
         { title: t('coachName'), value: coachName, onPress: () => router.push('/edit') },
+        { title: t('myGoal'), value: goal?.text.slice(0, 18) ?? '', onPress: () => router.push('/goal') },
+        { title: t('remindDaily'), value: remindHour === null ? t('remindOff') : `${remindHour}:00`, onPress: () => router.push('/goal') },
         { title: t('language'), value: NAMES[lang], onPress: () => setLangs(!langs) },
         ...(aiConsent ? [{ title: t('revokeAi'), onPress: () => set({ aiConsent: false }) }] : []),
       ]} />

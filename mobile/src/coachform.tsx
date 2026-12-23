@@ -1,13 +1,15 @@
 import { Pressable, Text, View } from 'react-native';
-import { Face } from './face';
+import { Avatar, AvatarPicker } from './avatars';
 import { useStore } from './lib/store';
 import { C, Input, Navy, P, Silver } from './ui';
 
-export function CoachForm({ name, setName, tone, setTone }: { name: string; setName: (v: string) => void; tone: number; setTone: (v: number) => void }) {
+export function CoachForm({ name, setName, tone, setTone, avatar, setAvatar }: { name: string; setName: (v: string) => void; tone: number; setTone: (v: number) => void; avatar: string; setAvatar: (v: string) => void }) {
   const { t } = useStore();
   return (
     <View style={{ gap: 14 }}>
-      <Face size={150} />
+      <Avatar id={avatar} size={130} />
+      <P bold>{t('coachAvatar')}</P>
+      <AvatarPicker value={avatar} onChange={setAvatar} />
       <P bold>{t('name')}</P>
       <Input value={name} onChangeText={setName} maxLength={20} style={{ borderColor: C.text, fontSize: 21, fontWeight: '800' }} accessibilityLabel={t('name')} />
       <P bold>{t('tone')}</P>

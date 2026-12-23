@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+const MODEL: Record<string, string> = { L: "local services", O: "freelancing (design/text)", S: "social media management", T: "tutoring", W: "simple no-code websites", D: "digital products", P: "print on demand", H: "handmade goods", R: "reselling", C: "content creation" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const LANG: Record<string, string> = { de: "German", en: "English", fr: "French", es: "Spanish", pt: "Brazilian Portuguese" };
 
@@ -28,7 +29,7 @@ Deno.serve(async (req) => {
   if (error) return json({ error: "server" }, 500);
   if (left < 0) return json({ error: "limit" }, 429);
 
-  const system = `You are ${JSON.stringify(p.coach_name)}, a business coach for complete beginners. Answer in ${LANG[p.locale] ?? "English"}. Max 3 short sentences, simple words, one next step. Never promise income. No investment, legal or tax advice; point to a professional. Refuse illegal, adult or dangerous topics. Your tone is ${tone}. Users may be minors: suggest involving parents before selling or spending money.${roleplay}`;
+  const system = `You are ${JSON.stringify(p.coach_name)}, a business coach for complete beginners. Answer in ${LANG[p.locale] ?? "English"}. Max 3 short sentences, simple words, one next step. Never promise income. No investment, legal or tax advice; point to a professional. Refuse illegal, adult or dangerous topics. Your tone is ${tone}. The user is learning this business: ${MODEL[p.business_model] ?? "not chosen yet"}. Users may be minors: suggest involving parents before selling or spending money.${roleplay}`;
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${Deno.env.get("GROQ_API_KEY")}`, "Content-Type": "application/json" },

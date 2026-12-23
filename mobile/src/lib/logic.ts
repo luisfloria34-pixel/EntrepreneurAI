@@ -1,12 +1,36 @@
-export type Model = 'L' | 'O' | 'D' | 'R' | 'C';
-export const MISSIONS = 7;
+// Pure logic, unit tested with node (no React imports).
+export const MODELS = ['L', 'O', 'S', 'T', 'W', 'D', 'P', 'H', 'R', 'C'] as const;
+export type Model = (typeof MODELS)[number];
+export const BASICS = 7;
+export const SPECIAL = 6;
+export const MISSIONS = BASICS + SPECIAL;
 
-export function matchModel(answers: number[], weights: Partial<Record<Model, number>>[][]): Model {
-  const score: Record<Model, number> = { L: 0, O: 0, D: 0, R: 0, C: 0 };
+/** Missions of a course: 7 shared basics, then 6 lessons of the model. Basics count for every course. */
+export const courseMissions = (model: Model) => [
+  ...Array.from({ length: BASICS }, (_, i) => i + 1),
+  ...Array.from({ length: SPECIAL }, (_, i) => 100 * (MODELS.indexOf(model) + 1) + i + 1),
+];
+export const nextMission = (model: Model, done: number[]) => courseMissions(model).find((m) => !done.includes(m));
+export const doneInCourse = (model: Model, done: number[]) => courseMissions(model).filter((m) => done.includes(m)).length;
+
+type Weights = Partial<Record<Model, number>>[][];
+const rank = (answers: number[], weights: Weights) => {
+  const score = Object.fromEntries(MODELS.map((m) => [m, 0])) as Record<Model, number>;
   answers.forEach((a, i) => {
     for (const [k, v] of Object.entries(weights[i]?.[a] ?? {})) score[k as Model] += v as number;
   });
-  return (Object.keys(score) as Model[]).sort((a, b) => score[b] - score[a])[0];
+  return [...MODELS].sort((a, b) => score[b] - score[a]);
+};
+
+export const matchModel = (answers: number[], weights: Weights): Model => rank(answers, weights)[0];
+
+/** Best and second model, plus the answers that spoke for the best one */
+export function explainModel(answers: number[], weights: Weights) {
+  const [top, second] = rank(answers, weights);
+  const reasons = answers
+    .map((a, i) => ({ key: `w${i}${a}`, points: weights[i]?.[a]?.[top] ?? 0 }))
+    .filter((r) => r.points > 0).sort((a, b) => b.points - a.points).slice(0, 3).map((r) => r.key);
+  return { top, second, reasons };
 }
 
 export const dayKey = (d = new Date()) =>
@@ -24,15 +48,23 @@ export function nextStreak(streak: number, last: string | null, day: string): nu
 export const liveStreak = (streak: number, last: string | null, today: string) =>
   last && diffDays(last, today) <= 1 ? streak : 0;
 
-/** Best and second model, plus the answers that spoke for the best one */
-export function explainModel(answers: number[], weights: Partial<Record<Model, number>>[][]) {
-  const score: Record<Model, number> = { L: 0, O: 0, D: 0, R: 0, C: 0 };
-  answers.forEach((a, i) => {
-    for (const [k, v] of Object.entries(weights[i]?.[a] ?? {})) score[k as Model] += v as number;
-  });
-  const [top, second] = (Object.keys(score) as Model[]).sort((a, b) => score[b] - score[a]);
-  const reasons = answers
-    .map((a, i) => ({ key: `w${i}${a}`, points: weights[i]?.[a]?.[top] ?? 0 }))
-    .filter((r) => r.points > 0).sort((a, b) => b.points - a.points).slice(0, 3).map((r) => r.key);
-  return { top, second, reasons };
+export type Goal = { text: string; start: string; end: string; amount: number };
+
+/** Same day n months later, clamped to the month's last day */
+export function addMonths(day: string, months: number): string {
+  const [y, m, d] = day.split('-').map(Number);
+  const last = new Date(y, m - 1 + months + 1, 0).getDate();
+  return dayKey(new Date(y, m - 1 + months, Math.min(d, last), 12));
+}
+
+/** Plain arithmetic about a goal, no forecast */
+export function goalStats(goal: Goal, earned: number, today: string) {
+  const daysLeft = Math.max(0, diffDays(today, goal.end));
+  const open = Math.max(0, goal.amount - earned);
+  const months = Math.max(1, Math.ceil(daysLeft / 30.44));
+  return {
+    daysLeft,
+    perMonth: goal.amount ? Math.ceil(open / months) : 0,
+    percent: goal.amount ? Math.min(100, Math.floor((earned / goal.amount) * 100)) : 0,
+  };
 }

@@ -25,6 +25,13 @@ do $$ declare p profiles; begin
   p := complete_mission(2, current_date);     assert p.xp = 100, 'no double xp';
 end $$;
 select must_fail($q$select complete_mission(3, current_date - 30)$q$);
+select must_fail($q$select complete_mission(8, current_date)$q$);
+select must_fail($q$select complete_mission(1007, current_date)$q$);
+do $$ declare p profiles; begin p := complete_mission(1006, current_date); assert p.xp = 150; end $$;
+update profiles set business_model = 'H', extra = '{"goal":{"text":"Porsche 911"}}';
+select must_fail($q$update profiles set business_model = 'Z'$q$);
+select must_fail($q$update profiles set extra = '[1]'$q$);
+select must_fail($q$update profiles set extra = jsonb_build_object('x', repeat('a', 50000))$q$);
 select must_fail($q$select complete_mission(3, current_date, 'someone-else/x.jpg')$q$);
 set test.uid = '00000000-0000-0000-0000-00000000000b';
 do $$ begin assert (select count(*) from posts) = 1; end $$;
