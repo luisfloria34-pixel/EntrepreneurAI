@@ -35,6 +35,10 @@ export default function Settings() {
       await reset(); router.dismissTo('/');
     } },
   ]);
+  const restart = () => Alert.alert(t('restart'), t('restartWarn'), [
+    { text: t('cancel'), style: 'cancel' },
+    { text: t('restart'), style: 'destructive', onPress: async () => { await reset(); router.dismissTo('/'); } },
+  ]);
   const legal = (doc: string) => ({ title: t(doc), onPress: () => router.push(`/legal?doc=${doc}`) });
 
   return (
@@ -55,7 +59,7 @@ export default function Settings() {
       {langs ? <View style={{ gap: 8 }}>{(Object.keys(LANGS) as Lang[]).map((l) => <Option key={l} title={NAMES[l]} on={l === lang} onPress={() => { set({ lang: l }); setLangs(false); }} />)}</View> : null}
       <P dim small>{t('helpSec')}</P>
       <Rows items={[legal('privacy'), legal('terms'), legal('imprint')]} />
-      {session ? <Rows items={[{ title: t('signout'), onPress: signOut, danger: true }, { title: t('deleteAccount'), onPress: remove, danger: true }]} /> : null}
+      <Rows items={session ? [{ title: t('signout'), onPress: signOut, danger: true }, { title: t('deleteAccount'), onPress: remove, danger: true }] : [{ title: t('restart'), onPress: restart, danger: true }]} />
       {msg ? <P>{msg}</P> : null}
       {session ? <P dim small center>{session.user.email}</P> : null}
     </Screen>

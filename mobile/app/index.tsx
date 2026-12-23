@@ -2,15 +2,14 @@ import { Redirect, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Text, View } from 'react-native';
 import { Intro } from '../src/intro';
+import { seen } from '../src/lib/seen';
 import { useStore } from '../src/lib/store';
 import { Button, C, Logo, P, Screen } from '../src/ui';
 
-let introSeen = false;
-
 export default function Welcome() {
   const { ready, synced, session, model, ageBand, t } = useStore();
-  const [intro, setIntro] = useState(!introSeen);
-  const fade = useRef(new Animated.Value(introSeen ? 1 : 0)).current;
+  const [intro, setIntro] = useState(!seen.intro);
+  const fade = useRef(new Animated.Value(seen.intro ? 1 : 0)).current;
   const show = ready && synced && !model && !session;
 
   useEffect(() => {
@@ -25,7 +24,7 @@ export default function Welcome() {
   if (intro && show) return (
     <Screen>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28 }}>
-        <Intro onDone={() => { introSeen = true; setIntro(false); }} />
+        <Intro onDone={() => { seen.intro = true; setIntro(false); }} />
       </View>
     </Screen>
   );

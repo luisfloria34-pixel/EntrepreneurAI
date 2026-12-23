@@ -370,5 +370,7 @@
  "g4": "Offer",
  "g4d": "What you do for whom.",
  "g5": "Demand",
- "g5d": "How many want it."
+ "g5d": "How many want it.",
+ "restart": "Start over",
+ "restartWarn": "Progress on this phone will be erased."
 }

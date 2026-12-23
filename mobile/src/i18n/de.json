@@ -370,5 +370,7 @@
  "g4": "Angebot",
  "g4d": "Was du für wen tust.",
  "g5": "Nachfrage",
- "g5d": "Wie viele es wollen."
+ "g5d": "Wie viele es wollen.",
+ "restart": "Neu anfangen",
+ "restartWarn": "Fortschritt auf diesem Handy wird gelöscht."
 }

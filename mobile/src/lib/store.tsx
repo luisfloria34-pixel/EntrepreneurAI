@@ -9,6 +9,7 @@ import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { dayKey, nextStreak, type Model } from './logic';
 import { supabase } from './supabase';
+import { seen } from './seen';
 
 export const LANGS = { de, en, fr, es, pt };
 export type Lang = keyof typeof LANGS;
@@ -44,11 +45,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(!supabase);
 
   useEffect(() => {
-    AsyncStorage.getItem('state').then((v) => { if (v) setS({ ...initial, ...JSON.parse(v) }); }).catch(() => {}).finally(() => setReady(true));
+    AsyncStorage.getItem('state.v2').then((v) => { if (v) setS({ ...initial, ...JSON.parse(v) }); }).catch(() => {}).finally(() => setReady(true));
     const sub = supabase?.auth.onAuthStateChange((_e, x) => { setSession(x); setAuthReady(true); });
     return () => sub?.data.subscription.unsubscribe();
   }, []);
-  useEffect(() => { if (ready) AsyncStorage.setItem('state', JSON.stringify(s)).catch(() => {}); }, [s, ready]);
+  useEffect(() => { if (ready) AsyncStorage.setItem('state.v2', JSON.stringify(s)).catch(() => {}); }, [s, ready]);
 
   // after sign-in: a new account receives the guest progress, an existing one wins over the device
   useEffect(() => {
@@ -109,6 +110,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setS({ ...initial, lang: s.lang });
     setParentOk(false);
     setSyncedId(null);
+    seen.intro = false;
   };
 
   const t = (k: string) => (LANGS[s.lang] as Record<string, string>)[k] ?? k;

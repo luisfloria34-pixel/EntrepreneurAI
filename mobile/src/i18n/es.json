@@ -370,5 +370,7 @@
  "g4": "Oferta",
  "g4d": "Qué haces y para quién.",
  "g5": "Demanda",
- "g5d": "Cuántos lo quieren."
+ "g5d": "Cuántos lo quieren.",
+ "restart": "Empezar de cero",
+ "restartWarn": "Se borrará el progreso de este móvil."
 }
