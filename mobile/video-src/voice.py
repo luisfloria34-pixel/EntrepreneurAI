@@ -1,4 +1,4 @@
-"""Speaks every line of lessons.js. Voice: Thorsten (Piper, CC0). Swap say() to use another voice.
+"""Free fallback voice, not used in the app now (see cut.py). Speaks every line of lessons.js. Voice: Thorsten (Piper, CC0). Swap say() to use another voice.
 usage: voice.py lines.json modeldir outdir"""
 import sys,json,os,hashlib,re,subprocess,wave
 lines,md,out=sys.argv[1:];os.makedirs(out,exist_ok=True)

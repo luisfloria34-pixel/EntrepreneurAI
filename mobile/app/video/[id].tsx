@@ -15,7 +15,8 @@ type Message = { t: 'pos'; i: number } | { t: 'done' | 'next' | 'close' | 'error
 
 /** Turns the phone upright and waits until it has happened (at most a second) */
 async function turnUpright() {
-  await Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {});
+  // never wait forever: the way out must work even if the phone does not answer
+  await Promise.race([Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
   for (let i = 0; i < 20; i++) {
     const { width, height } = Dimensions.get('window');
     if (height > width) break;
