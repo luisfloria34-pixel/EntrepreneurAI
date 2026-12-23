@@ -2,15 +2,16 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 import { redirectUrl, signInWithGoogle } from '../src/lib/auth';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
-import { Button, H, Input, Logo, P, Screen } from '../src/ui';
+import { Button, C, H, Input, Logo, P, Screen, Title } from '../src/ui';
 
 export default function Save() {
   const { t } = useStore();
   const [signin, setSignin] = useState(useLocalSearchParams<{ mode?: string }>().mode === 'signin');
+  const [form, setForm] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState('');
@@ -53,21 +54,36 @@ export default function Save() {
     } catch (e: any) { if (e?.code !== 'ERR_REQUEST_CANCELED') throw e; }
   });
 
-  return (
-    <Screen footer={<>
-      <Button title={signin ? t('signin') : t('register')} disabled={busy || !validMail || password.length < (signin ? 1 : 8)} onPress={byEmail} />
-      {Platform.OS === 'ios' ? <Button ghost title={t('apple')} disabled={busy} onPress={byApple} /> : null}
-      <Button ghost title={t('google')} disabled={busy} onPress={byGoogle} />
-      <Button ghost title={t('later')} onPress={() => router.replace('/')} />
+  const link = (label: string, doc: string) => <Text accessibilityRole="link" onPress={() => router.push(`/legal?doc=${doc}`)} style={{ textDecorationLine: 'underline', color: C.text }}>{label}</Text>;
+  const legal = <P dim small center>{link(t('terms'), 'terms')}  ·  {link(t('privacy'), 'privacy')}</P>;
+
+  if (!form) return (
+    <Screen back footer={<>
+      {Platform.OS === 'ios' ? <Button title={t('apple')} disabled={busy} onPress={byApple} /> : null}
+      <Button variant={Platform.OS === 'ios' ? 'ghost' : 'silver'} title={t('google')} disabled={busy} onPress={byGoogle} />
+      <Button variant="ghost" title={t(signin ? 'signin' : 'emailBtn')} onPress={() => { setForm(true); setMsg(''); }} />
+      <Button variant="link" title={t(signin ? 'toSignup' : 'haveAccount')} onPress={() => { setSignin(!signin); setMsg(''); }} />
+      {signin ? null : <Button variant="link" title={t('later')} onPress={() => router.replace('/')} />}
+      {legal}
     </>}>
-      <Logo size={64} />
-      <H>{signin ? t('signin') : t('saveStreak')}</H>
-      {signin ? null : <P dim>{t('saveSub')}</P>}
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Logo /><H size={24}>{signin ? t('signin') : t('saveStreak')}</H></View>
+        {signin ? null : <P dim center>{t('saveSub')}</P>}
+        {msg ? <P center>{msg}</P> : null}
+      </View>
+    </Screen>
+  );
+  return (
+    <Screen back={() => { setForm(false); setMsg(''); }} footer={<>
+      <Button title={signin ? t('signin') : t('register')} disabled={busy || !validMail || password.length < (signin ? 1 : 8)} onPress={byEmail} />
+      {signin ? <Button variant="link" title={t('forgot')} disabled={busy || !validMail} onPress={reset} /> : null}
+      <Button variant="link" title={t(signin ? 'toSignup' : 'toSignin')} onPress={() => { setSignin(!signin); setMsg(''); }} />
+      {legal}
+    </>}>
+      <Title size={32}>{signin ? t('signin') : t('register')}</Title>
       <Input placeholder={t('email')} value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} keyboardType="email-address" autoComplete="email" />
       <Input placeholder={t('password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete={signin ? 'current-password' : 'new-password'} />
       {msg ? <P>{msg}</P> : null}
-      {signin ? <Button ghost title={t('forgot')} disabled={busy || !validMail} onPress={reset} /> : null}
-      <Button ghost title={t(signin ? 'toSignup' : 'toSignin')} onPress={() => { setSignin(!signin); setMsg(''); }} />
     </Screen>
   );
 }

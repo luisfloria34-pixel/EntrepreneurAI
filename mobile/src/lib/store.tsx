@@ -17,18 +17,19 @@ export type Key = keyof typeof de;
 type Local = {
   lang: Lang; coachName: string; model: Model | null; ageBand: 'under16' | '16plus' | null;
   done: number[]; streak: number; lastDay: string | null; xp: number; aiConsent: boolean;
+  name: string; tone: number;
 };
 const device = getLocales()[0]?.languageCode ?? 'en';
 const initial: Local = {
   lang: (device in LANGS ? device : 'en') as Lang, coachName: 'Max', model: null, ageBand: null,
-  done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false,
+  done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
 };
 
 type Store = Local & {
   ready: boolean; synced: boolean; session: Session | null; parentOk: boolean;
   t: (k: Key | string) => string;
   set: (p: Partial<Local>) => void;
-  complete: (mission: number, proofPath?: string) => Promise<void>;
+  complete: (mission: number, proofPath?: string, note?: string) => Promise<void>;
   reset: () => Promise<void>;
 };
 const Ctx = createContext<Store>(null as never);
@@ -71,7 +72,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (!n) return;
       setParentOk(!!n.parent_consent_at);
       setS((x) => ({
-        ...x, xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name,
+        ...x, xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name, name: n.display_name ?? '',
         lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
         aiConsent: !!n.ai_consent_at, done: (c ?? []).map((r) => r.mission as number),
       }));
@@ -84,6 +85,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const row: Record<string, unknown> = {};
       if (p.lang) row.locale = p.lang;
       if (p.coachName) row.coach_name = p.coachName;
+      if (p.name) row.display_name = p.name;
       if (p.ageBand) row.age_band = p.ageBand;
       if (p.model) row.business_model = p.model;
       if (p.aiConsent !== undefined) row.ai_consent_at = p.aiConsent ? new Date().toISOString() : null;
@@ -91,10 +93,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const complete = async (mission: number, proofPath?: string) => {
+  const complete = async (mission: number, proofPath?: string, note?: string) => {
     const day = dayKey();
     if (supabase && session) {
-      const { error } = await supabase.rpc('complete_mission', { p_mission: mission, p_day: day, p_proof: proofPath ?? null });
+      const { error } = await supabase.rpc('complete_mission', { p_mission: mission, p_day: day, p_proof: proofPath ?? null, p_note: note ?? null });
       if (error) throw error;
     }
     setS((x) => x.done.includes(mission) ? x : {

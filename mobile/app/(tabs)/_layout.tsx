@@ -1,18 +1,35 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { router, Tabs, type Href } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from '../../src/lib/store';
-import { C } from '../../src/ui';
+import { C, Icon, useKeyboard, type IconName } from '../../src/ui';
 
-const icon = (name: keyof typeof Ionicons.glyphMap) => ({ color }: { color: unknown }) => <Ionicons name={name} size={22} color={color as string} />;
+const TABS: Record<string, IconName> = { index: 'home', chat: 'chat', paths: 'paths', plan: 'plan', tools: 'tools' };
+
+function Bar({ state }: { state: { index: number; routes: { key: string; name: string }[] } }) {
+  const { t, coachName } = useStore();
+  const i = useSafeAreaInsets();
+  if (useKeyboard()) return null;
+  const label: Record<string, string> = { index: t('tabToday'), chat: coachName, paths: t('tabPaths'), plan: t('tabPlan'), tools: t('tabTools') };
+  return (
+    <View style={{ position: 'absolute', left: 16, right: 16, bottom: i.bottom + 8, flexDirection: 'row', padding: 6, borderRadius: 26, backgroundColor: 'rgba(10,16,36,0.94)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' }}>
+      {state.routes.map((r, n) => {
+        const on = state.index === n;
+        return (
+          <Pressable key={r.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => router.navigate(r.name === 'index' ? '/(tabs)' : (`/${r.name}` as Href))} style={{ flex: 1, alignItems: 'center', gap: 3, paddingVertical: 8, borderRadius: 18, backgroundColor: on ? C.navy : 'transparent' }}>
+            <Icon name={TABS[r.name]} color={on ? '#FFFFFF' : C.sub} />
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ fontSize: 11, fontWeight: '800', color: on ? '#FFFFFF' : C.sub }}>{label[r.name]}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
 
 export default function TabsLayout() {
-  const { t } = useStore();
   return (
-    <Tabs screenOptions={{ headerShown: false, tabBarStyle: { backgroundColor: '#05070F', borderTopColor: '#1F3A6E' }, tabBarActiveTintColor: C.text, tabBarInactiveTintColor: C.sub }}>
-      <Tabs.Screen name="index" options={{ title: t('tabToday'), tabBarIcon: icon('flame') }} />
-      <Tabs.Screen name="coach" options={{ title: t('tabCoach'), tabBarIcon: icon('chatbubble-ellipses') }} />
-      <Tabs.Screen name="community" options={{ title: t('tabCommunity'), tabBarIcon: icon('people') }} />
-      <Tabs.Screen name="profile" options={{ title: t('tabProfile'), tabBarIcon: icon('person') }} />
+    <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: C.bg } }} tabBar={(p) => <Bar {...(p as any)} />}>
+      {Object.keys(TABS).map((n) => <Tabs.Screen key={n} name={n} />)}
     </Tabs>
   );
 }

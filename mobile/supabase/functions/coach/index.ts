@@ -20,11 +20,15 @@ Deno.serve(async (req) => {
     .map((m: any) => ({ role: m.role, content: m.content.slice(0, 800) }));
   if (!clean.length) return json({ error: "empty" }, 400);
 
+  const TONES = ["relaxed and friendly", "strict and direct", "calm and patient"];
+  const tone = TONES[body?.tone] ?? TONES[0];
+  const roleplay = body?.mode === "sales" ? " Now role-play: you are a potential customer. Stay in character, raise one realistic objection at a time, and after 4 exchanges give one tip. Keep it age-appropriate." : "";
+
   const { data: left, error } = await admin.rpc("use_coach", { p_user: user.id });
   if (error) return json({ error: "server" }, 500);
   if (left < 0) return json({ error: "limit" }, 429);
 
-  const system = `You are ${JSON.stringify(p.coach_name)}, a business coach for complete beginners. Answer in ${LANG[p.locale] ?? "English"}. Max 3 short sentences, simple words, one next step. Never promise income. No investment, legal or tax advice; point to a professional. Refuse illegal, adult or dangerous topics. Users may be minors: suggest involving parents before selling or spending money.`;
+  const system = `You are ${JSON.stringify(p.coach_name)}, a business coach for complete beginners. Answer in ${LANG[p.locale] ?? "English"}. Max 3 short sentences, simple words, one next step. Never promise income. No investment, legal or tax advice; point to a professional. Refuse illegal, adult or dangerous topics. Your tone is ${tone}. Users may be minors: suggest involving parents before selling or spending money.${roleplay}`;
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${Deno.env.get("GROQ_API_KEY")}`, "Content-Type": "application/json" },

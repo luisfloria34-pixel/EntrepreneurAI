@@ -1,0 +1,60 @@
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Linking, Text, View } from 'react-native';
+import { OPERATOR } from '../src/legal';
+import { useStore } from '../src/lib/store';
+import { supabase } from '../src/lib/supabase';
+import { Button, C, Card, Input, P, Screen, Title } from '../src/ui';
+
+type Post = { id: number; user_id: string; author: string; body: string };
+
+export default function Community() {
+  const { t, session, ageBand, parentOk } = useStore();
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [accepted, setAccepted] = useState(false);
+  const [text, setText] = useState('');
+  const [note, setNote] = useState('');
+  const [writing, setWriting] = useState(false);
+
+  const load = useCallback(async () => {
+    if (!supabase || !session) return;
+    const { data: p } = await supabase.from('profiles').select('rules_accepted_at').eq('id', session.user.id).single();
+    setAccepted(!!p?.rules_accepted_at);
+    const { data } = await supabase.from('posts').select('id,user_id,author,body').order('id', { ascending: false }).limit(50);
+    setPosts(data ?? []);
+  }, [session?.user.id]);
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  if (!session) return <Screen back footer={<Button title={t('register')} onPress={() => router.push('/save')} />}><Title size={32}>{t('tabCommunity')}</Title><P dim>{t('needAccount')}</P></Screen>;
+  if (!accepted) return (
+    <Screen back footer={<Button title={t('acceptRules')} onPress={async () => { await supabase!.from('profiles').update({ rules_accepted_at: new Date().toISOString() }).eq('id', session.user.id); load(); }} />}>
+      <Title size={32}>{t('tabCommunity')}</Title><Card><P>{t('rules')}</P></Card>
+    </Screen>
+  );
+
+  const canPost = ageBand === '16plus' || (ageBand === 'under16' && parentOk);
+  const run = async (q: PromiseLike<{ error: unknown }>, ok = '') => { const { error } = await q; setNote(error ? t((error as { message?: string }).message === 'contact_data' ? 'contactData' : 'error') : ok); load(); return !error; };
+  const action = (label: string, onPress: () => void) => <Text accessibilityRole="button" onPress={onPress} style={{ color: C.text, textDecorationLine: 'underline', fontSize: 14, paddingVertical: 6 }}>{label}</Text>;
+
+  return (
+    <Screen back footer={!canPost ? (!ageBand ? <Button title={t('age')} onPress={() => router.push('/age')} /> : undefined) : writing ? <>
+      <Input autoFocus value={text} onChangeText={setText} placeholder={t('writePost')} maxLength={500} multiline />
+      <Button title={t('publish')} disabled={text.trim().length < 3} onPress={async () => { if (await run(supabase!.from('posts').insert({ body: text.trim() }))) { setText(''); setWriting(false); } }} />
+    </> : <Button title={t('writePost')} onPress={() => setWriting(true)} />}>
+      <Title size={32}>{t('tabCommunity')}</Title>
+      {note ? <P>{note}</P> : null}
+      {posts.map((p) => (
+        <Card key={p.id}>
+          <P bold>{p.author}</P><P>{p.body}</P>
+          <View style={{ flexDirection: 'row', gap: 18 }}>
+            {p.user_id === session.user.id ? action(t('delete'), () => run(supabase!.from('posts').delete().eq('id', p.id))) : <>
+              {action(t('report'), () => run(supabase!.from('reports').insert({ post_id: p.id }), t('reported')))}
+              {action(t('block'), () => run(supabase!.from('blocks').insert({ blocked_id: p.user_id })))}
+            </>}
+          </View>
+        </Card>
+      ))}
+      <Button variant="link" title={t('contact')} onPress={() => Linking.openURL(`mailto:${OPERATOR.email}`)} />
+    </Screen>
+  );
+}

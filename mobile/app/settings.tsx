@@ -1,0 +1,63 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Alert, Share, View } from 'react-native';
+import { LANGS, useStore, type Lang } from '../src/lib/store';
+import { supabase } from '../src/lib/supabase';
+import { Button, Option, P, Rows, Screen, Title } from '../src/ui';
+
+const NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', pt: 'Português' };
+
+export default function Settings() {
+  const { t, lang, set, session, aiConsent, reset, coachName } = useStore();
+  const [msg, setMsg] = useState('');
+  const [langs, setLangs] = useState(false);
+
+  const exportData = async () => {
+    const tables = ['profiles', 'completions', 'subscriptions', 'coach_usage', 'posts', 'blocks'] as const;
+    const out: Record<string, unknown> = { email: session!.user.email };
+    for (const table of tables) {
+      const q = supabase!.from(table).select('*');
+      const { data, error } = await (table === 'posts' ? q.eq('user_id', session!.user.id) : q);
+      if (error) return setMsg(t('error'));
+      out[table] = data;
+    }
+    await Share.share({ message: JSON.stringify(out, null, 2) });
+  };
+  const signOut = () => Alert.alert(t('signout'), '', [
+    { text: t('cancel'), style: 'cancel' },
+    { text: t('signout'), onPress: async () => { await reset(); router.dismissTo('/'); } },
+  ]);
+  const remove = () => Alert.alert(t('deleteAccount'), t('deleteWarn'), [
+    { text: t('cancel'), style: 'cancel' },
+    { text: t('delete'), style: 'destructive', onPress: async () => {
+      const { error } = await supabase!.functions.invoke('delete-account');
+      if (error) return setMsg(t('error'));
+      await reset(); router.dismissTo('/');
+    } },
+  ]);
+  const legal = (doc: string) => ({ title: t(doc), onPress: () => router.push(`/legal?doc=${doc}`) });
+
+  return (
+    <Screen back>
+      <Title size={32}>{t('settings')}</Title>
+      <P dim small>{t('account')}</P>
+      <Rows items={[
+        { title: t('editProfile'), onPress: () => router.push('/edit') },
+        { title: t('subscription'), onPress: () => router.push('/paywall') },
+        ...(session ? [{ title: t('export'), onPress: exportData }] : [{ title: t('signin'), onPress: () => router.push('/save?mode=signin') }]),
+      ]} />
+      <P dim small>{t('appSec')}</P>
+      <Rows items={[
+        { title: t('coachName'), value: coachName, onPress: () => router.push('/edit') },
+        { title: t('language'), value: NAMES[lang], onPress: () => setLangs(!langs) },
+        ...(aiConsent ? [{ title: t('revokeAi'), onPress: () => set({ aiConsent: false }) }] : []),
+      ]} />
+      {langs ? <View style={{ gap: 8 }}>{(Object.keys(LANGS) as Lang[]).map((l) => <Option key={l} title={NAMES[l]} on={l === lang} onPress={() => { set({ lang: l }); setLangs(false); }} />)}</View> : null}
+      <P dim small>{t('helpSec')}</P>
+      <Rows items={[legal('privacy'), legal('terms'), legal('imprint')]} />
+      {session ? <Rows items={[{ title: t('signout'), onPress: signOut, danger: true }, { title: t('deleteAccount'), onPress: remove, danger: true }]} /> : null}
+      {msg ? <P>{msg}</P> : null}
+      {session ? <P dim small center>{session.user.email}</P> : null}
+    </Screen>
+  );
+}

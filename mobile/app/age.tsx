@@ -13,13 +13,13 @@ export default function Age() {
     <Screen footer={<Button title={t('next')} onPress={() => router.replace('/')} />}>
       <H>{t('parentTitle')}</H>
       <P>{t('parentText')}</P>
-      <Button ghost title={OPERATOR.email} onPress={() => Linking.openURL(`mailto:${OPERATOR.email}`)} />
+      <Button variant="ghost" title={OPERATOR.email} onPress={() => Linking.openURL(`mailto:${OPERATOR.email}`)} />
     </Screen>
   );
   return (
-    <Screen footer={<><Button title={t('over16')} onPress={() => choose('16plus')} /><Button ghost title={t('under16')} onPress={() => choose('under16')} /></>}>
+    <Screen footer={<><Button title={t('over16')} onPress={() => choose('16plus')} /><Button variant="ghost" title={t('under16')} onPress={() => choose('under16')} /></>}>
       <H>{t('age')}</H>
-      <P dim>{t('ageWhy')}</P>
+      <P dim>{t('ageSub')}</P>
     </Screen>
   );
 }

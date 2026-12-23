@@ -1,0 +1,44 @@
+import { router } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
+import { MISSIONS } from '../../src/lib/logic';
+import { useStore } from '../../src/lib/store';
+import { C, P, Screen, Silver, Title } from '../../src/ui';
+
+const INDENT = [30, 90, 120, 70, 20];
+
+export default function Paths() {
+  const { t, done } = useStore();
+  const all = Array.from({ length: MISSIONS }, (_, i) => i + 1);
+  const next = all.find((m) => !done.includes(m));
+  const banner = (m: number, active: boolean) => (
+    <Pressable key={m} accessibilityRole="button" disabled={m !== next && !done.includes(m)} onPress={() => router.push(`/lesson/${m}`)} style={{ backgroundColor: '#12244A', borderRadius: 20, paddingBottom: 5, opacity: active || done.includes(m) ? 1 : 0.55 }}>
+      <View style={{ backgroundColor: active ? C.navy : '#152449', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14 }}>
+        <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{t('unit').replace('{n}', String(m))}{done.includes(m) ? '  ✓' : ''}</Text>
+        <Text style={{ color: C.text, fontSize: 20, fontWeight: '800' }}>{t(`l${m}t`)}</Text>
+      </View>
+    </Pressable>
+  );
+  return (
+    <Screen tabs gap={14}>
+      <Title>{t('tabPaths')}</Title>
+      {all.map((m) => m !== next ? banner(m, false) : (
+        <View key={m} style={{ gap: 26 }}>
+          {banner(m, true)}
+          {[0, 1, 2, 3, 4].map((s) => {
+            const start = s === 0;
+            return (
+              <Pressable key={s} accessibilityRole="button" disabled={!start} onPress={() => router.push(`/lesson/${m}`)} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginLeft: INDENT[s] }}>
+                <View style={{ borderRadius: 34, paddingBottom: 6, backgroundColor: start ? '#7D8595' : '#14161D' }}>
+                  {start
+                    ? <Silver style={{ width: 66, height: 60, borderRadius: 33, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: C.ink }}>▶</Text></Silver>
+                    : <View style={{ width: 66, height: 60, borderRadius: 33, backgroundColor: '#22252F', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 16, color: '#6B7280' }}>●</Text></View>}
+                </View>
+                <View style={{ flexShrink: 1 }}><P bold>{t(`s${s}`)}</P><P dim small>{t(`s${s}d`)}</P></View>
+              </Pressable>
+            );
+          })}
+        </View>
+      ))}
+    </Screen>
+  );
+}
