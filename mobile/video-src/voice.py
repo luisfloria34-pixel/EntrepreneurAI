@@ -10,9 +10,10 @@ def spoken(t):
     for a,b in SAY:t=t.replace(a,b)
     return t
 key=lambda t:hashlib.md5(t.encode()).hexdigest()[:10]
-for t in sorted({x for v in json.load(open(lines)).values() for x in v}):
+part=int(os.environ.get('PART',0));of=int(os.environ.get('OF',1))
+for t in sorted({x for v in json.load(open(lines)).values() for x in v})[part::of]:
     f=f'{out}/{key(t)}'
     if os.path.exists(f+'.mp3'):continue
     
     with wave.open(f+'.wav','wb') as w:tts.synthesize_wav(spoken(t),w,syn_config=cfg)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f+'.wav','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7','-ar','24000','-ac','1','-b:a','48k',f+'.mp3'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f+'.wav','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7','-ar','24000','-ac','1','-b:a','32k',f+'.mp3'],check=True)

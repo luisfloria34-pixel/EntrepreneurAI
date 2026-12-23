@@ -7,7 +7,7 @@ import en from '../i18n/en.json';
 import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
-import { dayKey, nextStreak, type Goal, type Model } from './logic';
+import { dayKey, nextStreak, type Goal, type Model, type Review } from './logic';
 import { scheduleReminders } from './remind';
 import { supabase } from './supabase';
 import { seen } from './seen';
@@ -23,17 +23,18 @@ type Local = {
   goal: Goal | null; remindHour: number | null; goalSeen: string | null;
   avatar: string; coachAvatar: string; earnings: Earning[]; proofs: Record<number, string>;
   videoAt: Record<number, number>; // last scene of a video, -1 = watched
+  review: Review;
 };
 export type Earning = { id: number; day: string; amount: number; note: string };
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone', 'videoAt'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone', 'videoAt', 'review'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const device = getLocales()[0]?.languageCode ?? 'en';
 const initial: Local = {
   lang: (device in LANGS ? device : 'en') as Lang, coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {},
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {},
 };
 
 type Store = Local & {

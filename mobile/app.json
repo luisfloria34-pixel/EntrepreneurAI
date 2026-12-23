@@ -9,7 +9,10 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.luisfloria.entrepreneurai",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.luisfloria.entrepreneurai",
@@ -49,7 +52,8 @@
           "enableRemoteNotifications": false
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      "expo-asset"
     ],
     "scheme": "entrepreneurai",
     "backgroundColor": "#03040A",

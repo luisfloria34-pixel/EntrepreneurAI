@@ -21,10 +21,13 @@ export function lesson(lang: string, id: number, t: (k: string) => string): Less
     title: t(`l${id}t`), learn: t(`l${id}l`), example: t(`l${id}e`), remember: t(`l${id}r`), question: t(`l${id}z`),
     options: [t(`l${id}o1`), t(`l${id}o0`), t(`l${id}o2`)], why: t(`l${id}w`), task: t(`l${id}k`),
   };
-  const row = ALL[lang][MODELS[Math.floor(id / 100) - 1]]?.[id % 100];
+  const row = id > 100 ? ALL[lang][MODELS[Math.floor(id / 100) - 1]]?.[id % 100] : ALL[lang].X[id - 10];
   if (!row) return null;
   const [title, learn, example, remember, question, a, b, c, task] = row;
   return { title, learn, example, remember, question, options: [a, b, c], why: remember, task };
 }
+
+/** Answers in a mixed but stable order; 0 is the right one */
+export const answerOrder = (id: number) => [0, 1, 2].map((k) => (k + id + Math.floor(id / 100)) % 3);
 
 export const position = (model: Model, id: number) => courseMissions(model).indexOf(id) + 1;

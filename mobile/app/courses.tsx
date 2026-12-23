@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { openBrowserAsync } from 'expo-web-browser';
 import { courseInfo } from '../src/content';
+import { LINKS } from '../src/content/links';
 import { doneInCourse, MISSIONS, MODELS, type Model } from '../src/lib/logic';
-import { hasVideo } from '../src/video';
 import { useStore } from '../src/lib/store';
 import { Button, C, Card, P, Screen, Segments, Title } from '../src/ui';
 
@@ -24,7 +25,6 @@ export default function Courses() {
                 {m === model ? <P small bold style={{ color: C.warn }}>{t('activeCourse')}</P> : null}
               </View>
               <P dim small>{c.short}</P>
-              {hasVideo(m, 1) ? <P small bold>▶ {t('withVideos')}</P> : null}
               <Segments count={MISSIONS} filled={n} height={6} silver />
               <P dim small>{t('progressOf').replace('{a}', String(n)).replace('{b}', String(MISSIONS))}</P>
             </Pressable>
@@ -33,6 +33,11 @@ export default function Courses() {
                 {([['firstStep', c.first], ['tipPrice', c.price], ['tipCustomer', c.customers], ['tipLegal', c.legal], ['honest', c.risk]] as const).map(([k, v]) => (
                   <View key={k}><P small bold>{t(k)}</P><P small style={{ color: C.soft }}>{v}</P></View>
                 ))}
+                <P small bold>{t('more')}</P>
+                {LINKS[m].map(([title, url]) => (
+                  <Pressable key={url} accessibilityRole="link" onPress={() => openBrowserAsync(url).catch(() => {})} style={{ minHeight: 44, justifyContent: 'center' }}><P small style={{ textDecorationLine: 'underline' }}>{title} ›</P></Pressable>
+                ))}
+                <P dim small>{t('moreNote')}</P>
                 <Button title={t('chooseCourse')} onPress={() => { set({ model: m }); router.dismissTo('/(tabs)'); }} />
                 <Button variant="link" title={t('shareBon')} onPress={() => router.push(`/bon?kind=model&id=${m}`)} />
               </View>

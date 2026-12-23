@@ -3,10 +3,10 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Orientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { courseMissions } from '../../src/lib/logic';
+import { courseMissions, MODELS, type Model } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
 import { C } from '../../src/ui';
 import { hasVideo, videoPage } from '../../src/video';
@@ -16,11 +16,11 @@ type Message = { t: 'pos'; i: number } | { t: 'done' | 'next' | 'close' | 'error
 export default function VideoScreen() {
   const params = useLocalSearchParams<{ id: string; c?: string }>();
   const id = Number(params.id);
-  const fromList = params.c === 'R'; // opened from the video list, whatever course is chosen
-  const { model, ready, videoAt, set } = useStore();
-  const ok = hasVideo(fromList ? 'R' : model ?? 'L', id);
+  const listed = MODELS.find((m) => m === params.c) as Model | undefined; // opened from the video list of this course
+  const { ready, videoAt, set } = useStore();
+  const ok = hasVideo(id);
   const web = useRef<WebView<object>>(null);
-  const following = fromList ? courseMissions('R')[courseMissions('R').indexOf(id) + 1] : undefined;
+  const following = listed ? courseMissions(listed)[courseMissions(listed).indexOf(id) + 1] : undefined;
 
   useEffect(() => {
     if (!ready) return;
@@ -30,10 +30,14 @@ export default function VideoScreen() {
   }, [ready, ok, id]);
 
   // built once per lesson: saving the position must not reload the page
-  const html = useMemo(
-    () => (ready && ok ? videoPage(id, videoAt[id] ?? 0, !fromList ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig') : null),
-    [ready, ok, id],
-  );
+  const [html, setHtml] = useState<string | null>(null);
+  useEffect(() => {
+    if (!ready || !ok) return;
+    let current = true;
+    setHtml(null);
+    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig').then((page) => { if (current) setHtml(page); });
+    return () => { current = false; };
+  }, [ready, ok, id]);
 
   const onMessage = (e: WebViewMessageEvent) => {
     let m: Message;
@@ -43,8 +47,8 @@ export default function VideoScreen() {
       set({ videoAt: { ...videoAt, [id]: -1 } }); // -1 = watched
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } else if (m.t === 'next') {
-      if (!fromList) router.replace(`/lesson/${id}?step=task`);
-      else if (following) router.replace(`/video/${following}?c=R`);
+      if (!listed) router.replace(`/lesson/${id}?step=task`);
+      else if (following) router.replace(`/video/${following}?c=${listed}`);
       else router.back();
     } else if (m.t === 'close') router.back();
   };

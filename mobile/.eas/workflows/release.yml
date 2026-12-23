@@ -1,0 +1,13 @@
+# Store builds. Start by hand once keys, products and environment variables are in place (store/pruefliste.md).
+name: Store build
+jobs:
+  ios:
+    type: build
+    params:
+      platform: ios
+      profile: production
+  android:
+    type: build
+    params:
+      platform: android
+      profile: production

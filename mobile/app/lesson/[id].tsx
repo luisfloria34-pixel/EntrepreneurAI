@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Pressable, View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../../src/bon';
-import { courseInfo, lesson, position } from '../../src/content';
+import { answerOrder, courseInfo, lesson, position } from '../../src/content';
 import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
 import { hasVideo } from '../../src/video';
 import { useStore } from '../../src/lib/store';
@@ -82,7 +82,7 @@ export default function Lesson() {
   );
 
   if (step === 'learn') return (
-    <Screen back footer={hasVideo(course, n) ? <>
+    <Screen back footer={hasVideo(n) ? <>
       <Button title={`▶  ${t('watch')}`} onPress={() => router.push(`/video/${n}`)} />
       <Button variant="link" title={t('readOnly')} onPress={() => setStep('quiz')} />
     </> : <Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>
@@ -95,7 +95,7 @@ export default function Lesson() {
   if (step === 'quiz') return (
     <Screen back={() => setStep('learn')} footer={<Button title={t('toMission')} disabled={answer !== RIGHT} onPress={() => setStep('task')} />}>
       <H>{l.question}</H>
-      {[0, 1, 2].map((k) => (k + n + Math.floor(n / 100)) % 3).map((i) => <Option key={i} title={l.options[i]} on={answer === i} onPress={() => choose(i)} />)}
+      {answerOrder(n).map((i) => <Option key={i} title={l.options[i]} on={answer === i} onPress={() => choose(i)} />)}
       {answer === null ? null : (
         <Card><P><P bold>{t(answer === RIGHT ? 'right' : 'wrong')} </P>{answer === RIGHT ? l.why : ''}</P></Card>
       )}

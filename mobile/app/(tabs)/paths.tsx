@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import { courseInfo, lesson, position } from '../../src/content';
-import { courseMissions, nextMission } from '../../src/lib/logic';
+import { courseMissions, levelOf, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
 import { C, P, Screen, Silver, Title } from '../../src/ui';
 
@@ -26,8 +26,11 @@ export default function Paths() {
       <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, paddingVertical: 6 }}>
         <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>
       </Pressable>
-      {all.map((m) => m !== next ? banner(m, false) : (
-        <View key={m} style={{ gap: 26 }}>
+      {all.map((m, i) => (
+        <View key={m} style={{ gap: 14 }}>
+        {i === 0 || levelOf(all[i - 1]) !== levelOf(m) ? <P bold>{t(`lv${levelOf(m)}`)}</P> : null}
+        {m !== next ? banner(m, false) : (
+        <View style={{ gap: 26 }}>
           {banner(m, true)}
           {[0, 1, 2, 3, 4].map((s) => {
             const start = s === 0;
@@ -42,6 +45,8 @@ export default function Paths() {
               </Pressable>
             );
           })}
+        </View>
+        )}
         </View>
       ))}
     </Screen>

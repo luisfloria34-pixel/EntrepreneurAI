@@ -3,13 +3,16 @@ export const MODELS = ['L', 'O', 'S', 'T', 'W', 'D', 'P', 'H', 'R', 'C'] as cons
 export type Model = (typeof MODELS)[number];
 export const BASICS = 7;
 export const SPECIAL = 6;
-export const MISSIONS = BASICS + SPECIAL;
+export const PRO = 6;
+export const MISSIONS = BASICS + SPECIAL + PRO;
 
-/** Missions of a course: 7 shared basics, then 6 lessons of the model. Basics count for every course. */
+/** Missions of a course: 7 shared basics (1-7), 6 lessons of the model (100 * course + n), 6 shared pro lessons (11-16). */
 export const courseMissions = (model: Model) => [
   ...Array.from({ length: BASICS }, (_, i) => i + 1),
   ...Array.from({ length: SPECIAL }, (_, i) => 100 * (MODELS.indexOf(model) + 1) + i + 1),
+  ...Array.from({ length: PRO }, (_, i) => 11 + i),
 ];
+export const levelOf = (id: number): 1 | 2 | 3 => (id <= BASICS ? 1 : id > 100 ? 2 : 3);
 export const nextMission = (model: Model, done: number[]) => courseMissions(model).find((m) => !done.includes(m));
 export const doneInCourse = (model: Model, done: number[]) => courseMissions(model).filter((m) => done.includes(m)).length;
 
@@ -67,4 +70,18 @@ export function goalStats(goal: Goal, earned: number, today: string) {
     perMonth: goal.amount ? Math.ceil(open / months) : 0,
     percent: goal.amount ? Math.min(100, Math.floor((earned / goal.amount) * 100)) : 0,
   };
+}
+
+/** Spaced repetition: a learned question comes back after 1, 3, 7, 14, 30 days; a miss starts over. */
+export type Review = Record<number, [box: number, due: string]>;
+const INTERVALS = [1, 3, 7, 14, 30];
+export function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number);
+  return dayKey(new Date(y, m - 1, d + n, 12));
+}
+export const dueReviews = (done: number[], proofs: Record<number, string>, review: Review, today: string) =>
+  done.filter((m) => (review[m]?.[1] ?? (proofs[m] ? addDays(proofs[m], INTERVALS[0]) : today)) <= today);
+export function nextReview(old: Review[number] | undefined, right: boolean, today: string): Review[number] {
+  const box = right ? Math.min(INTERVALS.length - 1, (old?.[0] ?? 0) + 1) : 0;
+  return [box, addDays(today, INTERVALS[box])];
 }

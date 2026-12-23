@@ -4,12 +4,12 @@ import { Pressable, Text, View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson, position } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
-import { dayKey, doneInCourse, liveStreak, MISSIONS, nextMission } from '../../src/lib/logic';
+import { dayKey, doneInCourse, dueReviews, liveStreak, MISSIONS, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, P, Screen, Segments, Silver, Title } from '../../src/ui';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, proofs, review, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -19,6 +19,8 @@ export default function Today() {
   const nextLesson = next ? lesson(lang, next, t) : null;
   const finished = doneInCourse(course, done);
   const left = MISSIONS - finished;
+
+  const due = dueReviews(done, proofs, review, today).length;
 
   // once a day the goal comes first
   useFocusEffect(useCallback(() => {
@@ -67,6 +69,11 @@ export default function Today() {
       <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 28, backgroundColor: 'rgba(20,34,72,0.85)' }}>
         <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>
       </Pressable>
+      {due ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push('/review')} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 14, borderRadius: 28, borderWidth: 2, borderColor: C.warn }}>
+          <P bold>{t('review')}</P><P dim small>{t('reviewN').replace('{n}', String(due))} ›</P>
+        </Pressable>
+      ) : null}
       <Card style={{ padding: 16, gap: 10 }}>
         <P dim small>{t('videosSub')}</P>
         <Button pill title={`▶  ${t('videosT')}`} onPress={() => router.push('/videos')} />

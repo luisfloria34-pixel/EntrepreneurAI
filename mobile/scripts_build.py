@@ -9,7 +9,8 @@ for lang in ['de', 'en', 'fr', 'es', 'pt']:
         if not line: continue
         if line[0] == '@': cur = line[1]; blocks[cur] = []
         else: blocks[cur].append(line.split('|'))
-    assert sorted(blocks) == sorted(ORDER), (lang, sorted(blocks))
+    assert sorted(blocks) == sorted(ORDER + 'X'), (lang, sorted(blocks))
+    blocks['X'].insert(0, [''] * 7)  # pro level, shared by all courses: no meta line
     for k, rows in blocks.items():
         assert len(rows[0]) == 7, (lang, k, 'meta', len(rows[0]))
         assert len(rows) == 7, (lang, k, 'lessons', len(rows) - 1)

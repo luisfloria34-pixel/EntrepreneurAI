@@ -7,7 +7,7 @@ import { Navy, P, Screen, Silver, Title } from '../../src/ui';
 const TOOLS: [string, string, Href][] = [
   ['courses', 'coursesD', '/courses'], ['myGoal', 'myGoalD', '/goal'], ['earnings', 'earningsD', '/earnings'], ['myBons', 'bonsD', '/bons'],
   ['coachChat', 'coachChatD', '/chat'], ['sales', 'salesD', '/training'], ['calc', 'calcD', '/calc'], ['finder', 'finderD', '/quiz'],
-  ['cards', 'cardsD', '/cards'], ['words', 'wordsD', '/words'], ['tabCommunity', 'communityD', '/community'],
+  ['review', 'reviewD', '/review'], ['cards', 'cardsD', '/cards'], ['words', 'wordsD', '/words'], ['tabCommunity', 'communityD', '/community'],
 ];
 
 export default function Tools() {

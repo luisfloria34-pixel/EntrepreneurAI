@@ -27,7 +27,7 @@ end $$;
 select must_fail($q$select complete_mission(3, current_date - 30)$q$);
 select must_fail($q$select complete_mission(8, current_date)$q$);
 select must_fail($q$select complete_mission(1007, current_date)$q$);
-do $$ declare p profiles; begin p := complete_mission(1006, current_date); assert p.xp = 150; end $$;
+do $$ declare p profiles; begin p := complete_mission(1006, current_date); assert p.xp = 150; p := complete_mission(16, current_date); assert p.xp = 200; end $$;
 update profiles set business_model = 'H', extra = '{"goal":{"text":"Porsche 911"}}';
 select must_fail($q$update profiles set business_model = 'Z'$q$);
 select must_fail($q$update profiles set extra = '[1]'$q$);

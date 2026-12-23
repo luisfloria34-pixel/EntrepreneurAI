@@ -1,0 +1,45 @@
+# Bis zum Store
+
+## Fertig im Code
+- 10 Modelle, 3 Stufen, 73 Lektionen, 74 Filme, 5 Sprachen (Filme Deutsch)
+- Konto löschen, KI-Erlaubnis, Melden, Blockieren, Käufe wiederherstellen, Altersabfrage
+- Datenbank mit Zugriffsregeln, getestet
+
+## Nur du, am PC
+1. **Alten Groq-Schlüssel löschen**, neuen in Supabase eintragen: Edge Functions → Secrets → `GROQ_API_KEY`
+2. Supabase → Auth: Google- und Apple-Zugang, eigener Mail-Versand (SMTP), Schutz vor geleakten Passwörtern an
+3. EAS → Environment variables → production: `EXPO_PUBLIC_OPERATOR_*` (Impressum), `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`
+4. App Store Connect und Play Console: App anlegen, Abos Plus 8,99 / 70 und Pro 15,99 / 134,99
+5. RevenueCat: Abos verbinden, Rechte `plus` und `pro`, Webhook-Geheimnis setzen
+6. Öffentliche Webseite für Datenschutz und Konto-Löschung. Beide Stores verlangen einen Link.
+7. `eas build --profile production --platform all`, dann `eas submit`
+
+## Google: früh anfangen
+Privates Entwicklerkonto, nach dem 13.11.2023 erstellt: Test mit mindestens 12 Personen, 14 Tage am Stück, vor der Freigabe.
+Quelle: https://support.google.com/googleplay/android-developer/answer/14151465
+
+## Apple: Fragen zur Altersfreigabe
+- Nutzer-Inhalte und Community: Ja. Zählt als Social-Media-Funktion, Pflichtfrage seit September 2026.
+- KI-Chat: Ja
+- Kauf im App: Ja
+- Standort teilen, Dating: Nein
+Quellen: https://developer.apple.com/news/?id=tlur8uvi, https://developer.apple.com/news/?id=yxkh08us
+
+## Datenangaben (Apple Privacy, Google Data safety)
+| Daten | Wofür | Mit Person verknüpft |
+|---|---|---|
+| E-Mail, Name | Konto | ja |
+| Fotos, Notizen (Beweise) | App-Funktion | ja |
+| Beiträge, Chat-Nachrichten | App-Funktion | ja |
+| Käufe | Abo | ja |
+| Fortschritt, Ziel, Einnahmen-Einträge | App-Funktion | ja |
+
+Kein Tracking, keine Werbung, kein Verkauf von Daten. Chat geht an Groq (USA), nur nach Erlaubnis.
+
+## Notiz für Prüfer (englisch, bei Apple einfügen)
+> Learning app for beginners. Lessons work without an account. Films are in German and always landscape. The AI coach needs an account, age input and explicit consent. Community posts can be reported, authors blocked. Account deletion: Profile → Settings → Delete account. No income claims are made; prices in lessons are examples. Demo account: (hier Testkonto eintragen)
+
+## Vor dem Start prüfen lassen
+- Rechtstexte, Steuer- und Gewerbe-Aussagen (Anwalt, Steuerberater)
+- Französisch, Spanisch, Portugiesisch (Muttersprachler)
+- Alles einmal auf echtem iPhone und Android
