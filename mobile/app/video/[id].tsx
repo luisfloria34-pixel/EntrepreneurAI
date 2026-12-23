@@ -122,9 +122,11 @@ function PriceSlider({ min, max, value, onChange }: { min: number; max: number; 
 }
 
 export default function VideoScreen() {
-  const id = Number(useLocalSearchParams<{ id: string }>().id);
+  const params = useLocalSearchParams<{ id: string; c?: string }>();
+  const id = Number(params.id);
+  const fromList = params.c === 'R'; // opened from the video list: always the German Reselling video
   const { t, lang, model, ready } = useStore();
-  const video = videoFor(model ?? 'L', lang, id);
+  const video = fromList ? videoFor('R', 'de', id) : videoFor(model ?? 'L', lang, id);
   // wait for the saved state, else a cold start picks the wrong course
   useEffect(() => {
     if (!ready) return;
@@ -132,10 +134,10 @@ export default function VideoScreen() {
     return () => { Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {}); Speech.stop(); };
   }, [ready]);
   useEffect(() => { if (ready && !video) router.replace(`/lesson/${id}`); }, [ready, video, id]);
-  return ready && video ? <Player id={id} video={video} title={lesson(lang, id, t)?.title ?? ''} /> : null;
+  return ready && video ? <Player id={id} video={video} title={lesson(fromList ? 'de' : lang, id, t)?.title ?? ''} mission={!fromList || (model === 'R' && lang === 'de')} /> : null;
 }
 
-function Player({ id, video, title }: { id: number; video: Video; title: string }) {
+function Player({ id, video, title, mission }: { id: number; video: Video; title: string; mission: boolean }) {
   const { t, videoPos, set } = useStore();
   const insets = useSafeAreaInsets();
   const short = useWindowDimensions().height < 400; // small phones: tighter answers
@@ -260,7 +262,7 @@ function Player({ id, video, title }: { id: number; video: Video; title: string 
             <Text accessibilityRole="header" style={{ color: C.text, fontSize: 36, fontWeight: '800' }}>{t('videoDone')}</Text>
             <P dim center>{t('mistakesN').replace('{n}', String(mistakes.current))}</P>
             <View style={{ width: 300, gap: 8 }}>
-              <Button title={t('toMission')} onPress={() => router.replace(`/lesson/${id}?step=task`)} />
+              <Button title={t(mission ? 'toMission' : 'next')} onPress={() => (mission ? router.replace(`/lesson/${id}?step=task`) : router.back())} />
               <Button variant="link" title={t('againBtn')} onPress={() => start(0)} />
             </View>
           </View>

@@ -67,6 +67,10 @@ export default function Today() {
       <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 28, backgroundColor: 'rgba(20,34,72,0.85)' }}>
         <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>
       </Pressable>
+      <Card style={{ padding: 16, gap: 10 }}>
+        <P dim small>{t('videosSub')}</P>
+        <Button pill title={`▶  ${t('videosT')}`} onPress={() => router.push('/videos')} />
+      </Card>
       {next && nextLesson ? (
         <Card style={{ padding: 18, gap: 12 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
