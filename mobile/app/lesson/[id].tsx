@@ -6,7 +6,7 @@ import { Animated, Easing, Image, Pressable, View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../../src/bon';
 import { courseInfo, lesson, position } from '../../src/content';
 import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
-import { videoFor } from '../../src/video';
+import { hasVideo } from '../../src/video';
 import { useStore } from '../../src/lib/store';
 import { supabase } from '../../src/lib/supabase';
 import { Button, C, Card, goBack, H, Icon, Input, Option, P, Screen, Title } from '../../src/ui';
@@ -82,7 +82,7 @@ export default function Lesson() {
   );
 
   if (step === 'learn') return (
-    <Screen back footer={videoFor(course, lang, n) ? <>
+    <Screen back footer={hasVideo(course, n) ? <>
       <Button title={`▶  ${t('watch')}`} onPress={() => router.push(`/video/${n}`)} />
       <Button variant="link" title={t('readOnly')} onPress={() => setStep('quiz')} />
     </> : <Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>

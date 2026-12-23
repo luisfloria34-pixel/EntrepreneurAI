@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -38,14 +40,12 @@ test('all languages complete', () => {
   W.forEach((q, i) => q.forEach((_, j) => assert.ok(load('de')[`q${i}a${j}`])));
 });
 
-test('videos: every reselling mission, answers differ, prices reachable', async () => {
-  const { RESELLING_DE: v } = await import('../src/video/reselling.de.ts');
-  assert.deepEqual(Object.keys(v).map(Number), courseMissions('R'));
-  for (const steps of Object.values(v)) {
-    assert.ok(steps.some((s) => s[0] === 'ask'));
-    for (const s of steps) {
-      if (s[0] === 'ask') assert.equal(new Set(s.slice(2, 5)).size, 3);
-      if (s[0] === 'price') assert.ok(s[2] <= s[5] && s[5] <= s[6] && s[6] <= s[3] && !(s[4] >= s[5] && s[4] <= s[6]));
-    }
+test('videos: every reselling mission is filmed and every line has a voice', () => {
+  const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  const lines = JSON.parse(execFileSync('node', ['lines.js'], { cwd: new URL('../video-src/', import.meta.url) }));
+  assert.deepEqual(Object.keys(lines).map(Number), courseMissions('R'));
+  for (const [id, texts] of Object.entries(lines)) {
+    const voice = JSON.parse(read(`../src/video/voice/${id}.json`));
+    for (const t of texts) assert.ok(voice[t]?.length > 1000, `${id}: ${t}`);
   }
 });
