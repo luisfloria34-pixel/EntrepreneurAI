@@ -12,7 +12,10 @@ export default function Layout() {
     <SafeAreaProvider>
       <StoreProvider>
         <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#03040A' } }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#03040A' } }}>
+          {/* no slide and no swipe back: the phone rotates here */}
+          <Stack.Screen name="video/[id]" options={{ animation: 'none', gestureEnabled: false }} />
+        </Stack>
       </StoreProvider>
     </SafeAreaProvider>
   );

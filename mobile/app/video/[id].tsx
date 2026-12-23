@@ -3,15 +3,26 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Orientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, BackHandler, Dimensions, Pressable, Text, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { courseMissions, MODELS, type Model } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
-import { C } from '../../src/ui';
+import { C, goBack } from '../../src/ui';
 import { hasVideo, videoPage } from '../../src/video';
 
 type Message = { t: 'pos'; i: number } | { t: 'done' | 'next' | 'close' | 'error' };
+
+/** Turns the phone upright and waits until it has happened (at most a second) */
+async function turnUpright() {
+  await Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {});
+  for (let i = 0; i < 20; i++) {
+    const { width, height } = Dimensions.get('window');
+    if (height > width) break;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  await new Promise((r) => setTimeout(r, 120)); // let the rotation settle
+}
 
 export default function VideoScreen() {
   const params = useLocalSearchParams<{ id: string; c?: string }>();
@@ -22,12 +33,27 @@ export default function VideoScreen() {
   const web = useRef<WebView<object>>(null);
   const following = listed ? courseMissions(listed)[courseMissions(listed).indexOf(id) + 1] : undefined;
 
+  // Changing screens while the phone rotates can freeze iOS. So: end the film, rotate, and only then navigate.
+  const [leaving, setLeaving] = useState(false);
+  const left = useRef(false);
+  const leave = useCallback((go: () => void) => {
+    if (left.current) return;
+    left.current = true;
+    setLeaving(true);
+    turnUpright().then(go);
+  }, []);
+
   useEffect(() => {
     if (!ready) return;
     if (!ok) { router.replace(`/lesson/${id}`); return; }
     Orientation.lockAsync(Orientation.OrientationLock.LANDSCAPE).catch(() => {});
-    return () => { Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {}); };
-  }, [ready, ok, id]);
+    // safety net for exits that did not go through leave()
+    return () => { if (!left.current) Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {}); };
+  }, [ready, ok]);
+  useEffect(() => {
+    const back = BackHandler.addEventListener('hardwareBackPress', () => { leave(goBack); return true; });
+    return () => back.remove();
+  }, [leave]);
 
   // built once per lesson: saving the position must not reload the page
   const [html, setHtml] = useState<string | null>(null);
@@ -35,11 +61,12 @@ export default function VideoScreen() {
     if (!ready || !ok) return;
     let current = true;
     setHtml(null);
-    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig').then((page) => { if (current) setHtml(page); });
+    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig').then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
     return () => { current = false; };
   }, [ready, ok, id]);
 
   const onMessage = (e: WebViewMessageEvent) => {
+    if (left.current) return;
     let m: Message;
     try { m = JSON.parse(e.nativeEvent.data); } catch { return; }
     if (m.t === 'pos') { if (videoAt[id] !== -1) set({ videoAt: { ...videoAt, [id]: m.i } }); }
@@ -47,16 +74,16 @@ export default function VideoScreen() {
       set({ videoAt: { ...videoAt, [id]: -1 } }); // -1 = watched
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } else if (m.t === 'next') {
-      if (!listed) router.replace(`/lesson/${id}?step=task`);
-      else if (following) router.replace(`/video/${following}?c=${listed}`);
-      else router.back();
-    } else if (m.t === 'close') router.back();
+      if (!listed) leave(() => router.replace(`/lesson/${id}?step=task`));
+      else if (following) router.setParams({ id: String(following) }); // stays in landscape
+      else leave(goBack);
+    } else if (m.t === 'close') leave(goBack);
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: '#05081A' }}>
       <StatusBar hidden />
-      {html ? (
+      {leaving ? null : html ? (
         <WebView<object>
           key={id}
           ref={web}
@@ -74,7 +101,12 @@ export default function VideoScreen() {
           contentInsetAdjustmentBehavior="never"
           style={{ flex: 1, backgroundColor: '#05081A' }}
         />
-      ) : <ActivityIndicator style={{ flex: 1 }} color={C.text} />}
+      ) : (
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <ActivityIndicator color={C.text} />
+          <Pressable accessibilityRole="button" accessibilityLabel="✕" onPress={() => leave(goBack)} style={{ position: 'absolute', top: 16, left: 60, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.text, fontSize: 22 }}>✕</Text></Pressable>
+        </View>
+      )}
     </View>
   );
 }
