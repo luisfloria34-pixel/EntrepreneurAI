@@ -18,6 +18,8 @@ export default function Save() {
   const [busy, setBusy] = useState(false);
   const [codeFor, setCodeFor] = useState(''); // e-mail waiting for its code
   const [code, setCode] = useState('');
+  const [byPhone, setByPhone] = useState(false);
+  const [phone, setPhone] = useState('+49');
   const done = () => router.replace('/');
   const validMail = /^\S+@\S+\.\S+$/.test(email.trim());
 
@@ -29,12 +31,19 @@ export default function Save() {
 
   const mailError = (code?: string) => t(code === 'over_email_send_rate_limit' ? 'tooMany' : code === 'email_address_not_authorized' ? 'mailOff' : 'error');
   const askCode = (to: string, note = '') => { setCodeFor(to); setCode(''); setMsg(note); };
-  const resend = run(async () => {
+  const number = phone.replace(/[^+\d]/g, '').replace(/^00/, '+');
+  const sms = codeFor.startsWith('+'); // the code screen serves e-mail and phone
+  const sendSms = run(async () => {
+    const { error } = await supabase!.auth.signInWithOtp({ phone: number });
+    if (error) return setMsg(t(error.code === 'over_sms_send_rate_limit' ? 'tooMany' : 'smsOff'));
+    askCode(number, codeFor ? t('codeSent') : '');
+  });
+  const resend = sms ? sendSms : run(async () => {
     const { error } = await supabase!.auth.resend({ type: 'signup', email: codeFor });
     setMsg(error ? mailError(error.code) : t('codeSent'));
   });
   const confirm = run(async () => {
-    const { error } = await supabase!.auth.verifyOtp({ email: codeFor, token: code, type: 'email' });
+    const { error } = await supabase!.auth.verifyOtp(sms ? { phone: codeFor, token: code, type: 'sms' } : { email: codeFor, token: code, type: 'email' });
     if (error) return setMsg(t('badCode'));
     done();
   });
@@ -89,11 +98,24 @@ export default function Save() {
     </Screen>
   );
 
+  if (byPhone) return (
+    <Screen back={() => { setByPhone(false); setMsg(''); }} footer={<>
+      <Button title={t('sendCode')} disabled={busy || !/^\+[1-9]\d{7,14}$/.test(number)} onPress={sendSms} />
+      {legal}
+    </>}>
+      <Title size={32}>{t('phoneT')}</Title>
+      <Input value={phone} onChangeText={setPhone} keyboardType="phone-pad" textContentType="telephoneNumber" autoComplete="tel" autoFocus />
+      <P dim small>{t('phoneSub')}</P>
+      {msg ? <P>{msg}</P> : null}
+    </Screen>
+  );
+
   if (!form) return (
     <Screen back footer={<>
       {Platform.OS === 'ios' ? <Button title={t('apple')} disabled={busy} onPress={byApple} /> : null}
       <Button variant={Platform.OS === 'ios' ? 'ghost' : 'silver'} title={t('google')} disabled={busy} onPress={byGoogle} />
       <Button variant="ghost" title={t(signin ? 'signin' : 'emailBtn')} onPress={() => { setForm(true); setMsg(''); }} />
+      <Button variant="ghost" title={t('phoneBtn')} onPress={() => { setByPhone(true); setMsg(''); }} />
       <Button variant="link" title={t(signin ? 'toSignup' : 'haveAccount')} onPress={() => { setSignin(!signin); setMsg(''); }} />
       {signin ? null : <Button variant="link" title={t('later')} onPress={() => router.replace('/')} />}
       {legal}

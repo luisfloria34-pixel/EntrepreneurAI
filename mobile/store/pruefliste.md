@@ -28,7 +28,7 @@ Quellen: https://developer.apple.com/news/?id=tlur8uvi, https://developer.apple.
 ## Datenangaben (Apple Privacy, Google Data safety)
 | Daten | Wofür | Mit Person verknüpft |
 |---|---|---|
-| E-Mail, Name | Konto | ja |
+| E-Mail, Telefonnummer, Name | Konto (SMS über Twilio) | ja |
 | Fotos, Notizen (Beweise) | App-Funktion | ja |
 | Beiträge, Chat-Nachrichten | App-Funktion | ja |
 | Käufe | Abo | ja |
