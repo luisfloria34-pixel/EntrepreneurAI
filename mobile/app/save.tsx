@@ -16,6 +16,8 @@ export default function Save() {
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [codeFor, setCodeFor] = useState(''); // e-mail waiting for its code
+  const [code, setCode] = useState('');
   const done = () => router.replace('/');
   const validMail = /^\S+@\S+\.\S+$/.test(email.trim());
 
@@ -25,14 +27,32 @@ export default function Save() {
     try { await job(); } catch { setMsg(t('error')); } finally { setBusy(false); }
   };
 
+  const mailError = (code?: string) => t(code === 'over_email_send_rate_limit' ? 'tooMany' : code === 'email_address_not_authorized' ? 'mailOff' : 'error');
+  const askCode = (to: string, note = '') => { setCodeFor(to); setCode(''); setMsg(note); };
+  const resend = run(async () => {
+    const { error } = await supabase!.auth.resend({ type: 'signup', email: codeFor });
+    setMsg(error ? mailError(error.code) : t('codeSent'));
+  });
+  const confirm = run(async () => {
+    const { error } = await supabase!.auth.verifyOtp({ email: codeFor, token: code, type: 'email' });
+    if (error) return setMsg(t('badCode'));
+    done();
+  });
+
   const byEmail = run(async () => {
     const creds = { email: email.trim(), password };
     const { data, error } = signin
       ? await supabase!.auth.signInWithPassword(creds)
       : await supabase!.auth.signUp({ ...creds, options: { emailRedirectTo: redirectUrl() } });
-    if (error) return setMsg(t(error.code === 'invalid_credentials' ? 'badLogin' : error.code === 'email_not_confirmed' ? 'notConfirmed' : error.code === 'user_already_exists' ? 'exists' : 'error'));
-    if (!data.session) return setMsg(t('checkMail'));
-    done();
+    if (error?.code === 'email_not_confirmed') { // never confirmed: send a fresh code
+      const again = await supabase!.auth.resend({ type: 'signup', email: creds.email });
+      return askCode(creds.email, again.error ? mailError(again.error.code) : '');
+    }
+    if (error) return setMsg(error.code === 'invalid_credentials' ? t('badLogin') : error.code === 'user_already_exists' ? t('exists') : mailError(error.code));
+    if (data.session) return done();
+    // Supabase answers a repeated sign-up with a user without identities and sends nothing
+    if (data.user && !data.user.identities?.length) return setMsg(t('exists'));
+    askCode(creds.email);
   });
   const reset = run(async () => {
     const { error } = await supabase!.auth.resetPasswordForEmail(email.trim(), { redirectTo: redirectUrl('?type=recovery') });
@@ -56,6 +76,18 @@ export default function Save() {
 
   const link = (label: string, doc: string) => <Text accessibilityRole="link" onPress={() => router.push(`/legal?doc=${doc}`)} style={{ textDecorationLine: 'underline', color: C.text }}>{label}</Text>;
   const legal = <P dim small center>{link(t('terms'), 'terms')}  ·  {link(t('privacy'), 'privacy')}</P>;
+
+  if (codeFor) return (
+    <Screen back={() => { setCodeFor(''); setMsg(''); }} footer={<>
+      <Button title={t('confirm')} disabled={busy || code.length < 6} onPress={confirm} />
+      <Button variant="link" title={t('resend')} disabled={busy} onPress={resend} />
+    </>}>
+      <Title size={32}>{t('codeT')}</Title>
+      <P dim>{t('codeSub')} {codeFor}</P>
+      <Input placeholder={t('code')} value={code} onChangeText={(v: string) => setCode(v.replace(/\D/g, ''))} keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code" maxLength={8} autoFocus />
+      {msg ? <P>{msg}</P> : null}
+    </Screen>
+  );
 
   if (!form) return (
     <Screen back footer={<>
