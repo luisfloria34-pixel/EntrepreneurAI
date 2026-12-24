@@ -29,12 +29,17 @@ const translate = (x: unknown, tr: Dict): unknown =>
   : x;
 
 /** Page for one lesson. `scene` is where to resume. Without its voice file a film still runs, with captions only. */
-export async function videoPage(mission: number, scene: number, end: string, lang = 'de') {
+export async function videoPage(mission: number, scene: number, end: string, lang = 'de', sub: string | null = null) {
   const { PLAYER } = require('./player') as { PLAYER: string };
   const lessons = require('./lessons.json') as Record<string, unknown>;
   const tr = dictionary(lang);
   const audio = JSON.parse(await voices(mission, lang).catch(() => '{}')) as Dict;
   const spoken = Object.fromEntries(Object.entries(audio).map(([line, mp3]) => [tr[line] ?? line, mp3]));
-  const data = `window.TR=${JSON.stringify(tr)};window.CFG=${JSON.stringify({ id: mission, start: scene, end: tr[end] ?? end })};window.LESSON=${JSON.stringify(translate(lessons[mission], tr))};window.VOICE=${JSON.stringify(spoken)}`;
+  // the subtitle button: for every spoken line, the same line in the other languages
+  const subs = Object.fromEntries(['de', 'en', 'fr', 'es', 'pt'].map((code) => {
+    const other = dictionary(code);
+    return [code, Object.fromEntries(Object.keys(audio).map((line) => [tr[line] ?? line, other[line] ?? line]))];
+  }));
+  const data = `window.LANG=${JSON.stringify(lang)};window.SUB=${JSON.stringify(sub)};window.SUBS=${JSON.stringify(subs)};window.TR=${JSON.stringify(tr)};window.CFG=${JSON.stringify({ id: mission, start: scene, end: tr[end] ?? end })};window.LESSON=${JSON.stringify(translate(lessons[mission], tr))};window.VOICE=${JSON.stringify(spoken)}`;
   return PLAYER.replace('/*DATA*/', () => data);
 }

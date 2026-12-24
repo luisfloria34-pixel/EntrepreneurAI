@@ -109,9 +109,16 @@ function voice(text,f){quiet();const me=run,my=talk,src=VOICE[text],guess=600+te
  if(src){au.onended=()=>{if(my===talk)ended=true};au.src='data:audio/mpeg;base64,'+src;au.muted=!sound;au.play().catch(()=>{})}
  return new Promise(res=>{const stop=every(()=>{if(my!==talk){stop();return res()}const live=src&&au.duration&&au.currentTime>0;const k=ended?1:live?au.currentTime/au.duration:src&&T-t0<1500?0:(T-t0)/guess;
   if(f)f(Math.min(1,k));if(k>=1){stop();if(me===run)res()}})})}
-async function say(text){const w=text.split(' ');cap.innerHTML=w.map(x=>`<span>${x}</span>`).join(' ');cap.style.opacity=1;const sp=[...cap.children],n=text.length+6;let at=0;const start=w.map(x=>{const a=at/n;at+=x.length+1+(/[.,!?:]$/.test(x)?4:0);return a});
- await voice(text,k=>sp.forEach((s,i)=>s.classList.toggle('on',k>=start[i]*.97)));await wait(320)}
-const hush=()=>{cap.style.opacity=0};
+// subtitle language can differ from the screen language: SUBS[code][shown line]
+const SUBS=window.SUBS||{};let subLang=window.SUB||window.LANG||'de',capText=null;
+const subtitle=text=>(SUBS[subLang]||{})[text]??text;
+function paint(text){const w=text.split(' ');cap.innerHTML=w.map(x=>`<span>${x}</span>`).join(' ');const n=text.length+6;let at=0;return w.map(x=>{const a=at/n;at+=x.length+1+(/[.,!?:]$/.test(x)?4:0);return a})}
+let capStart=[],capAt=0;
+const light=()=>[...cap.children].forEach((s,i)=>s.classList.toggle('on',capAt>=capStart[i]*.97));
+function showCap(){if(capText==null)return;if(subLang==='off'){cap.style.opacity=0;return}capStart=paint(subtitle(capText));light();cap.style.opacity=1}
+async function say(text){capText=text;capAt=0;showCap();
+ await voice(text,k=>{capAt=k;light()});await wait(320)}
+const hush=()=>{capText=null;cap.style.opacity=0};
 async function lines(a){for(const x of a||[])await say(x);hush()}
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 let mistakes=0;
@@ -424,6 +431,11 @@ const ico=d=>`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke
 const icons=()=>{$('#pz').innerHTML=ico(paused?'<path d="M6 4l10 6-10 6z" fill="#F5F5EF"/>':'<path d="M7 4v12M13 4v12"/>');$('#snd').innerHTML=ico('<path d="M3 8v4h3l4 3V5L6 8z" fill="#F5F5EF"/>'+(sound?'<path d="M13 7c2 2 2 4 0 6M15.5 5c3 3 3 7 0 10"/>':'<path d="M14 8l4 4M18 8l-4 4"/>'))};
 function setPause(v){paused=v;icons();world.style.pointerEvents=v?'none':'';if(v)au.pause();else if(au.src&&!au.ended&&au.currentTime>0)au.play().catch(()=>{})}
 $('#pz').onclick=()=>setPause(!paused);$('#snd').onclick=()=>{sound=!sound;au.muted=!sound;icons()};$('#x').onclick=()=>{quiet();send({t:'close'})};
+const ccLabel=()=>{$('#cc').textContent='CC '+(subLang==='off'?'–':subLang.toUpperCase())};
+$('#cc').onclick=()=>{const m=$('#ccm');if(m.style.display==='flex'){m.style.display='none';return}
+ m.innerHTML='';for(const [code,name] of [['de','Deutsch'],['en','English'],['fr','Français'],['es','Español'],['pt','Português'],['off','–']]){const b=document.createElement('button');b.className=code===subLang?'silver':'hb';b.textContent=name;b.onclick=()=>{subLang=code;m.style.display='none';ccLabel();showCap();send({t:'sub',s:code})};m.appendChild(b)}
+ m.style.display='flex'};
+ccLabel();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 window.onerror=m=>send({t:'error',m:String(m)});
 icons();requestAnimationFrame(frame);start();
