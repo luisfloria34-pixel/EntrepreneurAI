@@ -39,7 +39,7 @@ export function Screen({ children, footer, back, right, tabs, gap = 12 }: { chil
   return (
     <ImageBackground source={require('../assets/bg.jpg')} style={{ flex: 1, backgroundColor: C.bg }} resizeMode="cover" imageStyle={{ width: '100%', height: '100%' }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingTop: i.top + 10, paddingHorizontal: 22, paddingBottom: footer ? 14 : bottom, gap }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingTop: i.top + 10, paddingHorizontal: 22, paddingBottom: footer ? 14 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
           {back || right ? (
             <View style={st.topRow}>
               {back ? <Pressable accessibilityRole="button" accessibilityLabel="‹" onPress={typeof back === 'function' ? back : goBack} style={st.backBtn}><Text style={st.backTxt}>‹</Text></Pressable> : <View />}

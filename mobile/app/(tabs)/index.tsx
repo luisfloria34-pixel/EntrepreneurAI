@@ -38,9 +38,9 @@ export default function Today() {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <P dim small style={{ flexShrink: 1 }}>{now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}</P>
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-          <View accessibilityLabel={`Streak ${live}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: 'rgba(20,34,72,0.85)' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Streak ${live}`} onPress={() => router.push('/rewards')} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: 'rgba(20,34,72,0.85)' }}>
             <Flame /><Text style={{ color: C.soft, fontWeight: '800' }}>{live}</Text>
-          </View>
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={t('tabProfile')} onPress={() => router.push('/profile')} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: C.soft, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}>
             <Avatar id={avatar} size={40} />
           </Pressable>

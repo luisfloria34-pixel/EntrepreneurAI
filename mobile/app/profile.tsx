@@ -27,6 +27,7 @@ export default function Profile() {
         { title: t('earnings'), onPress: () => router.push('/earnings') },
         { title: t('courses'), onPress: () => router.push('/courses') },
         { title: t('myBons'), onPress: () => router.push('/bons') },
+        { title: t('rewardsT'), onPress: () => router.push('/rewards') },
         { title: t('tabCommunity'), onPress: () => router.push('/community') },
         { title: t('editProfile'), onPress: () => router.push('/edit') },
       ]} />

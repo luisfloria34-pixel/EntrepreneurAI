@@ -85,3 +85,10 @@ export function nextReview(old: Review[number] | undefined, right: boolean, toda
   const box = right ? Math.min(INTERVALS.length - 1, (old?.[0] ?? 0) + 1) : 0;
   return [box, addDays(today, INTERVALS[box])];
 }
+
+/** Discount rewards. The server checks the same limits (migration 0006). */
+export const REWARDS = [
+  { id: 's7', kind: 'streak', need: 7, off: 20 },
+  { id: 'x500', kind: 'xp', need: 500, off: 30 },
+  { id: 's30', kind: 'streak', need: 30, off: 50 },
+] as const;

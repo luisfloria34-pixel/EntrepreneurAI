@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, Keyboard, Pressable, View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { Chips } from '../../src/chips';
 import { courseInfo, lesson } from '../../src/content';
@@ -61,7 +61,7 @@ export default function Chat() {
   };
 
   return (
-    <Screen tabs footer={ai ? (
+    <Screen tabs back={() => { Keyboard.dismiss(); router.navigate('/(tabs)'); }} footer={ai ? (
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
         <Input value={text} onChangeText={setText} placeholder={t(msgs.length ? 'askMore' : 'askCoach')} maxLength={800} multiline style={{ flex: 1, borderRadius: 28 }} />
         <Pressable accessibilityRole="button" accessibilityLabel={t('send')} onPress={send} disabled={busy || !text.trim()} style={{ opacity: busy || !text.trim() ? 0.45 : 1 }}>
