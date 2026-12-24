@@ -29,7 +29,7 @@ export default function VideoScreen() {
   const params = useLocalSearchParams<{ id: string; c?: string }>();
   const id = Number(params.id);
   const listed = MODELS.find((m) => m === params.c) as Model | undefined; // opened from the video list of this course
-  const { ready, videoAt, set } = useStore();
+  const { ready, videoAt, lang, set } = useStore();
   const ok = hasVideo(id);
   const web = useRef<WebView<object>>(null);
   const following = listed ? courseMissions(listed)[courseMissions(listed).indexOf(id) + 1] : undefined;
@@ -62,9 +62,9 @@ export default function VideoScreen() {
     if (!ready || !ok) return;
     let current = true;
     setHtml(null);
-    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig').then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
+    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
     return () => { current = false; };
-  }, [ready, ok, id]);
+  }, [ready, ok, id, lang]);
 
   const onMessage = (e: WebViewMessageEvent) => {
     if (left.current) return;
