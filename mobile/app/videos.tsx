@@ -10,10 +10,10 @@ import { Card, P, Screen, Title } from '../src/ui';
 
 export default function Videos() {
   const { t, lang, model, videoAt } = useStore();
-  const [at, setAt] = useState(MODELS.indexOf(model ?? 'L'));
-  const course = MODELS[at];
-  const row = (id: number, title?: string) => (
-    <Pressable key={id} accessibilityRole="button" onPress={() => router.push(`/video/${id}?c=${course}`)}>
+  const [at, setAt] = useState(MODELS.indexOf(model ?? 'L')); // -1 = every film of every course
+  const course = MODELS[at] ?? model ?? 'L';
+  const row = (id: number, title = lesson(lang, id, t)?.title, c = course) => (
+    <Pressable key={id} accessibilityRole="button" onPress={() => router.push(`/video/${id}?c=${c}`)}>
       <Card><P bold>▶  {title}{videoAt[id] === -1 ? '  ✓' : ''}</P></Card>
     </Pressable>
   );
@@ -21,12 +21,22 @@ export default function Videos() {
     <Screen back gap={10}>
       <Title>{t('videosT')}</Title>
       <P dim small>{t('videosSub')}</P>
-      <Chips items={MODELS.map((m, i) => [i, courseInfo(lang, m).name] as [number, string])} value={at} onChange={setAt} />
-      {row(0, t('learnHow'))}
-      {([1, 2, 3] as const).map((lv) => (
+      <Chips items={[[-1, t('allVideos')] as [number, string], ...MODELS.map((m, i) => [i, courseInfo(lang, m).name] as [number, string])]} value={at} onChange={setAt} />
+      {/* the trade's own films come first: the shared ones look the same in every course */}
+      {(at < 0 ? MODELS : [course]).map((m) => (
+        <View key={m} style={{ gap: 10, marginTop: 8 }}>
+          <P bold>{courseInfo(lang, m).name}</P>
+          {courseMissions(m).filter((id) => levelOf(id) === 2).map((id) => row(id, undefined, m))}
+        </View>
+      ))}
+      <View style={{ gap: 10, marginTop: 16 }}>
+        <P dim small>{t('forAll')}</P>
+        {row(0, t('learnHow'))}
+      </View>
+      {([1, 3] as const).map((lv) => (
         <View key={lv} style={{ gap: 10, marginTop: 8 }}>
           <P bold>{t(`lv${lv}`)}</P>
-          {courseMissions(course).filter((id) => levelOf(id) === lv).map((id) => row(id, lesson(lang, id, t)?.title))}
+          {courseMissions(course).filter((id) => levelOf(id) === lv).map((id) => row(id))}
         </View>
       ))}
     </Screen>
