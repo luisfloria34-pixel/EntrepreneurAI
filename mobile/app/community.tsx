@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Linking, Text, View } from 'react-native';
-import { OPERATOR } from '../src/legal';
+import { useInfo } from '../src/legal';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
 import { Button, C, Card, Hero, Input, P, Screen, Title } from '../src/ui';
@@ -10,6 +10,7 @@ type Post = { id: number; user_id: string; author: string; body: string };
 
 export default function Community() {
   const { t, session, ageBand, parentOk } = useStore();
+  const { email } = useInfo();
   const [posts, setPosts] = useState<Post[]>([]);
   const [accepted, setAccepted] = useState(false);
   const [text, setText] = useState('');
@@ -54,7 +55,7 @@ export default function Community() {
           </View>
         </Card>
       ))}
-      <Button variant="link" title={t('contact')} onPress={() => Linking.openURL(`mailto:${OPERATOR.email}`)} />
+      <Button variant="link" title={t('contact')} onPress={() => Linking.openURL(`mailto:${email}`)} />
     </Screen>
   );
 }

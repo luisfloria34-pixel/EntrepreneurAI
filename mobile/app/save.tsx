@@ -4,12 +4,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Text, View } from 'react-native';
 import { redirectUrl, signInWithGoogle } from '../src/lib/auth';
+import { useInfo } from '../src/legal';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
 import { Benefit, Button, C, Card, Input, Logo, P, Screen, Title } from '../src/ui';
 
 export default function Save() {
   const { t } = useStore();
+  const { phoneLogin } = useInfo();
   const [signin, setSignin] = useState(useLocalSearchParams<{ mode?: string }>().mode === 'signin');
   const [form, setForm] = useState(false);
   const [email, setEmail] = useState('');
@@ -115,7 +117,7 @@ export default function Save() {
       {Platform.OS === 'ios' ? <Button title={t('apple')} disabled={busy} onPress={byApple} /> : null}
       <Button variant={Platform.OS === 'ios' ? 'ghost' : 'silver'} title={t('google')} disabled={busy} onPress={byGoogle} />
       <Button variant="ghost" title={t(signin ? 'signin' : 'emailBtn')} onPress={() => { setForm(true); setMsg(''); }} />
-      <Button variant="ghost" title={t('phoneBtn')} onPress={() => { setByPhone(true); setMsg(''); }} />
+      {phoneLogin ? <Button variant="ghost" title={t('phoneBtn')} onPress={() => { setByPhone(true); setMsg(''); }} /> : null}
       <Button variant="link" title={t(signin ? 'toSignup' : 'haveAccount')} onPress={() => { setSignin(!signin); setMsg(''); }} />
       {signin ? null : <Button variant="link" title={t('later')} onPress={() => router.replace('/')} />}
       {legal}

@@ -1,14 +1,20 @@
 # Bis zum Store
 
+## Beta
+- Build: `eas build --profile beta --platform all`. Pro ist darin kostenlos, Kauf aus.
+- Tabelle `app_info`: `beta_until` beendet die Gratis-Phase, höchstens 100 Konten. `phone_login` auf `on` zeigt Telefon-Anmeldung (vorher Twilio-Upgrade). `operator_*` ist das Impressum.
+- Apple: TestFlight. Externe Tester brauchen eine kurze Beta-Prüfung.
+- Google: geschlossener Test.
+
 ## Fertig im Code
-- 10 Modelle, 3 Stufen, 73 Lektionen, 74 Filme, 5 Sprachen (Filme Deutsch)
+- 10 Modelle, 3 Stufen, 73 Lektionen, 74 Filme, 5 Sprachen (Stimme Deutsch, Englisch)
 - Konto löschen, KI-Erlaubnis, Melden, Blockieren, Käufe wiederherstellen, Altersabfrage
 - Datenbank mit Zugriffsregeln, getestet
 
 ## Nur du, am PC
 1. **Alten Groq-Schlüssel löschen**, neuen in Supabase eintragen: Edge Functions → Secrets → `GROQ_API_KEY`
 2. Supabase → Auth: Google- und Apple-Zugang, eigener Mail-Versand (SMTP), Schutz vor geleakten Passwörtern an
-3. EAS → Environment variables → production: `EXPO_PUBLIC_OPERATOR_*` (Impressum), `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`
+3. EAS → Environment variables → production: `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`
 4. App Store Connect und Play Console: App anlegen, Abos Plus 8,99 / 70 und Pro 15,99 / 134,99
 5. RevenueCat: Abos verbinden, Rechte `plus` und `pro`, Webhook-Geheimnis setzen
 6. Öffentliche Webseite für Datenschutz und Konto-Löschung. Beide Stores verlangen einen Link.
@@ -37,7 +43,7 @@ Quellen: https://developer.apple.com/news/?id=tlur8uvi, https://developer.apple.
 Kein Tracking, keine Werbung, kein Verkauf von Daten. Chat geht an Groq (USA), nur nach Erlaubnis.
 
 ## Notiz für Prüfer (englisch, bei Apple einfügen)
-> Learning app for beginners. Lessons work without an account. Films are in German and always landscape. The AI coach needs an account, age input and explicit consent. Community posts can be reported, authors blocked. Account deletion: Profile → Settings → Delete account. No income claims are made; prices in lessons are examples. Demo account: (hier Testkonto eintragen)
+> Learning app for beginners. Lessons work without an account. Films are always landscape, with an English or German voice and subtitles in five languages. The AI coach needs an account, age input and explicit consent. Community posts can be reported, authors blocked. Account deletion: Profile → Settings → Delete account. No income claims are made; prices in lessons are examples. Demo account: (hier Testkonto eintragen)
 
 ## Vor dem Start prüfen lassen
 - Rechtstexte, Steuer- und Gewerbe-Aussagen (Anwalt, Steuerberater)

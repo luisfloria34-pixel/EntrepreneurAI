@@ -18,7 +18,7 @@ function Bar({ state }: { state: { index: number; routes: { key: string; name: s
         return (
           <Pressable key={r.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => { tap(); router.navigate(r.name === 'index' ? '/(tabs)' : (`/${r.name}` as Href)); }} style={{ flex: 1, alignItems: 'center', gap: 3, paddingVertical: 8, borderRadius: 18, backgroundColor: on ? C.navy : 'transparent' }}>
             <Icon name={TABS[r.name]} color={on ? '#FFFFFF' : C.sub} />
-            <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ fontSize: 11, fontWeight: '800', color: on ? '#FFFFFF' : C.sub }}>{label[r.name]}</Text>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.2} style={{ fontSize: 11, fontWeight: '800', color: on ? '#FFFFFF' : C.sub }}>{label[r.name]}</Text>
           </Pressable>
         );
       })}

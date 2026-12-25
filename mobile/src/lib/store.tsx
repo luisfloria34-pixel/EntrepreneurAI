@@ -25,7 +25,7 @@ type Local = {
   review: Review;
   heard: string | null; // how this person found the app
   sub: string | null; // subtitle language in films, 'off', or null = app language
-  preview: 'plus' | 'pro' | 'free' | null; // plan shown while testing in Expo Go, never in a store build
+  preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
   paywallSeen: string | null; // day the offer was last shown by itself
 };
 export type Earning = { id: number; day: string; amount: number; note: string };
@@ -99,6 +99,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (supabase && session && (s.preview === 'pro' || s.preview === 'plus')) supabase.rpc('claim_test_pro').then(() => {}, () => {});
   }, [session?.user.id, s.preview]);
+
+  // a dead connection must not hold the start screen: after 8 seconds the state on the phone is used
+  useEffect(() => {
+    if (!session || !ready || syncedId === session.user.id) return;
+    const id = setTimeout(() => setSyncedId(session.user.id), 8000);
+    return () => clearTimeout(id);
+  }, [session?.user.id, ready, syncedId]);
 
   const set = (p: Partial<Local>) => {
     setS((x) => ({ ...x, ...p }));

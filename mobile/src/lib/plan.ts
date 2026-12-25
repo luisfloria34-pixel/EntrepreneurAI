@@ -7,8 +7,10 @@ import { supabase } from './supabase';
 
 export type Plan = 'plus' | 'pro';
 export const DAILY = { free: 3, plus: 30, pro: 100 }; // same numbers as use_coach() in the database
-// Expo Go has no store: there the plan buttons work without a payment. Store builds never do this.
-export const PREVIEW = Constants.executionEnvironment === ExecutionEnvironment.StoreClient || Platform.OS === 'web';
+// Set only by the beta build profiles in eas.json
+export const BETA = process.env.EXPO_PUBLIC_BETA === '1';
+// Beta builds and Expo Go have no store products: there the plan buttons work without a payment. Release builds never do this.
+export const PREVIEW = BETA || Constants.executionEnvironment === ExecutionEnvironment.StoreClient || Platform.OS === 'web';
 
 export async function activePlan(): Promise<Plan | null> {
   if (!supabase) return null;

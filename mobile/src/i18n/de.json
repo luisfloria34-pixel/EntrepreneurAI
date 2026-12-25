@@ -564,7 +564,11 @@
 "member": "Mitglied",
 "discover": "Alles entdecken",
 "youAre": "Du hast {n}.",
-"pwPreview": "Testmodus: Es wird nichts abgebucht.",
+"pwPreview": "Beta: kostenlos, es wird nichts abgebucht.",
 "pwBack": "Zurück auf Gratis (Test)",
-"pwInside": "Alle Funktionen ansehen"
+"pwInside": "Alle Funktionen ansehen",
+"feedback": "Feedback geben",
+"crashT": "Das hat gehakt.",
+"crashSub": "Dein Fortschritt ist gespeichert.",
+"crashBtn": "Weiter geht’s"
 }

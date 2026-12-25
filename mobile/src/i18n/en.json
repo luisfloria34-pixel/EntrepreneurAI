@@ -564,7 +564,11 @@
 "member": "Member",
 "discover": "Discover everything",
 "youAre": "You have {n}.",
-"pwPreview": "Test mode: nothing is charged.",
+"pwPreview": "Beta: free, nothing is charged.",
 "pwBack": "Back to Free (test)",
-"pwInside": "See all features"
+"pwInside": "See all features",
+"feedback": "Send feedback",
+"crashT": "That got stuck.",
+"crashSub": "Your progress is saved.",
+"crashBtn": "Continue"
 }

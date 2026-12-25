@@ -17,6 +17,7 @@ export default function Paywall() {
   const active = usePlan();
   const intro = useLocalSearchParams<{ intro?: string }>().intro === '1'; // shown by itself: skippable
   const [packs, setPacks] = useState<PurchasesPackage[]>([]);
+  const daily = lang === 'de' ? t('pwRowCoach') : t('pwRowCoach').toLowerCase(); // after a number
   const [msg, setMsg] = useState('');
   const [plan, setPlan] = useState<Plan>('pro');
   const [yearly, setYearly] = useState(true);
@@ -83,7 +84,7 @@ export default function Paywall() {
               <Text style={{ color: C.text, fontSize: 21, fontWeight: '800' }}>{total(p, yearly)}</Text>
             </View>
             <View style={{ gap: 2 }}>
-              <P small style={{ color: C.soft }}>{DAILY[p]} {t('pwRowCoach')}</P>
+              <P small style={{ color: C.soft }}>{DAILY[p]} {daily}</P>
               <P small dim>{t(yearly ? 'yearly' : 'monthly')}{yearly ? ` (≈ ${t('pwPerMonth').replace('{x}', perMonth(p))})` : ''}</P>
             </View>
           </Navy>
@@ -109,7 +110,7 @@ export default function Paywall() {
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderRadius: 16, borderWidth: 1, borderColor: C.navy, padding: 4, gap: 4 }}>
         {[true, false].map((y) => (
           <Pressable key={String(y)} accessibilityRole="tab" accessibilityState={{ selected: yearly === y }} onPress={() => { tap(); setYearly(y); }} style={{ flex: 1, borderRadius: 12, paddingVertical: 10, alignItems: 'center', backgroundColor: yearly === y ? C.navy : 'transparent' }}>
-            <P small bold>{y ? `${t('yearlyL')} · ${t('pwSave').replace('{p}', String(saving(plan)))}` : t('monthlyL')}</P>
+            <P small bold>{y ? `${t('yearlyL')} · −${saving(plan)} %` : t('monthlyL')}</P>
           </Pressable>
         ))}
       </View>

@@ -1,9 +1,19 @@
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as Orientation from 'expo-screen-orientation';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { StoreProvider } from '../src/lib/store';
+import { StoreProvider, useStore } from '../src/lib/store';
+import { Button, Hero, Screen } from '../src/ui';
+
+// shown instead of a white screen or a crash
+function Crash({ retry }: { retry: () => void }) {
+  const { t } = useStore();
+  return <Screen footer={<Button title={t('crashBtn')} onPress={retry} />}><Hero icon="repeat" title={t('crashT')} sub={t('crashSub')} /></Screen>;
+}
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return <SafeAreaProvider><StoreProvider><Crash retry={() => { retry(); }} /></StoreProvider></SafeAreaProvider>;
+}
 
 export default function Layout() {
   // portrait everywhere; the video screen turns to landscape itself

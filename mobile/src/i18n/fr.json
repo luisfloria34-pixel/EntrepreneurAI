@@ -564,7 +564,11 @@
 "member": "Membre",
 "discover": "Tout découvrir",
 "youAre": "Tu as {n}.",
-"pwPreview": "Mode test : rien n'est débité.",
+"pwPreview": "Bêta : gratuit, rien n’est débité.",
 "pwBack": "Revenir à Gratuit (test)",
-"pwInside": "Voir toutes les fonctions"
+"pwInside": "Voir toutes les fonctions",
+"feedback": "Donner ton avis",
+"crashT": "Ça a coincé.",
+"crashSub": "Ta progression est enregistrée.",
+"crashBtn": "Continuer"
 }

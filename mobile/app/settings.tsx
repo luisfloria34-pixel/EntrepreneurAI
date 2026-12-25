@@ -1,6 +1,9 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Share, View } from 'react-native';
+import Constants from 'expo-constants';
+import { Alert, Linking, Platform, Share, View } from 'react-native';
+import { useInfo } from '../src/legal';
+import { BETA } from '../src/lib/plan';
 import { LANGS, useStore, type Lang } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
 import { Button, Option, P, Rows, Screen, Title } from '../src/ui';
@@ -9,6 +12,12 @@ const NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English', fr: 'França
 
 export default function Settings() {
   const { t, lang, set, session, aiConsent, reset, coachName, goal, remindHour } = useStore();
+  const { email } = useInfo();
+  const version = `EntrepreneurAI ${Constants.expoConfig?.version ?? ''}${BETA ? ' Beta' : ''}`;
+  const feedback = () => {
+    const body = `\n\n---\n${version}\n${Platform.OS} ${Platform.Version}\n${lang}`;
+    Linking.openURL(`mailto:${email}?subject=${encodeURIComponent(`Feedback ${version}`)}&body=${encodeURIComponent(body)}`).catch(() => setMsg(email));
+  };
   const [msg, setMsg] = useState('');
   const [langs, setLangs] = useState(false);
 
@@ -60,10 +69,10 @@ export default function Settings() {
       ]} />
       {langs ? <View style={{ gap: 8 }}>{(Object.keys(LANGS) as Lang[]).map((l) => <Option key={l} title={NAMES[l]} on={l === lang} onPress={() => { set({ lang: l }); setLangs(false); }} />)}</View> : null}
       <P dim small>{t('helpSec')}</P>
-      <Rows items={[legal('privacy'), legal('terms'), legal('imprint')]} />
+      <Rows items={[{ icon: 'chat' as const, title: t('feedback'), onPress: feedback }, legal('privacy'), legal('terms'), legal('imprint')]} />
       <Rows items={session ? [{ icon: 'exit' as const, title: t('signout'), onPress: signOut, danger: true }, { icon: 'trash' as const, title: t('deleteAccount'), onPress: remove, danger: true }] : [{ icon: 'repeat' as const, title: t('restart'), onPress: restart, danger: true }]} />
       {msg ? <P>{msg}</P> : null}
-      {session ? <P dim small center>{session.user.email}</P> : null}
+      <P dim small center>{[session?.user.email, version].filter(Boolean).join('\n')}</P>
     </Screen>
   );
 }

@@ -12,9 +12,30 @@
       "autoIncrement": true,
       "environment": "production",
       "channel": "production"
+    },
+    "beta": {
+      "autoIncrement": true,
+      "environment": "production",
+      "channel": "beta",
+      "env": {
+        "EXPO_PUBLIC_BETA": "1"
+      }
+    },
+    "beta-apk": {
+      "extends": "beta",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {
-    "production": {}
+    "production": {},
+    "beta": {
+      "android": {
+        "track": "alpha",
+        "releaseStatus": "draft"
+      }
+    }
   }
 }

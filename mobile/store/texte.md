@@ -18,7 +18,7 @@ Du hast keine Ahnung von Business? Perfekt. Hier fängst du bei null an.
 
 SO GEHT ES
 • Kurze Fragen: Welches Business passt zu dir?
-• Videos zum Mitmachen, in Querformat, mit Stimme (Deutsch)
+• Videos zum Mitmachen, in Querformat, mit Stimme (Deutsch, Englisch), Untertitel in 5 Sprachen
 • Kleine Missionen im echten Leben, mit Foto als Beweis
 • Streak, Ziel und tägliche Erinnerung
 • Wiederholen, damit du es behältst
@@ -50,7 +50,7 @@ No idea about business? Perfect. You start from zero here.
 
 HOW IT WORKS
 • Short questions: which business fits you?
-• Interactive landscape films (spoken in German) plus text lessons in English
+• Interactive landscape films with an English voice, subtitles in 5 languages
 • Small real-life missions with a photo as proof
 • Streak, goal and daily reminder
 • Review so it sticks
@@ -82,7 +82,7 @@ Tu n’y connais rien en business ? Parfait. Ici, tu pars de zéro.
 
 COMMENT ÇA MARCHE
 • Questions courtes : quel business te va ?
-• Leçons en français, films interactifs en allemand
+• Leçons et sous-titres en français, films interactifs avec voix anglaise
 • Petites missions réelles avec photo comme preuve
 • Série, objectif et rappel quotidien
 • Révision pour bien retenir
@@ -111,7 +111,7 @@ Leçons et missions gratuites. Plus et Pro offrent plus de questions au coach IA
 
 ASÍ FUNCIONA
 • Preguntas cortas: ¿qué negocio encaja contigo?
-• Lecciones en español, películas interactivas en alemán
+• Lecciones y subtítulos en español, vídeos interactivos con voz en inglés
 • Pequeñas misiones reales con foto como prueba
 • Racha, meta y recordatorio diario
 • Repaso para no olvidar
@@ -140,7 +140,7 @@ Não sabe nada de negócios? Perfeito. Aqui você começa do zero.
 
 COMO FUNCIONA
 • Perguntas curtas: qual negócio combina com você?
-• Lições em português, filmes interativos em alemão
+• Lições e legendas em português, vídeos interativos com voz em inglês
 • Pequenas missões reais com foto como prova
 • Sequência, meta e lembrete diário
 • Revisão para não esquecer

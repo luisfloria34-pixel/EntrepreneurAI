@@ -1,10 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
-import { OPERATOR } from '../src/legal';
+import { useInfo } from '../src/legal';
 import { useStore } from '../src/lib/store';
 import { H, P, Screen } from '../src/ui';
 
 // DRAFT texts (de + en). Have them checked by a lawyer before release.
-const DOCS = {
+const docs = (OPERATOR: ReturnType<typeof useInfo>) => ({
   imprint: {
     de: `Angaben gemäß § 5 DDG\n\n${OPERATOR.name}\n${OPERATOR.street}\n${OPERATOR.city}\n\nE-Mail: ${OPERATOR.email}`,
     en: `Legal notice\n\n${OPERATOR.name}\n${OPERATOR.street}\n${OPERATOR.city}\n\nEmail: ${OPERATOR.email}`,
@@ -17,10 +17,11 @@ const DOCS = {
     de: `Lern-App für Einsteiger. Keine Rechts-, Steuer- oder Finanzberatung, kein Einkommensversprechen. KI-Antworten können falsch sein.\n\nUnter 18: Verkäufe und Käufe nur mit Zustimmung der Eltern.\n\nCommunity: keine Beleidigungen, keine Kontaktdaten, keine Werbung, keine illegalen oder sexuellen Inhalte. Verstöße führen zu Löschung oder Sperre.\n\nAbos verlängern sich automatisch und werden über Apple bzw. Google verwaltet und gekündigt.\n\nAnbieter: ${OPERATOR.name}, ${OPERATOR.email}.`,
     en: `Learning app for beginners. No legal, tax or financial advice, no promise of income. AI replies can be wrong.\n\nUnder 18: selling and buying only with parental consent.\n\nCommunity: no insults, contact data, advertising, illegal or sexual content. Violations lead to removal or a ban.\n\nSubscriptions renew automatically and are managed and cancelled through Apple or Google.\n\nProvider: ${OPERATOR.name}, ${OPERATOR.email}.`,
   },
-};
+});
 
 export default function Legal() {
   const { t, lang } = useStore();
+  const DOCS = docs(useInfo());
   const { doc = 'imprint' } = useLocalSearchParams<{ doc: keyof typeof DOCS }>();
   const d = DOCS[doc] ?? DOCS.imprint;
   return (
