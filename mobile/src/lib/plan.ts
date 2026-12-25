@@ -1,9 +1,14 @@
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
+import { Platform } from 'react-native';
 import { useStore } from './store';
 import { supabase } from './supabase';
 
 export type Plan = 'plus' | 'pro';
+export const DAILY = { free: 3, plus: 30, pro: 100 }; // same numbers as use_coach() in the database
+// Expo Go has no store: there the plan buttons work without a payment. Store builds never do this.
+export const PREVIEW = Constants.executionEnvironment === ExecutionEnvironment.StoreClient || Platform.OS === 'web';
 
 export async function activePlan(): Promise<Plan | null> {
   if (!supabase) return null;
@@ -13,7 +18,7 @@ export async function activePlan(): Promise<Plan | null> {
 
 /** undefined = not known yet, null = free. Read again every time the screen comes back. */
 export function usePlan() {
-  const { session } = useStore();
+  const { session, preview } = useStore();
   const [plan, setPlan] = useState<Plan | null | undefined>(undefined);
   useFocusEffect(useCallback(() => {
     let current = true;
@@ -21,5 +26,5 @@ export function usePlan() {
     else activePlan().then((p) => { if (current) setPlan(p); }).catch(() => {});
     return () => { current = false; };
   }, [session?.user.id]));
-  return plan;
+  return PREVIEW && preview ? (preview === 'free' ? null : preview) : plan;
 }

@@ -3,9 +3,10 @@ import { Pressable, Text, View } from 'react-native';
 import { courseInfo, lesson, position } from '../../src/content';
 import { courseMissions, levelOf, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
-import { C, P, Screen, Silver, Title } from '../../src/ui';
+import { C, Icon, P, Screen, Silver, Title, type IconName } from '../../src/ui';
 
 const INDENT = [30, 90, 120, 70, 20];
+const STEPS: IconName[] = ['play', 'bulb', 'hand', 'camera', 'receipt'];
 
 export default function Paths() {
   const { t, lang, done, model } = useStore();
@@ -14,9 +15,12 @@ export default function Paths() {
   const next = nextMission(course, done);
   const banner = (m: number, active: boolean) => (
     <Pressable key={m} accessibilityRole="button" disabled={m !== next && !done.includes(m)} onPress={() => router.push(`/lesson/${m}`)} style={{ backgroundColor: '#12244A', borderRadius: 20, paddingBottom: 5, opacity: active || done.includes(m) ? 1 : 0.55 }}>
-      <View style={{ backgroundColor: active ? C.navy : '#152449', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14 }}>
-        <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{t('unit').replace('{n}', String(position(course, m)))}{done.includes(m) ? '  ✓' : ''}</Text>
+      <View style={{ backgroundColor: active ? C.navy : '#152449', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ flex: 1 }}>
+        <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{t('unit').replace('{n}', String(position(course, m)))}</Text>
         <Text style={{ color: C.text, fontSize: 20, fontWeight: '800' }}>{lesson(lang, m, t)?.title}</Text>
+        </View>
+        {done.includes(m) ? <Icon name="check" color={C.soft} /> : active ? null : <Icon name="lock" size={18} color={C.sub} />}
       </View>
     </Pressable>
   );
@@ -36,10 +40,10 @@ export default function Paths() {
             const start = s === 0;
             return (
               <Pressable key={s} accessibilityRole="button" disabled={!start} onPress={() => router.push(`/lesson/${m}`)} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginLeft: INDENT[s] }}>
-                <View style={{ borderRadius: 34, paddingBottom: 6, backgroundColor: start ? '#7D8595' : '#14161D' }}>
+                <View style={{ borderRadius: 34, paddingBottom: 6, backgroundColor: start ? '#7D8595' : '#0F1630' }}>
                   {start
-                    ? <Silver style={{ width: 66, height: 60, borderRadius: 33, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: C.ink }}>▶</Text></Silver>
-                    : <View style={{ width: 66, height: 60, borderRadius: 33, backgroundColor: '#22252F', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 16, color: '#6B7280' }}>●</Text></View>}
+                    ? <Silver style={{ width: 66, height: 60, borderRadius: 33, alignItems: 'center', justifyContent: 'center' }}><Icon name="play" size={26} color={C.ink} /></Silver>
+                    : <View style={{ width: 66, height: 60, borderRadius: 33, backgroundColor: '#1B2440', alignItems: 'center', justifyContent: 'center' }}><Icon name={STEPS[s]} size={24} color="#7F8CAB" /></View>}
                 </View>
                 <View style={{ flexShrink: 1 }}><P bold>{t(`s${s}`)}</P><P dim small>{t(`s${s}d`)}</P></View>
               </Pressable>

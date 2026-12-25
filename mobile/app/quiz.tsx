@@ -3,10 +3,15 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { LANGS, useStore, type Lang } from '../src/lib/store';
 import weights from '../src/lib/weights.json';
-import { Brand, Button, goBack, H, Option, P, Screen, Segments } from '../src/ui';
+import { Brand, Button, goBack, Option, P, Rise, Screen, Segments, Title, type IconName } from '../src/ui';
 
 const NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', pt: 'Português' };
 const HEARD = ['friends', 'social', 'web', 'store', 'other'];
+const HEARD_ICONS: IconName[] = ['users', 'phone', 'globe', 'store', 'chat'];
+const ICONS: IconName[][] = [
+  ['hand', 'phone', 'talk', 'coins'], ['home', 'phone', 'camera', 'book'], ['clock', 'clock', 'clock'], ['coins', 'coins', 'coins'],
+  ['talk', 'chat', 'lock'], ['camera', 'hand', 'lock'], ['bolt', 'plan', 'clock'], ['user', 'user'],
+];
 const TOTAL = weights.length + 2; // the last two: language and how people found us
 
 export default function Quiz() {
@@ -19,19 +24,19 @@ export default function Quiz() {
     router.replace(`/result?a=${next.slice(0, weights.length).join('')}`);
   };
   const options = i === weights.length
-    ? (Object.keys(LANGS) as Lang[]).map((l) => ({ title: NAMES[l], on: l === lang, press: () => { set({ lang: l }); pick(0); } }))
+    ? (Object.keys(LANGS) as Lang[]).map((l) => ({ title: NAMES[l], icon: 'globe' as IconName, on: l === lang, press: () => { set({ lang: l }); pick(0); } }))
     : i > weights.length
-      ? HEARD.map((h, j) => ({ title: t(`q9a${j}`), on: false, press: () => { set({ heard: h }); pick(j); } }))
-      : weights[i].map((_, j) => ({ title: t(`q${i}a${j}`), on: false, press: () => pick(j) }));
+      ? HEARD.map((h, j) => ({ title: t(`q9a${j}`), icon: HEARD_ICONS[j], on: false, press: () => { set({ heard: h }); pick(j); } }))
+      : weights[i].map((_, j) => ({ title: t(`q${i}a${j}`), icon: ICONS[i]?.[j], on: false, press: () => pick(j) }));
   return (
     <Screen footer={<Button variant="link" title={t('back')} onPress={() => (i ? setAnswers(answers.slice(0, -1)) : goBack())} />}>
       <Brand />
       <Segments count={TOTAL} filled={i + 1} />
       <P dim small>{t('question')} {i + 1} {t('of')} {TOTAL}</P>
-      <H>{t(`q${i}`)}</H>
+      <Title size={34}>{t(`q${i}`)}</Title>
       <P dim>{t(`q${i}h`)}</P>
       <View style={{ gap: 12 }}>
-        {options.map((o, j) => <Option key={`${i}-${j}`} title={o.title} on={o.on} onPress={o.press} />)}
+        {options.map((o, j) => <Rise key={`${i}-${j}`} delay={j * 50}><Option title={o.title} icon={o.icon} on={o.on} onPress={o.press} /></Rise>)}
       </View>
     </Screen>
   );

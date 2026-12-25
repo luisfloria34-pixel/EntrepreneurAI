@@ -4,12 +4,16 @@ import { ActivityIndicator, Animated, Text, View } from 'react-native';
 import { Intro } from '../src/intro';
 import { seen } from '../src/lib/seen';
 import { useStore } from '../src/lib/store';
-import { Button, C, Logo, P, Screen } from '../src/ui';
+import { type Feature, useTour } from '../src/tour';
+import { Brand, Button, C, P, Screen } from '../src/ui';
+
+const START: Feature[] = ['missions', 'videos', 'coach', 'goal'];
 
 export default function Welcome() {
   const { ready, synced, session, model, ageBand, t } = useStore();
   const [intro, setIntro] = useState(!seen.intro);
   const fade = useRef(new Animated.Value(seen.intro ? 1 : 0)).current;
+  const tour = useTour(START, true);
   const show = ready && synced && !model && !session;
 
   useEffect(() => {
@@ -35,12 +39,9 @@ export default function Welcome() {
       <Button variant="link" title={t('haveAccount')} onPress={() => router.push('/save?mode=signin')} />
       <P dim small center>{link(t('terms'), 'terms')}  ·  {link(t('privacy'), 'privacy')}</P>
     </Animated.View>}>
-      <Animated.View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, opacity: fade }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Logo size={34} />
-          <Text style={{ color: C.text, fontSize: 24, fontWeight: '800' }}>EntrepreneurAI</Text>
-        </View>
-        <P dim center>{t('tagline')}</P>
+      <Animated.View style={{ flex: 1, gap: 12, opacity: fade }}>
+        <Brand center />
+        {tour.view}
       </Animated.View>
     </Screen>
   );

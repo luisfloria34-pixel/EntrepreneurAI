@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Linking } from 'react-native';
 import { OPERATOR } from '../src/legal';
 import { useStore } from '../src/lib/store';
-import { Button, H, P, Screen } from '../src/ui';
+import { Button, H, Hero, P, Screen } from '../src/ui';
 
 export default function Age() {
   const { t, set } = useStore();
@@ -18,8 +18,7 @@ export default function Age() {
   );
   return (
     <Screen footer={<><Button title={t('over16')} onPress={() => choose('16plus')} /><Button variant="ghost" title={t('under16')} onPress={() => choose('under16')} /></>}>
-      <H>{t('age')}</H>
-      <P dim>{t('ageSub')}</P>
+      <Hero icon="user" title={t('age')} sub={t('ageSub')} />
     </Screen>
   );
 }

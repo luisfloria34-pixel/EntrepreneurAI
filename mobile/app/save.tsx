@@ -6,7 +6,7 @@ import { Platform, Text, View } from 'react-native';
 import { redirectUrl, signInWithGoogle } from '../src/lib/auth';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
-import { Button, C, H, Input, Logo, P, Screen, Title } from '../src/ui';
+import { Benefit, Button, C, Card, Input, Logo, P, Screen, Title } from '../src/ui';
 
 export default function Save() {
   const { t } = useStore();
@@ -120,9 +120,13 @@ export default function Save() {
       {signin ? null : <Button variant="link" title={t('later')} onPress={() => router.replace('/')} />}
       {legal}
     </>}>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Logo /><H size={24}>{signin ? t('signin') : t('saveStreak')}</H></View>
-        {signin ? null : <P dim center>{t('saveSub')}</P>}
+      <View style={{ flex: 1, justifyContent: 'center', gap: 18 }}>
+        <View style={{ alignItems: 'center', gap: 12 }}><Logo size={52} /><Title size={32} center>{signin ? t('signin') : t('saveStreak')}</Title></View>
+        {signin ? null : <Card style={{ gap: 14 }}>
+          <Benefit icon="shield" title={t('saveB0')} />
+          <Benefit icon="chat" title={t('saveB1')} />
+          <Benefit icon="users" title={t('saveB2')} />
+        </Card>}
         {msg ? <P center>{msg}</P> : null}
       </View>
     </Screen>

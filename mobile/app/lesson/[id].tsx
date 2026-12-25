@@ -9,7 +9,7 @@ import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
 import { hasVideo } from '../../src/video';
 import { useStore } from '../../src/lib/store';
 import { supabase } from '../../src/lib/supabase';
-import { Button, C, Card, goBack, H, Icon, Input, Option, P, Screen, Title } from '../../src/ui';
+import { Button, C, Card, goBack, H, Icon, IconTile, Input, Option, P, Screen, Title } from '../../src/ui';
 
 const RIGHT = 0; // options[0] is correct; the display order rotates
 
@@ -86,10 +86,11 @@ export default function Lesson() {
       <Button title={`▶  ${t('watch')}`} onPress={() => router.push(`/video/${n}`)} />
       <Button variant="link" title={t('readOnly')} onPress={() => setStep('quiz')} />
     </> : <Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>
-      <H>{l.title}</H>
+      <P dim small>{t('mission').toUpperCase()} {nr} · {t('min10')}</P>
+      <Title size={34}>{l.title}</Title>
       <Card><P style={{ fontSize: 20, lineHeight: 29 }}>{l.learn}</P></Card>
-      <Card><P bold>{t('example')}</P><P dim>{l.example}</P></Card>
-      <Card><P bold>{t('remember')}</P><P dim>{l.remember}</P></Card>
+      <Card style={{ flexDirection: 'row', gap: 14 }}><IconTile name="hand" /><View style={{ flex: 1 }}><P bold>{t('example')}</P><P dim>{l.example}</P></View></Card>
+      <Card style={{ flexDirection: 'row', gap: 14 }}><IconTile name="bulb" /><View style={{ flex: 1 }}><P bold>{t('remember')}</P><P dim>{l.remember}</P></View></Card>
     </Screen>
   );
   if (step === 'quiz') return (

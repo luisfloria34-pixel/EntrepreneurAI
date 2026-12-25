@@ -23,13 +23,14 @@ export default function Profile() {
         ))}
       </View>
       <Rows items={[
-        { title: t('myGoal'), onPress: () => router.push('/goal') },
-        { title: t('earnings'), onPress: () => router.push('/earnings') },
-        { title: t('courses'), onPress: () => router.push('/courses') },
-        { title: t('myBons'), onPress: () => router.push('/bons') },
-        { title: t('rewardsT'), onPress: () => router.push('/rewards') },
-        { title: t('tabCommunity'), onPress: () => router.push('/community') },
-        { title: t('editProfile'), onPress: () => router.push('/edit') },
+        { icon: 'target', title: t('myGoal'), onPress: () => router.push('/goal') },
+        { icon: 'coins', title: t('earnings'), onPress: () => router.push('/earnings') },
+        { icon: 'swap', title: t('courses'), onPress: () => router.push('/courses') },
+        { icon: 'receipt', title: t('myBons'), onPress: () => router.push('/bons') },
+        { icon: 'gift', title: t('rewardsT'), onPress: () => router.push('/rewards') },
+        { icon: 'users', title: t('tabCommunity'), onPress: () => router.push('/community') },
+        { icon: 'user', title: t('editProfile'), onPress: () => router.push('/edit') },
+        { icon: 'bulb', title: t('pwInside'), onPress: () => router.push('/tour') },
       ]} />
       {session ? null : <Button title={t('register')} onPress={() => router.push('/save')} />}
     </Screen>

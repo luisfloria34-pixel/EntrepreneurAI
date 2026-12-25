@@ -4,7 +4,7 @@ import { courseInfo, lesson, position } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
 import { courseMissions, doneInCourse, levelOf, MISSIONS, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
-import { C, Navy, P, Screen, Silver, Title } from '../../src/ui';
+import { C, IconTile, Navy, P, Screen, Silver, Title } from '../../src/ui';
 
 export default function Plan() {
   const { t, lang, done, model } = useStore();
@@ -26,10 +26,10 @@ export default function Plan() {
           {i === 0 || levelOf(all[i - 1]) !== levelOf(m) ? <P bold style={{ marginTop: 8 }}>{t(`lv${levelOf(m)}`)}</P> : null}
           <Pressable accessibilityRole="button" disabled={!ok && m !== next} onPress={() => router.push(`/lesson/${m}`)} style={{ opacity: ok || m === next ? 1 : 0.6 }}>
             <Navy style={{ flexDirection: 'row', gap: 14, alignItems: 'center', padding: 12, borderRadius: 18, overflow: 'hidden', borderWidth: m === next ? 1 : 0, borderColor: C.soft }}>
-              <View style={{ width: 40, height: 40, borderRadius: 13, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#FFF', fontWeight: '800' }}>{ok ? '✓' : position(course, m)}</Text></View>
+              {ok ? <IconTile name="check" size={40} silver /> : m === next ? <IconTile name="play" size={40} /> : <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(31,58,110,0.6)', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.soft, fontWeight: '800' }}>{position(course, m)}</Text></View>}
               <View style={{ flex: 1 }}>
                 <P bold>{lesson(lang, m, t)?.title}</P>
-                <P dim small>{ok ? '✓' : m === next ? `${t('today')} · ${t('min10')}` : t('open')}</P>
+                <P dim small>{ok ? t('done') : m === next ? `${t('today')} · ${t('min10')}` : t('open')}</P>
               </View>
             </Navy>
           </Pressable>

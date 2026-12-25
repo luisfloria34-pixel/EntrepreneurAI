@@ -6,7 +6,7 @@ import { Chips } from '../src/chips';
 import { courseInfo, lesson } from '../src/content';
 import { courseMissions, levelOf, MODELS } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
-import { Card, P, Screen, Title } from '../src/ui';
+import { C, Card, Icon, IconTile, P, Screen, Title } from '../src/ui';
 
 export default function Videos() {
   const { t, lang, model, videoAt } = useStore();
@@ -14,14 +14,14 @@ export default function Videos() {
   const course = MODELS[at] ?? model ?? 'L';
   const row = (id: number, title = lesson(lang, id, t)?.title, c = course) => (
     <Pressable key={id} accessibilityRole="button" onPress={() => router.push(`/video/${id}?c=${c}`)}>
-      <Card><P bold>▶  {title}{videoAt[id] === -1 ? '  ✓' : ''}</P></Card>
+      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12 }}><IconTile name="play" silver /><P bold style={{ flex: 1 }}>{title}</P>{videoAt[id] === -1 ? <Icon name="check" color={C.soft} /> : <Icon name="next" size={18} color={C.sub} />}</Card>
     </Pressable>
   );
   return (
     <Screen back gap={10}>
       <Title>{t('videosT')}</Title>
       <P dim small>{t('videosSub')}</P>
-      <Chips items={[[-1, t('allVideos')] as [number, string], ...MODELS.map((m, i) => [i, courseInfo(lang, m).name] as [number, string])]} value={at} onChange={setAt} />
+      <Chips line items={[[-1, t('allVideos')] as [number, string], ...MODELS.map((m, i) => [i, courseInfo(lang, m).name] as [number, string])]} value={at} onChange={setAt} />
       {/* the trade's own films come first: the shared ones look the same in every course */}
       {(at < 0 ? MODELS : [course]).map((m) => (
         <View key={m} style={{ gap: 10, marginTop: 8 }}>

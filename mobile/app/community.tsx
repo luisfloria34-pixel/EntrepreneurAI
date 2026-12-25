@@ -4,7 +4,7 @@ import { Linking, Text, View } from 'react-native';
 import { OPERATOR } from '../src/legal';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
-import { Button, C, Card, Input, P, Screen, Title } from '../src/ui';
+import { Button, C, Card, Hero, Input, P, Screen, Title } from '../src/ui';
 
 type Post = { id: number; user_id: string; author: string; body: string };
 
@@ -25,10 +25,10 @@ export default function Community() {
   }, [session?.user.id]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  if (!session) return <Screen back footer={<Button title={t('register')} onPress={() => router.push('/save')} />}><Title size={32}>{t('tabCommunity')}</Title><P dim>{t('needAccount')}</P></Screen>;
+  if (!session) return <Screen back footer={<Button title={t('register')} onPress={() => router.push('/save')} />}><Hero icon="users" title={t('tabCommunity')} sub={t('needAccount')} /></Screen>;
   if (!accepted) return (
     <Screen back footer={<Button title={t('acceptRules')} onPress={async () => { await supabase!.from('profiles').update({ rules_accepted_at: new Date().toISOString() }).eq('id', session.user.id); load(); }} />}>
-      <Title size={32}>{t('tabCommunity')}</Title><Card><P>{t('rules')}</P></Card>
+      <Hero icon="users" title={t('tabCommunity')} /><Card><P>{t('rules')}</P></Card>
     </Screen>
   );
 

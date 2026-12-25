@@ -39,29 +39,29 @@ export default function Settings() {
     { text: t('cancel'), style: 'cancel' },
     { text: t('restart'), style: 'destructive', onPress: async () => { await reset(); router.dismissTo('/'); } },
   ]);
-  const legal = (doc: string) => ({ title: t(doc), onPress: () => router.push(`/legal?doc=${doc}`) });
+  const legal = (doc: string) => ({ icon: (doc === 'privacy' ? 'shield' : 'doc') as 'shield' | 'doc', title: t(doc), onPress: () => router.push(`/legal?doc=${doc}`) });
 
   return (
     <Screen back>
       <Title size={32}>{t('settings')}</Title>
       <P dim small>{t('account')}</P>
       <Rows items={[
-        { title: t('editProfile'), onPress: () => router.push('/edit') },
-        { title: t('subscription'), onPress: () => router.push('/paywall') },
-        ...(session ? [{ title: t('export'), onPress: exportData }] : [{ title: t('signin'), onPress: () => router.push('/save?mode=signin') }]),
+        { icon: 'user' as const, title: t('editProfile'), onPress: () => router.push('/edit') },
+        { icon: 'crown' as const, title: t('subscription'), onPress: () => router.push('/paywall') },
+        ...(session ? [{ icon: 'doc' as const, title: t('export'), onPress: exportData }] : [{ icon: 'user' as const, title: t('signin'), onPress: () => router.push('/save?mode=signin') }]),
       ]} />
       <P dim small>{t('appSec')}</P>
       <Rows items={[
-        { title: t('coachName'), value: coachName, onPress: () => router.push('/edit') },
-        { title: t('myGoal'), value: goal?.text.slice(0, 18) ?? '', onPress: () => router.push('/goal') },
-        { title: t('remindDaily'), value: remindHour === null ? t('remindOff') : `${remindHour}:00`, onPress: () => router.push('/goal') },
-        { title: t('language'), value: NAMES[lang], onPress: () => setLangs(!langs) },
-        ...(aiConsent ? [{ title: t('revokeAi'), onPress: () => set({ aiConsent: false }) }] : []),
+        { icon: 'chat' as const, title: t('coachName'), value: coachName, onPress: () => router.push('/edit') },
+        { icon: 'target' as const, title: t('myGoal'), value: goal?.text.slice(0, 18) ?? '', onPress: () => router.push('/goal') },
+        { icon: 'bell' as const, title: t('remindDaily'), value: remindHour === null ? t('remindOff') : `${remindHour}:00`, onPress: () => router.push('/goal') },
+        { icon: 'globe' as const, title: t('language'), value: NAMES[lang], onPress: () => setLangs(!langs) },
+        ...(aiConsent ? [{ icon: 'shield' as const, title: t('revokeAi'), onPress: () => set({ aiConsent: false }) }] : []),
       ]} />
       {langs ? <View style={{ gap: 8 }}>{(Object.keys(LANGS) as Lang[]).map((l) => <Option key={l} title={NAMES[l]} on={l === lang} onPress={() => { set({ lang: l }); setLangs(false); }} />)}</View> : null}
       <P dim small>{t('helpSec')}</P>
       <Rows items={[legal('privacy'), legal('terms'), legal('imprint')]} />
-      <Rows items={session ? [{ title: t('signout'), onPress: signOut, danger: true }, { title: t('deleteAccount'), onPress: remove, danger: true }] : [{ title: t('restart'), onPress: restart, danger: true }]} />
+      <Rows items={session ? [{ icon: 'exit' as const, title: t('signout'), onPress: signOut, danger: true }, { icon: 'trash' as const, title: t('deleteAccount'), onPress: remove, danger: true }] : [{ icon: 'repeat' as const, title: t('restart'), onPress: restart, danger: true }]} />
       {msg ? <P>{msg}</P> : null}
       {session ? <P dim small center>{session.user.email}</P> : null}
     </Screen>
