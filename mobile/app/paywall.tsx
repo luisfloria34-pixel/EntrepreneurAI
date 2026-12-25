@@ -1,14 +1,14 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 import Purchases, { type PurchasesPackage } from 'react-native-purchases';
+import { activePlan, type Plan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
-import { Button, C, Card, Logo, Navy, P, Screen, Silver, Title } from '../src/ui';
+import { Button, C, Card, goBack, Logo, Navy, P, Screen, Silver, Title } from '../src/ui';
 
 const KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_IOS_KEY : process.env.EXPO_PUBLIC_RC_ANDROID_KEY;
 
-type Plan = 'plus' | 'pro';
 // shown until the store answers; the store price always wins
 const LIST = { plus: { month: 8.99, year: 70 }, pro: { month: 15.99, year: 134.99 } };
 const NAME = { plus: 'Plus', pro: 'Pro' };
@@ -16,6 +16,7 @@ const DAILY = { free: 3, plus: 30, pro: 100 }; // same numbers as use_coach() in
 
 export default function Paywall() {
   const { t, session, goal, lang } = useStore();
+  const intro = useLocalSearchParams<{ intro?: string }>().intro === '1'; // shown by itself: skippable
   const [packs, setPacks] = useState<PurchasesPackage[]>([]);
   const [msg, setMsg] = useState('');
   const [plan, setPlan] = useState<Plan>('pro');
@@ -25,8 +26,7 @@ export default function Paywall() {
 
   const load = async () => {
     if (!supabase || !session) return;
-    const { data } = await supabase.from('subscriptions').select('plan, expires_at').maybeSingle();
-    setActive(data && new Date(data.expires_at) > new Date() ? (data.plan as Plan) : null);
+    setActive(await activePlan());
     setTester((await supabase.rpc('can_test_pro')).data === true);
   };
   useEffect(() => { load().catch(() => {}); }, [session?.user.id]);
@@ -102,7 +102,7 @@ export default function Paywall() {
   };
 
   return (
-    <Screen back gap={12} footer={<>
+    <Screen back={!intro} gap={12} right={intro ? <Pressable accessibilityRole="button" onPress={goBack} hitSlop={12} style={{ padding: 10 }}><P bold dim>{t('pwLater')}</P></Pressable> : undefined} footer={<>
       {!session ? <Button title={t('register')} onPress={() => router.push('/save')} />
         : <Button title={t('pwCta').replace('{n}', NAME[plan]).replace('{x}', price(plan))} disabled={!chosen} onPress={() => buy(chosen!)} />}
       {tester && active !== 'pro' ? <Button variant="ghost" title={t('pwTest')} onPress={() => { testPro().catch(() => setMsg(t('error'))); }} /> : null}

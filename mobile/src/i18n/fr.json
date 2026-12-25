@@ -536,5 +536,8 @@
 "pwCta": "Prendre {n} · {x}",
 "pwActive": "Ton abonnement : {n}",
 "pwTest": "Tester Pro sans payer",
-"pwHint": "Résiliable à tout moment dans les réglages du store."
+"pwHint": "Résiliable à tout moment dans les réglages du store.",
+"pwLater": "Plus tard",
+"pwHome": "Passe à Pro",
+"pwHomeSub": "100 questions au coach par jour. Continue."
 }

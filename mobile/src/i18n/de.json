@@ -536,5 +536,8 @@
 "pwCta": "{n} holen · {x}",
 "pwActive": "Dein Abo: {n}",
 "pwTest": "Pro testen ohne Zahlung",
-"pwHint": "Jederzeit kündbar in den Store-Einstellungen."
+"pwHint": "Jederzeit kündbar in den Store-Einstellungen.",
+"pwLater": "Später",
+"pwHome": "Hol dir Pro",
+"pwHomeSub": "100 Coach-Fragen täglich. Bleib dran."
 }

@@ -26,6 +26,7 @@ type Local = {
   review: Review;
   heard: string | null; // how this person found the app
   sub: string | null; // subtitle language in films, 'off', or null = app language
+  paywallSeen: string | null; // day the offer was last shown by itself
 };
 export type Earning = { id: number; day: string; amount: number; note: string };
 
@@ -36,7 +37,7 @@ const device = getLocales()[0]?.languageCode ?? 'en';
 const initial: Local = {
   lang: (device in LANGS ? device : 'en') as Lang, coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, heard: null, sub: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, heard: null, sub: null, paywallSeen: null,
 };
 
 type Store = Local & {

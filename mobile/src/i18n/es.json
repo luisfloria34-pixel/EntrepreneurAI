@@ -536,5 +536,8 @@
 "pwCta": "Elegir {n} · {x}",
 "pwActive": "Tu plan: {n}",
 "pwTest": "Probar Pro sin pagar",
-"pwHint": "Cancela cuando quieras en los ajustes de la tienda."
+"pwHint": "Cancela cuando quieras en los ajustes de la tienda.",
+"pwLater": "Más tarde",
+"pwHome": "Hazte Pro",
+"pwHomeSub": "100 preguntas al coach al día. Sigue."
 }

@@ -536,5 +536,8 @@
 "pwCta": "Get {n} · {x}",
 "pwActive": "Your plan: {n}",
 "pwTest": "Try Pro without paying",
-"pwHint": "Cancel any time in your store settings."
+"pwHint": "Cancel any time in your store settings.",
+"pwLater": "Later",
+"pwHome": "Get Pro",
+"pwHomeSub": "100 coach questions a day. Keep going."
 }

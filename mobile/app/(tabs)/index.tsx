@@ -5,11 +5,12 @@ import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson, position } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
 import { dayKey, doneInCourse, dueReviews, liveStreak, MISSIONS, nextMission } from '../../src/lib/logic';
+import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, P, Screen, Segments, Silver, Title } from '../../src/ui';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, proofs, review, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, proofs, review, paywallSeen, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -20,12 +21,18 @@ export default function Today() {
   const finished = doneInCourse(course, done);
   const left = MISSIONS - finished;
 
+  const plan = usePlan();
+
   const due = dueReviews(done, proofs, review, today).length;
 
   // once a day the goal comes first
   useFocusEffect(useCallback(() => {
-    if (goal && goalSeen !== today) { set({ goalSeen: today }); router.push('/today'); }
-  }, [goal, goalSeen, today]));
+    if (goal && goalSeen !== today) { set({ goalSeen: today }); router.push('/today'); return; }
+    // the offer: once right after the start (before any account), then every 7 days while free
+    if (plan === null && (!paywallSeen || Date.parse(today) - Date.parse(paywallSeen) >= 7 * 86400000)) {
+      set({ paywallSeen: today }); router.push('/paywall?intro=1');
+    }
+  }, [goal, goalSeen, today, plan, paywallSeen]));
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i, 12);
@@ -46,6 +53,21 @@ export default function Today() {
           </Pressable>
         </View>
       </View>
+      {plan === null ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')}>
+          <Silver style={{ borderRadius: 22, paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: C.ink, fontSize: 18, fontWeight: '800' }}>{t('pwHome')}</Text>
+              <Text style={{ color: C.ink, fontSize: 13, fontWeight: '600' }}>{t('pwHomeSub')}</Text>
+            </View>
+            <Text style={{ color: C.ink, fontSize: 24, fontWeight: '800' }}>›</Text>
+          </Silver>
+        </Pressable>
+      ) : plan ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')} style={{ alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: C.soft }}>
+          <P small bold>✓ {t('pwActive').replace('{n}', plan === 'pro' ? 'Pro' : 'Plus')}</P>
+        </Pressable>
+      ) : null}
       <View>
         <Title>{t('hi')}{name ? ` ${name}` : ''}.</Title>
         <P dim>{left > 1 ? t('stepsLeft').replace('{n}', String(left)) : t('keepUp')}</P>
