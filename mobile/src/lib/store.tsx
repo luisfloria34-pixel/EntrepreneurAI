@@ -96,6 +96,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     })().catch(() => {}).finally(() => setSyncedId(session.user.id));
   }, [session?.user.id, ready]);
 
+  // a test plan chosen before the sign-in reaches the server as soon as there is an account
+  useEffect(() => {
+    if (supabase && session && (s.preview === 'pro' || s.preview === 'plus')) supabase.rpc('claim_test_pro').then(() => {}, () => {});
+  }, [session?.user.id, s.preview]);
+
   const set = (p: Partial<Local>) => {
     setS((x) => ({ ...x, ...p }));
     if (supabase && session) {

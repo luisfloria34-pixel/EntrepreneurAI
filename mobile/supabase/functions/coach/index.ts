@@ -32,10 +32,15 @@ Deno.serve(async (req) => {
   const system = `You are ${JSON.stringify(p.coach_name)}, a business coach for complete beginners. Answer in ${LANG[p.locale] ?? "English"}. Max 3 short sentences, simple words, one next step. Never promise income. No investment, legal or tax advice; point to a professional. Refuse illegal, adult or dangerous topics. Your tone is ${tone}. The user is learning this business: ${MODEL[p.business_model] ?? "not chosen yet"}. Users may be minors: suggest involving parents before selling or spending money.${roleplay}`;
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${Deno.env.get("GROQ_API_KEY")}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${(Deno.env.get("GROQ_API_KEY") ?? "").trim()}`, "Content-Type": "application/json" },
     body: JSON.stringify({ model: Deno.env.get("GROQ_MODEL") ?? "openai/gpt-oss-120b", messages: [{ role: "system", content: system }, ...clean], max_completion_tokens: 700, reasoning_effort: "low" }),
   });
-  if (!res.ok) return json({ error: "ai_unavailable" }, 502);
+  if (!res.ok) {
+    // the reason goes to the log only; a failed answer does not cost a question
+    console.error("groq", res.status, (await res.text()).slice(0, 300));
+    await admin.rpc("refund_coach", { p_user: user.id });
+    return json({ error: "ai_unavailable" }, 502);
+  }
   const data = await res.json();
   return json({ reply: data.choices?.[0]?.message?.content ?? "", left });
 });

@@ -4,7 +4,6 @@ import { Platform, Pressable, Text, View } from 'react-native';
 import Purchases, { type PurchasesPackage } from 'react-native-purchases';
 import { DAILY, PREVIEW, usePlan, type Plan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
-import { supabase } from '../src/lib/supabase';
 import { Button, C, Card, goBack, Icon, Logo, Navy, P, Screen, Silver, tap, Title } from '../src/ui';
 
 const KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_IOS_KEY : process.env.EXPO_PUBLIC_RC_ANDROID_KEY;
@@ -54,8 +53,6 @@ export default function Paywall() {
   const buy = async () => {
     if (PREVIEW) {
       set({ preview: plan });
-      // accounts on the tester list also get the server side of Pro (100 coach questions)
-      if (plan === 'pro' && session) supabase?.rpc('claim_test_pro').then(() => {}, () => {});
       return done(plan);
     }
     if (!session) return router.push('/save');
