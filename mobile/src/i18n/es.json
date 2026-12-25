@@ -521,5 +521,20 @@
 "lv3": "Nivel 3 · Profesional",
 "learnHow": "Aprender bien",
 "more": "Más sobre esto",
-"moreNote": "Páginas y vídeos de terceros, en alemán. Sin relación ni pago."
+"moreNote": "Páginas y vídeos de terceros, en alemán. Sin relación ni pago.",
+"pwTitle": "Esta vez lo consigues.",
+"pwGoal": "Tu meta: {g}",
+"pwSub": "Tu coach sigue contigo hasta que llegues.",
+"pwSave": "Ahorra {p} %",
+"pwPerMonth": "{x} / mes",
+"pwBilled": "{x} al año",
+"pwRec": "Recomendado",
+"pwFree": "Gratis",
+"pwRowCoach": "Preguntas al coach al día",
+"pwRowLearn": "Todas las lecciones y misiones",
+"pwRowVideo": "Todos los vídeos",
+"pwCta": "Elegir {n} · {x}",
+"pwActive": "Tu plan: {n}",
+"pwTest": "Probar Pro sin pagar",
+"pwHint": "Cancela cuando quieras en los ajustes de la tienda."
 }

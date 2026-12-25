@@ -521,5 +521,20 @@
 "lv3": "Level 3 · Pro",
 "learnHow": "How to learn well",
 "more": "More on this",
-"moreNote": "Other people’s pages and videos, in German. Not ours, and we are not paid for them."
+"moreNote": "Other people’s pages and videos, in German. Not ours, and we are not paid for them.",
+"pwTitle": "This time you follow through.",
+"pwGoal": "Your goal: {g}",
+"pwSub": "Your coach stays with you until you get there.",
+"pwSave": "Save {p}%",
+"pwPerMonth": "{x} / month",
+"pwBilled": "{x} per year",
+"pwRec": "Recommended",
+"pwFree": "Free",
+"pwRowCoach": "Coach questions a day",
+"pwRowLearn": "All lessons and missions",
+"pwRowVideo": "All videos",
+"pwCta": "Get {n} · {x}",
+"pwActive": "Your plan: {n}",
+"pwTest": "Try Pro without paying",
+"pwHint": "Cancel any time in your store settings."
 }
