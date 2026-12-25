@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getLocales } from 'expo-localization';
 import type { Session } from '@supabase/supabase-js';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import de from '../i18n/de.json';
@@ -34,9 +33,9 @@ export type Earning = { id: number; day: string; amount: number; note: string };
 // parts of the state that are stored together in profiles.extra
 const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone', 'videoAt', 'review', 'heard', 'sub'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
-const device = getLocales()[0]?.languageCode ?? 'en';
 const initial: Local = {
-  lang: (device in LANGS ? device : 'en') as Lang, coachName: 'Max', model: null, ageBand: null,
+  lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
+  coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
   goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, heard: null, sub: null, preview: null, paywallSeen: null,
 };
@@ -46,7 +45,7 @@ type Store = Local & {
   t: (k: Key | string) => string;
   set: (p: Partial<Local>) => void;
   complete: (mission: number, proofPath?: string, note?: string) => Promise<void>;
-  reset: () => Promise<void>;
+  reset: (fresh?: boolean) => Promise<void>; // fresh = like a new install, language included
 };
 const Ctx = createContext<Store>(null as never);
 export const useStore = () => useContext(Ctx);
@@ -127,10 +126,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const reset = async () => {
+  const reset = async (fresh = false) => {
     await supabase?.auth.signOut({ scope: 'local' });
     await scheduleReminders(null, null, '', '');
-    setS({ ...initial, lang: s.lang });
+    setS(fresh ? initial : { ...initial, lang: s.lang });
     setParentOk(false);
     setSyncedId(null);
     seen.intro = false;

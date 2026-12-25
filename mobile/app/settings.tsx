@@ -37,7 +37,7 @@ export default function Settings() {
   ]);
   const restart = () => Alert.alert(t('restart'), t('restartWarn'), [
     { text: t('cancel'), style: 'cancel' },
-    { text: t('restart'), style: 'destructive', onPress: async () => { await reset(); router.dismissTo('/'); } },
+    { text: t('restart'), style: 'destructive', onPress: async () => { await reset(true); router.dismissTo('/'); } },
   ]);
   const legal = (doc: string) => ({ icon: (doc === 'privacy' ? 'shield' : 'doc') as 'shield' | 'doc', title: t(doc), onPress: () => router.push(`/legal?doc=${doc}`) });
 
