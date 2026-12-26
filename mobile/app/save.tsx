@@ -126,6 +126,7 @@ export default function Save() {
       <View style={{ flex: 1, justifyContent: 'center', gap: 18 }}>
         <View style={{ alignItems: 'center', gap: 12 }}><Logo size={52} /><Title size={32} center>{signin ? t('signin') : t('saveStreak')}</Title></View>
         {signin ? null : <Card style={{ gap: 14 }}>
+          <Benefit icon="gift" title={t('trialT')} />
           <Benefit icon="shield" title={t('saveB0')} />
           <Benefit icon="chat" title={t('saveB1')} />
           <Benefit icon="users" title={t('saveB2')} />

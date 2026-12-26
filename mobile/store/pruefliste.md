@@ -15,9 +15,9 @@
 1. **Alten Groq-Schlüssel löschen**, neuen in Supabase eintragen: Edge Functions → Secrets → `GROQ_API_KEY`
 2. Supabase → Auth: Google- und Apple-Zugang, eigener Mail-Versand (SMTP), Schutz vor geleakten Passwörtern an
 3. EAS → Environment variables → production: `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`
-4. App Store Connect und Play Console: App anlegen, Abos Plus 8,99 / 70 und Pro 15,99 / 134,99
+4. App Store Connect und Play Console: App anlegen, Abos Plus 12,99 / 99,99 und Pro 24,99 / 199,99 (Monat / Jahr), Belohnung Plus 49,99 und Pro 99,99 (Jahr)
 5. RevenueCat: Abos verbinden, Rechte `plus` und `pro`.
-   Produkte: `plus_monthly`, `plus_yearly`, `pro_monthly`, `pro_yearly` (alle vier ins Offering "default").
+   Produkte: `plus_monthly`, `plus_yearly`, `pro_monthly`, `pro_yearly` (alle vier ins Offering "default"). Halber Preis: `plus_yearly_reward`, `pro_yearly_reward` (Offering "reward", gleiche Abo-Gruppe). Alle sechs geben das Recht `plus` oder `pro`.
    Webhook: https://knlfhkqkftdwhtxjsvnr.supabase.co/functions/v1/revenuecat-webhook (läuft schon). Als Authorization ein eigenes Geheimwort, dasselbe in Supabase als `REVENUECAT_WEBHOOK_SECRET`.
 6. Öffentliche Webseite für Datenschutz und Konto-Löschung. Beide Stores verlangen einen Link.
 7. `eas build --profile production --platform all`, dann `eas submit`

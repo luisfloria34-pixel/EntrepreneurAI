@@ -5,16 +5,17 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { lesson } from '../../src/content';
 import { buildExam, NEED } from '../../src/exam';
-import { chapterMissions, dayKey, examKey, mayOpen, type Chapter } from '../../src/lib/logic';
+import { chapterMissions, dayKey, examKey, mayOpen, rewardFor, running, type Chapter } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
-import { Button, Card, goBack, H, Hero, Icon, IconTile, Option, P, Pressable, Rise, Screen, Segments, Title } from '../../src/ui';
+import { Button, C, Card, goBack, H, Hero, Icon, IconTile, Option, P, Pressable, Rise, Screen, Segments, Title } from '../../src/ui';
 
 export default function Exam() {
-  const { t, lang, model, done, exams, set } = useStore();
+  const { t, lang, model, done, exams, reward, set } = useStore();
   const ch = Math.min(3, Math.max(1, Number(useLocalSearchParams<{ ch: string }>().ch) || 1)) as Chapter;
   const course = model ?? 'L';
   const plan = usePlan();
+  const [won, setWon] = useState(false);
   const key = examKey(course, ch);
   const [asked, setAsked] = useState<ReturnType<typeof buildExam> | null>(null);
   const [picks, setPicks] = useState<number[]>([]);
@@ -43,7 +44,10 @@ export default function Exam() {
       if (all.length < asked.length) return;
       const score = all.filter((p, i) => p === asked[i].right).length;
       const ok = score >= NEED;
-      if (ok) set({ exams: { ...exams, [key]: [dayKey(), Math.max(score, exams[key]?.[1] ?? 0)] } });
+      const gift = ok ? rewardFor(course, ch, done, exams, new Date()) : null;
+      const deal = gift && plan !== 'pro' ? gift : null; // Pro has everything already
+      if (deal) setWon(true);
+      if (ok) set({ ...(deal ? { reward: deal } : {}), exams: { ...exams, [key]: [dayKey(), Math.max(score, exams[key]?.[1] ?? 0)] } });
       Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
     };
     return (
@@ -63,7 +67,10 @@ export default function Exam() {
     const open = ch === 3 || mayOpen(plan, (ch + 1) as Chapter, true);
     return (
       <Screen page="end" footer={<>
-        <Button title={t(ch === 3 ? 'letsGo' : 'examNext')} onPress={() => (open ? router.dismissTo('/(tabs)') : router.replace('/paywall'))} />
+        {won && running(reward?.end) ? <>
+          <Button title={t('dealSee')} onPress={() => router.replace('/paywall')} />
+          <Button variant="link" title={t('letsGo')} onPress={() => router.dismissTo('/(tabs)')} />
+        </> : <Button title={t(ch === 3 ? 'letsGo' : 'examNext')} onPress={() => (open ? router.dismissTo('/(tabs)') : router.replace('/paywall'))} />}
         <Button variant="link" title={t('shareBon')} onPress={() => router.push(`/bon?kind=exam&id=${ch}`)} />
       </>}>
         <View style={{ flex: 1, justifyContent: 'center', gap: 18 }}>
@@ -71,6 +78,7 @@ export default function Exam() {
           <Rise delay={150}><Title size={38} center>{t('examPassed')}</Title></Rise>
           <Rise delay={300}><H center size={48}>{score} / {asked.length}</H></Rise>
           <Rise delay={450}><P center dim>{ch === 3 ? t('examAll') : `${open ? t('examOpen') : `${t('examNext')}:`} ${t(`lv${ch + 1}`)}`}</P></Rise>
+          {won && running(reward?.end) ? <Rise delay={650}><Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderColor: C.soft }}><IconTile name="gift" silver /><View style={{ flex: 1 }}><P bold>{t('dealWon')}</P><P small dim>{t('dealWonSub')}</P></View></Card></Rise> : null}
         </View>
       </Screen>
     );

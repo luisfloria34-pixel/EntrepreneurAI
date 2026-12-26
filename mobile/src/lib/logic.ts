@@ -134,9 +134,21 @@ export function isOffline(e: unknown): boolean {
   return x.status === 0 || /FetchError|AbortError|TimeoutError/.test(x.name ?? '') || /network|failed to fetch|fetch failed|abort|timed? ?out|could not connect|offline/i.test(x.message ?? '');
 }
 
-export type Reminders = { goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; t: (k: string) => string };
+/** The reward for a passed chapter 1 or a finished business: half price on the yearly plans. It really ends after 48 hours. */
+export type Reward = { end: string; kind: 'start' | 'model' };
+export const REWARD_HOURS = 48;
+export function rewardFor(model: Model, ch: Chapter, done: number[], before: Exams, now: Date): Reward | null {
+  const key = examKey(model, ch);
+  if (before[key]) return null; // only the first time
+  const kind = !nextStep(model, done, { ...before, [key]: ['', 10] }) ? 'model' : ch === 1 ? 'start' : null;
+  return kind && { kind, end: new Date(now.getTime() + REWARD_HOURS * 3600000).toISOString() };
+}
+export const running = (end: string | null | undefined, now = Date.now()) => !!end && Date.parse(end) > now;
+export const daysUntil = (end: string, now = Date.now()) => Math.max(0, Math.ceil((Date.parse(end) - now) / 86400000));
+
+export type Reminders = { trialEnd?: string | null; goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; t: (k: string) => string };
 /** What will be sent when. Pure, so it can be tested. */
-export function planned({ goal, hour, lastDay, streak, next, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
+export function planned({ trialEnd, goal, hour, lastDay, streak, next, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
   if (hour === null) return [];
   const today = dayKey(now), out = [];
   const at = (day: string, h: number, min = 0) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d, h, min); };
@@ -152,5 +164,8 @@ export function planned({ goal, hour, lastDay, streak, next, t }: Reminders, now
   const last = lastDay === today ? addDays(today, 1) : today;
   const evening = at(last, 20, 30);
   if (days > 0 && hour < 20 && evening > now) out.push({ date: evening, title: t('notifStreakT').replace('{n}', String(days)), body: t('notifStreak') });
+  // the day before the trial ends, so nobody is surprised
+  const soon = trialEnd ? new Date(Date.parse(trialEnd) - 86400000) : null;
+  if (soon && soon > now) out.push({ date: soon, title: t('trialSoonT'), body: t('trialSoon') });
   return out;
 }

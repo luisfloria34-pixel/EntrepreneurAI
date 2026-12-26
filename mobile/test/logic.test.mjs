@@ -105,3 +105,19 @@ test('reminders: quiet after the proof, a warning before the streak ends', async
   assert.equal(planned({ ...base, lastDay: '2026-12-20', streak: 3 }, at(19)).length, 29); // broken streak: no warning
   assert.match(planned({ ...base, goal: { text: 'Porsche', start: '2026-12-01', end: '2026-12-31', amount: 0 } }, at(12))[0].body, /^Porsche \d$/);
 });
+
+test('trial and reward: half price once per exam, 48 hours', async () => {
+  const { rewardFor, running, daysUntil, chapterMissions, courseMissions, planned } = await import('../src/lib/logic.ts');
+  const now = new Date('2026-12-26T12:00:00Z');
+  const ch1 = chapterMissions('S', 1);
+  assert.deepEqual(rewardFor('S', 1, ch1, {}, now), { kind: 'start', end: '2026-12-28T12:00:00.000Z' });
+  assert.equal(rewardFor('S', 1, ch1, { 1: ['2026-12-01', 8] }, now), null); // taking the exam again gives nothing
+  assert.equal(rewardFor('S', 2, [...ch1, ...chapterMissions('S', 2)], { 1: ['x', 8] }, now), null);
+  assert.equal(rewardFor('S', 3, courseMissions('S'), { 1: ['x', 8], '2S': ['x', 8] }, now).kind, 'model');
+  assert.ok(running('2026-12-28T12:00:00Z', +now) && !running('2026-12-26T12:00:00Z', +now) && !running(null));
+  assert.equal(daysUntil('2026-12-29T12:00:00Z', +now), 3);
+  const plan = planned({ goal: null, hour: null, lastDay: null, streak: 0, next: '', t: (k) => k }, now);
+  assert.equal(plan.length, 0);
+  const soon = planned({ trialEnd: '2026-12-29T12:00:00Z', goal: null, hour: 18, lastDay: null, streak: 0, next: '', t: (k) => k }, now);
+  assert.equal(soon.at(-1).date.toISOString(), '2026-12-28T12:00:00.000Z');
+});

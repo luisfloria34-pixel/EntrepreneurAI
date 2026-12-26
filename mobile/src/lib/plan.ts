@@ -2,6 +2,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Platform } from 'react-native';
+import { daysUntil, running } from './logic';
 import { storePlan } from './rc';
 import { useStore } from './store';
 import { supabase } from './supabase';
@@ -27,7 +28,7 @@ async function paidPlan(userId: string): Promise<Paid | null> {
 
 /** undefined = not known yet, null = free. Read again every time the screen comes back; without a network the last known plan counts. */
 export function usePlan(): Plan | null | undefined {
-  const { session, known, preview, paid, set } = useStore();
+  const { session, known, preview, paid, trialEnd, set } = useStore();
   const [asked, setAsked] = useState(false);
   useFocusEffect(useCallback(() => {
     let current = true;
@@ -40,5 +41,12 @@ export function usePlan(): Plan | null | undefined {
   }, [session?.user.id]));
   if (PREVIEW && preview) return preview === 'free' ? null : preview;
   if (!known) return null;
-  return valid(paid)?.plan ?? (asked ? null : undefined);
+  return valid(paid)?.plan ?? (running(trialEnd) ? 'plus' : asked || (trialEnd && !session) ? null : undefined);
+}
+
+/** The 3 days of Plus: days left while they are what opens the app, 'over' afterwards, null = never started or paid */
+export function useTrial(): number | 'over' | null {
+  const { preview, paid, trialEnd } = useStore();
+  if (!trialEnd || valid(paid) || (PREVIEW && (preview === 'plus' || preview === 'pro'))) return null;
+  return running(trialEnd) && !(PREVIEW && preview === 'free') ? daysUntil(trialEnd) : 'over';
 }

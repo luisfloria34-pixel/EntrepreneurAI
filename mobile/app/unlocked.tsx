@@ -12,7 +12,9 @@ const W = 300, H = 188;
 
 export default function Unlocked() {
   const { t, name, lang } = useStore();
-  const plan: Plan = useLocalSearchParams<{ plan?: string }>().plan === 'plus' ? 'plus' : 'pro';
+  const params = useLocalSearchParams<{ plan?: string; trial?: string }>();
+  const trial = params.trial === '1';
+  const plan: Plan = params.plan === 'plus' ? 'plus' : 'pro';
   const label = plan === 'pro' ? 'Pro' : 'Plus';
   const fly = useRef(new Animated.Value(0)).current;
   const ring = useRef(new Animated.Value(0)).current;
@@ -93,10 +95,11 @@ export default function Unlocked() {
         </View>
         <View style={{ minHeight: 170, alignItems: 'center' }}>
           {landed ? <>
-            <Rise><Title size={36} center>{t('youAre').replace('{n}', label)}</Title></Rise>
+            <Rise><Title size={36} center>{trial ? t('trialT') : t('youAre').replace('{n}', label)}</Title></Rise>
             <Rise delay={150} style={{ alignItems: 'center', marginTop: 10 }}>
               <Text style={{ color: C.text, fontSize: 54, lineHeight: 60, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{count}</Text>
               <P dim center>{t('pwRowCoach')}</P>
+              {trial ? <P small center style={{ marginTop: 10 }}>{t('trialSub')}</P> : null}
             </Rise>
           </> : null}
         </View>

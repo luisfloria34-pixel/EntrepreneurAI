@@ -4,13 +4,13 @@ import { View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
-import { dayKey, liveStreak, mayOpen, nextStep, STEPS, stepsDone } from '../../src/lib/logic';
-import { usePlan } from '../../src/lib/plan';
+import { dayKey, liveStreak, mayOpen, nextStep, running, STEPS, stepsDone } from '../../src/lib/logic';
+import { usePlan, useTrial } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, Segments, Silver, Text, Title } from '../../src/ui';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, reward, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -22,15 +22,19 @@ export default function Today() {
   const left = STEPS - finished;
 
   const plan = usePlan();
+  const trial = useTrial();
+  const deal = plan !== 'pro' && running(reward?.end) ? Math.max(1, Math.floor((Date.parse(reward!.end) - now.getTime()) / 3600000)) : 0;
 
   // once a day the goal comes first
   useFocusEffect(useCallback(() => {
     if (goal && goalSeen !== today) { set({ goalSeen: today }); router.push('/today'); return; }
-    // the offer: once right after the start (before any account), then every 7 days while free
-    if (plan === null && (!paywallSeen || Date.parse(today) - Date.parse(paywallSeen) >= 7 * 86400000)) {
+    // the offer: once right after the start (before any account), when the 3 days of Plus are over, then every 3 days while free
+    if (typeof trial === 'number' && !trialSeen) { set({ trialSeen: true }); router.push('/unlocked?plan=plus&trial=1'); return; }
+    const over = trial === 'over' && !!paywallSeen && paywallSeen < dayKey(new Date(trialEnd!));
+    if (plan === null && (!paywallSeen || over || Date.parse(today) - Date.parse(paywallSeen) >= 3 * 86400000)) {
       set({ paywallSeen: today }); router.push('/paywall?intro=1');
     }
-  }, [goal, goalSeen, today, plan, paywallSeen]));
+  }, [goal, goalSeen, today, plan, paywallSeen, trial, trialSeen]));
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i, 12);
@@ -90,13 +94,13 @@ export default function Today() {
           <Button variant="link" title={t('seePlan')} onPress={() => router.push('/plan')} />
         </Card>
       ) : <Card><P>{t('allDone')}</P></Card>}
-      {plan === null ? (
+      {plan === null || typeof trial === 'number' || deal ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
           <Silver style={{ borderRadius: 22, padding: 1.5 }}>
             <View style={{ borderRadius: 21, backgroundColor: '#0A1430', overflow: 'hidden' }}>
               <Navy style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 }}>
-                <IconTile name="crown" silver />
-                <View style={{ flex: 1 }}><P bold>{t('pwHome')}</P><P small style={{ color: C.soft }}>{t('pwHomeSub')}</P></View>
+                <IconTile name={deal ? 'gift' : 'crown'} silver />
+                <View style={{ flex: 1 }}><P bold>{deal ? t('dealHome') : typeof trial === 'number' ? t(trial > 1 ? 'trialLeft' : 'trialLast').replace('{n}', String(trial)) : t('pwHome')}</P><P small style={{ color: C.soft }}>{deal ? t('dealLeft').replace('{n}', String(deal)) : typeof trial === 'number' ? t('trialKeep') : t('pwHomeSub')}</P></View>
                 <Icon name="next" size={20} color={C.soft} />
               </Navy>
             </View>

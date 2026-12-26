@@ -8,7 +8,7 @@ import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { lesson } from '../content';
-import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review } from './logic';
+import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review, type Reward } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { scheduleReminders } from './remind';
 import { supabase } from './supabase';
@@ -31,18 +31,21 @@ type Local = {
   heard: string | null; // how this person found the app
   sub: string | null; // subtitle language in films, 'off', or null = app language
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
+  trialEnd: string | null; // end of the 3 free days of Plus, decided by the server
+  trialSeen: boolean; // the welcome was shown
+  reward: Reward | null; // half price for a passed exam
   paywallSeen: string | null; // day the offer was last shown by itself
 };
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'reward'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, trialEnd: null, trialSeen: false, reward: null, paywallSeen: null,
 };
 
 type Store = Local & {
@@ -138,6 +141,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (supabase && session && (s.preview === 'pro' || s.preview === 'plus')) supabase.rpc('claim_test_pro').then(() => {}, () => {});
   }, [session?.user.id, s.preview]);
 
+  // 3 days of Plus start with the account; the server gives them once
+  useEffect(() => {
+    if (!supabase || !session || !ready) return;
+    supabase.rpc('start_trial').then(({ data, error }) => { if (!error) set({ trialEnd: data ?? null }); }, () => {});
+  }, [session?.user.id, ready]);
+
   // a dead connection must not hold the start screen: after 8 seconds the state on the phone is used
   useEffect(() => {
     if (!session || !ready || syncedId === session.user.id) return;
@@ -195,9 +204,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const x = now.current, step = x.model ? nextStep(x.model, x.done, x.exams) : null;
     const say = (k: string) => (LANGS[x.lang] as Record<string, string>)[k] ?? k;
     const next = step?.kind === 'film' ? lesson(x.lang, step.id, say)?.title ?? '' : step ? say('exam') : '';
-    return scheduleReminders({ goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, next, t: say }, ask);
+    return scheduleReminders({ trialEnd: x.paid ? null : x.trialEnd, goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, next, t: say }, ask);
   };
   // renew the reminders on start and whenever something they mention changes
-  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams]);
+  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams, s.trialEnd]);
   return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, remind, reset }}>{children}</Ctx.Provider>;
 }
