@@ -22,6 +22,10 @@
 6. Öffentliche Webseite für Datenschutz und Konto-Löschung. Beide Stores verlangen einen Link.
 7. `eas build --profile production --platform all`, dann `eas submit`
 
+## Bilder für den Store
+- 8 Bilder in 5 Sprachen: Apple 1320 x 2868, Google 1080 x 2160, dazu Banner 1024 x 500. Neu machen: `store/bilder/` (cap.py nimmt die App auf, comp.py setzt die Bilder).
+- Werbung: `apple-ads.md`
+
 ## Apple: einplanen
 - 99 € im Jahr, auch ohne Umsatz. Läuft die Mitgliedschaft ab, verschwindet die App aus dem Store.
 - Geld kommt bis zu 45 Tage nach Ende des Apple-Monats. Vorher nichts davon ausgeben.

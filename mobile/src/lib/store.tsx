@@ -10,6 +10,7 @@ import pt from '../i18n/pt.json';
 import { lesson } from '../content';
 import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review, type Reward } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
+import { setLook, type Look } from '../look';
 import { scheduleReminders } from './remind';
 import { supabase } from './supabase';
 import { seen } from './seen';
@@ -31,6 +32,7 @@ type Local = {
   heard: string | null; // how this person found the app
   sub: string | null; // subtitle language in films, 'off', or null = app language
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
+  look: Look; // colours the user picked
   trialEnd: string | null; // end of the 3 free days of Plus, decided by the server
   trialSeen: boolean; // the welcome was shown
   reward: Reward | null; // half price for a passed exam
@@ -39,13 +41,13 @@ type Local = {
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'reward'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'reward', 'look'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, trialEnd: null, trialSeen: false, reward: null, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, reward: null, paywallSeen: null,
 };
 
 type Store = Local & {
@@ -68,6 +70,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [syncedId, setSyncedId] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(!supabase);
   const [known, setKnown] = useState(false);
+  setLook(s.look); // before the screens draw
   const now = useRef(s); // newest state, also between two renders
   now.current = s;
 

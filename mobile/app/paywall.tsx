@@ -7,6 +7,7 @@ import { DAILY, PREVIEW, usePlan, useTrial, type Plan } from '../src/lib/plan';
 import { openStore, STORE_KEY } from '../src/lib/rc';
 import { useStore } from '../src/lib/store';
 import { Button, C, Card, goBack, Icon, IconTile, Logo, Navy, P, Pressable, Screen, Silver, tap, Text, Title } from '../src/ui';
+import { tone } from '../src/look';
 
 // shown until the store answers; the store price always wins
 const LIST = { plus: { month: 12.99, year: 99.99, half: 49.99 }, pro: { month: 24.99, year: 199.99, half: 99.99 } };
@@ -79,7 +80,7 @@ export default function Paywall() {
   const legal = (doc: string) => <Text accessibilityRole="link" onPress={() => router.push(`/legal?doc=${doc}`)} style={{ color: C.soft, textDecorationLine: 'underline' }}>{t(doc)}</Text>;
   const cell = (v: string, dim?: boolean) => <View style={{ flex: 0.8, alignItems: 'center' }}>{v === '✓' ? <Icon name="check" size={18} color={dim ? C.sub : C.text} /> : <P small center bold={!dim} dim={dim}>{v}</P>}</View>;
   const row = (label: string, a: string, b: string, c: string) => (
-    <View key={label} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 40, borderTopWidth: label ? 0.5 : 0, borderTopColor: 'rgba(170,190,240,0.2)' }}>
+    <View key={label} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 40, borderTopWidth: label ? 0.5 : 0, borderTopColor: tone('rgba(170,190,240,0.2)') }}>
       <P small style={{ flex: 1.8 }}>{label}</P>{cell(a, true)}{cell(b)}{cell(c)}
     </View>
   );
@@ -88,7 +89,7 @@ export default function Paywall() {
     const on = p === plan;
     return (
       <Pressable key={p} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => { tap(); setPlan(p); }}>
-        <View style={{ borderRadius: 22, borderWidth: 2, borderColor: on ? '#E8EBF0' : 'rgba(43,74,140,0.8)', overflow: 'hidden', backgroundColor: '#070C1C' }}>
+        <View style={{ borderRadius: 22, borderWidth: 2, borderColor: on ? '#E8EBF0' : tone('rgba(43,74,140,0.8)'), overflow: 'hidden', backgroundColor: tone('#070C1C') }}>
           <Navy style={{ padding: 16, gap: 10, opacity: on ? 1 : 0.75 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               {on ? <Silver style={{ width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={17} color={C.ink} /></Silver>
@@ -121,6 +122,7 @@ export default function Paywall() {
         <Logo size={44} />
         <Title size={32} center>{t('pwTitle')}</Title>
         {goal?.text ? <P center bold>{t('pwGoal').replace('{g}', goal.text)}</P> : null}
+        {goal?.why !== undefined ? <P center style={{ color: C.soft }}>{t('pwWhy').replace('{w}', t(`why${goal.why}`))}</P> : null}
         <P center dim>{t('pwSub')}</P>
       </View>
       {active ? <Card style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}><Icon name="check" color={C.soft} /><P bold>{t('pwActive').replace('{n}', NAME[active])}</P></Card> : null}

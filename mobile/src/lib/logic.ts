@@ -74,7 +74,7 @@ export function nextStreak(streak: number, last: string | null, day: string): nu
 export const liveStreak = (streak: number, last: string | null, today: string) =>
   last && diffDays(last, today) <= 1 ? streak : 0;
 
-export type Goal = { text: string; start: string; end: string; amount: number };
+export type Goal = { text: string; start: string; end: string; amount: number; why?: number };
 
 /** Same day n months later, clamped to the month's last day */
 export function addMonths(day: string, months: number): string {
@@ -145,6 +145,20 @@ export function rewardFor(model: Model, ch: Chapter, done: number[], before: Exa
 }
 export const running = (end: string | null | undefined, now = Date.now()) => !!end && Date.parse(end) > now;
 export const daysUntil = (end: string, now = Date.now()) => Math.max(0, Math.ceil((Date.parse(end) - now) / 86400000));
+
+/** What the coach says today. He gives the task, waits for the proof and notices when something is wrong. */
+export type CoachSays = { key: 'cl_first' | 'cl_done' | 'cl_risk' | 'cl_back' | 'cl_exam' | 'cl_goal' | 'cl_go' | 'cl_all'; mood: Mood };
+export type Mood = 'calm' | 'happy' | 'worried';
+export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean }, now: Date): CoachSays {
+  const today = dayKey(now), live = liveStreak(x.streak, x.lastDay, today);
+  if (!x.step) return { key: 'cl_all', mood: 'happy' };
+  if (x.lastDay === today) return { key: 'cl_done', mood: 'happy' };
+  if (!x.done) return { key: 'cl_first', mood: 'calm' };
+  if (live > 0 && now.getHours() >= 18) return { key: 'cl_risk', mood: 'worried' };
+  if (!live) return { key: 'cl_back', mood: 'calm' };
+  if (x.step.kind === 'exam') return { key: 'cl_exam', mood: 'calm' };
+  return { key: x.hasGoal && now.getDate() % 2 ? 'cl_goal' : 'cl_go', mood: 'calm' };
+}
 
 export type Reminders = { trialEnd?: string | null; goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; t: (k: string) => string };
 /** What will be sent when. Pure, so it can be tested. */

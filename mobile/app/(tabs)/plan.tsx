@@ -7,6 +7,7 @@ import { chapterMissions, examKey, mayOpen, nextStep, STEPS, stepsDone, type Cha
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, IconTile, Navy, P, Pressable, Screen, Silver, Text, Title } from '../../src/ui';
+import { tone } from '../../src/look';
 
 export default function Plan() {
   const { t, lang, done, exams, model } = useStore();
@@ -40,7 +41,7 @@ export default function Plan() {
             {chapterMissions(course, ch).map((m) => {
               const ok = done.includes(m);
               return row(String(m), ok, m === next, lesson(lang, m, t)?.title ?? '', ok ? t('done') : m === next ? `${t('today')} · ${t('min10')}` : t('open'),
-                m === next ? <IconTile name="play" size={40} /> : <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(31,58,110,0.6)', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.soft, fontWeight: '800' }}>{position(course, m)}</Text></View>,
+                m === next ? <IconTile name="play" size={40} /> : <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: tone('rgba(31,58,110,0.6)'), alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.soft, fontWeight: '800' }}>{position(course, m)}</Text></View>,
                 () => router.push(`/lesson/${m}`));
             })}
             {row(`e${ch}`, !!passed, ready, t('exam'), passed ? `${t('examPassed')} · ${passed[1]} / 10` : t('examShort'), <IconTile name="crown" size={40} />, () => router.push(`/exam/${ch}`))}

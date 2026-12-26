@@ -137,3 +137,18 @@ test('store events: refund ends the plan, cancelling does not, old events are ig
   assert.equal(decide(e('INITIAL_PURCHASE', { entitlement_ids: ['pro'] }), plus).plan, 'pro');
   assert.equal(decide(e('PRODUCT_CHANGE'), plus), null);
 });
+
+test('the coach notices the day: first task, proof, streak in danger, coming back, exam', async () => {
+  const { coachLine, nextStep, chapterMissions } = await import('../src/lib/logic.ts');
+  const at = (h, d = 26) => new Date(2026, 11, d, h);
+  const film = nextStep('S', [1], {}), base = { step: film, done: 1, streak: 3, lastDay: '2026-12-25', hasGoal: true };
+  const key = (x, now) => coachLine({ ...base, ...x }, now).key;
+  assert.equal(key({ done: 0, streak: 0, lastDay: null }, at(9)), 'cl_first');
+  assert.equal(key({ lastDay: '2026-12-26' }, at(21)), 'cl_done');
+  assert.equal(key({}, at(19)), 'cl_risk');
+  assert.equal(key({ lastDay: '2026-12-20' }, at(19)), 'cl_back');
+  assert.equal(key({ step: nextStep('S', chapterMissions('S', 1), {}) }, at(9)), 'cl_exam');
+  assert.equal(key({}, at(9)), 'cl_go');
+  assert.equal(key({ lastDay: '2026-12-26' }, at(9, 27)), 'cl_goal');
+  assert.equal(key({ step: null }, at(9)), 'cl_all');
+});

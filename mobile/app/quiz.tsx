@@ -12,7 +12,7 @@ const ICONS: IconName[][] = [
   ['hand', 'phone', 'talk', 'coins'], ['home', 'phone', 'camera', 'book'], ['clock', 'clock', 'clock'], ['coins', 'coins', 'coins'],
   ['talk', 'chat', 'lock'], ['camera', 'hand', 'lock'], ['bolt', 'plan', 'clock'], ['user', 'user'],
 ];
-const TOTAL = weights.length + 2; // the last two: language and how people found us
+const TOTAL = weights.length + 2; // the easiest question comes first (language), the last one asks how people found us
 
 export default function Quiz() {
   const { t, lang, set } = useStore();
@@ -21,20 +21,22 @@ export default function Quiz() {
   const pick = (j: number) => {
     const next = [...answers.slice(0, i), j];
     if (next.length < TOTAL) return setAnswers(next);
-    router.replace(`/result?a=${next.slice(0, weights.length).join('')}`);
+    router.replace(`/result?a=${next.slice(1, weights.length + 1).join('')}`);
   };
-  const options = i === weights.length
+  const q = i - 1; // question about the user
+  const key = i === 0 ? 'q8' : q < weights.length ? `q${q}` : 'q9';
+  const options = i === 0
     ? (Object.keys(LANGS) as Lang[]).map((l) => ({ title: NAMES[l], icon: 'globe' as IconName, on: l === lang, press: () => { set({ lang: l }); pick(0); } }))
-    : i > weights.length
+    : q >= weights.length
       ? HEARD.map((h, j) => ({ title: t(`q9a${j}`), icon: HEARD_ICONS[j], on: false, press: () => { set({ heard: h }); pick(j); } }))
-      : weights[i].map((_, j) => ({ title: t(`q${i}a${j}`), icon: ICONS[i]?.[j], on: false, press: () => pick(j) }));
+      : weights[q].map((_, j) => ({ title: t(`q${q}a${j}`), icon: ICONS[q]?.[j], on: false, press: () => pick(j) }));
   return (
     <Screen page={i} footer={<Button variant="link" title={t('back')} onPress={() => (i ? setAnswers(answers.slice(0, -1)) : goBack())} />}>
       <Brand />
       <Segments count={TOTAL} filled={i + 1} />
       <P dim small>{t('question')} {i + 1} {t('of')} {TOTAL}</P>
-      <Title size={34}>{t(`q${i}`)}</Title>
-      <P dim>{t(`q${i}h`)}</P>
+      <Title size={34}>{t(key)}</Title>
+      <P dim>{t(`${key}h`)}</P>
       <View style={{ gap: 12 }}>
         {options.map((o, j) => <Rise key={`${i}-${j}`} delay={j * 50}><Option title={o.title} icon={o.icon} on={o.on} onPress={o.press} /></Rise>)}
       </View>

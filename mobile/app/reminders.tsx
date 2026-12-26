@@ -16,7 +16,7 @@ export default function RemindersScreen() {
   };
   const test = async () => setNote((await sample(t('notifTestT'), t('notifTest'))) ? 'notifSent' : 'notifDenied');
   return (
-    <Screen back footer={<><Button title={t('save')} onPress={save} /><Button variant="ghost" title={t('notifTry')} onPress={test} /></>}>
+    <Screen sheet back footer={<><Button title={t('save')} onPress={save} /><Button variant="ghost" title={t('notifTry')} onPress={test} /></>}>
       <Hero icon="bell" title={t('remindDaily')} sub={t('remindSub')} />
       <Chips<number | null> items={[...HOURS.map((h) => [h, `${h}:00`] as [number, string]), [null, t('remindOff')]]} value={hour} onChange={setHour} />
       {note ? <P style={note === 'notifDenied' ? { color: C.warn } : undefined}>{t(note)}</P> : null}

@@ -8,10 +8,13 @@ import { AccessibilityInfo, Animated, Easing, ImageBackground, Keyboard, Keyboar
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient as Grad, Path, Stop } from 'react-native-svg';
 
+import { BG, look, onLook, tone } from './look';
+
 export const C = { bg: '#03040A', navy: '#1F3A6E', text: '#F5F5EF', sub: '#9CA3AF', soft: '#C8CED8', warn: '#FF9F0A', ink: '#08090C', idle: 'rgba(150,175,235,0.32)', danger: '#FF6B6B' };
+const NAVY = C.navy, IDLE = C.idle;
 export const SILVER = ['#FFFFFF', '#DDE1E7', '#8F96A2', '#F6F7F9', '#C2C7D0', '#868D99'] as const;
 const STOPS = [0, 0.22, 0.46, 0.62, 0.8, 1] as const;
-const CARD = ['rgba(34,66,134,0.62)', 'rgba(10,16,34,0.88)', 'rgba(5,8,18,0.92)'] as const;
+const card = () => [tone('rgba(34,66,134,0.62)'), tone('rgba(10,16,34,0.88)'), tone('rgba(5,8,18,0.92)')] as const;
 // masked-view ships class typings that React 19 types reject
 const Mask = MaskedView as unknown as React.ComponentType<{ maskElement: React.ReactElement; children: React.ReactNode }>;
 const diag = { start: { x: 0, y: 0 }, end: { x: 1, y: 1 } };
@@ -19,7 +22,7 @@ const diag = { start: { x: 0, y: 0 }, end: { x: 1, y: 1 } };
 export const Silver = ({ style, children }: { style?: StyleProp<ViewStyle>; children?: React.ReactNode }) =>
   <LinearGradient colors={SILVER} locations={STOPS} {...diag} style={style}>{children}</LinearGradient>;
 export const Navy = ({ style, children }: { style?: StyleProp<ViewStyle>; children?: React.ReactNode }) =>
-  <LinearGradient colors={CARD} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.7, y: 1 }} style={style}>{children}</LinearGradient>;
+  <LinearGradient colors={card()} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.7, y: 1 }} style={style}>{children}</LinearGradient>;
 
 // A double tap counts once, also when the second tap already hits the next screen.
 let lastPress = 0;
@@ -67,7 +70,8 @@ export function useKeyboard() {
 
 export const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-export function Screen({ children, footer, pinned, page, back, left, right, tabs, gap = 12 }: { children?: React.ReactNode; footer?: React.ReactNode; pinned?: boolean; page?: string | number; // pinned = the footer holds a text field and never moves; page = a new value starts at the top again
+export function Screen({ children, footer, pinned, page, back, left, right, tabs, gap = 12, image, sheet }: { image?: number; sheet?: boolean; // image = own background; sheet = shown as a card over the last screen (iOS)
+  children?: React.ReactNode; footer?: React.ReactNode; pinned?: boolean; page?: string | number; // pinned = the footer holds a text field and never moves; page = a new value starts at the top again
   back?: boolean | (() => void); left?: React.ReactNode; right?: React.ReactNode; tabs?: boolean; gap?: number }) {
   const i = useSafeAreaInsets();
   const kb = useKeyboard();
@@ -80,9 +84,9 @@ export function Screen({ children, footer, pinned, page, back, left, right, tabs
   const inline = !!footer && !pinned && (footH > height * 0.42 || (kb && height < 700));
   const foot = footer ? <View style={{ gap: 10 }} onLayout={(e) => setFootH(e.nativeEvent.layout.height)}>{footer}</View> : null;
   return (
-    <ImageBackground source={require('../assets/bg.jpg')} style={{ flex: 1, backgroundColor: C.bg }} resizeMode="cover" imageStyle={{ width: '100%', height: '100%' }}>
+    <ImageBackground source={image ?? BG[look()]} style={{ flex: 1, backgroundColor: C.bg }} resizeMode="cover" imageStyle={{ width: '100%', height: '100%' }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-        <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1, paddingTop: i.top + 10, paddingHorizontal: 22, paddingBottom: footer && !inline ? 30 : tabs ? bottom + 16 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+        <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1, paddingTop: sheet && Platform.OS === 'ios' ? 18 : i.top + 10, paddingHorizontal: 22, paddingBottom: footer && !inline ? 30 : tabs ? bottom + 16 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
           {back || left || right ? (
             <View style={st.topRow}>
               {back ? <Pressable accessibilityRole="button" accessibilityLabel="‹" onPress={typeof back === 'function' ? back : goBack} style={st.backBtn}><Text style={st.backTxt}>‹</Text></Pressable> : left ?? <View />}
@@ -246,7 +250,7 @@ export const Icon = ({ name, size = 22, color = C.text }: { name: IconName; size
 /** Small square with an icon: tools, benefits, list rows */
 export const IconTile = ({ name, size = 44, silver }: { name: IconName; size?: number; silver?: boolean }) => silver
   ? <Silver style={{ width: size, height: size, borderRadius: size * 0.3, alignItems: 'center', justifyContent: 'center' }}><Icon name={name} size={size * 0.5} color={C.ink} /></Silver>
-  : <LinearGradient colors={['#2B4F96', '#14264F']} style={{ width: size, height: size, borderRadius: size * 0.3, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(200,215,255,0.22)' }}><Icon name={name} size={size * 0.5} color="#FFFFFF" /></LinearGradient>;
+  : <LinearGradient colors={[tone('#2B4F96'), tone('#14264F')]} style={{ width: size, height: size, borderRadius: size * 0.3, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(200,215,255,0.22)' }}><Icon name={name} size={size * 0.5} color="#FFFFFF" /></LinearGradient>;
 
 /** Centered opening of a screen that has little content */
 export const Hero = ({ icon, title, sub }: { icon: IconName; title: string; sub?: string }) => (
@@ -264,22 +268,25 @@ export const Benefit = ({ icon, title, sub }: { icon: IconName; title: string; s
   </View>
 );
 
-const st = StyleSheet.create({
+const make = () => StyleSheet.create({
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 44 },
-  backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(20,30,62,0.75)', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: tone('rgba(20,30,62,0.75)'), alignItems: 'center', justifyContent: 'center' },
   backTxt: { color: C.text, fontSize: 24, marginTop: -3 },
   h: { color: C.text, fontWeight: '800', letterSpacing: -0.6 },
   p: { color: C.text, fontSize: 16, lineHeight: 23 },
-  card: { borderRadius: 20, padding: 16, gap: 8, borderWidth: 1, borderColor: 'rgba(170,190,240,0.18)', overflow: 'hidden' },
+  card: { borderRadius: 20, padding: 16, gap: 8, borderWidth: 1, borderColor: tone('rgba(170,190,240,0.18)'), overflow: 'hidden' },
   btn: { minHeight: 54, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  ghost: { borderWidth: 1, borderColor: '#2B4A8C', backgroundColor: 'rgba(8,12,28,0.6)' },
+  ghost: { borderWidth: 1, borderColor: tone('#2B4A8C'), backgroundColor: tone('rgba(8,12,28,0.6)') },
   btnText: { fontSize: 18, fontWeight: '800', color: C.ink, textAlign: 'center' },
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   linkTxt: { color: C.text, fontSize: 15, textAlign: 'center' },
-  opt: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 16, borderWidth: 2, paddingHorizontal: 18, paddingVertical: 14, overflow: 'hidden', backgroundColor: '#0A1022' },
+  opt: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 16, borderWidth: 2, paddingHorizontal: 18, paddingVertical: 14, overflow: 'hidden', backgroundColor: tone('#0A1022') },
   optTxt: { color: C.text, fontSize: 18, fontWeight: '600' },
-  input: { minHeight: 56, borderRadius: 16, borderWidth: 2, borderColor: C.navy, backgroundColor: 'rgba(12,20,44,0.9)', color: C.text, fontSize: 17, paddingHorizontal: 16, paddingVertical: 14 },
-  rows: { borderRadius: 18, borderWidth: 1, borderColor: 'rgba(170,190,240,0.18)', overflow: 'hidden' },
+  input: { minHeight: 56, borderRadius: 16, borderWidth: 2, borderColor: C.navy, backgroundColor: tone('rgba(12,20,44,0.9)'), color: C.text, fontSize: 17, paddingHorizontal: 16, paddingVertical: 14 },
+  rows: { borderRadius: 18, borderWidth: 1, borderColor: tone('rgba(170,190,240,0.18)'), overflow: 'hidden' },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, gap: 10 },
-  rowLine: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(170,190,240,0.2)' },
+  rowLine: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: tone('rgba(170,190,240,0.2)') },
 });
+let st = make();
+// a new look: colours and shared styles are made again, the screens then draw themselves with them
+onLook(() => { C.navy = tone(NAVY); C.idle = tone(IDLE); st = make(); });

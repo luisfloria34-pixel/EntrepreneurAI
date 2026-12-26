@@ -3,11 +3,13 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson } from '../../src/content';
+import { CoachBubble } from '../../src/coach';
 import { GoalCard } from '../../src/goalcard';
-import { dayKey, liveStreak, mayOpen, nextStep, running, STEPS, stepsDone } from '../../src/lib/logic';
+import { coachLine, dayKey, liveStreak, mayOpen, nextStep, running, STEPS, stepsDone } from '../../src/lib/logic';
 import { usePlan, useTrial } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, Segments, Silver, Text, Title } from '../../src/ui';
+import { tone } from '../../src/look';
 
 export default function Today() {
   const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, reward, known, set } = useStore();
@@ -19,7 +21,8 @@ export default function Today() {
   const next = nextStep(course, done, exams);
   const film = next?.kind === 'film' ? lesson(lang, next.id, t) : null;
   const finished = stepsDone(course, done, exams);
-  const left = STEPS - finished;
+
+  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal }, now);
 
   const plan = usePlan();
   const trial = useTrial();
@@ -52,7 +55,7 @@ export default function Today() {
               <Silver style={{ borderRadius: 14, paddingHorizontal: 11, paddingVertical: 6 }}><Text style={{ color: C.ink, fontSize: 13, fontWeight: '800' }}>{plan === 'pro' ? 'PRO' : 'PLUS'}</Text></Silver>
             </Pressable>
           ) : null}
-          <Pressable accessibilityRole="button" accessibilityLabel={`Streak ${live}`} onPress={() => router.push('/rewards')} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: 'rgba(20,34,72,0.85)' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Streak ${live}`} onPress={() => router.push('/rewards')} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: tone('rgba(20,34,72,0.85)') }}>
             <Flame /><Text style={{ color: C.soft, fontWeight: '800' }}>{live}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={t('tabProfile')} onPress={() => router.push('/profile')} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: C.soft, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}>
@@ -60,10 +63,8 @@ export default function Today() {
           </Pressable>
         </View>
       </View>
-      <View>
-        <Title>{t('hi')}{name ? ` ${name}` : ''}.</Title>
-        <P dim>{left > 1 ? t('stepsLeft').replace('{n}', String(left)) : t('keepUp')}</P>
-      </View>
+      <Title>{t('hi')}{name ? ` ${name}` : ''}.</Title>
+      <CoachBubble mood={says.mood} onPress={() => router.push('/chat')} text={t(says.key).replace('{v}', film?.title ?? t('exam')).replace('{n}', String(live)).replace('{g}', goal?.text ?? '').replace('{c}', coachName)} />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         {week.map((d, i) => (
           <View key={i} style={{ alignItems: 'center', gap: 8 }}>
@@ -97,7 +98,7 @@ export default function Today() {
       {plan === null || typeof trial === 'number' || deal ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
           <Silver style={{ borderRadius: 22, padding: 1.5 }}>
-            <View style={{ borderRadius: 21, backgroundColor: '#0A1430', overflow: 'hidden' }}>
+            <View style={{ borderRadius: 21, backgroundColor: tone('#0A1430'), overflow: 'hidden' }}>
               <Navy style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 }}>
                 <IconTile name={deal ? 'gift' : 'crown'} silver />
                 <View style={{ flex: 1 }}><P bold>{deal ? t('dealHome') : typeof trial === 'number' ? t(trial > 1 ? 'trialLeft' : 'trialLast').replace('{n}', String(trial)) : t('pwHome')}</P><P small style={{ color: C.soft }}>{deal ? t('dealLeft').replace('{n}', String(deal)) : typeof trial === 'number' ? t('trialKeep') : t('pwHomeSub')}</P></View>

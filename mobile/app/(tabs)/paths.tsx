@@ -5,6 +5,7 @@ import { chapterMissions, examKey, mayOpen, nextStep, type Chapter } from '../..
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, Icon, P, Pressable, Screen, Silver, Text, Title, type IconName } from '../../src/ui';
+import { tone } from '../../src/look';
 
 const INDENT = [30, 90, 120, 70, 20];
 const NODES: [IconName, string, string][] = [['play', 'watch', 'videosSub'], ['hand', 's2', 's2d'], ['camera', 'sendPhoto', 'proofOpen'], ['receipt', 's4', 's4d']];
@@ -19,8 +20,8 @@ export default function Paths() {
     const ok = m ? done.includes(m) : !!exams[examKey(course, ch)]; // m = 0: the exam of the chapter
     const open = mayOpen(plan, ch, true);
     return (
-    <Pressable key={m} accessibilityRole="button" disabled={open && !active && !ok} onPress={() => router.push(!open && !ok ? '/paywall' : m ? `/lesson/${m}` : `/exam/${ch}`)} style={{ backgroundColor: '#12244A', borderRadius: 20, paddingBottom: 5, opacity: active || ok ? 1 : 0.55 }}>
-      <View style={{ backgroundColor: active ? C.navy : '#152449', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Pressable key={m} accessibilityRole="button" disabled={open && !active && !ok} onPress={() => router.push(!open && !ok ? '/paywall' : m ? `/lesson/${m}` : `/exam/${ch}`)} style={{ backgroundColor: tone('#12244A'), borderRadius: 20, paddingBottom: 5, opacity: active || ok ? 1 : 0.55 }}>
+      <View style={{ backgroundColor: active ? C.navy : tone('#152449'), borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1 }}>
         <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{m ? t('unit').replace('{n}', String(position(course, m))) : t('examShort')}</Text>
         <Text style={{ color: C.text, fontSize: 20, fontWeight: '800' }}>{m ? lesson(lang, m, t)?.title : t('exam')}</Text>
@@ -46,10 +47,10 @@ export default function Paths() {
             const start = s === 0;
             return (
               <Pressable key={s} accessibilityRole="button" disabled={!start} onPress={() => router.push(mayOpen(plan, ch, true) ? `/lesson/${m}` : '/paywall')} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginLeft: INDENT[s] }}>
-                <View style={{ borderRadius: 34, paddingBottom: 6, backgroundColor: start ? '#7D8595' : '#0F1630' }}>
+                <View style={{ borderRadius: 34, paddingBottom: 6, backgroundColor: start ? '#7D8595' : tone('#0F1630') }}>
                   {start
                     ? <Silver style={{ width: 66, height: 60, borderRadius: 33, alignItems: 'center', justifyContent: 'center' }}><Icon name="play" size={26} color={C.ink} /></Silver>
-                    : <View style={{ width: 66, height: 60, borderRadius: 33, backgroundColor: '#1B2440', alignItems: 'center', justifyContent: 'center' }}><Icon name={icon} size={24} color="#7F8CAB" /></View>}
+                    : <View style={{ width: 66, height: 60, borderRadius: 33, backgroundColor: tone('#1B2440'), alignItems: 'center', justifyContent: 'center' }}><Icon name={icon} size={24} color={tone(tone('#7F8CAB'))} /></View>}
                 </View>
                 <View style={{ flexShrink: 1 }}><P bold>{t(title)}</P><P dim small>{t(sub)}</P></View>
               </Pressable>

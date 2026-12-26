@@ -43,14 +43,14 @@ export default function BonScreen() {
     const l = lesson(lang, id, t);
     const nr = Math.max(1, done.indexOf(id) + 1);
     data = {
-      kind: `${t('reward')} · NR. ${String(nr).padStart(3, '0')}`, title: l?.title ?? '',
+      kind: `${t('reward')} · #${String(nr).padStart(3, '0')}`, title: l?.title ?? '',
       rows: [[t('bonDate'), date(proofs[id] ?? today, lang)], [t('bonModelL'), courseInfo(lang, model ?? 'L').name], [t('proofDone'), '✓']],
       total: [t('total'), '+50 XP'], foot: streakRow,
     };
   }
   const { ref, share } = useShareBon(data);
   return (
-    <Screen back footer={<Button title={t('shareBon')} onPress={share} />}>
+    <Screen sheet back footer={<Button title={t('shareBon')} onPress={share} />}>
       <View style={{ marginHorizontal: 6 }}><BonShot ref={ref} data={data} /></View>
       <P dim small center>{t('bonTap')}</P>
     </Screen>

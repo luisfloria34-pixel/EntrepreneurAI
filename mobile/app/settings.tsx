@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Constants from 'expo-constants';
 import { Alert, Linking, Platform, Share, View } from 'react-native';
 import { useInfo } from '../src/legal';
+import { LOOK_NAMES } from '../src/look';
 import { BETA } from '../src/lib/plan';
 import { LANGS, useStore, type Lang } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
@@ -11,7 +12,7 @@ import { Button, Option, P, Rows, Screen, Title } from '../src/ui';
 const NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', pt: 'Português' };
 
 export default function Settings() {
-  const { t, lang, set, session, aiConsent, reset, coachName, goal, remindHour } = useStore();
+  const { t, lang, set, session, aiConsent, reset, coachName, goal, remindHour, look } = useStore();
   const { email } = useInfo();
   const version = `EntrepreneurAI ${Constants.expoConfig?.version ?? ''}${BETA ? ' Beta' : ''}`;
   const feedback = () => {
@@ -64,6 +65,7 @@ export default function Settings() {
         { icon: 'chat' as const, title: t('coachName'), value: coachName, onPress: () => router.push('/edit') },
         { icon: 'target' as const, title: t('myGoal'), value: goal?.text.slice(0, 18) ?? '', onPress: () => router.push('/goal') },
         { icon: 'bell' as const, title: t('remindDaily'), value: remindHour === null ? t('remindOff') : `${remindHour}:00`, onPress: () => router.push('/reminders') },
+        { icon: 'bulb' as const, title: t('lookT'), value: LOOK_NAMES[look], onPress: () => router.push('/look') },
         { icon: 'globe' as const, title: t('language'), value: NAMES[lang], onPress: () => setLangs(!langs) },
         ...(aiConsent ? [{ icon: 'shield' as const, title: t('revokeAi'), onPress: () => set({ aiConsent: false }) }] : []),
       ]} />

@@ -1,14 +1,33 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AppleMark, GoogleMark, MailMark } from '../src/marks';
 import { redirectUrl, signInWithGoogle } from '../src/lib/auth';
 import { useInfo } from '../src/legal';
 import { isOffline } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
-import { Benefit, Button, C, Card, Input, Logo, P, Screen, Text, Title } from '../src/ui';
+import { Button, C, goBack, Input, Logo, P, Pressable, Screen, Silver, tap, Text, Title } from '../src/ui';
+
+type Method = 'apple' | 'google' | 'email';
+const LAST = 'login.last'; // kept on the phone after signing out, so the same way in is easy to find
+
+/** One way to sign in. Apple and Google are white with their own mark, as both ask for; e-mail stays quiet. */
+function Way({ kind, title, badge, disabled, onPress }: { kind: Method; title: string; badge?: string; disabled: boolean; onPress: () => void }) {
+  const ink = kind === 'email' ? C.text : '#000000';
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={badge ? `${title}, ${badge}` : title} disabled={disabled} onPress={() => { tap(); onPress(); }} style={({ pressed }) => ({ opacity: disabled ? 0.5 : pressed ? 0.75 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] })}>
+      <View style={{ minHeight: 54, borderRadius: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 16, backgroundColor: kind === 'email' ? 'rgba(255,255,255,0.13)' : '#FFFFFF' }}>
+        {kind === 'apple' ? <AppleMark /> : kind === 'google' ? <GoogleMark /> : <MailMark color={ink} />}
+        <Text style={{ color: ink, fontSize: 17, fontWeight: '700' }}>{title}</Text>
+      </View>
+      {badge ? <Silver style={{ position: 'absolute', right: 12, top: -9, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 2 }}><Text maxFontSizeMultiplier={1.1} style={{ color: C.ink, fontSize: 11, fontWeight: '800' }}>{badge}</Text></Silver> : null}
+    </Pressable>
+  );
+}
 
 export default function Save() {
   const { t } = useStore();
@@ -23,7 +42,9 @@ export default function Save() {
   const [code, setCode] = useState('');
   const [byPhone, setByPhone] = useState(false);
   const [phone, setPhone] = useState('+49');
-  const done = () => router.replace('/');
+  const [last, setLast] = useState<string | null>(null);
+  useEffect(() => { AsyncStorage.getItem(LAST).then(setLast).catch(() => {}); }, []);
+  const done = (by?: Method) => { if (by) AsyncStorage.setItem(LAST, by).catch(() => {}); router.replace('/'); };
   const validMail = /^\S+@\S+\.\S+$/.test(email.trim());
 
   const run = (job: () => Promise<void>) => async () => {
@@ -48,7 +69,7 @@ export default function Save() {
   const confirm = run(async () => {
     const { error } = await supabase!.auth.verifyOtp(sms ? { phone: codeFor, token: code, type: 'sms' } : { email: codeFor, token: code, type: 'email' });
     if (error) return setMsg(t(isOffline(error) ? 'offline' : 'badCode'));
-    done();
+    done(sms ? undefined : 'email');
   });
 
   const byEmail = run(async () => {
@@ -61,7 +82,7 @@ export default function Save() {
       return askCode(creds.email, again.error ? mailError(again.error) : '');
     }
     if (error) return setMsg(error.code === 'invalid_credentials' ? t('badLogin') : error.code === 'user_already_exists' ? t('exists') : mailError(error));
-    if (data.session) return done();
+    if (data.session) return done('email');
     // Supabase answers a repeated sign-up with a user without identities and sends nothing
     if (data.user && !data.user.identities?.length) return setMsg(t('exists'));
     askCode(creds.email);
@@ -72,7 +93,7 @@ export default function Save() {
   });
   const byGoogle = run(async () => {
     const r = await signInWithGoogle();
-    if (r === 'ok') return done();
+    if (r === 'ok') return done('google');
     if (r !== 'cancel') setMsg(t(r === 'off' ? 'providerOff' : 'error'));
   });
   const byApple = run(async () => {
@@ -82,7 +103,7 @@ export default function Save() {
       const c = await AppleAuthentication.signInAsync({ requestedScopes: [AppleAuthentication.AppleAuthenticationScope.EMAIL], nonce });
       const { error } = await supabase!.auth.signInWithIdToken({ provider: 'apple', token: c.identityToken!, nonce: raw });
       if (error) return setMsg(t(isOffline(error) ? 'offline' : 'providerOff'));
-      done();
+      done('apple');
     } catch (e: any) { if (e?.code !== 'ERR_REQUEST_CANCELED') throw e; }
   });
 
@@ -113,25 +134,22 @@ export default function Save() {
     </Screen>
   );
 
+  // Everything sits at the bottom, where the thumb is. One picture, three ways in, nothing else.
+  const badge = (m: Method) => (last === m ? t('lastUsed') : undefined);
   if (!form) return (
-    <Screen back footer={<>
-      {Platform.OS === 'ios' ? <Button title={t('apple')} disabled={busy} onPress={byApple} /> : null}
-      <Button variant={Platform.OS === 'ios' ? 'ghost' : 'silver'} title={t('google')} disabled={busy} onPress={byGoogle} />
-      <Button variant="ghost" title={t(signin ? 'signin' : 'emailBtn')} onPress={() => { setForm(true); setMsg(''); }} />
-      {phoneLogin ? <Button variant="ghost" title={t('phoneBtn')} onPress={() => { setByPhone(true); setMsg(''); }} /> : null}
-      <Button variant="link" title={t(signin ? 'toSignup' : 'haveAccount')} onPress={() => { setSignin(!signin); setMsg(''); }} />
-      {signin ? null : <Button variant="link" title={t('later')} onPress={() => router.replace('/')} />}
-      {legal}
-    </>}>
-      <View style={{ flex: 1, justifyContent: 'center', gap: 18 }}>
-        <View style={{ alignItems: 'center', gap: 12 }}><Logo size={52} /><Title size={32} center>{signin ? t('signin') : t('saveStreak')}</Title></View>
-        {signin ? null : <Card style={{ gap: 14 }}>
-          <Benefit icon="gift" title={t('trialT')} />
-          <Benefit icon="shield" title={t('saveB0')} />
-          <Benefit icon="chat" title={t('saveB1')} />
-          <Benefit icon="users" title={t('saveB2')} />
-        </Card>}
-        {msg ? <P center>{msg}</P> : null}
+    <Screen image={require('../assets/login.jpg')} back={signin} right={signin ? undefined : <Pressable accessibilityRole="button" onPress={goBack} hitSlop={12} style={{ paddingVertical: 10, paddingHorizontal: 4 }}><P bold>{t('skip')}</P></Pressable>}>
+      <View style={{ flex: 1, justifyContent: 'flex-end', gap: 12 }}>
+        <View style={{ alignItems: 'center', gap: 12, marginBottom: 12 }}>
+          <Logo size={54} />
+          <Title size={30} center>{signin ? 'EntrepreneurAI' : t('saveT')}</Title>
+          {signin ? null : <P center>{t('saveGift')}</P>}
+        </View>
+        {msg ? <P center style={{ color: C.warn }}>{msg}</P> : null}
+        {Platform.OS === 'ios' ? <Way kind="apple" title={t('withApple')} badge={badge('apple')} disabled={busy} onPress={byApple} /> : null}
+        <Way kind="google" title={t('withGoogle')} badge={badge('google')} disabled={busy} onPress={byGoogle} />
+        <Way kind="email" title={t('withEmail')} badge={badge('email')} disabled={busy} onPress={() => { if (last === 'email') setSignin(true); setForm(true); setMsg(''); }} />
+        {phoneLogin ? <Button variant="link" title={t('phoneBtn')} onPress={() => { setByPhone(true); setMsg(''); }} /> : null}
+        <View style={{ marginTop: 8 }}>{legal}</View>
       </View>
     </Screen>
   );

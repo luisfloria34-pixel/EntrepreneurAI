@@ -3,6 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { CoachBubble } from '../../src/coach';
 import { lesson } from '../../src/content';
 import { buildExam, NEED } from '../../src/exam';
 import { chapterMissions, dayKey, examKey, mayOpen, rewardFor, running, type Chapter } from '../../src/lib/logic';
@@ -88,6 +89,7 @@ export default function Exam() {
     <Screen page="end" footer={<><Button title={t('againBtn')} onPress={again} /><Button variant="link" title={t('later')} onPress={goBack} /></>}>
       <Title size={34}>{t('examFailed')}</Title>
       <H size={48}>{score} / {asked.length}</H>
+      <CoachBubble mood="worried" text={t('cl_fail')} />
       <P dim>{t('examNeed')}</P>
       {films.length ? <P bold>{t('examWatch')}</P> : null}
       {films.map((id) => (

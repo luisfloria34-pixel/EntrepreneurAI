@@ -7,6 +7,7 @@ import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-nat
 import { DAILY, type Plan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
 import { Button, C, Logo, P, Rise, Screen, Silver, Text, Title } from '../src/ui';
+import { tone } from '../src/look';
 
 const W = 300, H = 188;
 
@@ -20,11 +21,14 @@ export default function Unlocked() {
   const ring = useRef(new Animated.Value(0)).current;
   const shine = useRef(new Animated.Value(0)).current;
   const [landed, setLanded] = useState(false);
+  const finish = useRef(() => {});
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     let live = true;
-    const land = () => { if (live) { setLanded(true); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); } };
+    const land = () => { if (live) { finish.current = () => {}; setLanded(true); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); } };
+    // nobody has to wait: a tap jumps to the end, from wherever the card is
+    finish.current = () => { finish.current = () => {}; Animated.spring(fly, { toValue: 1, speed: 20, bounciness: 4, useNativeDriver: true }).start(); setLanded(true); };
     AccessibilityInfo.isReduceMotionEnabled().catch(() => false).then((still) => {
       if (!live) return;
       if (still) { fly.setValue(1); return land(); }
@@ -77,17 +81,17 @@ export default function Unlocked() {
       <Button title={t('discover')} onPress={() => router.replace('/tour')} />
       <Button variant="link" title={t('letsGo')} onPress={() => router.dismissTo('/(tabs)')} />
     </Rise> : <View style={{ height: 108 }} />}>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 40 }}>
+      <View onTouchStart={() => finish.current()} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 40 }}>
         <View style={{ width: W, height: H }} accessible accessibilityLabel={`EntrepreneurAI ${label}`}>
           {[1.16, 1.32].map((s) => (
             <Animated.View key={s} pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: 34, borderWidth: 1.5, borderColor: C.soft, opacity: ring.interpolate({ inputRange: [0, 0.08, 1], outputRange: [0, 0.7, 0] }), transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [1, s] }) }] }]} />
           ))}
           <Animated.View style={[StyleSheet.absoluteFill, st.card, { opacity: fly.interpolate({ inputRange: [0, 0.2], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [...move, { rotateY: turn('-180deg', '180deg') }] }]}>
-            <LinearGradient colors={['#1F3A6E', '#070C1C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><Logo size={90} /></LinearGradient>
+            <LinearGradient colors={[tone('#1F3A6E'), tone('#070C1C')]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><Logo size={90} /></LinearGradient>
           </Animated.View>
           <Animated.View style={[StyleSheet.absoluteFill, st.card, { opacity: fly.interpolate({ inputRange: [0, 0.2], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [...move, { rotateY: turn('-360deg', '0deg') }] }]}>
             {plan === 'pro' ? <Silver style={{ flex: 1 }}>{face}</Silver>
-              : <LinearGradient colors={['#35599F', '#14264F', '#0A1329']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1 }}>{face}</LinearGradient>}
+              : <LinearGradient colors={[tone('#35599F'), tone('#14264F'), tone('#0A1329')]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1 }}>{face}</LinearGradient>}
             <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -20, bottom: -20, width: 90, opacity: shine.interpolate({ inputRange: [0, 0.1, 0.9, 1], outputRange: [0, 1, 1, 0] }), transform: [{ translateX: shine.interpolate({ inputRange: [0, 1], outputRange: [-110, W + 30] }) }, { skewX: '-18deg' }] }}>
               <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1 }} />
             </Animated.View>

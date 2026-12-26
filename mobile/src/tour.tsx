@@ -4,6 +4,7 @@ import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { Avatar } from './avatars';
 import { useStore } from './lib/store';
 import { C, Card, H, Icon, IconTile, Logo, Navy, P, Segments, Silver, Text, Title, type IconName } from './ui';
+import { tone } from './look';
 
 export type Feature = 'missions' | 'videos' | 'coach' | 'goal' | 'rewards' | 'training' | 'bons' | 'tools' | 'community';
 export const FEATURES: Feature[] = ['coach', 'missions', 'videos', 'goal', 'training', 'rewards', 'bons', 'tools', 'community'];
@@ -16,7 +17,7 @@ function Picture({ f }: { f: Feature }) {
     <View style={{ gap: 12 }}>
       <Avatar id={coachAvatar} size={72} />
       <View style={[bubble, { alignSelf: 'flex-end', backgroundColor: C.navy, borderBottomRightRadius: 4 }]}><P>{t('h1')}</P></View>
-      <Navy style={[bubble, { alignSelf: 'flex-start', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: 'rgba(170,190,240,0.25)', overflow: 'hidden' }]}><P>{t('l4r')}</P></Navy>
+      <Navy style={[bubble, { alignSelf: 'flex-start', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: tone('rgba(170,190,240,0.25)'), overflow: 'hidden' }]}><P>{t('l4r')}</P></Navy>
     </View>
   );
   if (f === 'missions') return (
@@ -30,7 +31,7 @@ function Picture({ f }: { f: Feature }) {
     </View>
   );
   if (f === 'videos') return (
-    <View style={{ aspectRatio: 16 / 9, borderRadius: 18, borderWidth: 2, borderColor: '#2B4A8C', backgroundColor: '#060A18', overflow: 'hidden' }}>
+    <View style={{ aspectRatio: 16 / 9, borderRadius: 18, borderWidth: 2, borderColor: tone('#2B4A8C'), backgroundColor: tone('#060A18'), overflow: 'hidden' }}>
       <View style={{ position: 'absolute', right: 10, top: 10, borderRadius: 10, borderWidth: 1, borderColor: C.soft, paddingHorizontal: 8, paddingVertical: 2 }}><Text style={{ color: C.text, fontSize: 11, fontWeight: '800' }}>CC</Text></View>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <Silver style={{ width: 62, height: 62, borderRadius: 31, alignItems: 'center', justifyContent: 'center' }}><Icon name="play" size={28} color={C.ink} /></Silver>

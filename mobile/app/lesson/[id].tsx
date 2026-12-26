@@ -5,11 +5,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../../src/bon';
+import { CoachBubble } from '../../src/coach';
 import { courseInfo, lesson, position } from '../../src/content';
 import { dayKey, levelOf, liveStreak, mayOpen, MISSIONS } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
+import { STILLS } from '../../src/video/stills';
 import { Benefit, Button, C, Card, goBack, H, Hero, Icon, Input, P, Pressable, Screen, Silver, Title } from '../../src/ui';
+import { tone } from '../../src/look';
 
 export default function Lesson() {
   const { t, lang, model, complete, known, done, streak, lastDay, videoAt, remind } = useStore();
@@ -29,7 +32,7 @@ export default function Lesson() {
   const print = useRef(new Animated.Value(0)).current;
   const days = liveStreak(streak, lastDay, dayKey());
   const data: BonData = {
-    kind: `${t('reward')} · NR. ${String(Math.max(1, done.indexOf(n) + 1)).padStart(3, '0')}`, title: l.title,
+    kind: `${t('reward')} · #${String(Math.max(1, done.indexOf(n) + 1)).padStart(3, '0')}`, title: l.title,
     rows: [[t('mission'), `${nr} / ${MISSIONS}`], [t('bonModelL'), courseInfo(lang, course).name], [t('proofDone'), '✓']],
     total: [t('total'), '+50 XP'], foot: ['Streak', String(days)],
   };
@@ -68,6 +71,7 @@ export default function Lesson() {
           <BonShot ref={ref} data={data} />
         </Animated.View>
       </View>
+      <CoachBubble mood="happy" text={t(days > 1 ? 'cl_proofN' : 'cl_proof').replace('{n}', String(days))} />
     </Screen>
   );
 
@@ -87,7 +91,8 @@ export default function Lesson() {
     </>}>
       <P dim small>{t('mission').toUpperCase()} {nr} · {t('min10')}</P>
       <Title size={34}>{l.title}</Title>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('watch')} onPress={() => router.push(sent ? `/video/${n}?c=${course}` : `/video/${n}`)} style={{ aspectRatio: 16 / 9, borderRadius: 22, borderWidth: 2, borderColor: '#2B4A8C', backgroundColor: '#060A18', alignItems: 'center', justifyContent: 'center' }}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('watch')} onPress={() => router.push(sent ? `/video/${n}?c=${course}` : `/video/${n}`)} style={{ aspectRatio: 16 / 9, borderRadius: 22, borderWidth: 2, borderColor: tone('#2B4A8C'), backgroundColor: tone('#060A18'), overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+        {STILLS[n] ? <Image source={STILLS[n]} style={{ position: 'absolute', width: '100%', height: '100%' }} /> : null}
         <Silver style={{ width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' }}><Icon name={seen || sent ? 'check' : 'play'} size={34} color={C.ink} /></Silver>
       </Pressable>
       <Card style={{ gap: 14 }}>
@@ -101,8 +106,8 @@ export default function Lesson() {
     <Screen page={step} back={() => setStep('film')} gap={14} footer={<Button title={t('sendPhoto')} disabled={!photo} onPress={finish} />}>
       <P dim small>{t('mission').toUpperCase()} {nr}</P>
       <Title size={34}>{t('proofTitle')}</Title>
-      <P>{l.task}</P>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('takePhoto')} onPress={() => take(true)} style={{ height: 220, borderRadius: 24, borderWidth: 3, borderStyle: photo ? 'solid' : 'dashed', borderColor: C.soft, backgroundColor: '#0E1730', alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' }}>
+      <CoachBubble text={l.task} />
+      <Pressable accessibilityRole="button" accessibilityLabel={t('takePhoto')} onPress={() => take(true)} style={{ height: 220, borderRadius: 24, borderWidth: 3, borderStyle: photo ? 'solid' : 'dashed', borderColor: C.soft, backgroundColor: tone('#0E1730'), alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' }}>
         {photo ? <Image source={{ uri: photo.uri }} style={{ width: '100%', height: '100%' }} /> : <><Icon name="camera" size={52} color={C.soft} /><P bold>{t('takePhoto')}</P></>}
       </Pressable>
       <Button variant="ghost" title={t('pickPhoto')} onPress={() => take(false)} />

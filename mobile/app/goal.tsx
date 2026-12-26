@@ -15,25 +15,26 @@ export default function GoalScreen() {
   const [hour, setHour] = useState<number | null>(remindHour);
   const [denied, setDenied] = useState(false);
 
-  const leave = () => (first ? router.dismissTo('/(tabs)') : goBack());
+  const leave = (saved = false) => (first ? router.push(saved ? '/why' : '/look?first=1') : goBack());
   const save = async () => {
     const today = dayKey();
     const next = {
       text: text.trim(),
       start: goal?.start ?? today,
       end: months ? addMonths(today, months) : goal!.end,
+      ...(goal?.why === undefined ? {} : { why: goal.why }),
       amount: Math.min(100_000_000, Math.max(0, Math.round(parseAmount(amount)))),
     };
     set({ goal: next, remindHour: hour, goalSeen: today });
     const ok = await remind(true);
     if (!ok && hour !== null && !denied) return setDenied(true);
-    leave();
+    leave(true);
   };
 
   return (
     <Screen back={!first} footer={<>
-      <Button title={t(denied ? 'letsGo' : 'saveGoal')} disabled={text.trim().length < 3} onPress={denied ? leave : save} />
-      {first && !denied ? <Button variant="link" title={t('skip')} onPress={leave} /> : null}
+      <Button title={t(denied ? 'letsGo' : 'saveGoal')} disabled={text.trim().length < 3} onPress={denied ? () => leave(true) : save} />
+      {first && !denied ? <Button variant="link" title={t('skip')} onPress={() => leave()} /> : null}
     </>}>
       <Title size={34}>{t('goalTitle')}</Title>
       <P dim>{t('goalSub')}</P>

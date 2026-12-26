@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import type { Mood } from './lib/logic';
 import { C, Pressable, Silver } from './ui';
 
 // Original line icons on a 24 grid
@@ -20,10 +21,12 @@ export const AVATARS: Record<string, string> = {
   bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 1 3 11v1H9v-1a6 6 0 0 1 3-11',
 };
 
-export const Avatar = ({ id = 'smile', size = 120 }: { id?: string; size?: number }) => (
+const FACES: Record<Mood, string> = { calm: AVATARS.smile, happy: 'M7 10.5q1.2-2 2.4 0M14.6 10.5q1.2-2 2.4 0M7 14q5 6.5 10 0z', worried: 'M8 10v.5M16 10v.5M8 16q4-2.6 8 0M6.8 7.6l2.4-1M17.2 7.6l-2.4-1' };
+
+export const Avatar = ({ id = 'smile', size = 120, mood = 'calm' }: { id?: string; size?: number; mood?: Mood }) => (
   <Silver style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' }}>
     <Svg width={size * 0.62} height={size * 0.62} viewBox="0 0 24 24" fill="none" stroke={C.ink} strokeWidth={id === 'smile' ? 2.4 : 1.6} strokeLinecap="round" strokeLinejoin="round">
-      <Path d={AVATARS[id] ?? AVATARS.smile} />
+      <Path d={id === 'smile' ? FACES[mood] : AVATARS[id] ?? AVATARS.smile} />
     </Svg>
   </Silver>
 );

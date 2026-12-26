@@ -25,7 +25,7 @@ export default function Legal() {
   const { doc = 'imprint' } = useLocalSearchParams<{ doc: keyof typeof DOCS }>();
   const d = DOCS[doc] ?? DOCS.imprint;
   return (
-    <Screen back>
+    <Screen sheet back>
       <H>{t(doc)}</H>
       <P>{lang === 'de' ? d.de : d.en}</P>
     </Screen>

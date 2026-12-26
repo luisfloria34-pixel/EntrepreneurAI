@@ -26,6 +26,8 @@ export default function Layout() {
         <StatusBar style="light" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#03040A' } }}>
           {/* no slide and no swipe back: the phone rotates here */}
+          {/* short side trips come up as a card: the phone dims and pushes back what is behind, a swipe down closes them */}
+          {['bon', 'legal', 'reminders'].map((n) => <Stack.Screen key={n} name={n} options={{ presentation: 'modal' }} />)}
           <Stack.Screen name="video/[id]" options={{ animation: 'none', gestureEnabled: false }} />
         </Stack>
       </StoreProvider>
