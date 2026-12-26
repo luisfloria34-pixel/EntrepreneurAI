@@ -1,0 +1,11 @@
+# Small fixes for installed store apps, without a new store review. Only bug fixes, texts and looks:
+# new features need a store build (Apple guideline 2.5.2). Start by hand, test on beta first.
+name: Store app update
+jobs:
+  update:
+    type: update
+    environment: production
+    params:
+      branch: production
+      platform: all
+      message: update

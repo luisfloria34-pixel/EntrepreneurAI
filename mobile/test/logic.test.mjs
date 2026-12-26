@@ -121,3 +121,19 @@ test('trial and reward: half price once per exam, 48 hours', async () => {
   const soon = planned({ trialEnd: '2026-12-29T12:00:00Z', goal: null, hour: 18, lastDay: null, streak: 0, next: '', t: (k) => k }, now);
   assert.equal(soon.at(-1).date.toISOString(), '2026-12-28T12:00:00.000Z');
 });
+
+test('store events: refund ends the plan, cancelling does not, old events are ignored', async () => {
+  const { decide } = await import('../supabase/functions/revenuecat-webhook/decide.ts');
+  const now = Date.parse('2027-01-10T12:00:00Z'), end = Date.parse('2028-01-01T00:00:00Z');
+  const iso = (n) => new Date(n).toISOString();
+  const e = (type, x = {}) => ({ type, entitlement_ids: ['plus'], expiration_at_ms: end, event_timestamp_ms: now, ...x });
+  const plus = { plan: 'plus', expires_at: iso(end), updated_at: iso(now - 1000) };
+  assert.equal(decide(e('INITIAL_PURCHASE'), null).expires_at, iso(end));
+  assert.equal(decide(e('CANCELLATION', { cancel_reason: 'UNSUBSCRIBE' }), plus).expires_at, iso(end));
+  assert.equal(decide(e('CANCELLATION', { cancel_reason: 'CUSTOMER_SUPPORT' }), plus).expires_at, iso(now));
+  assert.equal(decide(e('REFUND_REVERSED'), { ...plus, expires_at: iso(now - 500) }).expires_at, iso(end));
+  assert.equal(decide(e('EXPIRATION', { event_timestamp_ms: now - 5000, expiration_at_ms: now - 5000 }), plus), null);
+  assert.equal(decide(e('EXPIRATION', { expiration_at_ms: now }), { ...plus, plan: 'pro' }), null);
+  assert.equal(decide(e('INITIAL_PURCHASE', { entitlement_ids: ['pro'] }), plus).plan, 'pro');
+  assert.equal(decide(e('PRODUCT_CHANGE'), plus), null);
+});

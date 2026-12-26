@@ -22,6 +22,14 @@
 6. Öffentliche Webseite für Datenschutz und Konto-Löschung. Beide Stores verlangen einen Link.
 7. `eas build --profile production --platform all`, dann `eas submit`
 
+## Apple: einplanen
+- 99 € im Jahr, auch ohne Umsatz. Läuft die Mitgliedschaft ab, verschwindet die App aus dem Store.
+- Geld kommt bis zu 45 Tage nach Ende des Apple-Monats. Vorher nichts davon ausgeben.
+- EU-Händlerangaben: Adresse (oder Postfach), Telefon, E-Mail stehen öffentlich auf der App-Seite. App Store Connect → Business → Compliance. Vorher Geschäftsadresse und eigene Nummer besorgen. Fürs Impressum reicht ein Postfach nicht, es braucht eine ladungsfähige Anschrift.
+- Erstattung entscheidet Apple. Der Server beendet Plus oder Pro dann sofort (`revenuecat-webhook`).
+- Kleine Fehler: `update.yml` (ohne Prüfung). Neue Funktionen: neuer Store-Build mit Prüfung.
+- Mindestens einmal im Jahr ein Update einreichen.
+
 ## Google: früh anfangen
 Privates Entwicklerkonto, nach dem 13.11.2023 erstellt: Test mit mindestens 12 Personen, 14 Tage am Stück, vor der Freigabe.
 Quelle: https://support.google.com/googleplay/android-developer/answer/14151465
