@@ -152,7 +152,7 @@ export type Mood = 'calm' | 'happy' | 'worried';
 export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean }, now: Date): CoachSays {
   const today = dayKey(now), live = liveStreak(x.streak, x.lastDay, today);
   if (!x.step) return { key: 'cl_all', mood: 'happy' };
-  if (x.lastDay === today) return { key: 'cl_done', mood: 'happy' };
+  if (x.lastDay === today) return x.step.kind === 'exam' ? { key: 'cl_exam', mood: 'happy' } : { key: 'cl_done', mood: 'happy' };
   if (!x.done) return { key: 'cl_first', mood: 'calm' };
   if (live > 0 && now.getHours() >= 18) return { key: 'cl_risk', mood: 'worried' };
   if (!live) return { key: 'cl_back', mood: 'calm' };

@@ -148,6 +148,7 @@ test('the coach notices the day: first task, proof, streak in danger, coming bac
   assert.equal(key({}, at(19)), 'cl_risk');
   assert.equal(key({ lastDay: '2026-12-20' }, at(19)), 'cl_back');
   assert.equal(key({ step: nextStep('S', chapterMissions('S', 1), {}) }, at(9)), 'cl_exam');
+  assert.equal(key({ step: { kind: 'exam', ch: 1 }, lastDay: '2026-12-26' }, at(9)), 'cl_exam'); // the exam is open right away
   assert.equal(key({}, at(9)), 'cl_go');
   assert.equal(key({ lastDay: '2026-12-26' }, at(9, 27)), 'cl_goal');
   assert.equal(key({ step: null }, at(9)), 'cl_all');
