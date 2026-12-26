@@ -1,12 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, View } from 'react-native';
+import { View } from 'react-native';
 import Purchases, { type PurchasesPackage } from 'react-native-purchases';
 import { DAILY, PREVIEW, usePlan, type Plan } from '../src/lib/plan';
+import { openStore, STORE_KEY } from '../src/lib/rc';
 import { useStore } from '../src/lib/store';
 import { Button, C, Card, goBack, Icon, Logo, Navy, P, Pressable, Screen, Silver, tap, Text, Title } from '../src/ui';
-
-const KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_IOS_KEY : process.env.EXPO_PUBLIC_RC_ANDROID_KEY;
 
 // shown until the store answers; the store price always wins
 const LIST = { plus: { month: 8.99, year: 70 }, pro: { month: 15.99, year: 134.99 } };
@@ -23,10 +22,9 @@ export default function Paywall() {
   const [yearly, setYearly] = useState(true);
 
   useEffect(() => {
-    if (!KEY || !session) return;
+    if (PREVIEW || !STORE_KEY || !session) return;
     (async () => {
-      if (await Purchases.isConfigured()) await Purchases.logIn(session.user.id);
-      else Purchases.configure({ apiKey: KEY, appUserID: session.user.id });
+      await openStore(session.user.id);
       setPacks((await Purchases.getOfferings()).current?.availablePackages ?? []);
     })().catch(() => setMsg(t('error')));
   }, [session?.user.id]);
@@ -84,7 +82,7 @@ export default function Paywall() {
               <Text style={{ color: C.text, fontSize: 21, fontWeight: '800' }}>{total(p, yearly)}</Text>
             </View>
             <View style={{ gap: 2 }}>
-              <P small style={{ color: C.soft }}>{DAILY[p]} {daily}</P>
+              <P small style={{ color: C.soft }}>{t(p === 'pro' ? 'pwPro' : 'pwPlus')}{'\n'}{DAILY[p]} {daily}</P>
               <P small dim>{t(yearly ? 'yearly' : 'monthly')}{yearly ? ` (≈ ${t('pwPerMonth').replace('{x}', perMonth(p))})` : ''}</P>
             </View>
           </Navy>
@@ -120,8 +118,9 @@ export default function Paywall() {
       <Card>
         {row('', t('pwFree'), 'Plus', 'Pro')}
         {row(t('pwRowCoach'), String(DAILY.free), String(DAILY.plus), String(DAILY.pro))}
-        {row(t('pwRowLearn'), '✓', '✓', '✓')}
-        {row(t('pwRowVideo'), '✓', '✓', '✓')}
+        {row(t('pwRow1'), '✓', '✓', '✓')}
+        {row(t('pwRow2'), '–', '✓', '✓')}
+        {row(t('pwRow3'), '–', '–', '✓')}
       </Card>
       {active === plan ? null : <Button variant="link" title={`${t('pwInside')} ›`} onPress={() => router.push('/tour')} />}
       {!PREVIEW && session && !packs.length ? <P dim small center>{t('unavailable')}</P> : null}

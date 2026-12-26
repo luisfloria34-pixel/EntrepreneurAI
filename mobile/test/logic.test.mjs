@@ -71,3 +71,37 @@ test('a missing connection is told apart from a refusal', async () => {
   assert.ok(!isOffline({ message: 'bad_day', code: 'P0001' }));
   assert.ok(!isOffline(null));
 });
+
+test('films first, then the exam, then the next chapter', async () => {
+  const { nextStep, chapterMissions, examKey, stepsDone, STEPS, mayOpen, MODELS } = await import('../src/lib/logic.ts');
+  for (const m of MODELS) {
+    const done = [], exams = {}, order = [];
+    for (let i = 0; i < 40; i++) {
+      const s = nextStep(m, done, exams);
+      if (!s) break;
+      order.push(s.kind === 'exam' ? `E${s.ch}` : s.ch);
+      if (s.kind === 'exam') exams[examKey(m, s.ch)] = ['2026-01-01', 8]; else done.push(s.id);
+    }
+    assert.equal(order.join(''), `${'1'.repeat(7)}E1${'2'.repeat(6)}E2${'3'.repeat(6)}E3`);
+    assert.equal(stepsDone(m, done, exams), STEPS);
+  }
+  assert.deepEqual(nextStep('S', chapterMissions('S', 1), {}), { kind: 'exam', ch: 1 });
+  assert.ok(mayOpen(null, 1, true) && !mayOpen(null, 2, true) && mayOpen('plus', 2, true) && !mayOpen('plus', 2, false) && mayOpen('pro', 2, false));
+});
+
+test('reminders: quiet after the proof, a warning before the streak ends', async () => {
+  const { planned } = await import('../src/lib/logic.ts');
+  const t = (k) => ({ notifNext: '{v}', notifStreakT: '{n}', notifBody: '{g} {n}' })[k] ?? k;
+  const at = (h) => new Date(2026, 11, 26, h, 0);
+  const base = { goal: null, hour: 18, lastDay: '2026-12-26', streak: 3, next: 'Video', t };
+  const done = planned(base, at(12));
+  assert.equal(done.length, 30); // 29 days without today, one streak warning
+  assert.equal(done[0].date.getDate(), 27);
+  assert.deepEqual([done.at(-1).date.getDate(), done.at(-1).date.getHours()], [27, 20]);
+  const open = planned({ ...base, lastDay: '2026-12-25' }, at(12));
+  assert.equal(open[0].date.getDate(), 26);
+  assert.equal(open.at(-1).date.getDate(), 26);
+  assert.equal(planned({ ...base, hour: null }, at(12)).length, 0);
+  assert.equal(planned({ ...base, lastDay: '2026-12-20', streak: 3 }, at(19)).length, 29); // broken streak: no warning
+  assert.match(planned({ ...base, goal: { text: 'Porsche', start: '2026-12-01', end: '2026-12-31', amount: 0 } }, at(12))[0].body, /^Porsche \d$/);
+});

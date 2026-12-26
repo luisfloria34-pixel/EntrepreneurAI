@@ -6,7 +6,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, Dimensions, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { courseMissions, MODELS, type Model } from '../../src/lib/logic';
+import { courseMissions, levelOf, mayOpen, MODELS, type Model } from '../../src/lib/logic';
+import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, goBack, Pressable, Text } from '../../src/ui';
 import { hasVideo, videoPage } from '../../src/video';
@@ -29,7 +30,9 @@ export default function VideoScreen() {
   const params = useLocalSearchParams<{ id: string; c?: string }>();
   const id = Number(params.id);
   const listed = MODELS.find((m) => m === params.c) as Model | undefined; // opened from the video list of this course
-  const { ready, videoAt, lang, sub, set } = useStore();
+  const { ready, videoAt, lang, sub, model, done, set } = useStore();
+  const plan = usePlan();
+  const open = !id || done.includes(id) || mayOpen(plan, levelOf(id), !listed || listed === (model ?? 'L'));
   const ok = hasVideo(id);
   const web = useRef<WebView<object>>(null);
   const following = listed ? courseMissions(listed)[courseMissions(listed).indexOf(id) + 1] : undefined;
@@ -46,11 +49,12 @@ export default function VideoScreen() {
 
   useEffect(() => {
     if (!ready) return;
+    if (!open) { leave(() => router.replace('/paywall')); return; }
     if (!ok) { router.replace(`/lesson/${id}`); return; }
     Orientation.lockAsync(Orientation.OrientationLock.LANDSCAPE).catch(() => {});
     // safety net for exits that did not go through leave()
     return () => { if (!left.current) Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {}); };
-  }, [ready, ok]);
+  }, [ready, ok, open]);
   useEffect(() => {
     const back = BackHandler.addEventListener('hardwareBackPress', () => { leave(goBack); return true; });
     return () => back.remove();
@@ -59,12 +63,12 @@ export default function VideoScreen() {
   // built once per lesson: saving the position must not reload the page
   const [html, setHtml] = useState<string | null>(null);
   useEffect(() => {
-    if (!ready || !ok) return;
+    if (!ready || !ok || !open) return;
     let current = true;
     setHtml(null);
     videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang, sub).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
     return () => { current = false; };
-  }, [ready, ok, id, lang]);
+  }, [ready, ok, open, id, lang]);
 
   const onMessage = (e: WebViewMessageEvent) => {
     if (left.current) return;

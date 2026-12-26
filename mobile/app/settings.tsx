@@ -63,7 +63,7 @@ export default function Settings() {
       <Rows items={[
         { icon: 'chat' as const, title: t('coachName'), value: coachName, onPress: () => router.push('/edit') },
         { icon: 'target' as const, title: t('myGoal'), value: goal?.text.slice(0, 18) ?? '', onPress: () => router.push('/goal') },
-        { icon: 'bell' as const, title: t('remindDaily'), value: remindHour === null ? t('remindOff') : `${remindHour}:00`, onPress: () => router.push('/goal') },
+        { icon: 'bell' as const, title: t('remindDaily'), value: remindHour === null ? t('remindOff') : `${remindHour}:00`, onPress: () => router.push('/reminders') },
         { icon: 'globe' as const, title: t('language'), value: NAMES[lang], onPress: () => setLangs(!langs) },
         ...(aiConsent ? [{ icon: 'shield' as const, title: t('revokeAi'), onPress: () => set({ aiConsent: false }) }] : []),
       ]} />

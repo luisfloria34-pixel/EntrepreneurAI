@@ -7,7 +7,8 @@ import en from '../i18n/en.json';
 import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
-import { dayKey, nextStreak, type Goal, type Model, type Review } from './logic';
+import { lesson } from '../content';
+import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { scheduleReminders } from './remind';
 import { supabase } from './supabase';
@@ -25,6 +26,8 @@ type Local = {
   avatar: string; coachAvatar: string; earnings: Earning[]; proofs: Record<number, string>;
   videoAt: Record<number, number>; // last scene of a video, -1 = watched
   review: Review;
+  exams: Exams;
+  paid: { plan: 'plus' | 'pro'; end: string } | null; // last known subscription, for the time without a network
   heard: string | null; // how this person found the app
   sub: string | null; // subtitle language in films, 'off', or null = app language
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
@@ -33,19 +36,20 @@ type Local = {
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, heard: null, sub: null, preview: null, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, paywallSeen: null,
 };
 
 type Store = Local & {
   ready: boolean; synced: boolean; session: Session | null; parentOk: boolean;
   t: (k: Key | string) => string;
   set: (p: Partial<Local>) => void;
+  remind: (ask?: boolean) => Promise<boolean>; // plans the reminders again; false = the phone does not allow them
   complete: (mission: number, photo?: Photo, note?: string) => void;
   known: boolean; // this phone belongs to an account, even if the session cannot be renewed right now
   reset: (fresh?: boolean) => Promise<void>; // fresh = like a new install, language included
@@ -178,7 +182,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await setAccount(null);
     setKnown(false);
     await supabase?.auth.signOut({ scope: 'local' }).catch(() => {});
-    await scheduleReminders(null, null, '', '');
+    await scheduleReminders(null);
     setS(fresh ? initial : { ...initial, lang: s.lang });
     setParentOk(false);
     setSyncedId(null);
@@ -187,7 +191,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const t = (k: string) => (LANGS[s.lang] as Record<string, string>)[k] ?? k;
 
-  // renew the scheduled reminders on start and whenever goal, time or language change
-  useEffect(() => { if (ready) scheduleReminders(s.goal, s.remindHour, t('notifTitle'), t('notifBody')); }, [ready, s.goal, s.remindHour, s.lang]);
-  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, reset }}>{children}</Ctx.Provider>;
+  const remind = (ask = false) => {
+    const x = now.current, step = x.model ? nextStep(x.model, x.done, x.exams) : null;
+    const say = (k: string) => (LANGS[x.lang] as Record<string, string>)[k] ?? k;
+    const next = step?.kind === 'film' ? lesson(x.lang, step.id, say)?.title ?? '' : step ? say('exam') : '';
+    return scheduleReminders({ goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, next, t: say }, ask);
+  };
+  // renew the reminders on start and whenever something they mention changes
+  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams]);
+  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, remind, reset }}>{children}</Ctx.Provider>;
 }

@@ -4,8 +4,8 @@ Choisis un service|Commence avec une seule offre, plus facile à expliquer.|Seul
 Fais-toi voir|Un mot avec problème, offre et prix suffit.|« Vitres, 15 €, le samedi. »|Clair vaut mieux que joli.|Que mettre sur l’affichette ?|Offre et prix|Seulement ton logo|Un long CV|Écris ton affichette. Photo.
 Prix fixe|Le client aime un prix clair. Estime le temps.|Tondre un petit jardin : 15 €.|Annonce le prix avant.|Quand dire le prix ?|Avant le travail|Après le travail|Jamais|Fixe 3 prix. Photo.
 Sois fiable|La ponctualité bat le talent. Confirme puis viens.|« Je serai là demain à 15 h. »|Promets peu, tiens tout.|Empêchement. Que faire ?|Prévenir tôt|Ne pas venir|Excuse plus tard|Écris ton message de confirmation.
-Clients réguliers|Les missions répétées donnent un revenu prévisible.|« Je reviens un samedi sur deux ? »|Demande la prochaine date.|Qu’est-ce qui stabilise ?|Une répétition fixe|Toujours des inconnus|Un logo cher|Propose une répétition. Note.
-Recommandations|Un client content connaît d’autres clients.|« Connaissez-vous quelqu’un à aider ? »|Demande après un bon travail.|Quand demander ?|Juste après|Avant le premier rendez-vous|Jamais|Demande une recommandation. Note.
+Clients réguliers|Les missions répétées donnent un revenu prévisible.|« Je reviens un samedi sur deux ? »|Demande la prochaine date.|Qu’est-ce qui stabilise ?|Une répétition fixe|Toujours des inconnus|Un logo cher|Propose une répétition. Photo.
+Recommandations|Un client content connaît d’autres clients.|« Connaissez-vous quelqu’un à aider ? »|Demande après un bon travail.|Quand demander ?|Juste après|Avant le premier rendez-vous|Jamais|Demande une recommandation. Photo.
 @O
 Freelance|Tu vends du design ou des textes en ligne.|Fais un exemple et montre-le.|Le premier client prend des semaines.|Forfait fixe, ex. 3 posts pour 30 €.|Proches, commerces locaux, plateformes.|Les plateformes ont un âge minimum. Note et déclare tes revenus.
 Ta niche|Choisis un service et un public.|Menus pour petits cafés.|Le spécialiste est trouvé.|Quelle niche est claire ?|Menus pour cafés|Tout en design|Un truc en ligne|Écris ta niche en une phrase.
@@ -26,10 +26,10 @@ Contrat mensuel|Note service, prix, résiliation.|8 posts, 80 €, résiliable c
 Soutien scolaire|Tu expliques ta matière forte.|Choisis matière et niveau.|La réussite dépend aussi de l’élève.|Souvent 10–20 € de l’heure.|École, voisins, affichettes, réseau de parents.|Vérifie comment déclarer ces revenus. Mineurs : avec les parents.
 Ta matière|Ce que tu maîtrises, niveau clair.|Maths de la 6e à la 4e.|Commence petit et sûr.|Quel choix est bon ?|Maths collège début|Toutes les matières|Une matière ratée|Écris matière et niveau.
 Séance d’essai|Écoute d’abord : où ça bloque ?|« Montre-moi ton dernier contrôle. »|Comprendre puis expliquer.|Comment commencer ?|Trouver le problème|Long exposé|Contrôle direct|Écris 3 questions d’essai.
-Explique simplement|Un exemple, puis à l’élève d’essayer.|Les fractions avec une pizza.|C’est l’élève qui travaille.|Quand apprend-on le plus ?|En faisant|En regardant|En copiant|Explique un sujet à quelqu’un. Note.
+Explique simplement|Un exemple, puis à l’élève d’essayer.|Les fractions avec une pizza.|C’est l’élève qui travaille.|Quand apprend-on le plus ?|En faisant|En regardant|En copiant|Explique un sujet à quelqu’un. Photo.
 Prix et annulation|Fixe prix, lieu et délai avant.|15 € l’heure, annulation la veille.|Règles avant la première séance.|Que fixer avant ?|Prix et annulations|Les places|Rien|Écris tes règles. Photo.
 Informer les parents|Un point après 4 séances rassure.|« Les fractions vont, on passe aux problèmes. »|Honnête, sans promesse.|Que dire aux parents ?|Un point honnête|Note maximale garantie|Rien|Écris un modèle. Capture.
-Bouche-à-oreille|De bonnes séances font parler.|« Connaissez-vous d’autres parents ? »|Demande sans insister.|Comment trouver des élèves ?|Demander des recommandations|Aborder des enfants inconnus|Faux avis|Demande une recommandation. Note.
+Bouche-à-oreille|De bonnes séances font parler.|« Connaissez-vous d’autres parents ? »|Demande sans insister.|Comment trouver des élèves ?|Demander des recommandations|Aborder des enfants inconnus|Faux avis|Demande une recommandation. Photo.
 @W
 Sites simples|Tu crées de petits sites sans code.|Fais une page test pour une boutique.|Il faudra aussi les entretenir.|Ex. 150–400 € puis un forfait mensuel.|Artisans et associations sans site.|Un site pro exige mentions légales et confidentialité. Images autorisées seulement.
 Clients sans site|Des entreprises introuvables en ligne.|Coiffeur sans site.|Le manque est ton occasion.|Qui a besoin de toi ?|Entreprise sans site|Firme avec équipe web|Personne|Trouve 3 entreprises.
@@ -42,7 +42,7 @@ Vends l’entretien|De petites mises à jour fidélisent.|10 € par mois pour h
 Produits numériques|Tu crées des modèles et les vends.|Demande à 3 personnes quel modèle manque.|Sans demande, personne n’achète.|Commence petit : 3–9 € le modèle.|Ton contenu, groupes autorisés, places de marché.|Vends seulement ton travail. Vérifie remboursement et impôts.
 Le problème d’abord|Un modèle règle un problème précis.|Planning de révisions.|La demande avant de créer.|Que créer ?|Ce qu’il faut aux gens|Ce que toi seul aimes|Copie d’un succès|Demande à 3 personnes leur problème.
 Mini version|La plus petite version utile.|Une page au lieu de 50.|Fini vaut mieux que parfait.|Comment commencer ?|Petit et utilisable|Un an de travail|Que de la pub|Crée la version un. Capture.
-Fais tester|Cinq testeurs montrent le flou.|« Où as-tu bloqué ? »|Les retours avant la vente.|Qui teste ?|De futurs acheteurs|Toi seul|Personne|Obtiens 2 retours. Note.
+Fais tester|Cinq testeurs montrent le flou.|« Où as-tu bloqué ? »|Les retours avant la vente.|Qui teste ?|De futurs acheteurs|Toi seul|Personne|Obtiens 2 retours. Photo.
 Page produit|Aperçu, contenu et prix honnêtes.|3 aperçus, liste claire.|L’acheteur veut voir.|Qu’y mettre ?|Aperçu et contenu|Faux compte à rebours|Avis inventés|Écris la description. Photo.
 Premières ventes|Poste une solution, puis le lien.|Astuce courte et modèle.|Aider avant de vendre.|Qu’attire les acheteurs ?|Du contenu utile|Spam|Fausses ventes|Poste une astuce. Capture.
 Améliore|Les questions guident la version suivante.|Trois mêmes questions : ajoute un guide.|Chaque question est un indice.|Que faire des questions ?|Répondre et améliorer|Ignorer|Augmenter le prix|Note 2 améliorations.
@@ -59,9 +59,9 @@ Fait main|Tu fabriques et tu vends.|Fais un essai et montre-le.|Tes heures sont 
 Ton produit|Quelque chose de facile à refaire.|Porte-clés en bois.|Refaisable vaut mieux qu’unique.|Qu’est-ce qui convient ?|Facile à refaire|Trois semaines chacun|Avec un logo de marque|Choisis un produit. Photo.
 Connais tes coûts|Matière, emballage, frais, temps.|2 € de bois, 30 minutes.|Le temps coûte aussi.|Qu’est un coût ?|Matière et temps|Matière seule|Rien|Liste les coûts. Photo.
 Belles photos|Jour, fond uni, montre la taille.|Porte-clés près d’une main.|Rends la taille visible.|Qu’aide l’acheteur ?|Une échelle|Photo sombre|Image d’autrui|Photographie ta pièce.
-Premier stand|Un marché montre vite ce qui plaît.|Vide-grenier avec 10 pièces.|Écoute au stand.|Qu’apprends-tu ?|Les questions des gens|Rien|La météo|Prévois un stand ou une annonce. Note.
+Premier stand|Un marché montre vite ce qui plaît.|Vide-grenier avec 10 pièces.|Écoute au stand.|Qu’apprends-tu ?|Les questions des gens|Rien|La météo|Prévois un stand ou une annonce. Photo.
 Expédie bien|Emballe bien, vérifie les règles.|Un carton, pas une enveloppe lâche.|L’emballage a des règles.|Que vérifier avant ?|Les règles d’emballage|Le ruban|Rien|Fais un colis test. Photo.
-Élargis la gamme|Variante deux quand un article se vend.|Nouvelle couleur après 20 ventes.|Développe ce qui vend.|Quand élargir ?|Quand ça se vend|Avant toute vente|Chaque jour|Prévois une variante. Note.
+Élargis la gamme|Variante deux quand un article se vend.|Nouvelle couleur après 20 ventes.|Développe ce qui vend.|Quand élargir ?|Quand ça se vend|Avant toute vente|Chaque jour|Prévois une variante. Photo.
 @R
 Revente|Tu achètes peu cher et revends.|Vends d’abord 3 objets à toi.|Le stock peut rester. Contrefaçons interdites.|Vente moins achat, port, frais = gain.|Petites annonces, Vinted, eBay, brocantes.|Acheter pour revendre est du commerce. Les plateformes UE déclarent dès 30 ventes ou 2 000 €.
 Tes objets d’abord|Entraîne-toi avec ce qui est à toi.|Vieux jeu, veste, livre.|S’exercer sans risque.|Avec quoi commencer ?|Tes affaires|Stock à crédit|Contrefaçons|Choisis 3 objets. Photo.
@@ -77,9 +77,9 @@ Début fort|Les deux premières secondes comptent.|« Un dîner à 2 euros. »|L
 Filme simple|Fenêtre, calme, sous-titres.|Téléphone sur des livres.|Son et lumière d’abord.|Qu’il te faut ?|Téléphone et lumière|Caméra chère|Un studio|Filme un clip. Capture.
 Tiens le rythme|La régularité bat les coups d’éclat.|Trois fois par semaine.|Prévois le faisable.|Quel plan tient ?|3 par semaine|20 par jour|À l’envie|Fixe tes jours.
 Protège ta vie privée|Ni adresse, école, ni visages d’inconnus.|Fenêtre sans rue reconnaissable.|La sécurité avant la portée.|Que ne jamais montrer ?|Ton adresse|Ton repas|Tes notes|Vérifie un clip.
-Premiers revenus|Partenaires adaptés, pub signalée.|« Publicité » visible au début.|La confiance est ton capital.|Post payé : que faire ?|Le signaler|Le cacher|Faux test|Écris tes règles pub. Note.
+Premiers revenus|Partenaires adaptés, pub signalée.|« Publicité » visible au début.|La confiance est ton capital.|Post payé : que faire ?|Le signaler|Le cacher|Faux test|Écris tes règles pub. Photo.
 @X
-Garder ses clients|Qui a déjà acheté rachète plus facilement. Prends contact en premier.|« Tout va bien ? Besoin d'autre chose ? »|Garder vaut mieux que chercher.|Que fait un pro après la mission ?|Il prend des nouvelles|Il attend en silence|Il envoie de la pub chaque jour|Écris à deux anciens clients. Note.
+Garder ses clients|Qui a déjà acheté rachète plus facilement. Prends contact en premier.|« Tout va bien ? Besoin d'autre chose ? »|Garder vaut mieux que chercher.|Que fait un pro après la mission ?|Il prend des nouvelles|Il attend en silence|Il envoie de la pub chaque jour|Écris à deux anciens clients. Photo.
 Augmenter ses prix|Semaine pleine et tout le monde dit oui ? Ton prix est trop bas.|« Dès mars, ce sera 18 €. Merci de votre confiance. »|Prévenir tôt, petits pas.|Tous disent oui tout de suite. Ça veut dire ?|Le prix est trop bas|Le prix est trop haut|Travailler la nuit|Prépare ton message de prix.
 Tes chiffres|Une fois par mois : recettes, coûts, réserve pour impôts, reste.|200 € de recettes, 70 € de coûts, 40 € de réserve. Il reste 90 €.|Recettes n'est pas bénéfice.|Que reste-t-il de 200 € après 70 € de coûts et 40 € de réserve ?|90 €|200 €|130 €|Fais ton premier bilan mensuel. Photo.
 Créer des routines|Note chaque étape une fois. Tu n'oublies plus rien.|Confirmer, faire, photo, facture.|Écrire une fois, utiliser cent fois.|Qu'est-ce qui fait gagner du temps ?|Une liste fixe|Tout repenser à chaque fois|Sauter des étapes|Écris ta liste. Photo.

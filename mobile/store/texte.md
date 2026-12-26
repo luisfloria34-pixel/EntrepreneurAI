@@ -32,7 +32,7 @@ Grundlagen, dein Business, Profi. 19 Lektionen pro Modell.
 EHRLICH
 Wir versprechen kein Einkommen. Wir geben keine Rechts-, Steuer- oder Finanzberatung. Unter 18? Vor Verkäufen die Eltern fragen.
 
-Lernen und Missionen sind gratis. Plus und Pro geben dir mehr Fragen an den KI-Coach.
+Kapitel 1 ist gratis, mit allen Videos und Prüfung. Plus öffnet dein ganzes Business-Modell, Pro alle 10. Dazu mehr Fragen an den KI-Coach.
 
 ## en
 
@@ -64,7 +64,7 @@ Basics, your business, pro. 19 lessons per model.
 HONEST
 No income promises. No legal, tax or financial advice. Under 18? Ask your parents before selling.
 
-Learning and missions are free. Plus and Pro give you more questions to the AI coach.
+Chapter 1 is free, with all its videos and the exam. Plus opens your whole business model, Pro all 10. Both give you more questions to the AI coach.
 
 ## fr
 
@@ -93,7 +93,7 @@ Services locaux, freelance, réseaux sociaux, soutien scolaire, sites web, produ
 HONNÊTE
 Aucune promesse de revenus. Aucun conseil juridique, fiscal ou financier. Moins de 18 ans ? Demande à tes parents avant de vendre.
 
-Leçons et missions gratuites. Plus et Pro offrent plus de questions au coach IA.
+Le chapitre 1 est gratuit, avec ses vidéos et l'examen. Plus ouvre tout ton modèle de business, Pro les 10. Et plus de questions au coach IA.
 
 ## es
 
@@ -122,7 +122,7 @@ Servicios locales, freelance, redes sociales, clases particulares, webs, product
 HONESTO
 Sin promesas de ingresos. Sin asesoría legal, fiscal ni financiera. ¿Menor de 18? Pregunta a tus padres antes de vender.
 
-Aprender y las misiones son gratis. Plus y Pro dan más preguntas al coach de IA.
+El capítulo 1 es gratis, con sus vídeos y el examen. Plus abre todo tu modelo de negocio, Pro los 10. Y más preguntas al coach de IA.
 
 ## pt
 
@@ -151,4 +151,4 @@ Serviços locais, freelance, redes sociais, aulas particulares, sites, produtos 
 HONESTO
 Sem promessa de renda. Sem consultoria jurídica, fiscal ou financeira. Menor de 18? Pergunte aos seus pais antes de vender.
 
-Aprender e as missões são grátis. Plus e Pro dão mais perguntas ao coach de IA.
+O capítulo 1 é grátis, com os vídeos e a prova. O Plus abre todo o seu modelo de negócio, o Pro os 10. E mais perguntas ao coach de IA.

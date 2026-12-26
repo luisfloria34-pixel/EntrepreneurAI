@@ -3,14 +3,14 @@ import { View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../src/bon';
 import { courseInfo, lesson } from '../src/content';
 import { money } from '../src/goalcard';
-import { dayKey, goalStats, liveStreak, MODELS, type Model } from '../src/lib/logic';
+import { dayKey, examKey, goalStats, liveStreak, MODELS, type Chapter, type Model } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
 import { Button, P, Screen } from '../src/ui';
 
 const date = (day: string, lang: string) => new Date(`${day}T12:00:00`).toLocaleDateString(lang);
 
 export default function BonScreen() {
-  const { t, lang, goal, earnings, done, proofs, streak, lastDay, xp, model } = useStore();
+  const { t, lang, exams, goal, earnings, done, proofs, streak, lastDay, xp, model } = useStore();
   const p = useLocalSearchParams<{ kind?: string; id?: string }>();
   const today = dayKey();
   const sum = earnings.reduce((a, e) => a + e.amount, 0);
@@ -30,6 +30,10 @@ export default function BonScreen() {
       rows: earnings.slice(-8).map((e, i) => [`${i + 1}. ${e.note || date(e.day, lang)}`, money(e.amount, lang)]),
       total: [t('sumLabel'), money(sum, lang)], foot: [t('bonDate'), date(today, lang)],
     };
+  } else if (p.kind === 'exam') {
+    const ch = (Number(p.id) || 1) as Chapter;
+    const [day, score] = exams[examKey(model ?? 'L', ch)] ?? [today, 0];
+    data = { kind: t('exam').toUpperCase(), title: t('examPassed'), rows: [[t('bonDate'), date(day, lang)], [t('bonModelL'), courseInfo(lang, model ?? 'L').name]], total: [t(`lv${ch}`), `${score} / 10`], foot: streakRow };
   } else if (p.kind === 'model') {
     const m = (MODELS.includes(p.id as Model) ? p.id : model ?? 'L') as Model;
     const c = courseInfo(lang, m);

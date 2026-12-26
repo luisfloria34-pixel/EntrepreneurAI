@@ -4,8 +4,8 @@ Escolha um serviço|Comece com uma só oferta, é fácil explicar.|Só lavar bik
 Apareça|Um bilhete com problema, oferta e preço basta.|“Limpo janelas, 15 €, sábados.”|Claro vence bonito.|O que vai no bilhete?|Oferta e preço|Só seu logo|Um currículo longo|Escreva o bilhete. Foto.
 Preço fixo|Cliente gosta de preço claro.|Cortar grama pequena: 15 €.|Diga o preço antes.|Quando dizer o preço?|Antes do serviço|Depois|Nunca|Defina 3 preços. Foto.
 Seja confiável|Pontualidade vence talento. Confirme e vá.|“Amanhã às 15h estou aí.”|Prometa pouco, cumpra tudo.|Não vai dar. E agora?|Avisar cedo|Não aparecer|Desculpa depois|Escreva sua mensagem de confirmação.
-Clientes fixos|Repetição traz renda previsível.|“Volto a cada dois sábados?”|Peça a próxima data.|O que dá estabilidade?|Repetição fixa|Sempre estranhos|Logo caro|Proponha repetir. Anote.
-Indicações|Cliente satisfeito conhece outros.|“Conhece alguém que eu ajude?”|Peça após um bom serviço.|Quando perguntar?|Logo depois|Antes do primeiro dia|Nunca|Peça uma indicação. Anote.
+Clientes fixos|Repetição traz renda previsível.|“Volto a cada dois sábados?”|Peça a próxima data.|O que dá estabilidade?|Repetição fixa|Sempre estranhos|Logo caro|Proponha repetir. Foto.
+Indicações|Cliente satisfeito conhece outros.|“Conhece alguém que eu ajude?”|Peça após um bom serviço.|Quando perguntar?|Logo depois|Antes do primeiro dia|Nunca|Peça uma indicação. Foto.
 @O
 Freelance|Você vende design ou textos online.|Faça uma amostra e mostre.|O primeiro cliente leva semanas.|Pacote fixo, ex. 3 posts por 30 €.|Conhecidos, lojas locais, plataformas.|Plataformas têm idade mínima. Anote e declare a renda.
 Seu nicho|Escolha serviço e público.|Cardápios para pequenos cafés.|Especialista é encontrado.|Qual nicho é claro?|Cardápios para cafés|Tudo de design|Algo online|Escreva o nicho em uma frase.
@@ -26,10 +26,10 @@ Acordo mensal|Anote serviço, preço e cancelamento.|8 posts, 80 €, cancela po
 Aulas particulares|Você ensina sua matéria forte.|Escolha matéria e série.|O resultado depende também do aluno.|Muitas vezes 10–20 € por hora.|Escola, vizinhos, murais, pais.|Veja como declarar essa renda. Menores: com os pais.
 Sua matéria|O que domina, com nível claro.|Matemática do fundamental.|Comece pequeno e seguro.|Qual escolha é boa?|Matemática de um nível|Todas as matérias|Uma em que vai mal|Escreva matéria e nível.
 Aula teste|Ouça primeiro: onde trava?|“Mostre sua última prova.”|Entender e depois explicar.|Como começa?|Achar o problema|Discurso longo|Prova direto|Escreva 3 perguntas de teste.
-Explique fácil|Um exemplo e deixe tentar.|Frações com pizza.|O aluno trabalha.|Quando se aprende mais?|Fazendo|Olhando|Copiando|Explique um tema a alguém. Anote.
+Explique fácil|Um exemplo e deixe tentar.|Frações com pizza.|O aluno trabalha.|Quando se aprende mais?|Fazendo|Olhando|Copiando|Explique um tema a alguém. Foto.
 Preço e falta|Combine preço, local e aviso.|15 € a hora, cancelar na véspera.|Regras antes de começar.|O que combinar antes?|Preço e cancelamentos|Os lugares|Nada|Escreva as regras. Foto.
 Informe os pais|Um resumo após 4 aulas dá confiança.|“Frações ok, agora problemas.”|Honesto, sem promessa.|O que dizer?|Avanço honesto|Nota dez garantida|Nada|Escreva um resumo modelo. Print.
-Boca a boca|Boas aulas são comentadas.|“Conhece outros pais?”|Peça sem pressionar.|Como achar alunos?|Pedir indicações|Abordar crianças estranhas|Avaliações falsas|Peça uma indicação. Anote.
+Boca a boca|Boas aulas são comentadas.|“Conhece outros pais?”|Peça sem pressionar.|Como achar alunos?|Pedir indicações|Abordar crianças estranhas|Avaliações falsas|Peça uma indicação. Foto.
 @W
 Sites simples|Você cria sites pequenos sem código.|Faça uma página de teste.|Depois querem manutenção.|Ex. 150–400 € mais mensalidade.|Prestadores e clubes sem site.|Site comercial exige dados legais e privacidade. Só imagens permitidas.
 Sem site|Negócios difíceis de achar online.|Salão sem site.|A falta é seu motivo.|Quem precisa mais?|Negócio sem site|Empresa com time web|Ninguém|Ache 3 negócios.
@@ -42,7 +42,7 @@ Venda manutenção|Mudanças mensais fidelizam.|10 € por mês por horários e 
 Produtos digitais|Você cria modelos e vende.|Pergunte a 3 qual modelo falta.|Sem demanda ninguém compra.|Comece pequeno: 3–9 € por modelo.|Seu conteúdo, grupos que permitem, marketplaces.|Venda só obra sua. Veja reembolso e impostos.
 Problema primeiro|Um modelo resolve algo concreto.|Plano de estudo para provas.|Demanda antes de criar.|O que criar?|O que as pessoas precisam|O que só você quer|Cópia de um sucesso|Pergunte a 3 o problema.
 Mini versão|A menor versão útil.|Uma folha em vez de 50.|Feito vence perfeito.|Como começar?|Pequeno e usável|Um ano criando|Só anúncios|Crie a versão um. Print.
-Peça testes|Cinco testes mostram o confuso.|“Onde você travou?”|Retorno antes de vender.|Quem testa?|Possíveis compradores|Só você|Ninguém|Consiga 2 respostas. Anote.
+Peça testes|Cinco testes mostram o confuso.|“Onde você travou?”|Retorno antes de vender.|Quem testa?|Possíveis compradores|Só você|Ninguém|Consiga 2 respostas. Foto.
 Página do produto|Prévia, conteúdo e preço honestos.|3 prévias e lista clara.|Querem ver antes.|O que entra?|Prévia e conteúdo|Contagem falsa|Avaliações inventadas|Escreva a descrição. Foto.
 Primeiras vendas|Poste uma solução e depois o link.|Dica curta e modelo.|Ajude antes de vender.|O que atrai?|Conteúdo útil|Spam|Vendas falsas|Poste uma dica. Print.
 Melhore|Perguntas guiam a próxima versão.|Três perguntam igual: inclua guia.|Cada pergunta é pista.|O que fazer com elas?|Responder e melhorar|Ignorar|Subir o preço|Anote 2 melhorias.
@@ -59,9 +59,9 @@ Feito à mão|Você faz coisas e vende.|Faça uma amostra e mostre.|Suas horas s
 Seu produto|Algo que você repete bem.|Chaveiros de madeira.|Repetível vence único.|O que combina?|Fácil de repetir|Três semanas cada|Com logo de marca|Escolha um produto. Foto.
 Saiba os custos|Material, embalagem, taxas e tempo.|2 € de material, 30 minutos.|Tempo também custa.|O que é custo?|Material e tempo|Só material|Nada|Liste os custos. Foto.
 Boas fotos|Luz, fundo liso, mostre o tamanho.|Chaveiro ao lado da mão.|Deixe o tamanho visível.|O que ajuda quem compra?|Comparação de tamanho|Foto escura|Imagem alheia|Fotografe sua peça.
-Primeira banca|Uma feira mostra o que agrada.|Feira com 10 peças.|Ouça na banca.|O que se aprende?|O que perguntam|Nada|O clima|Planeje banca ou anúncio. Anote.
+Primeira banca|Uma feira mostra o que agrada.|Feira com 10 peças.|Ouça na banca.|O que se aprende?|O que perguntam|Nada|O clima|Planeje banca ou anúncio. Foto.
 Envie seguro|Embale bem e confira regras.|Caixa, não envelope solto.|Embalagem tem regras.|O que conferir antes?|Regras de embalagem|O laço|Nada|Faça um pacote teste. Foto.
-Amplie|Nova variante quando uma vender.|Cor nova após 20 vendas.|Cresça o que vende.|Quando ampliar?|Quando uma vende|Antes de vender|Todo dia|Planeje uma variante. Anote.
+Amplie|Nova variante quando uma vender.|Cor nova após 20 vendas.|Cresça o que vende.|Quando ampliar?|Quando uma vende|Antes de vender|Todo dia|Planeje uma variante. Foto.
 @R
 Revenda|Você compra barato e revende.|Venda antes 3 coisas suas.|Pode encalhar. Falsificação é crime.|Venda menos compra, frete e taxas = lucro.|Classificados, Vinted, eBay, feiras.|Comprar para revender é comércio. Plataformas da UE informam a partir de 30 vendas ou 2.000 €.
 O seu primeiro|Treine com coisas suas.|Jogo, jaqueta, livro.|Treinar sem risco.|Com o que começar?|Suas coisas|Estoque fiado|Falsificações|Escolha 3 itens. Foto.
@@ -77,9 +77,9 @@ Começo forte|Os dois primeiros segundos decidem.|“Jantar por 2 euros.”|Bene
 Grave simples|Janela, silêncio, legendas.|Celular sobre livros.|Som e luz primeiro.|Do que precisa?|Celular e luz|Câmera cara|Um estúdio|Grave um clipe. Print.
 Mantenha o ritmo|Constância vence picos.|Três vezes por semana.|Planeje o possível.|Qual plano dura?|3 por semana|20 por dia|Quando der vontade|Defina seus dias.
 Proteja a privacidade|Nem endereço, escola ou rostos alheios.|Janela sem rua reconhecível.|Segurança antes do alcance.|O que nunca mostrar?|Seu endereço|Sua comida|Suas notas|Revise um clipe.
-Primeira renda|Parceiros certos e anúncio sinalizado.|“Publicidade” visível no começo.|Confiança é seu capital.|Post pago: o que fazer?|Sinalizar|Esconder|Teste falso|Escreva suas regras. Anote.
+Primeira renda|Parceiros certos e anúncio sinalizado.|“Publicidade” visível no começo.|Confiança é seu capital.|Post pago: o que fazer?|Sinalizar|Esconder|Teste falso|Escreva suas regras. Foto.
 @X
-Manter clientes|Quem já comprou compra de novo com mais facilidade. Entre em contato primeiro.|“Está tudo bem? Precisa de mais alguma coisa?”|Manter vence procurar.|O que um profissional faz depois do serviço?|Pergunta com gentileza|Espera calado|Manda propaganda todo dia|Escreva a dois clientes antigos. Nota.
+Manter clientes|Quem já comprou compra de novo com mais facilidade. Entre em contato primeiro.|“Está tudo bem? Precisa de mais alguma coisa?”|Manter vence procurar.|O que um profissional faz depois do serviço?|Pergunta com gentileza|Espera calado|Manda propaganda todo dia|Escreva a dois clientes antigos. Foto.
 Aumentar preços|Semana cheia e todos dizem sim? Seu preço está baixo demais.|“A partir de março custa 18 €. Obrigado pela confiança.”|Avisar cedo, passos pequenos.|Todos dizem sim na hora. O que significa?|O preço está baixo|O preço está alto|Trabalhar à noite|Prepare sua mensagem de preço.
 Seus números|Uma vez por mês: receita, custos, reserva para impostos, resto.|200 € de receita, 70 € de custos, 40 € de reserva. Sobram 90 €.|Receita não é lucro.|O que sobra de 200 € após 70 € de custos e 40 € de reserva?|90 €|200 €|130 €|Faça seu primeiro fechamento mensal. Foto.
 Criar rotinas|Escreva cada passo uma vez. Assim não esquece nada.|Confirmar, fazer, foto, fatura.|Escrever uma vez, usar cem.|O que economiza tempo?|Uma lista fixa|Pensar tudo de novo|Pular passos|Escreva sua lista. Foto.

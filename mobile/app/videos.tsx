@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Chips } from '../src/chips';
 import { courseInfo, lesson } from '../src/content';
-import { courseMissions, levelOf, MODELS } from '../src/lib/logic';
+import { courseMissions, levelOf, mayOpen, MODELS } from '../src/lib/logic';
+import { usePlan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
 import { C, Card, Icon, IconTile, P, Pressable, Screen, Title } from '../src/ui';
 
@@ -12,11 +13,15 @@ export default function Videos() {
   const { t, lang, model, videoAt } = useStore();
   const [at, setAt] = useState(MODELS.indexOf(model ?? 'L')); // -1 = every film of every course
   const course = MODELS[at] ?? model ?? 'L';
-  const row = (id: number, title = lesson(lang, id, t)?.title, c = course) => (
-    <Pressable key={id} accessibilityRole="button" onPress={() => router.push(`/video/${id}?c=${c}`)}>
-      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12 }}><IconTile name="play" silver /><P bold style={{ flex: 1 }}>{title}</P>{videoAt[id] === -1 ? <Icon name="check" color={C.soft} /> : <Icon name="next" size={18} color={C.sub} />}</Card>
+  const plan = usePlan();
+  const row = (id: number, title = lesson(lang, id, t)?.title, c = course) => {
+    const open = !id || mayOpen(plan, levelOf(id), c === (model ?? 'L'));
+    return (
+    <Pressable key={id} accessibilityRole="button" onPress={() => router.push(open ? `/video/${id}?c=${c}` : '/paywall')}>
+      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12 }}><IconTile name={open ? 'play' : 'lock'} silver={open} /><P bold style={{ flex: 1 }}>{title}</P>{videoAt[id] === -1 ? <Icon name="check" color={C.soft} /> : <Icon name="next" size={18} color={C.sub} />}</Card>
     </Pressable>
-  );
+    );
+  };
   return (
     <Screen back gap={10}>
       <Title>{t('videosT')}</Title>

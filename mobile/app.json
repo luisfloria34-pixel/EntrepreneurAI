@@ -30,7 +30,7 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": false,
+          "cameraPermission": "EntrepreneurAI uses the camera when you take a photo as mission proof.",
           "microphonePermission": false,
           "photosPermission": "EntrepreneurAI uses photos you choose as mission proof."
         }

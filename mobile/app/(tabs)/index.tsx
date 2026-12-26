@@ -2,28 +2,26 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { Avatar } from '../../src/avatars';
-import { courseInfo, lesson, position } from '../../src/content';
+import { courseInfo, lesson } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
-import { dayKey, doneInCourse, dueReviews, liveStreak, MISSIONS, nextMission } from '../../src/lib/logic';
+import { dayKey, liveStreak, mayOpen, nextStep, STEPS, stepsDone } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, Segments, Silver, Text, Title } from '../../src/ui';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, proofs, review, paywallSeen, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
   const live = liveStreak(streak, lastDay, today);
   const doneToday = lastDay === today;
-  const next = nextMission(course, done);
-  const nextLesson = next ? lesson(lang, next, t) : null;
-  const finished = doneInCourse(course, done);
-  const left = MISSIONS - finished;
+  const next = nextStep(course, done, exams);
+  const film = next?.kind === 'film' ? lesson(lang, next.id, t) : null;
+  const finished = stepsDone(course, done, exams);
+  const left = STEPS - finished;
 
   const plan = usePlan();
-
-  const due = dueReviews(done, proofs, review, today).length;
 
   // once a day the goal comes first
   useFocusEffect(useCallback(() => {
@@ -78,15 +76,17 @@ export default function Today() {
           </View>
         ))}
       </View>
-      {next && nextLesson ? (
+      {next ? (
         <Card style={{ padding: 18, gap: 12 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-            <P dim small style={{ flex: 1 }}>{nextLesson.title} · {t('stepOf').replace('{a}', String(position(course, next))).replace('{b}', String(MISSIONS))}</P>
-            <P dim small>{t('min10')}</P>
+            <P dim small style={{ flex: 1 }}>{t(`lv${next.ch}`)} · {t('stepOf').replace('{a}', String(finished + 1)).replace('{b}', String(STEPS))}</P>
+            {mayOpen(plan, next.ch, true) ? null : <Icon name="lock" size={16} color={C.sub} />}
           </View>
-          <H size={24}>{nextLesson.task}</H>
-          <Segments count={MISSIONS} filled={finished} height={6} silver />
-          <Button pill title={t('continueBtn')} onPress={() => router.push(`/lesson/${next}`)} />
+          <H size={24}>{film?.title ?? t('exam')}</H>
+          <P dim>{film?.task ?? t('examRules')}</P>
+          <Segments count={STEPS} filled={finished} height={6} silver />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name={doneToday ? 'check' : 'camera'} size={18} color={doneToday ? C.soft : C.warn} /><P small bold style={{ color: doneToday ? C.soft : C.warn, flex: 1 }}>{t(doneToday ? 'proofSent' : 'proofOpen')}</P></View>
+          <Button pill title={t(next.kind === 'exam' ? 'toExam' : 'continueBtn')} onPress={() => router.push(!mayOpen(plan, next.ch, true) ? '/paywall' : next.kind === 'exam' ? `/exam/${next.ch}` : `/lesson/${next.id}`)} />
           <Button variant="link" title={t('seePlan')} onPress={() => router.push('/plan')} />
         </Card>
       ) : <Card><P>{t('allDone')}</P></Card>}
@@ -107,13 +107,6 @@ export default function Today() {
         <Pressable accessibilityRole="button" onPress={() => router.push('/save')} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderColor: C.soft }}>
             <IconTile name="shield" /><View style={{ flex: 1 }}><P bold>{t('saveStreak')}</P><P dim small>{t('guestNote')}</P></View><Icon name="next" size={18} color={C.sub} />
-          </Card>
-        </Pressable>
-      ) : null}
-      {due ? (
-        <Pressable accessibilityRole="button" onPress={() => router.push('/review')} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
-          <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderColor: C.warn }}>
-            <IconTile name="repeat" /><View style={{ flex: 1 }}><P bold>{t('review')}</P><P dim small>{t('reviewN').replace('{n}', String(due))}</P></View><Icon name="next" size={18} color={C.sub} />
           </Card>
         </Pressable>
       ) : null}

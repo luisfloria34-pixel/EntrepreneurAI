@@ -1,8 +1,9 @@
-import { Stack, type ErrorBoundaryProps } from 'expo-router';
+import { router, Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as Orientation from 'expo-screen-orientation';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { listen } from '../src/lib/remind';
 import { StoreProvider, useStore } from '../src/lib/store';
 import { Button, Hero, Screen } from '../src/ui';
 
@@ -16,6 +17,7 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
 }
 
 export default function Layout() {
+  useEffect(() => listen(() => router.navigate('/')), []); // a tapped reminder opens today's step
   // portrait everywhere; the video screen turns to landscape itself
   useEffect(() => { Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {}); }, []);
   return (

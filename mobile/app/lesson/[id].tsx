@@ -1,28 +1,30 @@
+// One step of a business: watch the film, do it, send a photo as proof. Questions come in the exam of the chapter.
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../../src/bon';
-import { answerOrder, courseInfo, lesson, position } from '../../src/content';
-import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
-import { hasVideo } from '../../src/video';
+import { courseInfo, lesson, position } from '../../src/content';
+import { dayKey, levelOf, liveStreak, mayOpen, MISSIONS } from '../../src/lib/logic';
+import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
-import { Button, C, Card, goBack, H, Icon, IconTile, Input, Option, P, Pressable, Screen, Title } from '../../src/ui';
-
-const RIGHT = 0; // options[0] is correct; the display order rotates
+import { Benefit, Button, C, Card, goBack, H, Hero, Icon, Input, P, Pressable, Screen, Silver, Title } from '../../src/ui';
 
 export default function Lesson() {
-  const { t, lang, model, complete, known, done, streak, lastDay } = useStore();
+  const { t, lang, model, complete, known, done, streak, lastDay, videoAt, remind } = useStore();
   const params = useLocalSearchParams<{ id: string; step?: string }>();
   const n = Number(params.id) || 1;
   const course = model ?? 'L';
+  const plan = usePlan();
   const l = lesson(lang, n, t) ?? lesson(lang, 1, t)!;
   const nr = position(course, n) || n % 100;
-  const [step, setStep] = useState<'learn' | 'quiz' | 'task' | 'done'>(params.step === 'task' ? 'task' : 'learn');
-  const [answer, setAnswer] = useState<number | null>(null);
+  const seen = videoAt[n] === -1;
+  const sent = done.includes(n);
+  const [step, setStep] = useState<'film' | 'task' | 'done'>(params.step === 'task' && !sent ? 'task' : 'film');
   const [photo, setPhoto] = useState<ImagePicker.ImagePickerAsset | null>(null);
   const [note, setNote] = useState('');
+  const [msg, setMsg] = useState('');
   const first = useRef(done.length === 0);
   const print = useRef(new Animated.Value(0)).current;
   const days = liveStreak(streak, lastDay, dayKey());
@@ -37,19 +39,21 @@ export default function Lesson() {
     if (step === 'done') Animated.timing(print, { toValue: 1, duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   }, [step, print]);
 
-  const choose = (i: number) => {
-    setAnswer(i);
-    Haptics.notificationAsync(i === RIGHT ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
-  };
-  const pick = async () => {
-    // system photo picker: no library permission needed
-    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.5 }).catch(() => null);
-    if (r && !r.canceled) setPhoto(r.assets[0]);
+  const take = async (camera: boolean) => {
+    setMsg('');
+    try {
+      if (camera && !(await ImagePicker.requestCameraPermissionsAsync()).granted) return setMsg(t('camOff'));
+      // the system photo picker needs no permission
+      const r = await (camera ? ImagePicker.launchCameraAsync : ImagePicker.launchImageLibraryAsync)({ mediaTypes: ['images'], quality: 0.5 });
+      if (!r.canceled) setPhoto(r.assets[0]);
+    } catch { setMsg(t('camOff')); }
   };
   const finish = () => {
-    complete(n, photo ? { uri: photo.uri, type: photo.mimeType ?? 'image/jpeg' } : undefined, note.trim() || undefined);
+    complete(n, { uri: photo!.uri, type: photo!.mimeType ?? 'image/jpeg' }, note.trim() || undefined);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     setStep('done');
+    // a good moment to ask for reminders: the first win is just made
+    setTimeout(() => { remind(true); }, 1600);
   };
   const leave = () => (first.current && !known ? router.replace('/save') : goBack());
 
@@ -67,37 +71,44 @@ export default function Lesson() {
     </Screen>
   );
 
-  if (step === 'learn') return (
-    <Screen page={step} back footer={hasVideo(n) ? <>
-      <Button title={`▶  ${t('watch')}`} onPress={() => router.push(`/video/${n}`)} />
-      <Button variant="link" title={t('readOnly')} onPress={() => setStep('quiz')} />
-    </> : <Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>
-      <P dim small>{t('mission').toUpperCase()} {nr} · {t('min10')}</P>
-      <Title size={34}>{l.title}</Title>
-      <Card><P style={{ fontSize: 20, lineHeight: 29 }}>{l.learn}</P></Card>
-      <Card style={{ flexDirection: 'row', gap: 14 }}><IconTile name="hand" /><View style={{ flex: 1 }}><P bold>{t('example')}</P><P dim>{l.example}</P></View></Card>
-      <Card style={{ flexDirection: 'row', gap: 14 }}><IconTile name="bulb" /><View style={{ flex: 1 }}><P bold>{t('remember')}</P><P dim>{l.remember}</P></View></Card>
+  if (!sent && plan !== undefined && !mayOpen(plan, levelOf(n), true)) return (
+    <Screen back footer={<Button title={t('plans')} onPress={() => router.push('/paywall')} />}>
+      <Hero icon="crown" title={l.title} sub={t('lockPlus')} />
     </Screen>
   );
-  if (step === 'quiz') return (
-    <Screen page={step} back={() => setStep('learn')} footer={<Button title={t('toMission')} disabled={answer !== RIGHT} onPress={() => setStep('task')} />}>
-      <H>{l.question}</H>
-      {answerOrder(n).map((i) => <Option key={i} title={l.options[i]} on={answer === i} onPress={() => choose(i)} />)}
-      {answer === null ? null : (
-        <Card><P><P bold>{t(answer === RIGHT ? 'right' : 'wrong')} </P>{answer === RIGHT ? l.why : ''}</P></Card>
-      )}
+
+  if (step === 'film') return (
+    <Screen page={step} back footer={seen && !sent ? <>
+      <Button title={t('sendPhoto')} onPress={() => setStep('task')} />
+      <Button variant="link" title={t('watchAgain')} onPress={() => router.push(`/video/${n}`)} />
+    </> : <>
+      <Button title={t(sent ? 'watchAgain' : 'watch')} onPress={() => router.push(sent ? `/video/${n}?c=${course}` : `/video/${n}`)} />
+      {sent ? <Button variant="link" title={t('shareBon')} onPress={() => router.push(`/bon?id=${n}`)} /> : null}
+    </>}>
+      <P dim small>{t('mission').toUpperCase()} {nr} · {t('min10')}</P>
+      <Title size={34}>{l.title}</Title>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('watch')} onPress={() => router.push(sent ? `/video/${n}?c=${course}` : `/video/${n}`)} style={{ aspectRatio: 16 / 9, borderRadius: 22, borderWidth: 2, borderColor: '#2B4A8C', backgroundColor: '#060A18', alignItems: 'center', justifyContent: 'center' }}>
+        <Silver style={{ width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' }}><Icon name={seen || sent ? 'check' : 'play'} size={34} color={C.ink} /></Silver>
+      </Pressable>
+      <Card style={{ gap: 14 }}>
+        <Benefit icon={seen || sent ? 'check' : 'play'} title={t('watch')} />
+        <Benefit icon={sent ? 'check' : 'hand'} title={l.task} />
+        <Benefit icon={sent ? 'check' : 'camera'} title={t('sendPhoto')} />
+      </Card>
     </Screen>
   );
   return (
-    <Screen page={step} back={params.step === 'task' ? true : () => setStep('quiz')} gap={14} footer={<Button title={t('sendProof')} disabled={!photo && note.trim().length < 3} onPress={finish} />}>
+    <Screen page={step} back={() => setStep('film')} gap={14} footer={<Button title={t('sendPhoto')} disabled={!photo} onPress={finish} />}>
       <P dim small>{t('mission').toUpperCase()} {nr}</P>
       <Title size={34}>{t('proofTitle')}</Title>
       <P>{l.task}</P>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('photoShot')} onPress={pick} style={{ height: 200, borderRadius: 24, borderWidth: 3, borderStyle: 'dashed', borderColor: C.soft, backgroundColor: '#0E1730', alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' }}>
-        {photo ? <Image source={{ uri: photo.uri }} style={{ width: '100%', height: '100%' }} /> : <><Icon name="camera" size={52} color={C.soft} /><P bold>{t('photoShot')}</P></>}
+      <Pressable accessibilityRole="button" accessibilityLabel={t('takePhoto')} onPress={() => take(true)} style={{ height: 220, borderRadius: 24, borderWidth: 3, borderStyle: photo ? 'solid' : 'dashed', borderColor: C.soft, backgroundColor: '#0E1730', alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' }}>
+        {photo ? <Image source={{ uri: photo.uri }} style={{ width: '100%', height: '100%' }} /> : <><Icon name="camera" size={52} color={C.soft} /><P bold>{t('takePhoto')}</P></>}
       </Pressable>
-      <P bold>{t('heard')}</P>
-      <Input value={note} onChangeText={setNote} multiline maxLength={500} accessibilityLabel={t('heard')} style={{ minHeight: 100 }} />
+      <Button variant="ghost" title={t('pickPhoto')} onPress={() => take(false)} />
+      {msg ? <P style={{ color: C.warn }}>{msg}</P> : null}
+      <P bold>{t('proofNote')}</P>
+      <Input value={note} onChangeText={setNote} multiline maxLength={500} accessibilityLabel={t('proofNote')} style={{ minHeight: 80 }} />
       <P dim small>{t('proofHint')}</P>
     </Screen>
   );

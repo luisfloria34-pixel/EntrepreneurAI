@@ -2,13 +2,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, View } from 'react-native';
 import { addMonths, dayKey, parseAmount } from '../src/lib/logic';
-import { scheduleReminders } from '../src/lib/remind';
 import { Chips, HOURS } from '../src/chips';
 import { useStore } from '../src/lib/store';
 import { Button, C, goBack, Input, Option, P, Screen, Title } from '../src/ui';
 
 export default function GoalScreen() {
-  const { t, set, goal, remindHour } = useStore();
+  const { t, set, remind, goal, remindHour } = useStore();
   const first = useLocalSearchParams<{ first?: string }>().first === '1';
   const [text, setText] = useState(goal?.text ?? '');
   const [months, setMonths] = useState(goal ? 0 : 12);
@@ -26,7 +25,7 @@ export default function GoalScreen() {
       amount: Math.min(100_000_000, Math.max(0, Math.round(parseAmount(amount)))),
     };
     set({ goal: next, remindHour: hour, goalSeen: today });
-    const ok = await scheduleReminders(next, hour, t('notifTitle'), t('notifBody'), true);
+    const ok = await remind(true);
     if (!ok && hour !== null && !denied) return setDenied(true);
     leave();
   };

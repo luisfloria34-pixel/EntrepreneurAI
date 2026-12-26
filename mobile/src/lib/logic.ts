@@ -14,6 +14,29 @@ export const courseMissions = (model: Model) => [
 ];
 export const levelOf = (id: number): 1 | 2 | 3 => (id <= BASICS ? 1 : id > 100 ? 2 : 3);
 export const nextMission = (model: Model, done: number[]) => courseMissions(model).find((m) => !done.includes(m));
+export type Chapter = 1 | 2 | 3;
+export const chapterMissions = (model: Model, ch: Chapter) => courseMissions(model).filter((m) => levelOf(m) === ch);
+/** Passed exams: day and best score. Chapters 1 and 3 are shared by all courses, chapter 2 belongs to one. */
+export type Exams = Record<string, [day: string, score: number]>;
+export const examKey = (model: Model, ch: Chapter) => (ch === 2 ? `2${model}` : String(ch));
+export const STEPS = MISSIONS + 3; // films plus one exam per chapter
+
+/** What comes next: the first film without proof, or the exam that closes its chapter */
+export type Step = { kind: 'film'; id: number; ch: Chapter } | { kind: 'exam'; ch: Chapter };
+export function nextStep(model: Model, done: number[], exams: Exams): Step | null {
+  for (const ch of [1, 2, 3] as const) {
+    const id = chapterMissions(model, ch).find((m) => !done.includes(m));
+    if (id) return { kind: 'film', id, ch };
+    if (!exams[examKey(model, ch)]) return { kind: 'exam', ch };
+  }
+  return null;
+}
+export const stepsDone = (model: Model, done: number[], exams: Exams) =>
+  doneInCourse(model, done) + ([1, 2, 3] as const).filter((ch) => exams[examKey(model, ch)]).length;
+
+/** Chapter 1 is free. Plus opens the whole chosen course, Pro all ten. */
+export const mayOpen = (plan: 'plus' | 'pro' | null | undefined, ch: Chapter, own: boolean) =>
+  ch === 1 || plan === 'pro' || plan === undefined || (plan === 'plus' && (own || ch === 3));
 export const doneInCourse = (model: Model, done: number[]) => courseMissions(model).filter((m) => done.includes(m)).length;
 
 type Weights = Partial<Record<Model, number>>[][];
@@ -109,4 +132,25 @@ export function isOffline(e: unknown): boolean {
   const x = e as { name?: string; message?: string; status?: number; code?: string } | null;
   if (!x) return false;
   return x.status === 0 || /FetchError|AbortError|TimeoutError/.test(x.name ?? '') || /network|failed to fetch|fetch failed|abort|timed? ?out|could not connect|offline/i.test(x.message ?? '');
+}
+
+export type Reminders = { goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; t: (k: string) => string };
+/** What will be sent when. Pure, so it can be tested. */
+export function planned({ goal, hour, lastDay, streak, next, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
+  if (hour === null) return [];
+  const today = dayKey(now), out = [];
+  const at = (day: string, h: number, min = 0) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d, h, min); };
+  for (let i = 0; i < 30; i++) {
+    const day = addDays(today, i), date = at(day, hour);
+    if (date <= now || day === lastDay) continue;
+    const forGoal = goal && day <= goal.end;
+    if (!forGoal && !next) continue;
+    out.push({ date, title: t(forGoal ? 'notifTitle' : 'notifNextT'), body: forGoal ? t('notifBody').replace('{g}', goal.text).replace('{n}', String(goalStats(goal, 0, day).daysLeft)) : t('notifNext').replace('{v}', next) });
+  }
+  // the day on which the streak would break
+  const days = liveStreak(streak, lastDay, today);
+  const last = lastDay === today ? addDays(today, 1) : today;
+  const evening = at(last, 20, 30);
+  if (days > 0 && hour < 20 && evening > now) out.push({ date: evening, title: t('notifStreakT').replace('{n}', String(days)), body: t('notifStreak') });
+  return out;
 }
