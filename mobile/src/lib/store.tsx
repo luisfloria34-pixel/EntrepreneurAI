@@ -1,12 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import de from '../i18n/de.json';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { dayKey, nextStreak, type Goal, type Model, type Review } from './logic';
+import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { scheduleReminders } from './remind';
 import { supabase } from './supabase';
 import { seen } from './seen';
@@ -28,10 +30,10 @@ type Local = {
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
   paywallSeen: string | null; // day the offer was last shown by itself
 };
-export type Earning = { id: number; day: string; amount: number; note: string };
+export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'earnings', 'tone', 'videoAt', 'review', 'heard', 'sub'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
@@ -44,7 +46,8 @@ type Store = Local & {
   ready: boolean; synced: boolean; session: Session | null; parentOk: boolean;
   t: (k: Key | string) => string;
   set: (p: Partial<Local>) => void;
-  complete: (mission: number, proofPath?: string, note?: string) => Promise<void>;
+  complete: (mission: number, photo?: Photo, note?: string) => void;
+  known: boolean; // this phone belongs to an account, even if the session cannot be renewed right now
   reset: (fresh?: boolean) => Promise<void>; // fresh = like a new install, language included
 };
 const Ctx = createContext<Store>(null as never);
@@ -57,11 +60,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [parentOk, setParentOk] = useState(false);
   const [syncedId, setSyncedId] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(!supabase);
+  const [known, setKnown] = useState(false);
+  const now = useRef(s); // newest state, also between two renders
+  now.current = s;
 
   useEffect(() => {
     AsyncStorage.getItem('state.v2').then((v) => { if (v) setS({ ...initial, ...JSON.parse(v) }); }).catch(() => {}).finally(() => setReady(true));
     const sub = supabase?.auth.onAuthStateChange((_e, x) => { setSession(x); setAuthReady(true); });
-    return () => sub?.data.subscription.unsubscribe();
+    account().then((id) => setKnown(!!id));
+    // without a network the session cannot be renewed: start anyway with what is on the phone
+    const id = setTimeout(() => setAuthReady(true), 4000);
+    const app = AppState.addEventListener('change', (x) => { if (x === 'active') flush(); });
+    return () => { sub?.data.subscription.unsubscribe(); clearTimeout(id); app.remove(); };
   }, []);
   useEffect(() => { if (ready) AsyncStorage.setItem('state.v2', JSON.stringify(s)).catch(() => {}); }, [s, ready]);
 
@@ -71,26 +81,50 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const db = supabase;
     (async () => {
       const id = session.user.id;
+      await setAccount(id);
+      setKnown(true);
+      // what was done without a connection goes first; if it cannot be sent, the phone keeps its own state
+      if (!(await flush())) return;
       const { data: p, error } = await db.from('profiles').select('*').eq('id', id).single();
       if (error || !p) return;
+      const mine = now.current;
       const fresh = !p.business_model && p.xp === 0;
       if (fresh) {
-        await db.from('profiles').update({
-          coach_name: s.coachName, locale: s.lang,
-          ...(s.model ? { business_model: s.model } : {}),
-          ...(s.ageBand && !p.age_band ? { age_band: s.ageBand } : {}),
-          extra: extraOf(s),
-        }).eq('id', id);
-        for (const m of s.done) await db.rpc('complete_mission', { p_mission: m, p_day: dayKey() });
+        push({ k: 'row', row: {
+          coach_name: mine.coachName, locale: mine.lang,
+          ...(mine.model ? { business_model: mine.model } : {}),
+          ...(mine.ageBand && !p.age_band ? { age_band: mine.ageBand } : {}),
+          extra: extraOf(mine),
+        } });
+        for (const m of mine.done) push({ k: 'mission', mission: m, day: dayKey(), at: Date.now() });
+        if (mine.earnings.length) push({ k: 'earn', list: mine.earnings });
+        await account(); // let the pushes land in the queue
+        if (!(await flush())) return;
       }
       const { data: n } = await db.from('profiles').select('*').eq('id', id).single();
       const { data: c } = await db.from('completions').select('mission, day');
-      if (!n) return;
+      if (!n || !c) return;
+      const earnings: Earning[] = [];
+      for (let from = 0; ; from += 1000) { // the server answers with 1000 rows at most
+        const { data: e, error: failed } = await db.from('earnings').select('id, day, amount, note').order('id').range(from, from + 999);
+        if (failed) return;
+        earnings.push(...(e ?? []).map((r) => ({ ...r, id: Number(r.id), amount: Number(r.amount) })));
+        if ((e ?? []).length < 1000) break;
+      }
+      const { earnings: old, ...extra } = (n.extra ?? {}) as Partial<Local>;
+      if (old?.length) { // entries from before they had their own table
+        const have = new Set(earnings.map((e) => e.id));
+        const add = old.filter((e) => !have.has(e.id));
+        earnings.push(...add); earnings.sort((x, y) => x.id - y.id);
+        if (add.length) push({ k: 'earn', list: add });
+        push({ k: 'row', row: { extra } });
+      }
       setParentOk(!!n.parent_consent_at);
       setS((x) => ({
-        ...x, ...(n.extra ?? {}), proofs: Object.fromEntries((c ?? []).map((r) => [r.mission, r.day])), xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name, name: n.display_name ?? '',
+        ...x, ...extra, earnings, proofs: Object.fromEntries(c.map((r) => [r.mission, r.day])), xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name,
+        name: n.display_name === 'Gründer' ? '' : n.display_name ?? '', // the database default is no name
         lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
-        aiConsent: !!n.ai_consent_at, done: (c ?? []).map((r) => r.mission as number),
+        aiConsent: !!n.ai_consent_at, done: c.map((r) => r.mission as number),
       }));
     })().catch(() => {}).finally(() => setSyncedId(session.user.id));
   }, [session?.user.id, ready]);
@@ -108,33 +142,42 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [session?.user.id, ready, syncedId]);
 
   const set = (p: Partial<Local>) => {
+    const before = now.current;
+    now.current = { ...before, ...p };
     setS((x) => ({ ...x, ...p }));
-    if (supabase && session) {
-      const row: Record<string, unknown> = {};
-      if (p.lang) row.locale = p.lang;
-      if (p.coachName) row.coach_name = p.coachName;
-      if (p.name) row.display_name = p.name;
-      if (p.ageBand) row.age_band = p.ageBand;
-      if (p.model) row.business_model = p.model;
-      if (p.aiConsent !== undefined) row.ai_consent_at = p.aiConsent ? new Date().toISOString() : null;
-      if (EXTRA.some((k) => p[k] !== undefined)) row.extra = extraOf({ ...s, ...p });
-      if (Object.keys(row).length) supabase.from('profiles').update(row).eq('id', session.user.id).then(() => {});
+    const row: Record<string, unknown> = {};
+    if (p.lang) row.locale = p.lang;
+    if (p.coachName) row.coach_name = p.coachName;
+    if (p.name) row.display_name = p.name;
+    if (p.ageBand) row.age_band = p.ageBand;
+    if (p.model) row.business_model = p.model;
+    if (p.aiConsent !== undefined) row.ai_consent_at = p.aiConsent ? new Date().toISOString() : null;
+    const urgent = Object.keys(row).length > 0;
+    if (EXTRA.some((k) => p[k] !== undefined)) row.extra = extraOf(now.current);
+    if (Object.keys(row).length) push({ k: 'row', row }, urgent);
+    if (p.earnings) {
+      const had = new Set(before.earnings.map((e) => e.id)), has = new Set(p.earnings.map((e) => e.id));
+      const add = p.earnings.filter((e) => !had.has(e.id));
+      if (add.length) push({ k: 'earn', list: add });
+      before.earnings.filter((e) => !has.has(e.id)).forEach((e) => push({ k: 'unearn', id: e.id }));
     }
   };
 
-  const complete = async (mission: number, proofPath?: string, note?: string) => {
+  // counts at once on the phone; the server follows when it can be reached
+  const complete = (mission: number, photo?: Photo, note?: string) => {
+    if (now.current.done.includes(mission)) return;
     const day = dayKey();
-    if (supabase && session) {
-      const { error } = await supabase.rpc('complete_mission', { p_mission: mission, p_day: day, p_proof: proofPath ?? null, p_note: note ?? null });
-      if (error) throw error;
-    }
-    setS((x) => x.done.includes(mission) ? x : {
-      ...x, done: [...x.done, mission], xp: x.xp + 50, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day, proofs: { ...x.proofs, [mission]: day },
-    });
+    push({ k: 'mission', mission, day, note, photo, at: Date.now() }, true);
+    const x = now.current;
+    now.current = { ...x, done: [...x.done, mission], xp: x.xp + 50, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day, proofs: { ...x.proofs, [mission]: day } };
+    setS(now.current);
   };
 
   const reset = async (fresh = false) => {
-    await supabase?.auth.signOut({ scope: 'local' });
+    await flush();
+    await setAccount(null);
+    setKnown(false);
+    await supabase?.auth.signOut({ scope: 'local' }).catch(() => {});
     await scheduleReminders(null, null, '', '');
     setS(fresh ? initial : { ...initial, lang: s.lang });
     setParentOk(false);
@@ -146,5 +189,5 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   // renew the scheduled reminders on start and whenever goal, time or language change
   useEffect(() => { if (ready) scheduleReminders(s.goal, s.remindHour, t('notifTitle'), t('notifBody')); }, [ready, s.goal, s.remindHour, s.lang]);
-  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, parentOk, t, set, complete, reset }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, reset }}>{children}</Ctx.Provider>;
 }

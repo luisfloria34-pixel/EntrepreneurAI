@@ -1,9 +1,9 @@
 // Swipeable introduction of the features. Each page shows a small working picture of the real screen.
 import React, { useRef, useState } from 'react';
-import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { Avatar } from './avatars';
 import { useStore } from './lib/store';
-import { C, Card, H, Icon, IconTile, Logo, Navy, P, Segments, Silver, Title, type IconName } from './ui';
+import { C, Card, H, Icon, IconTile, Logo, Navy, P, Segments, Silver, Text, Title, type IconName } from './ui';
 
 export type Feature = 'missions' | 'videos' | 'coach' | 'goal' | 'rewards' | 'training' | 'bons' | 'tools' | 'community';
 export const FEATURES: Feature[] = ['coach', 'missions', 'videos', 'goal', 'training', 'rewards', 'bons', 'tools', 'community'];
@@ -103,7 +103,7 @@ export function useTour(features: Feature[], cover = false) {
   );
   const view = (
     <>
-      <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -22, flex: 1 }}
+      <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -22, flexGrow: 1, flexShrink: 0 }}
         scrollEventThrottle={32} onScroll={(e) => { const n = Math.round(e.nativeEvent.contentOffset.x / width); if (n !== at && n >= 0 && n < count) setAt(n); }}>
         {cover ? page('cover', <View style={{ alignItems: 'center' }}><Logo size={150} /></View>, t('welcome'), t('tagline')) : null}
         {features.map((f) => page(f, <Picture f={f} />, t(`f_${f}`), t(`f_${f}D`)))}

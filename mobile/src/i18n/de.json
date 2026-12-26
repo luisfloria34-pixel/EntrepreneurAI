@@ -570,5 +570,10 @@
 "feedback": "Feedback geben",
 "crashT": "Das hat gehakt.",
 "crashSub": "Dein Fortschritt ist gespeichert.",
-"crashBtn": "Weiter geht’s"
+"crashBtn": "Weiter geht’s",
+"offline": "Kein Netz. Versuch es gleich nochmal.",
+"retry": "Nochmal",
+"phoneSettings": "Handy-Einstellungen",
+"guestNote": "Ohne Konto ist beim Löschen der App alles weg.",
+"showMore": "Mehr zeigen"
 }

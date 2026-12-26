@@ -24,7 +24,7 @@ function Round() {
   const l = id === undefined ? null : lesson(lang, id, t);
 
   if (!l) return (
-    <Screen back footer={<Button title={t('next')} onPress={goBack} />}>
+    <Screen back page={queue.length} footer={<Button title={t('next')} onPress={goBack} />}>
       <Title size={32}>{t('review')}</Title>
       {total ? <><H>{t('reviewDone')}</H><P dim>{t('reviewScore').replace('{a}', String(total - missed.length)).replace('{b}', String(total))}</P></> : <P>{t('reviewNone')}</P>}
     </Screen>
@@ -43,7 +43,7 @@ function Round() {
     setPick(null); setFailedNow(false);
   };
   return (
-    <Screen back footer={<Button title={t('next')} disabled={pick !== 0} onPress={next} />}>
+    <Screen back page={queue.length} footer={<Button title={t('next')} disabled={pick !== 0} onPress={next} />}>
       <P dim small>{t('review').toUpperCase()} · {l.title}</P>
       <Segments count={total} filled={total - new Set(queue).size} height={6} silver />
       <H>{l.question}</H>

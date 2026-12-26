@@ -22,7 +22,7 @@ export default function Settings() {
   const [langs, setLangs] = useState(false);
 
   const exportData = async () => {
-    const tables = ['profiles', 'completions', 'subscriptions', 'coach_usage', 'posts', 'blocks'] as const;
+    const tables = ['profiles', 'completions', 'subscriptions', 'coach_usage', 'posts', 'blocks', 'earnings'] as const;
     const out: Record<string, unknown> = { email: session!.user.email };
     for (const table of tables) {
       const q = supabase!.from(table).select('*');

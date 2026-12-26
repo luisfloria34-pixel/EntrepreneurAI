@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
-import { Pressable } from 'react-native';
 import { useStore } from '../src/lib/store';
 import { FEATURES, useTour } from '../src/tour';
-import { Brand, Button, P, Screen } from '../src/ui';
+import { Brand, Button, P, Pressable, Screen } from '../src/ui';
 
 export default function TourScreen() {
   const { t, model } = useStore();

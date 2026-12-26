@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { courseInfo, lesson, position } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
 import { courseMissions, doneInCourse, levelOf, MISSIONS, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
-import { C, IconTile, Navy, P, Screen, Silver, Title } from '../../src/ui';
+import { C, IconTile, Navy, P, Pressable, Screen, Silver, Text, Title } from '../../src/ui';
 
 export default function Plan() {
   const { t, lang, done, model } = useStore();

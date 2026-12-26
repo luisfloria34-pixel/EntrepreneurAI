@@ -1,7 +1,7 @@
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Avatar, AvatarPicker } from './avatars';
 import { useStore } from './lib/store';
-import { C, Input, Navy, P, Silver } from './ui';
+import { C, Input, Navy, P, Pressable, Silver, Text } from './ui';
 
 export function CoachForm({ name, setName, tone, setTone, avatar, setAvatar }: { name: string; setName: (v: string) => void; tone: number; setTone: (v: number) => void; avatar: string; setAvatar: (v: string) => void }) {
   const { t } = useStore();
@@ -17,8 +17,8 @@ export function CoachForm({ name, setName, tone, setTone, avatar, setAvatar }: {
         {[0, 1, 2].map((n) => (
           <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: tone === n }} onPress={() => setTone(n)} style={{ flex: 1, backgroundColor: tone === n ? '#7D8595' : C.navy, borderRadius: 14, paddingBottom: 4 }}>
             {tone === n
-              ? <Silver style={{ height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.ink, fontWeight: '800', fontSize: 16 }}>{t(`tone${n}`)}</Text></Silver>
-              : <View style={{ height: 50, borderRadius: 14, borderWidth: 2, borderColor: C.navy, backgroundColor: '#0A1022', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.text, fontSize: 16 }}>{t(`tone${n}`)}</Text></View>}
+              ? <Silver style={{ minHeight: 50, paddingVertical: 6, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.ink, fontWeight: '800', fontSize: 16 }}>{t(`tone${n}`)}</Text></Silver>
+              : <View style={{ minHeight: 50, paddingVertical: 6, borderRadius: 14, borderWidth: 2, borderColor: C.navy, backgroundColor: '#0A1022', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.text, fontSize: 16 }}>{t(`tone${n}`)}</Text></View>}
           </Pressable>
         ))}
       </View>

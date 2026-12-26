@@ -1,11 +1,11 @@
 import { Redirect, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, View } from 'react-native';
 import { Intro } from '../src/intro';
 import { seen } from '../src/lib/seen';
 import { useStore } from '../src/lib/store';
 import { type Feature, useTour } from '../src/tour';
-import { Brand, Button, C, P, Screen } from '../src/ui';
+import { Brand, Button, C, P, Screen, Text } from '../src/ui';
 
 const START: Feature[] = ['missions', 'videos', 'coach', 'goal'];
 

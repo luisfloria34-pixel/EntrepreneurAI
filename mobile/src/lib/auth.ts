@@ -19,12 +19,14 @@ export async function providerEnabled(name: 'google' | 'apple') {
   try {
     const r = await fetch(`${authConfig.url}/auth/v1/settings`, { headers: { apikey: authConfig.key! } });
     return !!(await r.json()).external?.[name];
-  } catch { return false; }
+  } catch { return null; } // no connection
 }
 
 export async function signInWithGoogle(): Promise<'ok' | 'off' | 'cancel' | 'error'> {
   if (!supabase) return 'error';
-  if (!(await providerEnabled('google'))) return 'off';
+  const on = await providerEnabled('google');
+  if (on === null) throw new Error('offline');
+  if (!on) return 'off';
   const redirectTo = redirectUrl();
   const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, skipBrowserRedirect: true } });
   if (error || !data.url) return 'error';

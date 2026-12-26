@@ -4,7 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, ImageBackground, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, ImageBackground, Keyboard, KeyboardAvoidingView, Platform, Pressable as RNPressable, ScrollView, StyleSheet, Text as RNText, TextInput, useWindowDimensions, View, type GestureResponderEvent, type PressableProps, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient as Grad, Path, Stop } from 'react-native-svg';
 
@@ -20,6 +20,23 @@ export const Silver = ({ style, children }: { style?: StyleProp<ViewStyle>; chil
   <LinearGradient colors={SILVER} locations={STOPS} {...diag} style={style}>{children}</LinearGradient>;
 export const Navy = ({ style, children }: { style?: StyleProp<ViewStyle>; children?: React.ReactNode }) =>
   <LinearGradient colors={CARD} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.7, y: 1 }} style={style}>{children}</LinearGradient>;
+
+// A double tap counts once, also when the second tap already hits the next screen.
+let lastPress = 0;
+const once = (fn?: ((e: GestureResponderEvent) => void) | null) => fn ? (e: GestureResponderEvent) => {
+  const now = Date.now();
+  if (now - lastPress < 300) return;
+  lastPress = now;
+  fn(e);
+} : undefined;
+export const Pressable = ({ onPress, ...p }: PressableProps) => <RNPressable {...p} onPress={once(onPress)} />;
+
+/** Follows the font size of the phone, but only as far as the layout can carry it */
+export function Text({ onPress, ...p }: TextProps) {
+  const size = StyleSheet.flatten(p.style)?.fontSize ?? 14;
+  const narrow = useWindowDimensions().width < 350; // long words in headings must stay in one piece
+  return <RNText maxFontSizeMultiplier={size >= 24 ? (narrow ? 1 : 1.2) : 1.5} {...p} onPress={once(onPress)} />;
+}
 
 export const tap = () => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); };
 
@@ -50,14 +67,22 @@ export function useKeyboard() {
 
 export const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-export function Screen({ children, footer, back, left, right, tabs, gap = 12 }: { children?: React.ReactNode; footer?: React.ReactNode; back?: boolean | (() => void); left?: React.ReactNode; right?: React.ReactNode; tabs?: boolean; gap?: number }) {
+export function Screen({ children, footer, pinned, page, back, left, right, tabs, gap = 12 }: { children?: React.ReactNode; footer?: React.ReactNode; pinned?: boolean; page?: string | number; // pinned = the footer holds a text field and never moves; page = a new value starts at the top again
+  back?: boolean | (() => void); left?: React.ReactNode; right?: React.ReactNode; tabs?: boolean; gap?: number }) {
   const i = useSafeAreaInsets();
   const kb = useKeyboard();
   const bottom = kb ? 8 : tabs ? i.bottom + 84 : i.bottom + 16;
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [page]);
+  // Small phone, open keyboard or huge font: the buttons scroll with the content instead of covering it.
+  const { height } = useWindowDimensions();
+  const [footH, setFootH] = useState(0);
+  const inline = !!footer && !pinned && (footH > height * 0.42 || (kb && height < 700));
+  const foot = footer ? <View style={{ gap: 10 }} onLayout={(e) => setFootH(e.nativeEvent.layout.height)}>{footer}</View> : null;
   return (
     <ImageBackground source={require('../assets/bg.jpg')} style={{ flex: 1, backgroundColor: C.bg }} resizeMode="cover" imageStyle={{ width: '100%', height: '100%' }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingTop: i.top + 10, paddingHorizontal: 22, paddingBottom: footer ? 30 : tabs ? bottom + 16 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+        <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1, paddingTop: i.top + 10, paddingHorizontal: 22, paddingBottom: footer && !inline ? 30 : tabs ? bottom + 16 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
           {back || left || right ? (
             <View style={st.topRow}>
               {back ? <Pressable accessibilityRole="button" accessibilityLabel="‹" onPress={typeof back === 'function' ? back : goBack} style={st.backBtn}><Text style={st.backTxt}>‹</Text></Pressable> : left ?? <View />}
@@ -65,13 +90,14 @@ export function Screen({ children, footer, back, left, right, tabs, gap = 12 }: 
             </View>
           ) : null}
           {children}
+          {inline ? foot : null}
         </ScrollView>
-        {footer ? (
-          <View style={{ paddingHorizontal: 22, paddingTop: 6, paddingBottom: bottom, gap: 10 }}>
+        {footer && !inline ? (
+          <View style={{ paddingHorizontal: 22, paddingTop: 6, paddingBottom: bottom }}>
             {/* content fades out above the buttons instead of being cut */}
             <LinearGradient pointerEvents="none" colors={['rgba(3,4,10,0)', 'rgba(3,5,12,0.92)']} style={{ position: 'absolute', left: 0, right: 0, top: -30, height: 30 }} />
             <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(3,5,12,0.92)' }} />
-            {footer}
+            {foot}
           </View>
         ) : null}
       </KeyboardAvoidingView>
@@ -141,7 +167,7 @@ export const Segments = ({ count, filled, height = 8, silver }: { count: number;
   </View>
 );
 
-export const Input = (p: TextInputProps) => <TextInput placeholderTextColor={C.sub} {...p} style={[st.input, p.multiline && { textAlignVertical: 'top' }, p.style]} />;
+export const Input = (p: TextInputProps) => <TextInput placeholderTextColor={C.sub} keyboardAppearance="dark" selectionColor={C.soft} maxFontSizeMultiplier={1.4} {...p} style={[st.input, p.multiline && { textAlignVertical: 'top' }, p.style]} />;
 
 /** Grouped list rows (profile, settings) */
 export function Rows({ items }: { items: { icon?: IconName; title: string; value?: string; onPress: () => void; danger?: boolean }[] }) {

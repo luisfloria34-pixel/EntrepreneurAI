@@ -15,8 +15,8 @@ export type BonData = { kind: string; title: string; rows: [string, string][]; t
 
 const Row = ({ a, b, big }: { a: string; b: string; big?: boolean }) => (
   <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10 }}>
-    <Text style={[ink, big && { fontSize: 20, fontWeight: '700' }]}>{a}</Text>
-    <Text style={[ink, { fontWeight: '700', flexShrink: 1, textAlign: 'right' }, big && { fontSize: 20 }]}>{b}</Text>
+    <Text maxFontSizeMultiplier={1} style={[ink, big && { fontSize: 20, fontWeight: '700' }]}>{a}</Text>
+    <Text maxFontSizeMultiplier={1} style={[ink, { fontWeight: '700', flexShrink: 1, textAlign: 'right' }, big && { fontSize: 20 }]}>{b}</Text>
   </View>
 );
 const Line = () => <View style={{ borderTopWidth: 2, borderStyle: 'dashed', borderColor: INK }} />;
@@ -26,11 +26,11 @@ export const Bon = ({ data }: { data: BonData }) => (
     <View style={{ backgroundColor: '#FFFFFF', padding: 22, paddingTop: 24, gap: 12 }}>
       <View style={{ alignItems: 'center', gap: 6 }}>
         <Svg width={34} height={29} viewBox="232 256 600 512"><Path fill={INK} d={LOGO} /></Svg>
-        <Text style={[ink, { fontWeight: '700', fontSize: 18 }]}>EntrepreneurAI</Text>
-        <Text style={[ink, { fontSize: 12, textAlign: 'center' }]}>{data.kind}</Text>
+        <Text maxFontSizeMultiplier={1} style={[ink, { fontWeight: '700', fontSize: 18 }]}>EntrepreneurAI</Text>
+        <Text maxFontSizeMultiplier={1} style={[ink, { fontSize: 12, textAlign: 'center' }]}>{data.kind}</Text>
       </View>
       <Line />
-      <Text style={{ color: INK, fontSize: 26, lineHeight: 31, fontWeight: '800' }}>{data.title}</Text>
+      <Text maxFontSizeMultiplier={1} style={{ color: INK, fontSize: 26, lineHeight: 31, fontWeight: '800' }}>{data.title}</Text>
       {data.rows.map(([a, b]) => <Row key={a} a={a} b={b} />)}
       <Line />
       <Row a={data.total[0]} b={data.total[1]} big />

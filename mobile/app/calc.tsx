@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Text } from 'react-native';
+import { parseAmount } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
-import { C, Input, P, Screen, Silver, Title } from '../src/ui';
+import { C, Input, P, Screen, Silver, Text, Title } from '../src/ui';
 
-const num = (v: string) => Math.max(0, Number(v.replace(',', '.')) || 0);
+const num = parseAmount;
 
 export default function Calc() {
   const { t, lang } = useStore();
@@ -29,6 +29,6 @@ export default function Calc() {
 const ViewField = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
   <>
     <P bold>{label}</P>
-    <Input value={value} onChangeText={onChange} keyboardType="decimal-pad" maxLength={7} accessibilityLabel={label} />
+    <Input value={value} onChangeText={onChange} keyboardType="decimal-pad" maxLength={12} accessibilityLabel={label} />
   </>
 );

@@ -570,5 +570,10 @@
 "feedback": "Donner ton avis",
 "crashT": "Ça a coincé.",
 "crashSub": "Ta progression est enregistrée.",
-"crashBtn": "Continuer"
+"crashBtn": "Continuer",
+"offline": "Pas de réseau. Réessaie dans un instant.",
+"retry": "Réessayer",
+"phoneSettings": "Réglages du téléphone",
+"guestNote": "Sans compte, supprimer l'app efface tout.",
+"showMore": "Voir plus"
 }

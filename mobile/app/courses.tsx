@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { openBrowserAsync } from 'expo-web-browser';
 import { courseInfo } from '../src/content';
 import { LINKS } from '../src/content/links';
 import { doneInCourse, MISSIONS, MODELS, type Model } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
-import { Button, C, Card, P, Screen, Segments, Title } from '../src/ui';
+import { Button, C, Card, P, Pressable, Screen, Segments, Title } from '../src/ui';
 
 export default function Courses() {
   const { t, lang, model, done, set } = useStore();

@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Pressable } from 'react-native';
 import { useStore } from '../src/lib/store';
-import { Button, Card, H, IconTile, P, Screen, Segments, Title } from '../src/ui';
+import { Button, Card, H, IconTile, P, Pressable, Screen, Segments, Title } from '../src/ui';
 
 const WORDS = 18;
 

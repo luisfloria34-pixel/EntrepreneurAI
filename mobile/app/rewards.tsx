@@ -1,11 +1,11 @@
 // Streak and XP unlock discount codes for Plus.
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Share, Text, View } from 'react-native';
+import { Share, View } from 'react-native';
 import { dayKey, liveStreak, REWARDS } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
 import { supabase } from '../src/lib/supabase';
-import { Button, C, Card, Flame, H, P, Screen, Title } from '../src/ui';
+import { Button, C, Card, Flame, H, P, Screen, Text, Title } from '../src/ui';
 
 export default function Rewards() {
   const { t, session, streak, lastDay, xp } = useStore();

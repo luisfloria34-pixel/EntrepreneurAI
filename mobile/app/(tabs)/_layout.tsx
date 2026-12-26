@@ -1,8 +1,8 @@
 import { router, Tabs, type Href } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from '../../src/lib/store';
-import { C, Icon, tap, useKeyboard, type IconName } from '../../src/ui';
+import { C, Icon, Pressable, tap, Text, useKeyboard, type IconName } from '../../src/ui';
 
 const TABS: Record<string, IconName> = { index: 'home', chat: 'chat', paths: 'paths', plan: 'plan', tools: 'tools' };
 

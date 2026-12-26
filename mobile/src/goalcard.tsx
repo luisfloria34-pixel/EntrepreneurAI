@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { dayKey, goalStats } from './lib/logic';
 import { useStore } from './lib/store';
-import { C, Card, H, P, Silver } from './ui';
+import { C, Card, H, P, Pressable, Silver } from './ui';
 
 export const money = (n: number, lang: string) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 });
 

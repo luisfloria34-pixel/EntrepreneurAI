@@ -16,7 +16,7 @@ export default function Training() {
     Haptics.notificationAsync(i === 0 ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
   };
   return (
-    <Screen back footer={<>
+    <Screen back page={n} footer={<>
       <Button title={t(end ? 'againBtn' : 'next')} disabled={!end && pick !== 0} onPress={() => { setN(end ? 0 : n + 1); setPick(null); }} />
       <Button variant="link" title={t('withAi')} onPress={() => router.navigate('/chat?mode=sales')} />
     </>}>

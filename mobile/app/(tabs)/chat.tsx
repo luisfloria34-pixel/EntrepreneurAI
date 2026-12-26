@@ -1,13 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Keyboard, Pressable, View } from 'react-native';
+import { ActivityIndicator, Keyboard, View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { Chips } from '../../src/chips';
 import { courseInfo, lesson } from '../../src/content';
-import { nextMission } from '../../src/lib/logic';
+import { isOffline, nextMission } from '../../src/lib/logic';
+import { flush } from '../../src/lib/queue';
 import { useStore } from '../../src/lib/store';
 import { supabase } from '../../src/lib/supabase';
-import { Button, C, Card, H, Icon, Input, Navy, P, Screen, Silver, Title } from '../../src/ui';
+import { Button, C, Card, H, Icon, Input, Navy, P, Pressable, Screen, Silver, Title } from '../../src/ui';
 
 type Msg = { role: 'user' | 'assistant'; content: string; local?: boolean };
 
@@ -18,7 +19,7 @@ export default function Chat() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState<'' | 'limit' | 'error'>('');
+  const [note, setNote] = useState<'' | 'limit' | 'error' | 'offline'>('');
   useEffect(() => { setMsgs([]); setNote(''); }, [mode, session?.user.id]);
 
   // free text needs account, age and consent; the quick help below works without them
@@ -54,14 +55,15 @@ export default function Chat() {
     if (busy || !text.trim()) return;
     const next: Msg[] = [...msgs, { role: 'user', content: text.trim() }];
     setMsgs(next); setText(''); setBusy(true); setNote('');
+    await flush(); // the server must know the consent and the age first
     const { data, error } = await supabase!.functions.invoke('coach', { body: { messages: next.filter((m) => !m.local).map(({ role, content }) => ({ role, content })), tone, mode } });
-    if (error) { setNote((error as any).context?.status === 429 ? 'limit' : 'error'); setMsgs(msgs); setText(next[next.length - 1].content); }
+    if (error) { setNote((error as any).context?.status === 429 ? 'limit' : isOffline(error) ? 'offline' : 'error'); setMsgs(msgs); setText(next[next.length - 1].content); }
     else setMsgs([...next, { role: 'assistant', content: data.reply }]);
     setBusy(false);
   };
 
   return (
-    <Screen tabs back={() => { Keyboard.dismiss(); router.navigate('/(tabs)'); }} footer={ai ? (
+    <Screen tabs pinned={ai} back={() => { Keyboard.dismiss(); router.navigate('/(tabs)'); }} footer={ai ? (
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
         <Input value={text} onChangeText={setText} placeholder={t(msgs.length ? 'askMore' : 'askCoach')} maxLength={800} multiline style={{ flex: 1, borderRadius: 28 }} />
         <Pressable accessibilityRole="button" accessibilityLabel={t('send')} onPress={send} disabled={busy || !text.trim()} style={{ opacity: busy || !text.trim() ? 0.45 : 1 }}>

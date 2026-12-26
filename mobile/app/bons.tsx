@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { courseInfo, lesson } from '../src/content';
 import { useStore } from '../src/lib/store';
-import { C, Card, Icon, IconTile, P, Screen, Title, type IconName } from '../src/ui';
+import { C, Card, Icon, IconTile, P, Pressable, Screen, Title, type IconName } from '../src/ui';
 
 export default function Bons() {
   const { t, lang, done, goal, earnings, model } = useStore();

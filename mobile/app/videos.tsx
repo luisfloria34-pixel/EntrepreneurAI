@@ -1,12 +1,12 @@
 // All video lessons, one course at a time.
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { Chips } from '../src/chips';
 import { courseInfo, lesson } from '../src/content';
 import { courseMissions, levelOf, MODELS } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
-import { C, Card, Icon, IconTile, P, Screen, Title } from '../src/ui';
+import { C, Card, Icon, IconTile, P, Pressable, Screen, Title } from '../src/ui';
 
 export default function Videos() {
   const { t, lang, model, videoAt } = useStore();

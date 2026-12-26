@@ -1,8 +1,8 @@
 // Opening animation: silver drops run together and form the logo, then a light sweep.
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Pressable, View } from 'react-native';
-import { Logo, Silver } from './ui';
+import { AccessibilityInfo, Animated, Easing, View } from 'react-native';
+import { Logo, Pressable, Silver } from './ui';
 
 const W = 180, H = (W * 512) / 600;
 // target points on the three bars (logo coordinates 232..832 x 256..768)

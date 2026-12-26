@@ -57,3 +57,17 @@ test('videos: every mission is filmed and every line has a voice', () => {
     for (const t of texts) assert.ok(voice[t]?.length > 1000, `${id}: ${t}`);
   }
 });
+
+test('amounts are read the way people type them', async () => {
+  const { parseAmount } = await import('../src/lib/logic.ts');
+  for (const [text, n] of [['3,50', 3.5], ['3.50', 3.5], ['3,50 €', 3.5], ['1.000,50', 1000.5], ['1,000.50', 1000.5], ['1.000', 1000], ['120.000', 120000], ['1.000.000', 1000000], ['0,125', 0.125], ['0.5', 0.5], ['12', 12], ['', 0], ['abc', 0], [',5', 0.5], ['3,', 3]]) assert.equal(parseAmount(text), n, text);
+});
+
+test('a missing connection is told apart from a refusal', async () => {
+  const { isOffline } = await import('../src/lib/logic.ts');
+  assert.ok(isOffline({ message: 'TypeError: Network request failed', code: '' }));
+  assert.ok(isOffline({ name: 'AuthRetryableFetchError', status: 0 }));
+  assert.ok(isOffline({ message: 'AbortError: Aborted' }));
+  assert.ok(!isOffline({ message: 'bad_day', code: 'P0001' }));
+  assert.ok(!isOffline(null));
+});

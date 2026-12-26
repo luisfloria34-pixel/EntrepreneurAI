@@ -3,8 +3,8 @@ import { courseInfo } from '../src/content';
 import { explainModel } from '../src/lib/logic';
 import { useStore } from '../src/lib/store';
 import weights from '../src/lib/weights.json';
-import { Brand, Button, C, Card, P, Screen, Silver } from '../src/ui';
-import { Text } from 'react-native';
+import { Brand, Button, C, Card, P, Screen, Silver, Text } from '../src/ui';
+
 
 export default function Result() {
   const { t, lang } = useStore();

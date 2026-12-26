@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { courseInfo, lesson, position } from '../../src/content';
 import { courseMissions, levelOf, nextMission } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
-import { C, Icon, P, Screen, Silver, Title, type IconName } from '../../src/ui';
+import { C, Icon, P, Pressable, Screen, Silver, Text, Title, type IconName } from '../../src/ui';
 
 const INDENT = [30, 90, 120, 70, 20];
 const STEPS: IconName[] = ['play', 'bulb', 'hand', 'camera', 'receipt'];

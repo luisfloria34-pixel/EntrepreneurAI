@@ -1,6 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { C, Silver } from './ui';
+import { C, Pressable, Silver } from './ui';
 
 // Original line icons on a 24 grid
 export const AVATARS: Record<string, string> = {

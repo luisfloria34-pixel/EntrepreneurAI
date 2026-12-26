@@ -92,3 +92,21 @@ export const REWARDS = [
   { id: 'x500', kind: 'xp', need: 500, off: 30 },
   { id: 's30', kind: 'streak', need: 30, off: 50 },
 ] as const;
+
+/** Reads an amount the way people type it: 3,50 · 3.50 · 1.000,50 · 1,000.50 · 1.000 · 3,50 € */
+export function parseAmount(text: string): number {
+  const s = text.replace(/[^\d.,]/g, '');
+  const at = Math.max(s.lastIndexOf(','), s.lastIndexOf('.'));
+  if (at < 0) return Number(s) || 0;
+  const mark = s[at], other = mark === ',' ? '.' : ',';
+  const head = s.slice(0, at), tail = s.slice(at + 1);
+  const grouped = !s.includes(other) && (head.includes(mark) || (tail.length === 3 && /^[1-9]\d{0,2}$/.test(head)));
+  return Number(grouped ? s.replace(/[.,]/g, '') : `${head.replace(/[.,]/g, '')}.${tail}`) || 0;
+}
+
+/** Did a request fail because there is no (usable) connection? */
+export function isOffline(e: unknown): boolean {
+  const x = e as { name?: string; message?: string; status?: number; code?: string } | null;
+  if (!x) return false;
+  return x.status === 0 || /FetchError|AbortError|TimeoutError/.test(x.name ?? '') || /network|failed to fetch|fetch failed|abort|timed? ?out|could not connect|offline/i.test(x.message ?? '');
+}

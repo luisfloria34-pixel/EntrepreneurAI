@@ -570,5 +570,10 @@
 "feedback": "Enviar opinión",
 "crashT": "Se ha atascado.",
 "crashSub": "Tu progreso está guardado.",
-"crashBtn": "Continuar"
+"crashBtn": "Continuar",
+"offline": "Sin conexión. Inténtalo en un momento.",
+"retry": "Reintentar",
+"phoneSettings": "Ajustes del móvil",
+"guestNote": "Sin cuenta, al borrar la app se pierde todo.",
+"showMore": "Ver más"
 }

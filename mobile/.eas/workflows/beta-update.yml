@@ -1,0 +1,12 @@
+# Sends the newest app code to beta apps that are already installed (no new build needed).
+name: Beta update
+jobs:
+  update:
+    type: update
+    environment: production
+    env:
+      EXPO_PUBLIC_BETA: '1'
+    params:
+      branch: beta
+      platform: all
+      message: beta

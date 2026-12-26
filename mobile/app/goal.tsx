@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
-import { addMonths, dayKey } from '../src/lib/logic';
+import { Linking, View } from 'react-native';
+import { addMonths, dayKey, parseAmount } from '../src/lib/logic';
 import { scheduleReminders } from '../src/lib/remind';
 import { Chips, HOURS } from '../src/chips';
 import { useStore } from '../src/lib/store';
@@ -23,7 +23,7 @@ export default function GoalScreen() {
       text: text.trim(),
       start: goal?.start ?? today,
       end: months ? addMonths(today, months) : goal!.end,
-      amount: Math.min(100_000_000, Math.max(0, Math.round(Number(amount.replace(/[.\s]/g, '').replace(',', '.')) || 0))),
+      amount: Math.min(100_000_000, Math.max(0, Math.round(parseAmount(amount)))),
     };
     set({ goal: next, remindHour: hour, goalSeen: today });
     const ok = await scheduleReminders(next, hour, t('notifTitle'), t('notifBody'), true);
@@ -43,10 +43,10 @@ export default function GoalScreen() {
       <P bold>{t('until')}</P>
       <Chips items={[3, 6, 12, 24].map((n) => [n, t('monthsN').replace('{n}', String(n))] as [number, string])} value={months} onChange={setMonths} />
       <P bold>{t('amount')}</P>
-      <Input value={amount} onChangeText={setAmount} keyboardType="number-pad" maxLength={9} accessibilityLabel={t('amount')} />
+      <Input value={amount} onChangeText={setAmount} keyboardType="decimal-pad" maxLength={14} accessibilityLabel={t('amount')} />
       <P bold>{t('remindDaily')}</P>
       <Chips<number | null> items={[...HOURS.map((h) => [h, `${h}:00`] as [number, string]), [null, t('remindOff')]]} value={hour} onChange={setHour} />
-      {denied ? <P style={{ color: C.warn }}>{t('notifDenied')}</P> : null}
+      {denied ? <><P style={{ color: C.warn }}>{t('notifDenied')}</P><Button variant="ghost" title={t('phoneSettings')} onPress={() => { Linking.openSettings().catch(() => {}); }} /></> : null}
     </Screen>
   );
 }

@@ -570,5 +570,10 @@
 "feedback": "Send feedback",
 "crashT": "That got stuck.",
 "crashSub": "Your progress is saved.",
-"crashBtn": "Continue"
+"crashBtn": "Continue",
+"offline": "No connection. Try again in a moment.",
+"retry": "Try again",
+"phoneSettings": "Phone settings",
+"guestNote": "Without an account, deleting the app deletes everything.",
+"showMore": "Show more"
 }

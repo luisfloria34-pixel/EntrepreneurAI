@@ -1,16 +1,16 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson, position } from '../../src/content';
 import { GoalCard } from '../../src/goalcard';
 import { dayKey, doneInCourse, dueReviews, liveStreak, MISSIONS, nextMission } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
-import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Screen, Segments, Silver, Title } from '../../src/ui';
+import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, Segments, Silver, Text, Title } from '../../src/ui';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, proofs, review, paywallSeen, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, proofs, review, paywallSeen, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -101,6 +101,13 @@ export default function Today() {
               </Navy>
             </View>
           </Silver>
+        </Pressable>
+      ) : null}
+      {!known && done.length ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push('/save')} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
+          <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderColor: C.soft }}>
+            <IconTile name="shield" /><View style={{ flex: 1 }}><P bold>{t('saveStreak')}</P><P dim small>{t('guestNote')}</P></View><Icon name="next" size={18} color={C.sub} />
+          </Card>
         </Pressable>
       ) : null}
       {due ? (

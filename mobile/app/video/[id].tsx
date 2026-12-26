@@ -4,11 +4,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import * as Orientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Dimensions, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Dimensions, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { courseMissions, MODELS, type Model } from '../../src/lib/logic';
 import { useStore } from '../../src/lib/store';
-import { C, goBack } from '../../src/ui';
+import { C, goBack, Pressable, Text } from '../../src/ui';
 import { hasVideo, videoPage } from '../../src/video';
 
 type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string } | { t: 'done' | 'next' | 'close' | 'error' };

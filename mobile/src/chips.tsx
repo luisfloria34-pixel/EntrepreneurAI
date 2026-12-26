@@ -1,5 +1,5 @@
-import { Pressable, ScrollView, Text, View } from 'react-native';
-import { C, tap } from './ui';
+import { ScrollView, View } from 'react-native';
+import { C, Pressable, tap, Text } from './ui';
 
 export const HOURS = [8, 12, 18, 20];
 

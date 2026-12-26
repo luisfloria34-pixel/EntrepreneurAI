@@ -570,5 +570,10 @@
 "feedback": "Enviar feedback",
 "crashT": "Isso travou.",
 "crashSub": "Seu progresso está salvo.",
-"crashBtn": "Continuar"
+"crashBtn": "Continuar",
+"offline": "Sem conexão. Tente de novo em instantes.",
+"retry": "Tentar de novo",
+"phoneSettings": "Ajustes do celular",
+"guestNote": "Sem conta, apagar o app apaga tudo.",
+"showMore": "Ver mais"
 }

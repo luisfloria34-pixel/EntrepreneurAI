@@ -2,19 +2,18 @@ import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Pressable, View } from 'react-native';
+import { Animated, Easing, Image, View } from 'react-native';
 import { BonShot, useShareBon, type BonData } from '../../src/bon';
 import { answerOrder, courseInfo, lesson, position } from '../../src/content';
 import { dayKey, liveStreak, MISSIONS } from '../../src/lib/logic';
 import { hasVideo } from '../../src/video';
 import { useStore } from '../../src/lib/store';
-import { supabase } from '../../src/lib/supabase';
-import { Button, C, Card, goBack, H, Icon, IconTile, Input, Option, P, Screen, Title } from '../../src/ui';
+import { Button, C, Card, goBack, H, Icon, IconTile, Input, Option, P, Pressable, Screen, Title } from '../../src/ui';
 
 const RIGHT = 0; // options[0] is correct; the display order rotates
 
 export default function Lesson() {
-  const { t, lang, model, complete, session, done, streak, lastDay } = useStore();
+  const { t, lang, model, complete, known, done, streak, lastDay } = useStore();
   const params = useLocalSearchParams<{ id: string; step?: string }>();
   const n = Number(params.id) || 1;
   const course = model ?? 'L';
@@ -24,8 +23,6 @@ export default function Lesson() {
   const [answer, setAnswer] = useState<number | null>(null);
   const [photo, setPhoto] = useState<ImagePicker.ImagePickerAsset | null>(null);
   const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
   const first = useRef(done.length === 0);
   const print = useRef(new Animated.Value(0)).current;
   const days = liveStreak(streak, lastDay, dayKey());
@@ -46,29 +43,18 @@ export default function Lesson() {
   };
   const pick = async () => {
     // system photo picker: no library permission needed
-    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.5 });
-    if (!r.canceled) setPhoto(r.assets[0]);
+    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.5 }).catch(() => null);
+    if (r && !r.canceled) setPhoto(r.assets[0]);
   };
-  const finish = async () => {
-    setBusy(true); setError(false);
-    try {
-      let path: string | undefined;
-      if (supabase && session && photo) {
-        const type = photo.mimeType ?? 'image/jpeg';
-        path = `${session.user.id}/${n}-${Date.now()}.${type.split('/')[1]}`;
-        const data = await (await fetch(photo.uri)).arrayBuffer();
-        const { error: up } = await supabase.storage.from('proofs').upload(path, data, { contentType: type });
-        if (up) throw up;
-      }
-      await complete(n, path, note.trim() || undefined);
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      setStep('done');
-    } catch { setError(true); } finally { setBusy(false); }
+  const finish = () => {
+    complete(n, photo ? { uri: photo.uri, type: photo.mimeType ?? 'image/jpeg' } : undefined, note.trim() || undefined);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    setStep('done');
   };
-  const leave = () => (first.current && !session ? router.replace('/save') : goBack());
+  const leave = () => (first.current && !known ? router.replace('/save') : goBack());
 
   if (step === 'done') return (
-    <Screen gap={20} footer={<>
+    <Screen page={step} gap={20} footer={<>
       <Button title={t('shareBon')} onPress={share} />
       <Button variant="link" title={t('next')} onPress={leave} />
     </>}>
@@ -82,7 +68,7 @@ export default function Lesson() {
   );
 
   if (step === 'learn') return (
-    <Screen back footer={hasVideo(n) ? <>
+    <Screen page={step} back footer={hasVideo(n) ? <>
       <Button title={`▶  ${t('watch')}`} onPress={() => router.push(`/video/${n}`)} />
       <Button variant="link" title={t('readOnly')} onPress={() => setStep('quiz')} />
     </> : <Button title={t('quickTest')} onPress={() => setStep('quiz')} />}>
@@ -94,7 +80,7 @@ export default function Lesson() {
     </Screen>
   );
   if (step === 'quiz') return (
-    <Screen back={() => setStep('learn')} footer={<Button title={t('toMission')} disabled={answer !== RIGHT} onPress={() => setStep('task')} />}>
+    <Screen page={step} back={() => setStep('learn')} footer={<Button title={t('toMission')} disabled={answer !== RIGHT} onPress={() => setStep('task')} />}>
       <H>{l.question}</H>
       {answerOrder(n).map((i) => <Option key={i} title={l.options[i]} on={answer === i} onPress={() => choose(i)} />)}
       {answer === null ? null : (
@@ -103,7 +89,7 @@ export default function Lesson() {
     </Screen>
   );
   return (
-    <Screen back={params.step === 'task' ? true : () => setStep('quiz')} gap={14} footer={<Button title={t('sendProof')} disabled={busy || (!photo && note.trim().length < 3)} onPress={finish} />}>
+    <Screen page={step} back={params.step === 'task' ? true : () => setStep('quiz')} gap={14} footer={<Button title={t('sendProof')} disabled={!photo && note.trim().length < 3} onPress={finish} />}>
       <P dim small>{t('mission').toUpperCase()} {nr}</P>
       <Title size={34}>{t('proofTitle')}</Title>
       <P>{l.task}</P>
@@ -113,7 +99,6 @@ export default function Lesson() {
       <P bold>{t('heard')}</P>
       <Input value={note} onChangeText={setNote} multiline maxLength={500} accessibilityLabel={t('heard')} style={{ minHeight: 100 }} />
       <P dim small>{t('proofHint')}</P>
-      {error ? <P>{t('error')}</P> : null}
     </Screen>
   );
 }

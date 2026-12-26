@@ -1,10 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Purchases, { type PurchasesPackage } from 'react-native-purchases';
 import { DAILY, PREVIEW, usePlan, type Plan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
-import { Button, C, Card, goBack, Icon, Logo, Navy, P, Screen, Silver, tap, Title } from '../src/ui';
+import { Button, C, Card, goBack, Icon, Logo, Navy, P, Pressable, Screen, Silver, tap, Text, Title } from '../src/ui';
 
 const KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_IOS_KEY : process.env.EXPO_PUBLIC_RC_ANDROID_KEY;
 

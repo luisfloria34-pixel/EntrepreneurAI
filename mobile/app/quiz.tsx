@@ -29,7 +29,7 @@ export default function Quiz() {
       ? HEARD.map((h, j) => ({ title: t(`q9a${j}`), icon: HEARD_ICONS[j], on: false, press: () => { set({ heard: h }); pick(j); } }))
       : weights[i].map((_, j) => ({ title: t(`q${i}a${j}`), icon: ICONS[i]?.[j], on: false, press: () => pick(j) }));
   return (
-    <Screen footer={<Button variant="link" title={t('back')} onPress={() => (i ? setAnswers(answers.slice(0, -1)) : goBack())} />}>
+    <Screen page={i} footer={<Button variant="link" title={t('back')} onPress={() => (i ? setAnswers(answers.slice(0, -1)) : goBack())} />}>
       <Brand />
       <Segments count={TOTAL} filled={i + 1} />
       <P dim small>{t('question')} {i + 1} {t('of')} {TOTAL}</P>

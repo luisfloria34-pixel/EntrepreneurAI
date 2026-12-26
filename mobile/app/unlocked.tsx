@@ -3,10 +3,10 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
 import { DAILY, type Plan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
-import { Button, C, Logo, P, Rise, Screen, Silver, Title } from '../src/ui';
+import { Button, C, Logo, P, Rise, Screen, Silver, Text, Title } from '../src/ui';
 
 const W = 300, H = 188;
 
@@ -59,13 +59,13 @@ export default function Unlocked() {
   const face = (
     <View style={{ flex: 1, padding: 20, justifyContent: 'space-between' }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Text style={{ color: ink, fontSize: 15, fontWeight: '800' }}>EntrepreneurAI</Text>
+        <Text maxFontSizeMultiplier={1} style={{ color: ink, fontSize: 15, fontWeight: '800' }}>EntrepreneurAI</Text>
         {plan === 'pro' ? <View style={{ backgroundColor: C.ink, borderRadius: 10, padding: 8 }}><Logo size={22} /></View> : <Logo size={30} />}
       </View>
-      <Text style={{ color: ink, fontSize: 52, lineHeight: 56, fontWeight: '800', letterSpacing: -1.5 }}>{label}</Text>
+      <Text maxFontSizeMultiplier={1} style={{ color: ink, fontSize: 52, lineHeight: 56, fontWeight: '800', letterSpacing: -1.5 }}>{label}</Text>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Text numberOfLines={1} style={{ color: ink, fontSize: 14, fontWeight: '700', flexShrink: 1 }}>{name || t('member')}</Text>
-        <Text style={{ color: ink, fontSize: 14, fontWeight: '700' }}>{new Date().toLocaleDateString(lang, { month: '2-digit', year: 'numeric' })}</Text>
+        <Text maxFontSizeMultiplier={1} numberOfLines={1} style={{ color: ink, fontSize: 14, fontWeight: '700', flexShrink: 1 }}>{name || t('member')}</Text>
+        <Text maxFontSizeMultiplier={1} style={{ color: ink, fontSize: 14, fontWeight: '700' }}>{new Date().toLocaleDateString(lang, { month: '2-digit', year: 'numeric' })}</Text>
       </View>
     </View>
   );
