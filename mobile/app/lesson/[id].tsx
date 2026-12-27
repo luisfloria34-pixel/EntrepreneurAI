@@ -12,7 +12,7 @@ import { usePlan, useTrial } from '../../src/lib/plan';
 import { FlameCard } from '../../src/flamecard';
 import { Mascot } from '../../src/mascot';
 import { useStore } from '../../src/lib/store';
-import { STILLS } from '../../src/video/stills';
+import { still } from '../../src/video/stills';
 import { Benefit, Button, C, Card, Flame, goBack, H, Hero, Icon, IconTile, Input, P, Pressable, Screen, Silver, Title } from '../../src/ui';
 import { tone } from '../../src/look';
 
@@ -83,7 +83,7 @@ export default function Lesson() {
       <P dim small>{t('mission').toUpperCase()} {nr} · {t('min10')}</P>
       <Title size={34}>{l.title}</Title>
       <Pressable accessibilityRole="button" accessibilityLabel={t('watch')} onPress={() => router.push(sent ? `/video/${n}?c=${course}` : `/video/${n}`)} style={{ aspectRatio: 16 / 9, borderRadius: 22, borderWidth: 2, borderColor: tone('#2B4A8C'), backgroundColor: tone('#060A18'), overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
-        {STILLS[n] ? <Image source={STILLS[n]} style={{ position: 'absolute', width: '100%', height: '100%' }} /> : null}
+        {still(n, lang) ? <Image source={still(n, lang)} style={{ position: 'absolute', width: '100%', height: '100%' }} /> : null}
         <Silver style={{ width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' }}><Icon name={seen || sent ? 'check' : 'play'} size={34} color={C.ink} /></Silver>
       </Pressable>
       <Card style={{ gap: 14 }}>

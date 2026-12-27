@@ -29,11 +29,3 @@ for i in ids:
     o+=f"  {i}: {{ de: require('../../assets/voice-clean/{i}.de.voice'), en: require('../../assets/voice-clean/{i}.en.voice') }},\n"
 open(O,'w').write(o+'};\n');print(ids,os.path.getsize(O)//1024,'KB')
 
-# the old film of a mission goes away as soon as the new one is there
-V='../../src/video/voices.ts';v=open(V).read()
-for i in ids:
-    v=re.sub(rf"  {i}: require\('[^']+'\),\n",'',v)
-    for d in('voice','voice-en'):
-        p=f'../../assets/{d}/{i}.voice'
-        if os.path.exists(p):os.remove(p)
-open(V,'w').write(v)

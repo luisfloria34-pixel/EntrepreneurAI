@@ -10,7 +10,7 @@ import { courseMissions, levelOf, mayOpen, MODELS, type Model } from '../../src/
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, goBack, Pressable, Text } from '../../src/ui';
-import { hasVideo, isClean, videoPage } from '../../src/video';
+import { hasVideo, videoPage } from '../../src/video';
 
 type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string } | { t: 'dark'; on: boolean } | { t: 'done' | 'next' | 'close' | 'error' };
 
@@ -87,7 +87,7 @@ export default function VideoScreen() {
     } else if (m.t === 'close') leave(goBack);
   };
 
-  const back = !isClean(id) ? '#05081A' : filmDark ? '#0A0B0E' : '#FFFFFF';
+  const back = filmDark ? '#0A0B0E' : '#FFFFFF';
   return (
     <View style={{ flex: 1, backgroundColor: back }}>
       <StatusBar hidden />

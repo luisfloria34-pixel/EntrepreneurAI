@@ -19,7 +19,7 @@ def prepare(says,lg):
         if not todo:break
         X={}
         for s in todo:
-            x=tts.synthesize(s,voice_style=st,lang=lg,total_steps=16,speed=1.08)[0][0];on=np.where(np.abs(x)>.012)[0];X[s]=x[max(0,on[0]-int(.03*sr)):on[-1]+int(.08*sr)]
+            x=tts.synthesize(re.sub('[„“”«»]','',s),voice_style=st,lang=lg,total_steps=16,speed=1.08)[0][0];on=np.where(np.abs(x)>.012)[0];X[s]=x[max(0,on[0]-int(.03*sr)):on[-1]+int(.08*sr)]
         B=[[]]
         for s in todo:
             if B[-1] and sum(len(X[q])/sr+.8 for q in B[-1])+len(X[s])/sr>26:B.append([])

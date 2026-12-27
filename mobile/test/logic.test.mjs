@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,14 +46,20 @@ test('spaced repetition', () => {
   assert.deepEqual(nextReview([4, '2026-12-23'], true, '2026-12-23'), [4, '2027-01-22']);
   assert.deepEqual(nextReview([3, '2026-12-23'], false, '2026-12-23'), [0, '2026-12-24']);
 });
-test('videos: every mission is filmed and every line has a voice', () => {
-  const src = new URL('../video-src/', import.meta.url);
-  const lines = JSON.parse(execFileSync('node', ['lines.js'], { cwd: src }));
-  const ids = [0, ...new Set(MODELS.flatMap(courseMissions))].sort((a, b) => a - b);
-  assert.deepEqual(Object.keys(lines).map(Number).sort((a, b) => a - b), ids);
-  for (const [id, texts] of Object.entries(lines)) {
-    const voice = JSON.parse(readFileSync(new URL(`../assets/voice/${id}.voice`, import.meta.url), 'utf8'));
-    for (const t of texts) assert.ok(voice[t]?.length > 1000, `${id}: ${t}`);
+test('videos: every mission has a film in German and English, all spoken parts and captions in five languages', () => {
+  const ids = [0, ...new Set(MODELS.flatMap((m) => courseMissions(m)))];
+  assert.equal(ids.length, 74);
+  for (const id of ids) for (const lang of ['de', 'en']) {
+    const f = JSON.parse(readFileSync(new URL(`../assets/voice-clean/${id}.${lang}.voice`, import.meta.url), 'utf8'));
+    assert.ok(f.track.length > 20000, `${id}.${lang}: track`);
+    for (const [name, task] of Object.entries(f.tasks)) {
+      for (const k of ['q', 'tip', 'low', 'why']) if (task[k]) assert.ok(f.clips[task[k]]?.length > 1000, `${id}.${lang}.${name}.${k}`);
+      if (task.wrong) assert.equal(new Set([task.right, ...task.wrong]).size, 3, `${id}.${lang}.${name}: options`);
+    }
+    for (const sub of ['de', 'en', 'fr', 'es', 'pt'].filter((l) => l !== lang)) {
+      assert.deepEqual(Object.keys(f.subs[sub].lines), f.lines.map((l) => l[0]), `${id}.${lang}: ${sub}`);
+      assert.deepEqual(Object.keys(f.subs[sub].tasks), Object.keys(f.tasks), `${id}.${lang}: ${sub}`);
+    }
   }
 });
 
