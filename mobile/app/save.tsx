@@ -30,7 +30,7 @@ function Way({ kind, title, badge, disabled, onPress }: { kind: Method; title: s
 }
 
 export default function Save() {
-  const { t } = useStore();
+  const { t, lang } = useStore(); // the mails follow the language of the app
   const { phoneLogin } = useInfo();
   const [signin, setSignin] = useState(useLocalSearchParams<{ mode?: string }>().mode === 'signin');
   const [form, setForm] = useState(false);
@@ -76,7 +76,7 @@ export default function Save() {
     const creds = { email: email.trim(), password };
     const { data, error } = signin
       ? await supabase!.auth.signInWithPassword(creds)
-      : await supabase!.auth.signUp({ ...creds, options: { emailRedirectTo: redirectUrl() } });
+      : await supabase!.auth.signUp({ ...creds, options: { emailRedirectTo: redirectUrl(), data: { lang } } });
     if (error?.code === 'email_not_confirmed') { // never confirmed: send a fresh code
       const again = await supabase!.auth.resend({ type: 'signup', email: creds.email });
       return askCode(creds.email, again.error ? mailError(again.error) : '');
