@@ -75,7 +75,13 @@ set test.uid = '00000000-0000-0000-0000-00000000000e';
 do $$ begin assert start_trial() < now() + interval '73 hours', 'no spot'; end $$;
 reset role;
 do $$ begin
-  assert beta_spot((select id from beta_signups where email = 'mia@x.de'), false) = 'used';
+  assert (select count(*) from offer_uses where code = 'spot') = 1, 'use is kept';
+  -- a launch mail older than 30 days no longer counts
+  insert into auth.users values ('00000000-0000-0000-0000-00000000000f', 'alt@x.de', now());
+  insert into beta_signups (email, confirmed_at, launch_sent_at, spot_at) values ('alt@x.de', now(), now() - interval '31 days', now());
+  perform set_config('test.uid', '00000000-0000-0000-0000-00000000000f', true);
+  assert start_trial() < now() + interval '73 hours', 'too late';
+  delete from beta_signups where email = 'alt@x.de';
   insert into beta_signups (email, confirmed_at) select 'p' || i || '@x.de', now() from generate_series(1, 99) i;
   assert (select count(*) from (select beta_spot(id, true) r from beta_signups where email like 'p%') x where r = 'ok') = 98;
   assert beta_spot((select id from beta_signups where email = 'eva@x.de'), true) = 'full';
