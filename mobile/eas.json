@@ -30,8 +30,15 @@
     }
   },
   "submit": {
-    "production": {},
+    "production": {
+      "ios": {
+        "ascAppId": "6852549859"
+      }
+    },
     "beta": {
+      "ios": {
+        "ascAppId": "6852549859"
+      },
       "android": {
         "track": "alpha",
         "releaseStatus": "draft"
