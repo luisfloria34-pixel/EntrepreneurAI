@@ -31,7 +31,7 @@ type Local = {
   paid: { plan: 'plus' | 'pro'; end: string } | null; // last known subscription, for the time without a network
   heard: string | null; // how this person found the app
   filmDark: boolean; // films on black instead of white
-  sub: string | null; // subtitle language in films, 'off', or null = app language
+  sub: string | null; // film language, see video/lang.ts; null = app language
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
   look: Look; // colours the user picked
   trialEnd: string | null; // end of the 3 free days of Plus, decided by the server
@@ -170,6 +170,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [session?.user.id, ready, syncedId]);
 
   const set = (p: Partial<Local>) => {
+    if (p.lang && p.sub === undefined) p = { ...p, sub: null }; // films follow the new app language
     const before = now.current;
     now.current = { ...before, ...p };
     setS((x) => ({ ...x, ...p }));

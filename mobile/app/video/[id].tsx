@@ -3,8 +3,8 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Orientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Dimensions, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, AppState, BackHandler, Dimensions, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { courseMissions, levelOf, mayOpen, MODELS, type Model } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
@@ -12,7 +12,7 @@ import { useStore } from '../../src/lib/store';
 import { C, goBack, Pressable, Text } from '../../src/ui';
 import { hasVideo, videoPage } from '../../src/video';
 
-type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string } | { t: 'dark'; on: boolean } | { t: 'done' | 'next' | 'close' | 'error' };
+type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string; load?: boolean; i?: number; go?: boolean } | { t: 'dark'; on: boolean } | { t: 'done' | 'next' | 'close' | 'error' | 'beat' };
 
 /** Turns the phone upright and waits until it has happened (at most a second) */
 async function turnUpright() {
@@ -34,7 +34,6 @@ export default function VideoScreen() {
   const plan = usePlan();
   const open = !id || done.includes(id) || mayOpen(plan, levelOf(id), !listed || listed === (model ?? 'L'));
   const ok = hasVideo(id);
-  const web = useRef<WebView<object>>(null);
   const following = listed ? courseMissions(listed)[courseMissions(listed).indexOf(id) + 1] : undefined;
 
   // Changing screens while the phone rotates can freeze iOS. So: end the film, rotate, and only then navigate.
@@ -62,20 +61,48 @@ export default function VideoScreen() {
 
   // built once per lesson: saving the position must not reload the page
   const [html, setHtml] = useState<string | null>(null);
+  const [turn, setTurn] = useState(0); // a new number builds the page again: other voice, or iOS ended the page
+  const from = useRef<{ id: number; i: number; go: boolean; sub: string | null } | null>(null);
+  const beat = useRef(0), revived = useRef(0), scene = useRef(0);
   useEffect(() => {
     if (!ready || !ok || !open) return;
     let current = true;
     setHtml(null);
-    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang, sub, filmDark).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
+    const at = from.current?.id === id ? from.current : null;
+    from.current = null;
+    scene.current = at?.i ?? Math.max(0, videoAt[id] ?? 0);
+    beat.current = Date.now() + 8000; // time to load
+    videoPage(id, at?.i ?? videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang, at ? at.sub : sub, filmDark, at?.go).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
     return () => { current = false; };
-  }, [ready, ok, open, id, lang]);
+  }, [ready, ok, open, id, lang, turn]);
+
+  // iOS may end the page when memory runs short, and reload() of a page made from text stays empty:
+  // build it again at the same scene. If it keeps dying, leave instead of showing a dead screen.
+  const revive = () => {
+    if (left.current) return;
+    if (++revived.current > 2) return leave(goBack);
+    from.current = { id, i: scene.current, go: false, sub };
+    setTurn((n) => n + 1);
+  };
+  const reviveRef = useRef(revive);
+  reviveRef.current = revive;
+  useEffect(() => {
+    if (!html) return;
+    const wake = AppState.addEventListener('change', () => { beat.current = Date.now() + 4000; });
+    const id = setInterval(() => { if (AppState.currentState === 'active' && Date.now() - beat.current > 8000) reviveRef.current(); }, 2000);
+    return () => { wake.remove(); clearInterval(id); };
+  }, [html]);
 
   const onMessage = (e: WebViewMessageEvent) => {
     if (left.current) return;
     let m: Message;
     try { m = JSON.parse(e.nativeEvent.data); } catch { return; }
-    if (m.t === 'pos') { if (videoAt[id] !== -1) set({ videoAt: { ...videoAt, [id]: m.i } }); }
-    else if (m.t === 'sub') set({ sub: m.s }); // the page has already switched
+    beat.current = Math.max(beat.current, Date.now());
+    if (m.t === 'pos') { scene.current = m.i; if (videoAt[id] !== -1) set({ videoAt: { ...videoAt, [id]: m.i } }); }
+    else if (m.t === 'sub') {
+      set({ sub: m.s });
+      if (m.load) { from.current = { id, i: m.i ?? 0, go: !!m.go, sub: m.s }; setTurn((n) => n + 1); } // the other voice; otherwise the page has switched by itself
+    }
     else if (m.t === 'dark') set({ filmDark: m.on });
     else if (m.t === 'done') {
       set({ videoAt: { ...videoAt, [id]: -1 } }); // -1 = watched
@@ -87,29 +114,33 @@ export default function VideoScreen() {
     } else if (m.t === 'close') leave(goBack);
   };
 
+  const messageRef = useRef(onMessage);
+  messageRef.current = onMessage;
   const back = filmDark ? '#0A0B0E' : '#FFFFFF';
+  // the page weighs almost a megabyte: hand it over once, not on every change of the app state
+  const film = useMemo(() => html ? (
+    <WebView<object>
+      key={`${id}-${turn}`}
+      source={{ html }}
+      originWhitelist={['*']}
+      onShouldStartLoadWithRequest={(r) => r.url.startsWith('about:') || r.url.startsWith('data:')}
+      onMessage={(e) => messageRef.current(e)}
+      onContentProcessDidTerminate={() => reviveRef.current()}
+      onRenderProcessGone={() => { reviveRef.current(); return true; }}
+      allowsInlineMediaPlayback
+      mediaPlaybackRequiresUserAction={false}
+      scrollEnabled={false}
+      bounces={false}
+      overScrollMode="never"
+      textZoom={100}
+      contentInsetAdjustmentBehavior="never"
+      style={{ flex: 1, backgroundColor: back }}
+    />
+  ) : null, [html]);
   return (
     <View style={{ flex: 1, backgroundColor: back }}>
       <StatusBar hidden />
-      {leaving ? null : html ? (
-        <WebView<object>
-          key={id}
-          ref={web}
-          source={{ html }}
-          originWhitelist={['*']}
-          onShouldStartLoadWithRequest={(r) => r.url.startsWith('about:') || r.url.startsWith('data:')}
-          onMessage={onMessage}
-          onContentProcessDidTerminate={() => web.current?.reload()}
-          allowsInlineMediaPlayback
-          mediaPlaybackRequiresUserAction={false}
-          scrollEnabled={false}
-          bounces={false}
-          overScrollMode="never"
-          textZoom={100}
-          contentInsetAdjustmentBehavior="never"
-          style={{ flex: 1, backgroundColor: back }}
-        />
-      ) : (
+      {leaving ? null : film ?? (
         <View style={{ flex: 1, justifyContent: 'center' }}>
           <ActivityIndicator color={C.sub} />
           <Pressable accessibilityRole="button" accessibilityLabel="✕" onPress={() => leave(goBack)} style={{ position: 'absolute', top: 16, left: 60, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.sub, fontSize: 22 }}>✕</Text></Pressable>

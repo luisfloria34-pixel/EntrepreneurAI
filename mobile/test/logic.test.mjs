@@ -183,3 +183,12 @@ test('the coach notices the day: first task, proof, streak in danger, coming bac
   assert.equal(key({ lastDay: '2026-12-26' }, at(9, 27)), 'cl_goal');
   assert.equal(key({ step: null }, at(9)), 'cl_all');
 });
+
+test('film language', async () => {
+  const { filmLang } = await import('../src/video/lang.ts');
+  assert.deepEqual(filmLang(null, 'de'), { lang: 'de', captions: false });
+  assert.deepEqual(filmLang(null, 'fr'), { lang: 'fr', captions: true });
+  assert.deepEqual(filmLang('off', 'fr'), { lang: 'fr', captions: false });
+  assert.deepEqual(filmLang('en:0', 'de'), { lang: 'en', captions: false });
+  assert.deepEqual(filmLang('es', 'de'), { lang: 'es', captions: true });
+});
