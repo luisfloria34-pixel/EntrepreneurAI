@@ -8,7 +8,7 @@ import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { lesson } from '../content';
-import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review, type Reward } from './logic';
+import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { setLook, type Look } from '../look';
 import { scheduleReminders } from './remind';
@@ -35,20 +35,23 @@ type Local = {
   look: Look; // colours the user picked
   trialEnd: string | null; // end of the 3 free days of Plus, decided by the server
   trialSeen: boolean; // the welcome was shown
-  reward: Reward | null; // half price for a passed exam
+  dealSeen: number; // highest discount that was already shown by itself
   paywallSeen: string | null; // day the offer was last shown by itself
 };
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'reward', 'look'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'look'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'smile', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, reward: null, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, dealSeen: 0, paywallSeen: null,
 };
+
+// the plain smile was the coach before there was a mascot
+const face = (x: Local): Local => (x.coachAvatar === 'smile' ? { ...x, coachAvatar: 'bull' } : x);
 
 type Store = Local & {
   ready: boolean; synced: boolean; session: Session | null; parentOk: boolean;
@@ -56,6 +59,7 @@ type Store = Local & {
   set: (p: Partial<Local>) => void;
   remind: (ask?: boolean) => Promise<boolean>; // plans the reminders again; false = the phone does not allow them
   complete: (mission: number, photo?: Photo, note?: string) => void;
+  keepFlame: () => void; // a training, a review or a passed exam also counts for the streak
   known: boolean; // this phone belongs to an account, even if the session cannot be renewed right now
   reset: (fresh?: boolean) => Promise<void>; // fresh = like a new install, language included
 };
@@ -75,7 +79,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   now.current = s;
 
   useEffect(() => {
-    AsyncStorage.getItem('state.v2').then((v) => { if (v) setS({ ...initial, ...JSON.parse(v) }); }).catch(() => {}).finally(() => setReady(true));
+    AsyncStorage.getItem('state.v2').then((v) => { if (v) setS(face({ ...initial, ...JSON.parse(v) })); }).catch(() => {}).finally(() => setReady(true));
     const sub = supabase?.auth.onAuthStateChange((_e, x) => { setSession(x); setAuthReady(true); });
     account().then((id) => setKnown(!!id));
     // without a network the session cannot be renewed: start anyway with what is on the phone
@@ -107,6 +111,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           extra: extraOf(mine),
         } });
         for (const m of mine.done) push({ k: 'mission', mission: m, day: dayKey(), at: Date.now() });
+        if (mine.streak && mine.lastDay) push({ k: 'keep', day: mine.lastDay, streak: mine.streak }); // the flame moves over too
         if (mine.earnings.length) push({ k: 'earn', list: mine.earnings });
         await account(); // let the pushes land in the queue
         if (!(await flush())) return;
@@ -130,7 +135,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         push({ k: 'row', row: { extra } });
       }
       setParentOk(!!n.parent_consent_at);
-      setS((x) => ({
+      setS((x) => face({
         ...x, ...extra, earnings, proofs: Object.fromEntries(c.map((r) => [r.mission, r.day])), xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name,
         name: n.display_name === 'Gründer' ? '' : n.display_name ?? '', // the database default is no name
         lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
@@ -189,6 +194,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setS(now.current);
   };
 
+  const keepFlame = () => {
+    const x = now.current, day = dayKey();
+    if (x.lastDay === day) return;
+    push({ k: 'keep', day }, true);
+    now.current = { ...x, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day };
+    setS(now.current);
+  };
+
   const reset = async (fresh = false) => {
     await flush();
     await setAccount(null);
@@ -211,5 +224,5 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
   // renew the reminders on start and whenever something they mention changes
   useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams, s.trialEnd]);
-  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, remind, reset }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, keepFlame, remind, reset }}>{children}</Ctx.Provider>;
 }

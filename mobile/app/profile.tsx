@@ -7,7 +7,7 @@ import { useStore } from '../src/lib/store';
 import { Button, Card, H, P, Rows, Screen } from '../src/ui';
 
 export default function Profile() {
-  const { t, lang, name, model, session, streak, lastDay, xp, done, avatar } = useStore();
+  const { t, lang, name, model, session, streak, lastDay, xp, exams, avatar } = useStore();
   const since = session ? new Date(session.user.created_at).toLocaleDateString(lang, { month: 'long', year: 'numeric' }) : '';
   return (
     <Screen back right={<Button variant="link" title={t('settings')} onPress={() => router.push('/settings')} />}>
@@ -18,7 +18,7 @@ export default function Profile() {
         <P dim>{[since && `${t('since')} ${since}`, model && courseInfo(lang, model).name].filter(Boolean).join(' · ')}</P>
       </Card>
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        {[[liveStreak(streak, lastDay, dayKey()), t('days')], [xp, 'XP'], [done.length, t('bons')]].map(([v, l]) => (
+        {[[liveStreak(streak, lastDay, dayKey()), t('days')], [xp, 'XP'], [Object.keys(exams).length, t('certs')]].map(([v, l]) => (
           <Card key={String(l)} style={{ flex: 1, padding: 12 }}><P bold style={{ fontSize: 24 }}>{v}</P><P dim small>{l}</P></Card>
         ))}
       </View>
@@ -26,7 +26,7 @@ export default function Profile() {
         { icon: 'target', title: t('myGoal'), onPress: () => router.push('/goal') },
         { icon: 'coins', title: t('earnings'), onPress: () => router.push('/earnings') },
         { icon: 'swap', title: t('courses'), onPress: () => router.push('/courses') },
-        { icon: 'receipt', title: t('myBons'), onPress: () => router.push('/bons') },
+        { icon: 'crown', title: t('certs'), onPress: () => router.push('/certificates') },
         { icon: 'gift', title: t('rewardsT'), onPress: () => router.push('/rewards') },
         { icon: 'users', title: t('tabCommunity'), onPress: () => router.push('/community') },
         { icon: 'user', title: t('editProfile'), onPress: () => router.push('/edit') },

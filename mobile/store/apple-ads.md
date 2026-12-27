@@ -24,5 +24,5 @@ make money selling, social media manager, reselling
 Keine fremden Marken als Wort, keine Einkommens-Versprechen in Texten.
 
 ## Ab wann lohnt es sich
-Von Plus Jahr (99,99 €) bleiben nach Steuer und 15 % Provision rund 71 €, vom halben Preis rund 36 €.
+Von Plus Jahr (119,99 €) bleiben nach Steuer und 15 % Provision rund 86 €, mit −50 % rund 43 €.
 Kostet ein zahlender Nutzer mehr, Wort pausieren.

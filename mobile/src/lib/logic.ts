@@ -109,12 +109,22 @@ export function nextReview(old: Review[number] | undefined, right: boolean, toda
   return [box, addDays(today, INTERVALS[box])];
 }
 
-/** Discount rewards. The server checks the same limits (migration 0006). */
-export const REWARDS = [
-  { id: 's7', kind: 'streak', need: 7, off: 20 },
-  { id: 'x500', kind: 'xp', need: 500, off: 30 },
-  { id: 's30', kind: 'streak', need: 30, off: 50 },
-] as const;
+/** What the flame earns: a lower price on the yearly plans, for as long as the streak lives. The first step also needs the exam of chapter 1. */
+export const TIERS = [{ need: 7, off: 30, exam: true }, { need: 30, off: 50, exam: false }] as const;
+export type Off = 0 | (typeof TIERS)[number]['off'];
+const reached = (x: (typeof TIERS)[number], live: number, exams: Exams) => live >= x.need && (!x.exam || !!exams['1']);
+export const streakDeal = (live: number, exams: Exams): Off => TIERS.reduce<Off>((best, x) => (reached(x, live, exams) ? x.off : best), 0);
+/** The next discount: days left, 0 = only the exam is missing */
+export function nextTier(live: number, exams: Exams): { off: Off; left: number } | null {
+  const now = streakDeal(live, exams), x = TIERS.find((y) => y.off > now);
+  return x ? { off: x.off, left: Math.max(0, x.need - live) } : null;
+}
+
+/** The next certificate and how many steps are missing, the exam included */
+export function stepsToCert(model: Model, done: number[], exams: Exams): { ch: Chapter; left: number } | null {
+  const ch = ([1, 2, 3] as const).find((c) => !exams[examKey(model, c)]);
+  return ch ? { ch, left: chapterMissions(model, ch).filter((m) => !done.includes(m)).length + 1 } : null;
+}
 
 /** Reads an amount the way people type it: 3,50 · 3.50 · 1.000,50 · 1,000.50 · 1.000 · 3,50 € */
 export function parseAmount(text: string): number {
@@ -134,27 +144,19 @@ export function isOffline(e: unknown): boolean {
   return x.status === 0 || /FetchError|AbortError|TimeoutError/.test(x.name ?? '') || /network|failed to fetch|fetch failed|abort|timed? ?out|could not connect|offline/i.test(x.message ?? '');
 }
 
-/** The reward for a passed chapter 1 or a finished business: half price on the yearly plans. It really ends after 48 hours. */
-export type Reward = { end: string; kind: 'start' | 'model' };
-export const REWARD_HOURS = 48;
-export function rewardFor(model: Model, ch: Chapter, done: number[], before: Exams, now: Date): Reward | null {
-  const key = examKey(model, ch);
-  if (before[key]) return null; // only the first time
-  const kind = !nextStep(model, done, { ...before, [key]: ['', 10] }) ? 'model' : ch === 1 ? 'start' : null;
-  return kind && { kind, end: new Date(now.getTime() + REWARD_HOURS * 3600000).toISOString() };
-}
 export const running = (end: string | null | undefined, now = Date.now()) => !!end && Date.parse(end) > now;
 export const daysUntil = (end: string, now = Date.now()) => Math.max(0, Math.ceil((Date.parse(end) - now) / 86400000));
 
 /** What the coach says today. He gives the task, waits for the proof and notices when something is wrong. */
 export type CoachSays = { key: 'cl_first' | 'cl_done' | 'cl_risk' | 'cl_back' | 'cl_exam' | 'cl_goal' | 'cl_go' | 'cl_all'; mood: Mood };
 export type Mood = 'calm' | 'happy' | 'worried';
-export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean }, now: Date): CoachSays {
+export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean; proof?: boolean }, now: Date): CoachSays {
   const today = dayKey(now), live = liveStreak(x.streak, x.lastDay, today);
   if (!x.step) return { key: 'cl_all', mood: 'happy' };
-  if (x.lastDay === today) return x.step.kind === 'exam' ? { key: 'cl_exam', mood: 'happy' } : { key: 'cl_done', mood: 'happy' };
+  // a training keeps the flame, but the task of the day is still open
+  if (x.lastDay === today && x.proof !== false) return x.step.kind === 'exam' ? { key: 'cl_exam', mood: 'happy' } : { key: 'cl_done', mood: 'happy' };
   if (!x.done) return { key: 'cl_first', mood: 'calm' };
-  if (live > 0 && now.getHours() >= 18) return { key: 'cl_risk', mood: 'worried' };
+  if (live > 0 && x.lastDay !== today && now.getHours() >= 18) return { key: 'cl_risk', mood: 'worried' };
   if (!live) return { key: 'cl_back', mood: 'calm' };
   if (x.step.kind === 'exam') return { key: 'cl_exam', mood: 'calm' };
   return { key: x.hasGoal && now.getDate() % 2 ? 'cl_goal' : 'cl_go', mood: 'calm' };

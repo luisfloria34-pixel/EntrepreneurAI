@@ -28,6 +28,11 @@ select must_fail($q$select complete_mission(3, current_date - 30)$q$);
 select must_fail($q$select complete_mission(8, current_date)$q$);
 select must_fail($q$select complete_mission(1007, current_date)$q$);
 do $$ declare p profiles; begin p := complete_mission(1006, current_date); assert p.xp = 150; p := complete_mission(16, current_date); assert p.xp = 200; end $$;
+-- the flame: a training counts once a day, a guest streak moves over once and only to a fresh account
+do $$ begin perform keep_streak(current_date); assert (select streak from profiles) = 2, 'same day counts once'; end $$;
+do $$ begin perform keep_streak(current_date + 1); assert (select streak from profiles) = 3; end $$;
+do $$ begin perform keep_streak(current_date, 25); assert (select streak from profiles) = 3, 'no jump with a running streak'; end $$;
+select must_fail($q$select keep_streak(current_date - 5)$q$);
 update profiles set business_model = 'H', extra = '{"goal":{"text":"Porsche 911"}}';
 select must_fail($q$update profiles set business_model = 'Z'$q$);
 select must_fail($q$update profiles set extra = '[1]'$q$);

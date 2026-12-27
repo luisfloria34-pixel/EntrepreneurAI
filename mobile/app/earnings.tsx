@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { GoalCard, money } from '../src/goalcard';
@@ -18,7 +17,7 @@ export default function Earnings() {
     setAmount(''); setNote('');
   };
   return (
-    <Screen back footer={earnings.length ? <Button title={t('shareBon')} onPress={() => router.push('/bon?kind=earn')} /> : undefined}>
+    <Screen back>
       <Title size={32}>{t('earnings')}</Title>
       <H size={40}>{money(sum, lang)}</H>
       <GoalCard />

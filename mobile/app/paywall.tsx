@@ -2,26 +2,27 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Purchases, { type PurchasesPackage } from 'react-native-purchases';
-import { running } from '../src/lib/logic';
+import { FlameCard, useFlame } from '../src/flamecard';
 import { DAILY, PREVIEW, usePlan, useTrial, type Plan } from '../src/lib/plan';
+import { Mascot } from '../src/mascot';
 import { openStore, STORE_KEY } from '../src/lib/rc';
 import { useStore } from '../src/lib/store';
-import { Button, C, Card, goBack, Icon, IconTile, Logo, Navy, P, Pressable, Screen, Silver, tap, Text, Title } from '../src/ui';
+import { Button, C, Card, goBack, Icon, IconTile, Navy, P, Pressable, Screen, Silver, tap, Text, Title } from '../src/ui';
 import { tone } from '../src/look';
 
 // shown until the store answers; the store price always wins
-const LIST = { plus: { month: 12.99, year: 99.99, half: 49.99 }, pro: { month: 24.99, year: 199.99, half: 99.99 } };
+const LIST = { plus: { month: 14.99, year: 119.99, 30: 83.99, 50: 59.99 }, pro: { month: 29.99, year: 239.99, 30: 167.99, 50: 119.99 } };
 const NAME = { plus: 'Plus', pro: 'Pro' };
 
 export default function Paywall() {
-  const { t, session, known, goal, lang, reward, set } = useStore();
+  const { t, session, known, goal, lang, set } = useStore();
   const open = usePlan();
   const trial = useTrial();
   const active = trial === null || trial === 'over' ? open : null; // the free days are not a subscription
-  const [now, setNow] = useState(Date.now());
+  const { live, off, say } = useFlame(); // 30 or 50 percent off the yearly plans, earned with the streak
   const intro = useLocalSearchParams<{ intro?: string }>().intro === '1'; // shown by itself: skippable
   const [packs, setPacks] = useState<PurchasesPackage[]>([]);
-  const [half, setHalf] = useState<PurchasesPackage[]>([]); // offering "reward": plus_yearly_reward, pro_yearly_reward
+  const [low, setLow] = useState<Record<string, PurchasesPackage[]>>({}); // offerings "off30" and "off50": plus_yearly_off30, pro_yearly_off30 and so on
   const daily = lang === 'de' ? t('pwRowCoach') : t('pwRowCoach').toLowerCase(); // after a number
   const [msg, setMsg] = useState('');
   const [plan, setPlan] = useState<Plan>('pro');
@@ -33,16 +34,14 @@ export default function Paywall() {
       await openStore(session.user.id);
       const all = await Purchases.getOfferings();
       setPacks(all.current?.availablePackages ?? []);
-      setHalf(all.all.reward?.availablePackages ?? []);
+      setLow({ 30: all.all.off30?.availablePackages ?? [], 50: all.all.off50?.availablePackages ?? [] });
     })().catch(() => setMsg(t('error')));
   }, [session?.user.id]);
 
-  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 20000); return () => clearInterval(id); }, []);
-  const halfPack = (p: Plan) => half.find((x) => x.product.identifier.toLowerCase().includes(p));
-  // half price for a passed exam: yearly plans only, and only while it can really be bought
-  const won = running(reward?.end, now) && active !== 'pro';
-  const deal = (p: Plan, year: boolean) => won && year && (PREVIEW || !!halfPack(p));
-  const minutes = won ? Math.max(1, Math.floor((Date.parse(reward!.end) - now) / 60000)) : 0;
+  const lowPack = (p: Plan) => low[off]?.find((x) => x.product.identifier.toLowerCase().includes(p));
+  // yearly plans only, and only when it can really be bought
+  const deal = (p: Plan, year: boolean) => off > 0 && active !== 'pro' && year && (PREVIEW || !!lowPack(p));
+  const lowPrice = (p: Plan) => lowPack(p)?.product.price ?? LIST[p][off || 'year'];
 
   // store products are named e.g. plus_monthly, plus_yearly, pro_monthly, pro_yearly
   const pack = (p: Plan, year: boolean) => packs.find((x) =>
@@ -50,22 +49,23 @@ export default function Paywall() {
       ? x.product.identifier.toLowerCase().includes(p) : false);
   const money = (n: number) => new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR' }).format(n);
   const full = (p: Plan, year: boolean) => pack(p, year)?.product.priceString ?? money(LIST[p][year ? 'year' : 'month']);
-  const total = (p: Plan, year: boolean) => (deal(p, year) ? halfPack(p)?.product.priceString ?? money(LIST[p].half) : full(p, year));
+  const total = (p: Plan, year: boolean) => (deal(p, year) ? lowPack(p)?.product.priceString ?? money(lowPrice(p)) : full(p, year));
   const perMonth = (p: Plan) => {
-    const s = (deal(p, true) ? halfPack(p) : pack(p, true))?.product;
-    return s ? new Intl.NumberFormat(lang, { style: 'currency', currency: s.currencyCode }).format(s.price / 12) : money(LIST[p][deal(p, true) ? 'half' : 'year'] / 12);
+    const s = (deal(p, true) ? lowPack(p) : pack(p, true))?.product;
+    return s ? new Intl.NumberFormat(lang, { style: 'currency', currency: s.currencyCode }).format(s.price / 12) : money((deal(p, true) ? lowPrice(p) : LIST[p].year) / 12);
   };
   // Apple: the amount that is really charged must be the most prominent price
   const price = (p: Plan) => t(yearly ? 'pwBilled' : 'pwPerMonth').replace('{x}', total(p, yearly));
   const saving = (p: Plan) => {
-    const y = deal(p, true) ? halfPack(p)?.product.price ?? LIST[p].half : pack(p, true)?.product.price ?? LIST[p].year;
+    const y = deal(p, true) ? lowPrice(p) : pack(p, true)?.product.price ?? LIST[p].year;
     const m = pack(p, false)?.product.price ?? LIST[p].month;
     return Math.floor((1 - y / (m * 12)) * 100);
   };
 
-  const off = (p: Plan) => Math.floor((1 - (halfPack(p)?.product.price ?? LIST[p].half) / (pack(p, true)?.product.price ?? LIST[p].year)) * 100);
+  // the real difference between the two prices, never a promise the store does not keep
+  const cheaper = (p: Plan) => Math.floor((1 - lowPrice(p) / (pack(p, true)?.product.price ?? LIST[p].year)) * 100);
 
-  const chosen = deal(plan, yearly) ? halfPack(plan) : pack(plan, yearly);
+  const chosen = deal(plan, yearly) ? lowPack(plan) : pack(plan, yearly);
   const done = (p: Plan) => router.replace(`/unlocked?plan=${p}`);
   const buy = async () => {
     if (PREVIEW) {
@@ -119,7 +119,7 @@ export default function Paywall() {
       <P dim small center>{t(PREVIEW ? 'pwPreview' : 'pwHint')}</P>
     </>}>
       <View style={{ alignItems: 'center', gap: 8 }}>
-        <Logo size={44} />
+        <Mascot size={130} mood={deal(plan, true) ? 'happy' : 'calm'} lit={live > 0} />
         <Title size={32} center>{t('pwTitle')}</Title>
         {goal?.text ? <P center bold>{t('pwGoal').replace('{g}', goal.text)}</P> : null}
         {goal?.why !== undefined ? <P center style={{ color: C.soft }}>{t('pwWhy').replace('{w}', t(`why${goal.why}`))}</P> : null}
@@ -129,10 +129,10 @@ export default function Paywall() {
 
       {deal(plan, true) ? (
         <Silver style={{ borderRadius: 20, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Text style={{ color: C.ink, fontSize: 30, fontWeight: '800' }}>−{off(plan)} %</Text>
+          <Text style={{ color: C.ink, fontSize: 30, fontWeight: '800' }}>−{cheaper(plan)} %</Text>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: C.ink, fontSize: 15, fontWeight: '800' }}>{t(reward!.kind === 'model' ? 'dealModel' : 'dealStart')}</Text>
-            <Text style={{ color: C.ink, fontSize: 14, fontVariant: ['tabular-nums'] }}>{t('dealTime').replace('{h}', String(Math.floor(minutes / 60))).replace('{m}', String(minutes % 60))}</Text>
+            <Text style={{ color: C.ink, fontSize: 15, fontWeight: '800' }}>{t('dealStreak').replace('{n}', String(live))}</Text>
+            <Text style={{ color: C.ink, fontSize: 14 }}>{t('flKeep')}</Text>
           </View>
         </Silver>
       ) : null}
@@ -156,6 +156,7 @@ export default function Paywall() {
       {card('pro')}
       {card('plus')}
 
+      {!active && say ? <FlameCard /> : null}
       <Card>
         {row('', t('pwFree'), 'Plus', 'Pro')}
         {row(t('pwRowCoach'), String(DAILY.free), String(DAILY.plus), String(DAILY.pro))}

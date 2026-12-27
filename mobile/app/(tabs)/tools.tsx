@@ -6,7 +6,7 @@ import { tone } from '../../src/look';
 
 // [icon, title key, description key, target]
 const TOOLS: [IconName, string, string, Href][] = [
-  ['swap', 'courses', 'coursesD', '/courses'], ['target', 'myGoal', 'myGoalD', '/goal'], ['coins', 'earnings', 'earningsD', '/earnings'], ['receipt', 'myBons', 'bonsD', '/bons'],
+  ['swap', 'courses', 'coursesD', '/courses'], ['target', 'myGoal', 'myGoalD', '/goal'], ['coins', 'earnings', 'earningsD', '/earnings'], ['crown', 'certs', 'certsD', '/certificates'],
   ['chat', 'coachChat', 'coachChatD', '/chat'], ['talk', 'sales', 'salesD', '/training'], ['calc', 'calc', 'calcD', '/calc'], ['bulb', 'finder', 'finderD', '/quiz'],
   ['repeat', 'review', 'reviewD', '/review'], ['cards', 'cards', 'cardsD', '/cards'], ['book', 'words', 'wordsD', '/words'], ['users', 'tabCommunity', 'communityD', '/community'],
 ];

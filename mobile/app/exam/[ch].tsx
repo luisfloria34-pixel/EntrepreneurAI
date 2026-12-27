@@ -3,20 +3,23 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { certHref } from '../../src/certificate';
 import { CoachBubble } from '../../src/coach';
 import { lesson } from '../../src/content';
 import { buildExam, NEED } from '../../src/exam';
-import { chapterMissions, dayKey, examKey, mayOpen, rewardFor, running, type Chapter } from '../../src/lib/logic';
+import { chapterMissions, dayKey, examKey, mayOpen, type Chapter } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
+import { useFlame } from '../../src/flamecard';
 import { useStore } from '../../src/lib/store';
-import { Button, C, Card, goBack, H, Hero, Icon, IconTile, Option, P, Pressable, Rise, Screen, Segments, Title } from '../../src/ui';
+import { Button, C, Card, Flame, goBack, H, Hero, Icon, IconTile, Option, P, Pressable, Rise, Screen, Segments, Title } from '../../src/ui';
+import { Mascot } from '../../src/mascot';
 
 export default function Exam() {
-  const { t, lang, model, done, exams, reward, set } = useStore();
+  const { t, lang, model, done, exams, set, keepFlame } = useStore();
   const ch = Math.min(3, Math.max(1, Number(useLocalSearchParams<{ ch: string }>().ch) || 1)) as Chapter;
   const course = model ?? 'L';
   const plan = usePlan();
-  const [won, setWon] = useState(false);
+  const { off } = useFlame();
   const key = examKey(course, ch);
   const [asked, setAsked] = useState<ReturnType<typeof buildExam> | null>(null);
   const [picks, setPicks] = useState<number[]>([]);
@@ -45,10 +48,10 @@ export default function Exam() {
       if (all.length < asked.length) return;
       const score = all.filter((p, i) => p === asked[i].right).length;
       const ok = score >= NEED;
-      const gift = ok ? rewardFor(course, ch, done, exams, new Date()) : null;
-      const deal = gift && plan !== 'pro' ? gift : null; // Pro has everything already
-      if (deal) setWon(true);
-      if (ok) set({ ...(deal ? { reward: deal } : {}), exams: { ...exams, [key]: [dayKey(), Math.max(score, exams[key]?.[1] ?? 0)] } });
+      if (ok) {
+        set({ exams: { ...exams, [key]: [exams[key]?.[0] ?? dayKey(), Math.max(score, exams[key]?.[1] ?? 0)] } }); // the certificate keeps its first day
+        keepFlame();
+      }
       Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
     };
     return (
@@ -68,18 +71,15 @@ export default function Exam() {
     const open = ch === 3 || mayOpen(plan, (ch + 1) as Chapter, true);
     return (
       <Screen page="end" footer={<>
-        {won && running(reward?.end) ? <>
-          <Button title={t('dealSee')} onPress={() => router.replace('/paywall')} />
-          <Button variant="link" title={t('letsGo')} onPress={() => router.dismissTo('/(tabs)')} />
-        </> : <Button title={t(ch === 3 ? 'letsGo' : 'examNext')} onPress={() => (open ? router.dismissTo('/(tabs)') : router.replace('/paywall'))} />}
-        <Button variant="link" title={t('shareBon')} onPress={() => router.push(`/bon?kind=exam&id=${ch}`)} />
+        <Button title={t('certGet')} onPress={() => router.push(certHref({ ch, model: course }))} />
+        <Button variant="ghost" title={t(ch === 3 ? 'letsGo' : 'examNext')} onPress={() => (open ? router.dismissTo('/(tabs)') : router.replace('/paywall'))} />
       </>}>
         <View style={{ flex: 1, justifyContent: 'center', gap: 18 }}>
-          <Rise style={{ alignItems: 'center' }}><IconTile name="crown" size={96} silver /></Rise>
+          <Mascot size={190} mood="happy" />
           <Rise delay={150}><Title size={38} center>{t('examPassed')}</Title></Rise>
           <Rise delay={300}><H center size={48}>{score} / {asked.length}</H></Rise>
           <Rise delay={450}><P center dim>{ch === 3 ? t('examAll') : `${open ? t('examOpen') : `${t('examNext')}:`} ${t(`lv${ch + 1}`)}`}</P></Rise>
-          {won && running(reward?.end) ? <Rise delay={650}><Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderColor: C.soft }}><IconTile name="gift" silver /><View style={{ flex: 1 }}><P bold>{t('dealWon')}</P><P small dim>{t('dealWonSub')}</P></View></Card></Rise> : null}
+          {off && plan !== 'pro' ? <Rise delay={650}><Pressable accessibilityRole="button" onPress={() => router.push('/paywall')}><Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderColor: C.warn }}><Flame size={34} /><View style={{ flex: 1 }}><P bold>{t('flWon').replace('{p}', String(off))}</P><P small dim>{t('dealSee')}</P></View><Icon name="next" size={18} /></Card></Pressable></Rise> : null}
         </View>
       </Screen>
     );
@@ -87,6 +87,7 @@ export default function Exam() {
   const films = [...new Set(wrong.flatMap((q) => (q.mission ? [q.mission] : [])))];
   return (
     <Screen page="end" footer={<><Button title={t('againBtn')} onPress={again} /><Button variant="link" title={t('later')} onPress={goBack} /></>}>
+      <Mascot size={150} mood="worried" />
       <Title size={34}>{t('examFailed')}</Title>
       <H size={48}>{score} / {asked.length}</H>
       <CoachBubble mood="worried" text={t('cl_fail')} />

@@ -39,7 +39,6 @@ export default function Courses() {
                 ))}
                 <P dim small>{t('moreNote')}</P>
                 <Button title={t('chooseCourse')} onPress={() => { set({ model: m }); router.dismissTo('/(tabs)'); }} />
-                <Button variant="link" title={t('shareBon')} onPress={() => router.push(`/bon?kind=model&id=${m}`)} />
               </View>
             ) : null}
           </Card>

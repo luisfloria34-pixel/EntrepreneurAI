@@ -6,6 +6,7 @@ import { Chips } from '../../src/chips';
 import { courseInfo, lesson } from '../../src/content';
 import { isOffline, nextMission } from '../../src/lib/logic';
 import { flush } from '../../src/lib/queue';
+import { Mascot } from '../../src/mascot';
 import { useStore } from '../../src/lib/store';
 import { supabase } from '../../src/lib/supabase';
 import { Button, C, Card, H, Icon, Input, Navy, P, Pressable, Screen, Silver, Title } from '../../src/ui';
@@ -74,7 +75,7 @@ export default function Chat() {
       : !blocked ? <Button title={t('allow')} onPress={() => setAskAi(true)} /> : undefined}>
       <Navy style={{ alignSelf: 'center', borderRadius: 20, overflow: 'hidden', paddingHorizontal: 18, paddingVertical: 8 }}><P bold>{coachName}</P></Navy>
       <P dim small center>{ai ? t(mode === 'sales' ? 'salesOn' : 'aiNote') : blocked?.[1] ?? t('quick')}</P>
-      {msgs.length ? null : <View style={{ marginTop: 16, gap: 16 }}><Avatar id={coachAvatar} size={110} /><H center size={22}>{t('hello').replace('{n}', coachName)}</H></View>}
+      {msgs.length ? null : <View style={{ marginTop: 16, gap: 16 }}>{coachAvatar === 'bull' ? <Mascot size={150} /> : <Avatar id={coachAvatar} size={110} />}<H center size={22}>{t('hello').replace('{n}', coachName)}</H></View>}
       {msgs.map((m, i) => m.role === 'user'
         ? <View key={i} style={{ alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: C.navy, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 20, borderBottomRightRadius: 4 }}><P>{m.content}</P></View>
         : <Card key={i}><P>{m.content}</P></Card>)}

@@ -1,45 +1,30 @@
-// Streak and XP unlock discount codes for Plus.
+// The streak earns a real discount on the yearly plans.
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Share, View } from 'react-native';
-import { dayKey, liveStreak, REWARDS } from '../src/lib/logic';
+import { View } from 'react-native';
+import { FlameCard, useFlame } from '../src/flamecard';
+import { TIERS } from '../src/lib/logic';
+import { usePlan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
-import { supabase } from '../src/lib/supabase';
-import { Button, C, Card, Flame, H, P, Screen, Text, Title } from '../src/ui';
+import { Mascot } from '../src/mascot';
+import { Benefit, Button, C, Card, Flame, H, P, Screen, Title } from '../src/ui';
 
 export default function Rewards() {
-  const { t, session, streak, lastDay, xp } = useStore();
-  const live = liveStreak(streak, lastDay, dayKey());
-  const [codes, setCodes] = useState<Record<string, string>>({});
-  const [msg, setMsg] = useState<Record<string, string>>({});
-
-  const claim = async (id: string) => {
-    const { data, error } = await supabase!.rpc('claim_reward', { p_reward: id });
-    if (data) setCodes((c) => ({ ...c, [id]: data as string }));
-    setMsg((m) => ({ ...m, [id]: error ? t('error') : data ? '' : t('codeSoon') }));
-  };
-
+  const { t, known, exams, xp } = useStore();
+  const { live, off } = useFlame();
+  const plan = usePlan();
   return (
-    <Screen back gap={12} footer={session ? null : <Button title={t('register')} onPress={() => router.push('/save')} />}>
-      <Title>{t('rewardsT')}</Title>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Flame /><H size={22}>{live} {t('days')} · {xp} XP</H></View>
-      {REWARDS.map((r) => {
-        const have = r.kind === 'xp' ? xp : live;
-        const open = have >= r.need;
-        return (
-          <Card key={r.id}>
-            <H size={24}>-{r.off} % Plus</H>
-            <P dim>{t(r.kind === 'xp' ? 'needXp' : 'needStreak').replace('{n}', String(r.need))}</P>
-            <View style={{ height: 8, borderRadius: 4, backgroundColor: C.navy, marginVertical: 10, overflow: 'hidden' }}>
-              <View style={{ height: 8, width: `${Math.min(100, Math.round((have / r.need) * 100))}%`, backgroundColor: C.soft }} />
-            </View>
-            {codes[r.id] ? <Text selectable style={{ color: C.text, fontSize: 24, fontWeight: '800', letterSpacing: 2 }} onPress={() => Share.share({ message: codes[r.id] })}>{codes[r.id]}</Text>
-              : open && session ? <Button title={t('claim')} onPress={() => claim(r.id)} />
-              : <P dim small>{Math.min(have, r.need)} / {r.need}{open ? ' ✓' : ''}</P>}
-            {msg[r.id] ? <P small>{msg[r.id]}</P> : null}
-          </Card>
-        );
-      })}
+    <Screen back gap={14} footer={<>
+      {plan === 'pro' ? null : <Button title={off ? t('dealSee') : t('flTrain')} onPress={() => router.push(off ? '/paywall' : '/training')} />}
+      {known ? null : <Button variant="link" title={t('register')} onPress={() => router.push('/save')} />}
+    </>}>
+      <Mascot size={150} mood={off ? 'happy' : live ? 'calm' : 'worried'} lit={live > 0} />
+      <Title size={32} center>{t('rewardsT')}</Title>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}><Flame color={live ? C.warn : C.sub} /><H size={22}>{live} {t('days')} · {xp} XP</H></View>
+      {plan === 'pro' ? null : <FlameCard href={off ? '/paywall' : null} />}
+      <Card style={{ gap: 14 }}>
+        {TIERS.map((x) => <Benefit key={x.need} icon={live >= x.need && (!x.exam || exams['1']) ? 'check' : 'lock'} title={`−${x.off} %`} sub={t(`flRule${x.need}`)} />)}
+      </Card>
+      <P dim small>{t('flHow')}</P>
       <P dim small>{t('rewardNote')}</P>
     </Screen>
   );

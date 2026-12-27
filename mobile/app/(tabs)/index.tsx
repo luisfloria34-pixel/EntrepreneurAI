@@ -5,39 +5,45 @@ import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson } from '../../src/content';
 import { CoachBubble } from '../../src/coach';
 import { GoalCard } from '../../src/goalcard';
-import { coachLine, dayKey, liveStreak, mayOpen, nextStep, running, STEPS, stepsDone } from '../../src/lib/logic';
+import { coachLine, dayKey, liveStreak, mayOpen, nextStep, STEPS, stepsDone } from '../../src/lib/logic';
+import { FlameCard, useFlame } from '../../src/flamecard';
 import { usePlan, useTrial } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, Segments, Silver, Text, Title } from '../../src/ui';
 import { tone } from '../../src/look';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, reward, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, proofs, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
   const live = liveStreak(streak, lastDay, today);
   const doneToday = lastDay === today;
+  const proof = Object.values(proofs).includes(today); // the flame can also live from a training
   const next = nextStep(course, done, exams);
   const film = next?.kind === 'film' ? lesson(lang, next.id, t) : null;
   const finished = stepsDone(course, done, exams);
 
-  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal }, now);
+  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal, proof }, now);
 
   const plan = usePlan();
   const trial = useTrial();
-  const deal = plan !== 'pro' && running(reward?.end) ? Math.max(1, Math.floor((Date.parse(reward!.end) - now.getTime()) / 3600000)) : 0;
+  const flame = useFlame();
+  const deal = plan !== 'pro' && plan !== undefined ? flame.off : 0;
 
   // once a day the goal comes first
   useFocusEffect(useCallback(() => {
     if (goal && goalSeen !== today) { set({ goalSeen: today }); router.push('/today'); return; }
+    // a discount was just earned: say so once
+    if (deal > dealSeen) { set({ dealSeen: deal, paywallSeen: today }); router.push('/paywall?intro=1'); return; }
+    if (!flame.live && dealSeen) set({ dealSeen: 0 });
     // the offer: once right after the start (before any account), when the 3 days of Plus are over, then every 3 days while free
     if (typeof trial === 'number' && !trialSeen) { set({ trialSeen: true }); router.push('/unlocked?plan=plus&trial=1'); return; }
     const over = trial === 'over' && !!paywallSeen && paywallSeen < dayKey(new Date(trialEnd!));
     if (plan === null && (!paywallSeen || over || Date.parse(today) - Date.parse(paywallSeen) >= 3 * 86400000)) {
       set({ paywallSeen: today }); router.push('/paywall?intro=1');
     }
-  }, [goal, goalSeen, today, plan, paywallSeen, trial, trialSeen]));
+  }, [goal, goalSeen, today, plan, paywallSeen, trial, trialSeen, deal, dealSeen, flame.live]));
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i, 12);
@@ -90,18 +96,20 @@ export default function Today() {
           <H size={24}>{film?.title ?? t('exam')}</H>
           <P dim>{film?.task ?? t('examRules')}</P>
           <Segments count={STEPS} filled={finished} height={6} silver />
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name={doneToday ? 'check' : 'camera'} size={18} color={doneToday ? C.soft : C.warn} /><P small bold style={{ color: doneToday ? C.soft : C.warn, flex: 1 }}>{t(doneToday ? 'proofSent' : 'proofOpen')}</P></View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name={proof ? 'check' : 'camera'} size={18} color={proof ? C.soft : C.warn} /><P small bold style={{ color: proof ? C.soft : C.warn, flex: 1 }}>{t(proof ? 'proofSent' : 'proofOpen')}</P></View>
           <Button pill title={t(next.kind === 'exam' ? 'toExam' : 'continueBtn')} onPress={() => router.push(!mayOpen(plan, next.ch, true) ? '/paywall' : next.kind === 'exam' ? `/exam/${next.ch}` : `/lesson/${next.id}`)} />
           <Button variant="link" title={t('seePlan')} onPress={() => router.push('/plan')} />
         </Card>
       ) : <Card><P>{t('allDone')}</P></Card>}
+      {doneToday ? null : <Button variant="ghost" title={t(live ? 'flTrain' : 'flLight')} onPress={() => router.push('/training')} />}
+      {plan === null || typeof trial === 'number' ? <FlameCard href={deal ? '/paywall' : '/rewards'} /> : null}
       {plan === null || typeof trial === 'number' || deal ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
           <Silver style={{ borderRadius: 22, padding: 1.5 }}>
             <View style={{ borderRadius: 21, backgroundColor: tone('#0A1430'), overflow: 'hidden' }}>
               <Navy style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 }}>
                 <IconTile name={deal ? 'gift' : 'crown'} silver />
-                <View style={{ flex: 1 }}><P bold>{deal ? t('dealHome') : typeof trial === 'number' ? t(trial > 1 ? 'trialLeft' : 'trialLast').replace('{n}', String(trial)) : t('pwHome')}</P><P small style={{ color: C.soft }}>{deal ? t('dealLeft').replace('{n}', String(deal)) : typeof trial === 'number' ? t('trialKeep') : t('pwHomeSub')}</P></View>
+                <View style={{ flex: 1 }}><P bold>{deal ? t('flWon').replace('{p}', String(deal)) : typeof trial === 'number' ? t(trial > 1 ? 'trialLeft' : 'trialLast').replace('{n}', String(trial)) : t('pwHome')}</P><P small style={{ color: C.soft }}>{deal ? t('flSub') : typeof trial === 'number' ? t('trialKeep') : t('pwHomeSub')}</P></View>
                 <Icon name="next" size={20} color={C.soft} />
               </Navy>
             </View>

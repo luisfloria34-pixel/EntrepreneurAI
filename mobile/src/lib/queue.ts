@@ -9,6 +9,7 @@ export type Photo = { uri: string; type: string };
 type Op =
   | { k: 'row'; row: Record<string, unknown> }
   | { k: 'mission'; mission: number; day: string; note?: string; photo?: Photo; at: number }
+  | { k: 'keep'; day: string; streak?: number }
   | { k: 'earn'; list: Entry[] }
   | { k: 'unearn'; id: number };
 type Box = { uid: string | null; ops: Op[] };
@@ -50,6 +51,11 @@ async function send(op: Op, uid: string): Promise<{ error: unknown }> {
       if (error) return { error };
     }
     return { error: null };
+  }
+  if (op.k === 'keep') {
+    const keep = (day: string) => db.rpc('keep_streak', { p_day: day, p_start: op.streak ?? null });
+    const r = await keep(op.day);
+    return r.error?.message === 'bad_day' && !op.streak ? keep(dayKey()) : r; // was offline for days
   }
   let path: string | null = null;
   if (op.photo) {

@@ -15,9 +15,9 @@
 1. **Alten Groq-Schlüssel löschen**, neuen in Supabase eintragen: Edge Functions → Secrets → `GROQ_API_KEY`
 2. Supabase → Auth: Google- und Apple-Zugang, eigener Mail-Versand (SMTP), Schutz vor geleakten Passwörtern an
 3. EAS → Environment variables → production: `EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`
-4. App Store Connect und Play Console: App anlegen, Abos Plus 12,99 / 99,99 und Pro 24,99 / 199,99 (Monat / Jahr), Belohnung Plus 49,99 und Pro 99,99 (Jahr)
+4. App Store Connect und Play Console: App anlegen, Abos Plus 14,99 / 119,99 und Pro 29,99 / 239,99 (Monat / Jahr). Flammen-Rabatt aufs Jahr: −30 % (7 Tage und Prüfung 1) Plus 83,99, Pro 167,99; −50 % (30 Tage) Plus 59,99, Pro 119,99
 5. RevenueCat: Abos verbinden, Rechte `plus` und `pro`.
-   Produkte: `plus_monthly`, `plus_yearly`, `pro_monthly`, `pro_yearly` (alle vier ins Offering "default"). Halber Preis: `plus_yearly_reward`, `pro_yearly_reward` (Offering "reward", gleiche Abo-Gruppe). Alle sechs geben das Recht `plus` oder `pro`.
+   Produkte: `plus_monthly`, `plus_yearly`, `pro_monthly`, `pro_yearly` (alle vier ins Offering "default"). Flammen-Rabatt: `plus_yearly_off30`, `pro_yearly_off30` (Offering "off30") und `plus_yearly_off50`, `pro_yearly_off50` (Offering "off50"), gleiche Abo-Gruppe. **Ohne diese vier verspricht die App einen Rabatt, den es nicht gibt: vor dem Start anlegen.** Alle acht geben das Recht `plus` oder `pro`.
    Webhook: https://knlfhkqkftdwhtxjsvnr.supabase.co/functions/v1/revenuecat-webhook (läuft schon). Als Authorization ein eigenes Geheimwort, dasselbe in Supabase als `REVENUECAT_WEBHOOK_SECRET`.
 6. Öffentliche Webseite für Datenschutz und Konto-Löschung. Beide Stores verlangen einen Link.
 7. `eas build --profile production --platform all`, dann `eas submit`

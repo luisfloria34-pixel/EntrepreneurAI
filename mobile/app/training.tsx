@@ -7,7 +7,7 @@ import { Button, Card, H, Option, P, Screen, Segments, Title } from '../src/ui';
 const N = 6;
 
 export default function Training() {
-  const { t } = useStore();
+  const { t, keepFlame } = useStore();
   const [n, setN] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const end = n >= N;
@@ -17,7 +17,7 @@ export default function Training() {
   };
   return (
     <Screen back page={n} footer={<>
-      <Button title={t(end ? 'againBtn' : 'next')} disabled={!end && pick !== 0} onPress={() => { setN(end ? 0 : n + 1); setPick(null); }} />
+      <Button title={t(end ? 'againBtn' : 'next')} disabled={!end && pick !== 0} onPress={() => { if (n + 1 === N) keepFlame(); setN(end ? 0 : n + 1); setPick(null); }} />
       <Button variant="link" title={t('withAi')} onPress={() => router.navigate('/chat?mode=sales')} />
     </>}>
       <Title size={32}>{t('training')}</Title>

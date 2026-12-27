@@ -8,7 +8,7 @@ import { C, Icon, P, Pressable, Screen, Silver, Text, Title, type IconName } fro
 import { tone } from '../../src/look';
 
 const INDENT = [30, 90, 120, 70, 20];
-const NODES: [IconName, string, string][] = [['play', 'watch', 'videosSub'], ['hand', 's2', 's2d'], ['camera', 'sendPhoto', 'proofOpen'], ['receipt', 's4', 's4d']];
+const NODES: [IconName, string, string][] = [['play', 'watch', 'videosSub'], ['hand', 's2', 's2d'], ['camera', 'sendPhoto', 'proofOpen'], ['bolt', 's4', 's4d']];
 
 export default function Paths() {
   const { t, lang, done, exams, model } = useStore();

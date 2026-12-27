@@ -2,20 +2,23 @@
 import React, { useRef, useState } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { Avatar } from './avatars';
+import { Certificate } from './certificate';
+import { dayKey } from './lib/logic';
+import { Mascot } from './mascot';
 import { useStore } from './lib/store';
-import { C, Card, H, Icon, IconTile, Logo, Navy, P, Segments, Silver, Text, Title, type IconName } from './ui';
+import { C, Card, H, Icon, IconTile, Navy, P, Segments, Silver, Text, Title, type IconName } from './ui';
 import { tone } from './look';
 
-export type Feature = 'missions' | 'videos' | 'coach' | 'goal' | 'rewards' | 'training' | 'bons' | 'tools' | 'community';
-export const FEATURES: Feature[] = ['coach', 'missions', 'videos', 'goal', 'training', 'rewards', 'bons', 'tools', 'community'];
+export type Feature = 'missions' | 'videos' | 'coach' | 'goal' | 'rewards' | 'training' | 'certs' | 'tools' | 'community';
+export const FEATURES: Feature[] = ['coach', 'missions', 'videos', 'goal', 'training', 'rewards', 'certs', 'tools', 'community'];
 
 const bubble = { borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10, maxWidth: '86%' } as const;
 
 function Picture({ f }: { f: Feature }) {
-  const { t, coachAvatar } = useStore();
+  const { t, coachAvatar, name, model } = useStore();
   if (f === 'coach') return (
     <View style={{ gap: 12 }}>
-      <Avatar id={coachAvatar} size={72} />
+      {coachAvatar === 'bull' ? <Mascot size={150} /> : <Avatar id={coachAvatar} size={72} />}
       <View style={[bubble, { alignSelf: 'flex-end', backgroundColor: C.navy, borderBottomRightRadius: 4 }]}><P>{t('h1')}</P></View>
       <Navy style={[bubble, { alignSelf: 'flex-start', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: tone('rgba(170,190,240,0.25)'), overflow: 'hidden' }]}><P>{t('l4r')}</P></Navy>
     </View>
@@ -59,18 +62,13 @@ function Picture({ f }: { f: Feature }) {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         {Array.from({ length: 7 }, (_, n) => <Silver key={n} style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={18} color={C.ink} /></Silver>)}
       </View>
-      <H size={28}>-20 % Plus</H>
-      <P dim small>{t('needStreak').replace('{n}', '7')}</P>
+      <H size={28}>−30 %</H>
+      <P dim small>{t('flRule7')}</P>
     </Card>
   );
-  if (f === 'bons') return (
-    <View style={{ alignSelf: 'center', width: 220, backgroundColor: '#FFFFFF', padding: 18, gap: 8, transform: [{ rotate: '-3deg' }] }}>
-      <Text style={{ color: C.ink, fontWeight: '800', textAlign: 'center', fontSize: 15 }}>EntrepreneurAI</Text>
-      <View style={{ borderTopWidth: 1, borderColor: C.ink, borderStyle: 'dashed' }} />
-      <Text style={{ color: C.ink, fontWeight: '800', fontSize: 18 }}>{t('l1t')}</Text>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ color: C.ink }}>{t('proofDone')}</Text><Text style={{ color: C.ink }}>✓</Text></View>
-      <View style={{ borderTopWidth: 1, borderColor: C.ink, borderStyle: 'dashed' }} />
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ color: C.ink, fontWeight: '800' }}>{t('total')}</Text><Text style={{ color: C.ink, fontWeight: '800' }}>+50 XP</Text></View>
+  if (f === 'certs') return (
+    <View style={{ height: 270, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: 300, transform: [{ rotate: '-3deg' }, { scale: 0.62 }] }}><Certificate data={{ ch: 1, model: model ?? 'S', day: dayKey(), score: 10 }} name={name || 'Alex'} /></View>
     </View>
   );
   if (f === 'tools') return (
@@ -106,7 +104,7 @@ export function useTour(features: Feature[], cover = false) {
     <>
       <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -22, flexGrow: 1, flexShrink: 0 }}
         scrollEventThrottle={32} onScroll={(e) => { const n = Math.round(e.nativeEvent.contentOffset.x / width); if (n !== at && n >= 0 && n < count) setAt(n); }}>
-        {cover ? page('cover', <View style={{ alignItems: 'center' }}><Logo size={150} /></View>, t('welcome'), t('tagline')) : null}
+        {cover ? page('cover', <Mascot size={Math.min(250, pictureHeight)} />, t('welcome'), t('tagline')) : null}
         {features.map((f) => page(f, <Picture f={f} />, t(`f_${f}`), t(`f_${f}D`)))}
       </ScrollView>
       <View style={{ paddingHorizontal: 60 }}><Segments count={count} filled={at + 1} height={4} silver /></View>

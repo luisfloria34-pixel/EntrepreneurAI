@@ -14,7 +14,7 @@ export default function ReviewScreen() {
 }
 
 function Round() {
-  const { t, lang, done, proofs, review, set } = useStore();
+  const { t, lang, done, proofs, review, set, keepFlame } = useStore();
   const [queue, setQueue] = useState(() => dueReviews(done, proofs, review, dayKey()).slice(0, ROUND));
   const [total] = useState(queue.length);
   const [missed, setMissed] = useState<number[]>([]);
@@ -39,6 +39,7 @@ function Round() {
     // only the first try of a round moves the question to a later day
     if (!again) set({ review: { ...review, [id]: nextReview(review[id], !failedNow, dayKey()) } });
     if (failedNow && !again) setMissed([...missed, id]);
+    if (!failedNow && queue.length === 1) keepFlame(); // round finished
     setQueue(failedNow ? [...queue.slice(1), id] : queue.slice(1));
     setPick(null); setFailedNow(false);
   };

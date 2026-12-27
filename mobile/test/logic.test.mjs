@@ -106,14 +106,21 @@ test('reminders: quiet after the proof, a warning before the streak ends', async
   assert.match(planned({ ...base, goal: { text: 'Porsche', start: '2026-12-01', end: '2026-12-31', amount: 0 } }, at(12))[0].body, /^Porsche \d$/);
 });
 
-test('trial and reward: half price once per exam, 48 hours', async () => {
-  const { rewardFor, running, daysUntil, chapterMissions, courseMissions, planned } = await import('../src/lib/logic.ts');
-  const now = new Date('2026-12-26T12:00:00Z');
+test('flame: 7 days and exam 1 give 30 percent, 30 days give 50, a broken streak nothing', async () => {
+  const { streakDeal, nextTier, stepsToCert, running, daysUntil, chapterMissions, planned, coachLine, nextStep } = await import('../src/lib/logic.ts');
+  const now = new Date('2026-12-26T12:00:00Z'), ex = { 1: ['2026-12-26', 9] };
+  assert.deepEqual([streakDeal(6, ex), streakDeal(7, {}), streakDeal(7, ex), streakDeal(29, ex), streakDeal(30, {}), streakDeal(0, ex)], [0, 0, 30, 30, 50, 0]);
+  assert.deepEqual(nextTier(3, {}), { off: 30, left: 4 });
+  assert.deepEqual(nextTier(9, {}), { off: 30, left: 0 }); // only the exam is missing
+  assert.deepEqual(nextTier(9, ex), { off: 50, left: 21 });
+  assert.equal(nextTier(30, ex), null);
   const ch1 = chapterMissions('S', 1);
-  assert.deepEqual(rewardFor('S', 1, ch1, {}, now), { kind: 'start', end: '2026-12-28T12:00:00.000Z' });
-  assert.equal(rewardFor('S', 1, ch1, { 1: ['2026-12-01', 8] }, now), null); // taking the exam again gives nothing
-  assert.equal(rewardFor('S', 2, [...ch1, ...chapterMissions('S', 2)], { 1: ['x', 8] }, now), null);
-  assert.equal(rewardFor('S', 3, courseMissions('S'), { 1: ['x', 8], '2S': ['x', 8] }, now).kind, 'model');
+  assert.deepEqual(stepsToCert('S', [1, 2], {}), { ch: 1, left: 6 });
+  assert.deepEqual(stepsToCert('S', ch1, {}), { ch: 1, left: 1 });
+  assert.deepEqual(stepsToCert('S', ch1, ex), { ch: 2, left: 7 });
+  assert.equal(stepsToCert('S', ch1, { ...ex, '2S': ['x', 8], 3: ['x', 8] }), null);
+  // a training keeps the flame, the coach still asks for the task
+  assert.equal(coachLine({ step: nextStep('S', [1], {}), done: 1, streak: 3, lastDay: '2026-12-26', hasGoal: false, proof: false }, new Date(2026, 11, 26, 21)).key, 'cl_go');
   assert.ok(running('2026-12-28T12:00:00Z', +now) && !running('2026-12-26T12:00:00Z', +now) && !running(null));
   assert.equal(daysUntil('2026-12-29T12:00:00Z', +now), 3);
   const plan = planned({ goal: null, hour: null, lastDay: null, streak: 0, next: '', t: (k) => k }, now);
