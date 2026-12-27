@@ -96,6 +96,11 @@ export default function Lesson() {
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderColor: C.soft }}><IconTile name="doc" silver /><View style={{ flex: 1 }}><P bold>{t('promptT')}</P><P dim small>{t('promptSub')}</P></View><Icon name="next" size={18} color={C.sub} /></Card>
         </Pressable>
       ) : null}
+      <Card style={{ gap: 12, padding: 18 }}>
+        <P>{l.learn}</P>
+        <View style={{ gap: 3 }}><P dim small bold>{t('example')}</P><P>{l.example}</P></View>
+        <View style={{ gap: 3 }}><P dim small bold>{t('remember')}</P><P bold>{l.remember}</P></View>
+      </Card>
     </Screen>
   );
   return (
