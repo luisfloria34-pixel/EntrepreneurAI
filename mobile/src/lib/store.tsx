@@ -30,6 +30,7 @@ type Local = {
   exams: Exams;
   paid: { plan: 'plus' | 'pro'; end: string } | null; // last known subscription, for the time without a network
   heard: string | null; // how this person found the app
+  filmDark: boolean; // films on black instead of white
   sub: string | null; // subtitle language in films, 'off', or null = app language
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
   look: Look; // colours the user picked
@@ -44,13 +45,13 @@ type Local = {
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'look', 'biz', 'cases'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'filmDark', 'exams', 'look', 'biz', 'cases'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, biz: null, cases: {}, leads: [], dealSeen: 0, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, filmDark: false, preview: null, look: 'navy', trialEnd: null, trialSeen: false, biz: null, cases: {}, leads: [], dealSeen: 0, paywallSeen: null,
 };
 
 // the plain smile was the coach before there was a mascot

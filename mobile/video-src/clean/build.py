@@ -5,8 +5,26 @@ h=open('player.html').read().replace('/*FONT*/','data:font/woff2;base64,'+base64
 ids=sorted(int(os.path.basename(p)) for p in glob.glob('films/*'))
 o='// built by video-src/clean/build.py, do not edit\nexport const PLAYER = '+json.dumps(h,ensure_ascii=False)+';\nexport const SCENES: Record<number, string> = {\n'+''.join(f'  {i}: {json.dumps(open(f"films/{i}/scenes.js").read(),ensure_ascii=False)},\n' for i in ids)+'};\n'
 o+='export const DATA: Record<number, Record<string, number>> = {\n'
-for i in ids:
+def subs(i):
+    # captions and task texts in all five languages: de and en from the films themselves, the others from subs.json
+    r=json.load(open(f'films/{i}/subs.json'))
     for l in('de','en'):
-        d=json.load(open(f'cache/{i}.{l}.json'));d['lang']=l;json.dump(d,open(f'{A}/{i}.{l}.voice','w'),ensure_ascii=False,separators=(',',':'))
+        d=json.load(open(f'cache/{i}.{l}.json'));t=json.loads(json.dumps(d['tasks']))
+        for x in t.values():
+            if 'pairs' in x:x['pairs']=[b for _,b in x['pairs']]
+            if 'cards' in x:x['cards']=[c for c,_ in x['cards']]
+        r[l]={'title':d['title'],'lines':{k:' '.join(y[2] for y in w if y and y[2]) for k,_,_,w in d['lines']},'tasks':t}
+    k0=set(r['de']['lines']);n0={n:sorted(x) for n,x in r['de']['tasks'].items()}
+    for l in('fr','es','pt'):
+        assert set(r[l]['lines'])==k0,(i,l,k0^set(r[l]['lines']))
+        for n,x in r['de']['tasks'].items():
+            y=r[l]['tasks'][n]
+            for a in('cards','pairs','wrong','file','post'):assert a not in x or len(x[a])==len(y[a]),(i,l,n,a)
+            for a in('q','tip','why','low','left','right','who','msg'):assert a not in x or a in y or n in('spot',),(i,l,n,a)
+    return r
+for i in ids:
+    R=subs(i)
+    for l in('de','en'):
+        d=json.load(open(f'cache/{i}.{l}.json'));d['lang']=l;d['subs']={k:v for k,v in R.items() if k!=l};json.dump(d,open(f'{A}/{i}.{l}.voice','w'),ensure_ascii=False,separators=(',',':'))
     o+=f"  {i}: {{ de: require('../../assets/voice-clean/{i}.de.voice'), en: require('../../assets/voice-clean/{i}.en.voice') }},\n"
 open(O,'w').write(o+'};\n');print(ids,os.path.getsize(O)//1024,'KB')

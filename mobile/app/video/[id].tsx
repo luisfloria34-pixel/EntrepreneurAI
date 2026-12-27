@@ -12,7 +12,7 @@ import { useStore } from '../../src/lib/store';
 import { C, goBack, Pressable, Text } from '../../src/ui';
 import { hasVideo, isClean, videoPage } from '../../src/video';
 
-type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string } | { t: 'done' | 'next' | 'close' | 'error' };
+type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string } | { t: 'dark'; on: boolean } | { t: 'done' | 'next' | 'close' | 'error' };
 
 /** Turns the phone upright and waits until it has happened (at most a second) */
 async function turnUpright() {
@@ -30,7 +30,7 @@ export default function VideoScreen() {
   const params = useLocalSearchParams<{ id: string; c?: string }>();
   const id = Number(params.id);
   const listed = MODELS.find((m) => m === params.c) as Model | undefined; // opened from the video list of this course
-  const { ready, videoAt, lang, sub, model, done, set } = useStore();
+  const { ready, videoAt, lang, sub, filmDark, model, done, set } = useStore();
   const plan = usePlan();
   const open = !id || done.includes(id) || mayOpen(plan, levelOf(id), !listed || listed === (model ?? 'L'));
   const ok = hasVideo(id);
@@ -66,7 +66,7 @@ export default function VideoScreen() {
     if (!ready || !ok || !open) return;
     let current = true;
     setHtml(null);
-    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang, sub).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
+    videoPage(id, videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang, sub, filmDark).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
     return () => { current = false; };
   }, [ready, ok, open, id, lang]);
 
@@ -76,6 +76,7 @@ export default function VideoScreen() {
     try { m = JSON.parse(e.nativeEvent.data); } catch { return; }
     if (m.t === 'pos') { if (videoAt[id] !== -1) set({ videoAt: { ...videoAt, [id]: m.i } }); }
     else if (m.t === 'sub') set({ sub: m.s }); // the page has already switched
+    else if (m.t === 'dark') set({ filmDark: m.on });
     else if (m.t === 'done') {
       set({ videoAt: { ...videoAt, [id]: -1 } }); // -1 = watched
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -86,7 +87,7 @@ export default function VideoScreen() {
     } else if (m.t === 'close') leave(goBack);
   };
 
-  const back = isClean(id, lang) ? '#FFFFFF' : '#05081A';
+  const back = !isClean(id) ? '#05081A' : filmDark ? '#0A0B0E' : '#FFFFFF';
   return (
     <View style={{ flex: 1, backgroundColor: back }}>
       <StatusBar hidden />

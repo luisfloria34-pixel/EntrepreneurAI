@@ -1,0 +1,203 @@
+{
+ "fr": {
+  "title": "Comment marche ce modèle",
+  "lines": {
+   "a": "Ce café fait le meilleur gâteau de la rue.",
+   "b": "En ligne, personne ne le voit. La dernière publication a huit mois.",
+   "c": "La propriétaire le sait. Il lui manque juste le temps.",
+   "d": "C’est ce temps que tu vends.",
+   "e": "Voilà comment ça marche. Tu planifies, tu filmes et tu publies. Le commerce te paie un montant fixe chaque mois.",
+   "f": "Un exemple : quatre commerces paient chacun trois cents euros. Cela fait mille deux cents euros de chiffre d’affaires par mois.",
+   "g": "Il faut en retirer les outils et les impôts.",
+   "g2": "Et chaque commerce te prend environ huit heures.",
+   "h0": "Maintenant, réfléchis un instant.",
+   "h": "Le levier, c’est la fidélité. Un commerce qui reste un an paie douze fois. Et tu ne cherches qu’une fois.",
+   "i": "Mais attention. Aucun commerce ne veut des publications.",
+   "i2": "Il veut des questions, des réservations, des tables pleines.",
+   "j": "Alors ne promets jamais d’abonnés. Montre des chiffres honnêtes chaque mois.",
+   "k": "Dans la prochaine vidéo : les outils. Il t’en faut seulement quatre."
+  },
+  "tasks": {
+   "find": {
+    "q": "Touche ce qui fait fuir les nouveaux clients.",
+    "tip": "Ça, c’est bien. Regarde si le profil est récent.",
+    "why": "Exact. On se demande : c’est encore ouvert ?"
+   },
+   "slide": {
+    "q": "Tu as quarante heures par mois. Combien de commerces au maximum ?",
+    "low": "Il te reste du temps.",
+    "tip": "Cela fait plus de quarante heures.",
+    "why": "Cinq commerces fois huit heures. Exactement quarante."
+   },
+   "year": {
+    "q": "Qu’est-ce qui rapporte le plus de chiffre d’affaires en un an ?",
+    "right": "1 commerce, 12 mois",
+    "wrong": [
+     "3 commerces, 3 mois chacun",
+     "5 commerces, 2 mois chacun"
+    ],
+    "tip": "Compte les paiements. Chacun vaut trois cents euros.",
+    "why": "Douze paiements. Cinq commerces fois deux mois, cela ne fait que dix."
+   },
+   "sort": {
+    "q": "Qu’est-ce qui rapporte de l’argent au commerce ?",
+    "left": "Rapporte de l’argent",
+    "right": "Fait juste joli",
+    "cards": [
+     "Table réservée pour 6",
+     "500 nouveaux abonnés",
+     "« Faites-vous des gâteaux sur commande ? »",
+     "80 cœurs"
+    ],
+    "tip": "Demande-toi : est-ce que ça amène quelqu’un au magasin ?",
+    "why": "Les cœurs ne paient pas le loyer."
+   },
+   "chat": {
+    "who": "Propriétaire",
+    "msg": "Peux-tu me garantir 1 000 abonnés ?",
+    "q": "La propriétaire veut une garantie. Que réponds-tu ?",
+    "right": "Non. Tu reçois des chiffres honnêtes chaque mois.",
+    "wrong": [
+     "Bien sûr, garanti !",
+     "Je ne sais pas."
+    ],
+    "tip": "Ne promets que ce que tu contrôles toi-même.",
+    "why": "Bravo. Les clients restent plus longtemps quand tu es honnête."
+   }
+  }
+ },
+ "es": {
+  "title": "Así funciona el modelo",
+  "lines": {
+   "a": "Esta cafetería hace la mejor tarta de la calle.",
+   "b": "En internet no la ve nadie. La última publicación tiene ocho meses.",
+   "c": "La dueña lo sabe. Solo le falta tiempo.",
+   "d": "Ese tiempo es lo que vendes.",
+   "e": "Funciona así. Planeas, grabas y publicas. La tienda te paga una cantidad fija cada mes.",
+   "f": "Un ejemplo: cuatro tiendas pagan trescientos euros cada una. Son mil doscientos euros de ingresos al mes.",
+   "g": "De ahí salen las herramientas y los impuestos.",
+   "g2": "Y cada tienda te lleva unas ocho horas.",
+   "h0": "Ahora piensa un momento.",
+   "h": "La palanca es que se queden. Una tienda que se queda un año paga doce veces. Y tú buscas solo una vez.",
+   "i": "Pero cuidado. Ninguna tienda quiere publicaciones.",
+   "i2": "Quiere preguntas, reservas, mesas llenas.",
+   "j": "Así que nunca prometas seguidores. Enseña cada mes números honestos.",
+   "k": "En el próximo vídeo: las herramientas. Solo necesitas cuatro."
+  },
+  "tasks": {
+   "find": {
+    "q": "Tócalo: ¿qué espanta aquí a los clientes nuevos?",
+    "tip": "Eso está bien. Mira si el perfil está al día.",
+    "why": "Exacto. La gente se pregunta: ¿siguen abiertos?"
+   },
+   "slide": {
+    "q": "Tienes cuarenta horas al mes. ¿Cuántas tiendas puedes llevar como máximo?",
+    "low": "Todavía te sobra tiempo.",
+    "tip": "Eso son más de cuarenta horas.",
+    "why": "Cinco tiendas por ocho horas. Justo cuarenta."
+   },
+   "year": {
+    "q": "¿Qué trae más ingresos en un año?",
+    "right": "1 tienda, 12 meses",
+    "wrong": [
+     "3 tiendas, 3 meses cada una",
+     "5 tiendas, 2 meses cada una"
+    ],
+    "tip": "Cuenta los pagos. Cada uno son trescientos euros.",
+    "why": "Doce pagos. Cinco tiendas por dos meses son solo diez."
+   },
+   "sort": {
+    "q": "¿Qué le da dinero a la tienda?",
+    "left": "Da dinero",
+    "right": "Solo queda bonito",
+    "cards": [
+     "Mesa para 6 reservada",
+     "500 seguidores nuevos",
+     "«¿Hacéis tartas por encargo?»",
+     "80 corazones"
+    ],
+    "tip": "Pregúntate: ¿esto trae a alguien a la tienda?",
+    "why": "Los corazones no pagan el alquiler."
+   },
+   "chat": {
+    "who": "Dueña",
+    "msg": "¿Me garantizas 1.000 seguidores?",
+    "q": "La dueña quiere una garantía. ¿Qué respondes?",
+    "right": "No. Cada mes recibes números honestos.",
+    "wrong": [
+     "¡Claro, garantizado!",
+     "No lo sé."
+    ],
+    "tip": "Promete solo lo que tú controlas.",
+    "why": "Muy bien. Los clientes se quedan más si eres honesto."
+   }
+  }
+ },
+ "pt": {
+  "title": "Como este modelo funciona",
+  "lines": {
+   "a": "Este café faz o melhor bolo da rua.",
+   "b": "Na internet, ninguém vê. O último post tem oito meses.",
+   "c": "A dona sabe disso. Só falta tempo.",
+   "d": "É esse tempo que você vende.",
+   "e": "Funciona assim. Você planeja, filma e posta. A loja paga um valor fixo todo mês.",
+   "f": "Um exemplo: quatro lojas pagam trezentos euros cada. São mil e duzentos euros de receita por mês.",
+   "g": "Daí saem as ferramentas e os impostos.",
+   "g2": "E cada loja leva cerca de oito horas.",
+   "h0": "Agora pense um instante.",
+   "h": "A alavanca é ficar. Uma loja que fica um ano paga doze vezes. E você procura só uma vez.",
+   "i": "Mas cuidado. Nenhuma loja quer posts.",
+   "i2": "Ela quer perguntas, reservas, mesas cheias.",
+   "j": "Então nunca prometa seguidores. Mostre números honestos todo mês.",
+   "k": "No próximo vídeo: as ferramentas. Você só precisa de quatro."
+  },
+  "tasks": {
+   "find": {
+    "q": "Toque: o que afasta novos clientes aqui?",
+    "tip": "Isso está bom. Veja se o perfil está atualizado.",
+    "why": "Exato. As pessoas pensam: ainda está aberto?"
+   },
+   "slide": {
+    "q": "Você tem quarenta horas por mês. Quantas lojas consegue atender no máximo?",
+    "low": "Ainda sobra tempo.",
+    "tip": "Isso passa de quarenta horas.",
+    "why": "Cinco lojas vezes oito horas. Exatamente quarenta."
+   },
+   "year": {
+    "q": "O que traz mais receita em um ano?",
+    "right": "1 loja, 12 meses",
+    "wrong": [
+     "3 lojas, 3 meses cada",
+     "5 lojas, 2 meses cada"
+    ],
+    "tip": "Conte os pagamentos. Cada um vale trezentos euros.",
+    "why": "Doze pagamentos. Cinco lojas vezes dois meses são só dez."
+   },
+   "sort": {
+    "q": "O que traz dinheiro para a loja?",
+    "left": "Traz dinheiro",
+    "right": "Só fica bonito",
+    "cards": [
+     "Mesa para 6 reservada",
+     "500 novos seguidores",
+     "“Vocês fazem bolo sob encomenda?”",
+     "80 corações"
+    ],
+    "tip": "Pergunte-se: isso traz alguém para a loja?",
+    "why": "Corações não pagam o aluguel."
+   },
+   "chat": {
+    "who": "Dona",
+    "msg": "Você me garante 1.000 seguidores?",
+    "q": "A dona quer uma garantia. O que você responde?",
+    "right": "Não. Você recebe números honestos todo mês.",
+    "wrong": [
+     "Claro, garantido!",
+     "Não sei."
+    ],
+    "tip": "Prometa só o que você controla.",
+    "why": "Muito bem. Clientes ficam mais tempo quando você é honesto."
+   }
+  }
+ }
+}

@@ -8,15 +8,16 @@ import { VOICES, VOICES_EN } from './voices';
 // Sources and build steps live in video-src/. 0 = how to learn (no mission).
 export const hasVideo = (mission: number) => mission in VOICES;
 
-/** The new films: bright, spoken and interactive in German and English. The other languages keep the old film until theirs is recorded. */
-export const isClean = (mission: number, lang: string) => mission in DATA && (lang === 'de' || lang === 'en');
+/** The new films: interactive, on white or black. They speak German or English; every other language gets the English film with its own captions. */
+export const isClean = (mission: number) => mission in DATA;
 
-async function cleanPage(mission: number, scene: number, end: string, lang: string, sub: string | null) {
-  const data = JSON.parse(await read(DATA[mission][lang])) as { next: string };
+async function cleanPage(mission: number, scene: number, end: string, lang: string, sub: string | null, dark: boolean) {
+  const voice = lang === 'de' ? 'de' : 'en';
+  const data = JSON.parse(await read(DATA[mission][voice])) as { next: string };
   const js = (x: unknown) => JSON.stringify(x).replace(/</g, '\\u003c');
   // 'Zur Mission' is the default label; the film knows a better one
   const label = end === 'Zur Mission' ? data.next : end === 'Fertig' ? (lang === 'de' ? 'Fertig' : 'Done') : lang === 'de' ? end : 'Next video';
-  return CLEAN.replace('/*DATA*/', () => `window.DATA=${js(data)};window.CFG=${js({ id: mission, start: scene, end: label })};window.SUB=${js(sub)}`).replace('/*SCENES*/', () => SCENES[mission]);
+  return CLEAN.replace('/*DATA*/', () => `window.DATA=${js(data)};window.CFG=${js({ id: mission, start: scene, end: label })};window.SUB=${js(sub)};window.LANG=${js(lang)};window.DARK=${js(dark)}`).replace('/*SCENES*/', () => SCENES[mission]);
 }
 
 const voices = (mission: number, lang: string) => read((lang === 'de' ? VOICES : VOICES_EN)[mission]);
@@ -42,8 +43,8 @@ const translate = (x: unknown, tr: Dict): unknown =>
   : x;
 
 /** Page for one lesson. `scene` is where to resume. Without its voice file a film still runs, with captions only. */
-export async function videoPage(mission: number, scene: number, end: string, lang = 'de', sub: string | null = null) {
-  if (isClean(mission, lang)) return cleanPage(mission, scene, end, lang, sub);
+export async function videoPage(mission: number, scene: number, end: string, lang = 'de', sub: string | null = null, dark = false) {
+  if (isClean(mission)) return cleanPage(mission, scene, end, lang, sub, dark);
   const { PLAYER } = require('./player') as { PLAYER: string };
   const lessons = require('./lessons.json') as Record<string, unknown>;
   const tr = dictionary(lang);

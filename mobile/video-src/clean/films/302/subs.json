@@ -1,0 +1,209 @@
+{
+ "fr": {
+  "title": "Les 4 outils",
+  "lines": {
+   "a": "Tu n’as pas besoin de vingt applis. Il t’en faut quatre.",
+   "b": "Un : un chatbot, par exemple ChatGPT ou Claude. Il planifie les sujets et écrit des brouillons.",
+   "c": "Deux : Canva. Il crée des visuels dans le style du commerce.",
+   "d": "Trois : CapCut. Il monte tes vidéos et ajoute des sous-titres.",
+   "e": "Quatre : Meta Business Suite. Elle publie tes posts à l’heure prévue.",
+   "f": "Voici la différence. Les débutants écrivent : fais-moi un post pour un café.",
+   "g": "Le résultat ressemble à celui de tout le monde.",
+   "h": "Les pros donnent un fichier au chatbot. Il dit qui est le commerce, qui y achète, comment il parle et ce qui est interdit.",
+   "i": "Puis vient la tâche. Douze idées pour quatre semaines. Chacune avec un but, une première phrase et une idée d’image.",
+   "j": "Ensuite, vérifie tout toi-même. Prix, ingrédients, horaires. Les chatbots inventent parfois des choses.",
+   "k": "Le fichier est fourni avec cette vidéo. Remplis les blancs et envoie-le."
+  },
+  "tasks": {
+   "match": {
+    "q": "Qui fait quoi ? Touche un outil, puis sa tâche.",
+    "pairs": [
+     "Idées et textes",
+     "Créer des visuels",
+     "Monter des vidéos",
+     "Publier à l’heure"
+    ],
+    "tip": "Pense à ce que tu viens de voir.",
+    "why": "Quatre outils, quatre tâches. Cela suffit pour commencer."
+   },
+   "why": {
+    "q": "Pourquoi ça ressemble à tout le monde ?",
+    "right": "Le chatbot ne connaît pas le commerce",
+    "wrong": [
+     "Il manque des émojis",
+     "Le chatbot est cassé"
+    ],
+    "tip": "Que savait le chatbot sur ce café ?",
+    "why": "Oui. Si tu ne lui dis rien, tu reçois la même chose que tous."
+   },
+   "file": {
+    "q": "Qu’est-ce qui va dans le fichier ?",
+    "left": "Oui",
+    "right": "Jamais",
+    "cards": [
+     "Clients : parents avec enfants",
+     "Mot de passe Instagram",
+     "Part de gâteau : 4,20 €",
+     "Numéro d’un client",
+     "Ton : chaleureux et court"
+    ],
+    "tip": "Pas de mots de passe ni de données privées dans un chatbot.",
+    "why": "Infos sur le commerce : oui. Secrets : non."
+   },
+   "spot": {
+    "q": "Le chatbot a inventé quelque chose. Compare, puis touche-le.",
+    "file": [
+     "Part de gâteau : 4,20 €",
+     "Mar à dim, 8 h à 18 h",
+     "Entreprise familiale"
+    ],
+    "post": [
+     "Gâteau maison à 4,20 €.",
+     "Ouvert jusqu’à 18 h le dimanche.",
+     "Meilleur café de la ville 2026.",
+     "De notre famille à la tienne."
+    ],
+    "tip": "Cela correspond au fichier. Continue.",
+    "why": "Le fichier ne parle d’aucun prix gagné. Donc on l’enlève."
+   }
+  }
+ },
+ "es": {
+  "title": "Las 4 herramientas",
+  "lines": {
+   "a": "No necesitas veinte aplicaciones. Necesitas cuatro.",
+   "b": "Uno: un chatbot, por ejemplo ChatGPT o Claude. Planea temas y escribe borradores.",
+   "c": "Dos: Canva. Crea gráficos con el estilo de la tienda.",
+   "d": "Tres: CapCut. Corta tus vídeos y añade subtítulos.",
+   "e": "Cuatro: Meta Business Suite. Publica tus posts a la hora prevista.",
+   "f": "Aquí está la diferencia. Los principiantes escriben: hazme un post para una cafetería.",
+   "g": "El resultado suena como el de todos.",
+   "h": "Los profesionales le dan un archivo al chatbot. Dice quién es la tienda, quién compra allí, cómo habla y qué está prohibido.",
+   "i": "Luego viene la tarea. Doce ideas para cuatro semanas. Cada una con un objetivo, una primera frase y una idea de imagen.",
+   "j": "Después revísalo todo tú. Precios, ingredientes, horarios. A veces los chatbots se inventan cosas.",
+   "k": "El archivo viene con este vídeo. Rellena los huecos y súbelo."
+  },
+  "tasks": {
+   "match": {
+    "q": "¿Quién hace qué? Toca una herramienta y luego su tarea.",
+    "pairs": [
+     "Ideas y textos",
+     "Crear gráficos",
+     "Cortar vídeos",
+     "Publicar a tiempo"
+    ],
+    "tip": "Piensa en lo que acabas de ver.",
+    "why": "Cuatro herramientas, cuatro tareas. Para empezar basta."
+   },
+   "why": {
+    "q": "¿Por qué suena como todos?",
+    "right": "El chatbot no conoce la tienda",
+    "wrong": [
+     "Faltan emojis",
+     "El chatbot está roto"
+    ],
+    "tip": "¿Qué sabía el chatbot sobre la cafetería?",
+    "why": "Exacto. Si no le cuentas nada, recibes lo mismo que todos."
+   },
+   "file": {
+    "q": "¿Qué va en el archivo?",
+    "left": "Dentro",
+    "right": "Nunca",
+    "cards": [
+     "Clientes: padres con niños",
+     "Contraseña de Instagram",
+     "Trozo de tarta: 4,20 €",
+     "Teléfono de un cliente",
+     "Tono: cálido y breve"
+    ],
+    "tip": "Nunca pongas contraseñas ni datos privados en un chatbot.",
+    "why": "Datos de la tienda: sí. Secretos: no."
+   },
+   "spot": {
+    "q": "El chatbot se inventó algo. Compara y tócalo.",
+    "file": [
+     "Trozo de tarta: 4,20 €",
+     "Mar a dom, de 8 a 18",
+     "Negocio familiar"
+    ],
+    "post": [
+     "Tarta casera por 4,20 €.",
+     "Domingo abierto hasta las 18.",
+     "Mejor cafetería de la ciudad 2026.",
+     "De nuestra familia a la tuya."
+    ],
+    "tip": "Eso coincide con el archivo. Sigue buscando.",
+    "why": "El archivo no habla de ningún premio. Así que fuera."
+   }
+  }
+ },
+ "pt": {
+  "title": "As 4 ferramentas",
+  "lines": {
+   "a": "Você não precisa de vinte apps. Precisa de quatro.",
+   "b": "Um: um chatbot, por exemplo ChatGPT ou Claude. Ele planeja temas e escreve rascunhos.",
+   "c": "Dois: Canva. Cria artes no estilo da loja.",
+   "d": "Três: CapCut. Corta seus vídeos e coloca legendas.",
+   "e": "Quatro: Meta Business Suite. Publica seus posts na hora planejada.",
+   "f": "Aqui está a diferença. Iniciantes escrevem: faça um post para um café.",
+   "g": "O resultado soa como o de todo mundo.",
+   "h": "Profissionais dão um arquivo ao chatbot. Ele diz quem é a loja, quem compra lá, como ela fala e o que é proibido.",
+   "i": "Depois vem a tarefa. Doze ideias para quatro semanas. Cada uma com um objetivo, uma primeira frase e uma ideia de imagem.",
+   "j": "Depois confira tudo você mesmo. Preços, ingredientes, horários. Chatbots às vezes inventam coisas.",
+   "k": "O arquivo vem com este vídeo. Preencha os espaços e envie."
+  },
+  "tasks": {
+   "match": {
+    "q": "Quem faz o quê? Toque em uma ferramenta e depois na tarefa.",
+    "pairs": [
+     "Ideias e textos",
+     "Criar artes",
+     "Cortar vídeos",
+     "Postar na hora"
+    ],
+    "tip": "Pense no que você acabou de ver.",
+    "why": "Quatro ferramentas, quatro tarefas. Para começar, basta."
+   },
+   "why": {
+    "q": "Por que soa como todo mundo?",
+    "right": "O chatbot não conhece a loja",
+    "wrong": [
+     "Faltam emojis",
+     "O chatbot está quebrado"
+    ],
+    "tip": "O que o chatbot sabia sobre o café?",
+    "why": "Certo. Se você não conta nada, recebe o mesmo que todos."
+   },
+   "file": {
+    "q": "O que vai no arquivo?",
+    "left": "Entra",
+    "right": "Nunca",
+    "cards": [
+     "Clientes: pais com crianças",
+     "Senha do Instagram",
+     "Fatia de bolo: 4,20 €",
+     "Telefone de um cliente",
+     "Tom: caloroso e curto"
+    ],
+    "tip": "Senhas e dados privados nunca vão para um chatbot.",
+    "why": "Fatos sobre a loja: sim. Segredos: não."
+   },
+   "spot": {
+    "q": "O chatbot inventou algo. Compare e toque.",
+    "file": [
+     "Fatia de bolo: 4,20 €",
+     "Ter a dom, das 8 às 18",
+     "Negócio de família"
+    ],
+    "post": [
+     "Bolo caseiro por 4,20 €.",
+     "Domingo aberto até as 18.",
+     "Melhor café da cidade 2026.",
+     "Da nossa família para a sua."
+    ],
+    "tip": "Isso está no arquivo. Continue procurando.",
+    "why": "O arquivo não fala de prêmio nenhum. Então tire."
+   }
+  }
+ }
+}
