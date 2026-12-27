@@ -153,10 +153,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (supabase && session && (s.preview === 'pro' || s.preview === 'plus')) supabase.rpc('claim_test_pro').then(() => {}, () => {});
   }, [session?.user.id, s.preview]);
 
-  // 3 days of Plus start with the account; the server gives them once
+  // 3 days of Plus start with the account, a week for the first 100 of the launch; the server gives both once
   useEffect(() => {
     if (!supabase || !session || !ready) return;
-    supabase.rpc('start_trial').then(({ data, error }) => { if (!error) set({ trialEnd: data ?? null }); }, () => {});
+    supabase.rpc('start_trial').then(({ data, error }) => { if (error) return;
+      const old = now.current.trialEnd, more = !!data && !!old && Date.parse(data) - Date.parse(old) > 86400000; // the week came later: welcome again
+      set({ trialEnd: data ?? null, ...(more ? { trialSeen: false } : {}) });
+    }, () => {});
   }, [session?.user.id, ready]);
 
   // a dead connection must not hold the start screen: after 8 seconds the state on the phone is used

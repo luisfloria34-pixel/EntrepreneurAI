@@ -142,7 +142,7 @@ export default function Paywall() {
       {!known && !active && !deal(plan, true) ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/save')}>
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderColor: C.soft }}>
-            <IconTile name="gift" silver /><View style={{ flex: 1 }}><P bold>{t('trialT')}</P><P small dim>{t('trialGet')}</P></View><Icon name="next" size={18} />
+            <IconTile name="gift" silver /><View style={{ flex: 1 }}><P bold>{t('trialT').replace('{n}', '3')}</P><P small dim>{t('trialGet')}</P></View><Icon name="next" size={18} />
           </Card>
         </Pressable>
       ) : null}

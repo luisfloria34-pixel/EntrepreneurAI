@@ -1,3 +1,4 @@
+import {SPOTS_JS,addSpots} from './spots.js';
 import {PAGES,NAMES,KEY,CSS as GCSS,guide,sitemap,llms,ld} from './pages.js';
 // Stands in front of the static site: brings texts up to date (prices, chapter 1 free, launch offer). Everything else passes through.
 const N='\u00a0';
@@ -66,18 +67,20 @@ export default{async fetch(req,env){
   const u=new URL(req.url),p=u.pathname,read=req.method==='GET'||req.method==='HEAD';
   if(ORIGIN!==OLD&&u.origin===OLD&&read)return Response.redirect(ORIGIN+p+u.search,301);
   if(p==='/offer.css')return file(CSS,'text/css');
+  if(p==='/spots.js')return file(SPOTS_JS,'text/javascript');
   if(p==='/guide.css')return file(GCSS,'text/css');
   if(p==='/'+KEY+'.txt')return file(KEY,'text/plain');
   if(p==='/llms.txt')return file(own(llms(OLD)),'text/plain');
   if(read&&p.endsWith('/')&&Object.hasOwn(PAGES,p.slice(0,-1)))return Response.redirect(u.origin+p.slice(0,-1)+u.search,301);
   const g=read&&Object.hasOwn(PAGES,p),plain=p==='/sitemap.xml'||p==='/robots.txt';
   // no conditional request: a cached old page would answer 304 and keep the old texts
-  const q=new Headers(req.headers);if(g||plain||p==='/'||T[p.slice(1,3)]){q.delete('if-none-match');q.delete('if-modified-since')}
+  const q=new Headers(req.headers);if(g||plain||p==='/'||p==='/admin'||T[p.slice(1,3)]){q.delete('if-none-match');q.delete('if-modified-since')}
   const r=await env.ASSETS.fetch(g?new Request(u.origin+p.slice(0,4)+'support',{headers:q}):new Request(req,{headers:q}));
   if((req.method!=='GET'&&!g)||r.status!==200)return r;
   const h=new Headers(r.headers);h.delete('etag');h.delete('content-length');
   if(plain){let s=await r.text();if(p==='/sitemap.xml')s=s.replace('</urlset>',()=>sitemap(OLD)+'\n</urlset>');return new Response(own(s),{status:200,headers:h})}
   if(!(r.headers.get('content-type')||'').includes('text/html'))return r;
   const t=await r.text();
+  if(p==='/admin')return new Response(addSpots(t),{status:200,headers:h});
   return new Response(own(links(g?guide(t,p,OLD):seo(change(t,p),p),p)),{status:200,headers:h});
 }};

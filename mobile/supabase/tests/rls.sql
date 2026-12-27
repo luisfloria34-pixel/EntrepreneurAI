@@ -50,4 +50,34 @@ do $$ begin
   assert use_coach('00000000-0000-0000-0000-00000000000a') = 0;
   assert use_coach('00000000-0000-0000-0000-00000000000a') = -1, 'free limit';
 end $$;
+-- launch week: only approved, confirmed and launched addresses, once, at most 100
+reset role;
+insert into auth.users values ('00000000-0000-0000-0000-00000000000c', 'Mia@x.de', now()), ('00000000-0000-0000-0000-00000000000d', 'tom@x.de', null), ('00000000-0000-0000-0000-00000000000e', 'eva@x.de', now());
+insert into beta_signups (email, confirmed_at, launch_sent_at) values ('mia@x.de', now(), null), ('tom@x.de', now(), now()), ('eva@x.de', now(), now()), ('neu@x.de', null, null);
+do $$ begin
+  assert beta_spot((select id from beta_signups where email = 'neu@x.de'), true) = 'open';
+  assert beta_spot((select id from beta_signups where email = 'mia@x.de'), true) = 'ok';
+  assert beta_spot((select id from beta_signups where email = 'tom@x.de'), true) = 'ok';
+  assert beta_spot(gen_random_uuid(), true) = 'gone';
+end $$;
+set role authenticated;
+select must_fail($q$select beta_spot(gen_random_uuid(), true)$q$);
+select must_fail($q$select * from beta_signups$q$);
+set test.uid = '00000000-0000-0000-0000-00000000000c';
+do $$ begin assert start_trial() between now() + interval '71 hours' and now() + interval '73 hours', 'before the launch 3 days'; end $$;
+reset role; update beta_signups set launch_sent_at = now() where email = 'mia@x.de'; set role authenticated;
+do $$ begin assert start_trial() between now() + interval '167 hours' and now() + interval '169 hours', '7 days'; end $$;
+reset role; update trials set ends_at = now() + interval '1 day' where user_id = '00000000-0000-0000-0000-00000000000c'; set role authenticated;
+do $$ begin assert start_trial() < now() + interval '25 hours', 'only once'; end $$;
+set test.uid = '00000000-0000-0000-0000-00000000000d';
+do $$ begin assert start_trial() < now() + interval '73 hours', 'address not confirmed'; end $$;
+set test.uid = '00000000-0000-0000-0000-00000000000e';
+do $$ begin assert start_trial() < now() + interval '73 hours', 'no spot'; end $$;
+reset role;
+do $$ begin
+  assert beta_spot((select id from beta_signups where email = 'mia@x.de'), false) = 'used';
+  insert into beta_signups (email, confirmed_at) select 'p' || i || '@x.de', now() from generate_series(1, 99) i;
+  assert (select count(*) from (select beta_spot(id, true) r from beta_signups where email like 'p%') x where r = 'ok') = 98;
+  assert beta_spot((select id from beta_signups where email = 'eva@x.de'), true) = 'full';
+end $$;
 \echo ALL_RLS_TESTS_PASSED

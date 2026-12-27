@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
+import { daysUntil } from '../src/lib/logic';
 import { DAILY, type Plan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
 import { Button, C, Logo, P, Rise, Screen, Silver, Text, Title } from '../src/ui';
@@ -12,9 +13,10 @@ import { tone } from '../src/look';
 const W = 300, H = 188;
 
 export default function Unlocked() {
-  const { t, name, lang } = useStore();
+  const { t, name, lang, trialEnd } = useStore();
   const params = useLocalSearchParams<{ plan?: string; trial?: string }>();
   const trial = params.trial === '1';
+  const days = trialEnd ? Math.max(1, daysUntil(trialEnd)) : 3;
   const plan: Plan = params.plan === 'plus' ? 'plus' : 'pro';
   const label = plan === 'pro' ? 'Pro' : 'Plus';
   const fly = useRef(new Animated.Value(0)).current;
@@ -99,7 +101,7 @@ export default function Unlocked() {
         </View>
         <View style={{ minHeight: 170, alignItems: 'center' }}>
           {landed ? <>
-            <Rise><Title size={36} center>{trial ? t('trialT') : t('youAre').replace('{n}', label)}</Title></Rise>
+            <Rise><Title size={36} center>{trial ? t('trialT').replace('{n}', String(days)) : t('youAre').replace('{n}', label)}</Title></Rise>
             <Rise delay={150} style={{ alignItems: 'center', marginTop: 10 }}>
               <Text style={{ color: C.text, fontSize: 54, lineHeight: 60, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{count}</Text>
               <P dim center>{t('pwRowCoach')}</P>
