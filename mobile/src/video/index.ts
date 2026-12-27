@@ -1,14 +1,27 @@
 import { Asset } from 'expo-asset';
 import { File } from 'expo-file-system';
 import { Platform } from 'react-native';
+import { DATA, PLAYER as CLEAN, SCENES } from './clean';
 import { VOICES, VOICES_EN } from './voices';
 
 // Films speak German or English; screen text and captions follow the app language (lesson data is German).
 // Sources and build steps live in video-src/. 0 = how to learn (no mission).
 export const hasVideo = (mission: number) => mission in VOICES;
 
-async function voices(mission: number, lang: string): Promise<string> {
-  const asset = Asset.fromModule((lang === 'de' ? VOICES : VOICES_EN)[mission]);
+/** The new films: bright, spoken and interactive in German and English. The other languages keep the old film until theirs is recorded. */
+export const isClean = (mission: number, lang: string) => mission in DATA && (lang === 'de' || lang === 'en');
+
+async function cleanPage(mission: number, scene: number, end: string, lang: string, sub: string | null) {
+  const data = JSON.parse(await read(DATA[mission][lang])) as { next: string };
+  const js = (x: unknown) => JSON.stringify(x).replace(/</g, '\\u003c');
+  // 'Zur Mission' is the default label; the film knows a better one
+  const label = end === 'Zur Mission' ? data.next : end === 'Fertig' ? (lang === 'de' ? 'Fertig' : 'Done') : lang === 'de' ? end : 'Next video';
+  return CLEAN.replace('/*DATA*/', () => `window.DATA=${js(data)};window.CFG=${js({ id: mission, start: scene, end: label })};window.SUB=${js(sub)}`).replace('/*SCENES*/', () => SCENES[mission]);
+}
+
+const voices = (mission: number, lang: string) => read((lang === 'de' ? VOICES : VOICES_EN)[mission]);
+async function read(module: number): Promise<string> {
+  const asset = Asset.fromModule(module);
   if (Platform.OS === 'web') return (await fetch(asset.uri)).text();
   await asset.downloadAsync();
   return new File(asset.localUri!).text();
@@ -30,6 +43,7 @@ const translate = (x: unknown, tr: Dict): unknown =>
 
 /** Page for one lesson. `scene` is where to resume. Without its voice file a film still runs, with captions only. */
 export async function videoPage(mission: number, scene: number, end: string, lang = 'de', sub: string | null = null) {
+  if (isClean(mission, lang)) return cleanPage(mission, scene, end, lang, sub);
   const { PLAYER } = require('./player') as { PLAYER: string };
   const lessons = require('./lessons.json') as Record<string, unknown>;
   const tr = dictionary(lang);

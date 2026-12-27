@@ -716,5 +716,9 @@
 "leadNext": "Nachfragen am {d}",
 "skipT": "Kannst du das alles schon? Dann mach direkt die Prüfung.",
 "skipBtn": "Direkt zur Prüfung",
-"pwRow4": "Business-Fälle"
+"pwRow4": "Business-Fälle",
+"promptT": "Prompt-Datei",
+"promptSub": "Für ChatGPT, Claude und andere Chatbots",
+"promptShare": "Datei senden oder speichern",
+"promptNote": "Füll die Lücken in [Klammern]. Keine Passwörter, keine privaten Daten. Chatbots haben Altersregeln: Sieh beim Anbieter nach."
 }

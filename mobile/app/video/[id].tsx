@@ -10,7 +10,7 @@ import { courseMissions, levelOf, mayOpen, MODELS, type Model } from '../../src/
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, goBack, Pressable, Text } from '../../src/ui';
-import { hasVideo, videoPage } from '../../src/video';
+import { hasVideo, isClean, videoPage } from '../../src/video';
 
 type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string } | { t: 'done' | 'next' | 'close' | 'error' };
 
@@ -86,8 +86,9 @@ export default function VideoScreen() {
     } else if (m.t === 'close') leave(goBack);
   };
 
+  const back = isClean(id, lang) ? '#FFFFFF' : '#05081A';
   return (
-    <View style={{ flex: 1, backgroundColor: '#05081A' }}>
+    <View style={{ flex: 1, backgroundColor: back }}>
       <StatusBar hidden />
       {leaving ? null : html ? (
         <WebView<object>
@@ -105,12 +106,12 @@ export default function VideoScreen() {
           overScrollMode="never"
           textZoom={100}
           contentInsetAdjustmentBehavior="never"
-          style={{ flex: 1, backgroundColor: '#05081A' }}
+          style={{ flex: 1, backgroundColor: back }}
         />
       ) : (
         <View style={{ flex: 1, justifyContent: 'center' }}>
-          <ActivityIndicator color={C.text} />
-          <Pressable accessibilityRole="button" accessibilityLabel="✕" onPress={() => leave(goBack)} style={{ position: 'absolute', top: 16, left: 60, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.text, fontSize: 22 }}>✕</Text></Pressable>
+          <ActivityIndicator color={C.sub} />
+          <Pressable accessibilityRole="button" accessibilityLabel="✕" onPress={() => leave(goBack)} style={{ position: 'absolute', top: 16, left: 60, width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.sub, fontSize: 22 }}>✕</Text></Pressable>
         </View>
       )}
     </View>

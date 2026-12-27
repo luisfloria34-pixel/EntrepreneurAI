@@ -716,5 +716,9 @@
 "leadNext": "Relancer le {d}",
 "skipT": "Tu sais déjà tout ça ? Passe directement l’examen.",
 "skipBtn": "Directement à l’examen",
-"pwRow4": "Cas business"
+"pwRow4": "Cas business",
+"promptT": "Fichier de prompts",
+"promptSub": "Pour ChatGPT, Claude et d’autres chatbots",
+"promptShare": "Envoyer ou enregistrer le fichier",
+"promptNote": "Remplis les [crochets]. Pas de mots de passe ni de données privées. Les chatbots ont des règles d’âge : vérifie chez le fournisseur."
 }

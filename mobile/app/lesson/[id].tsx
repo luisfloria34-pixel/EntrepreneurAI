@@ -6,13 +6,14 @@ import { useRef, useState } from 'react';
 import { Image, View } from 'react-native';
 import { CoachBubble } from '../../src/coach';
 import { lesson, position } from '../../src/content';
+import { promptFile } from '../../src/content/prompts';
 import { dayKey, levelOf, liveStreak, mayOpen, stepsToCert } from '../../src/lib/logic';
 import { usePlan, useTrial } from '../../src/lib/plan';
 import { FlameCard } from '../../src/flamecard';
 import { Mascot } from '../../src/mascot';
 import { useStore } from '../../src/lib/store';
 import { STILLS } from '../../src/video/stills';
-import { Benefit, Button, C, Card, Flame, goBack, H, Hero, Icon, Input, P, Pressable, Screen, Silver, Title } from '../../src/ui';
+import { Benefit, Button, C, Card, Flame, goBack, H, Hero, Icon, IconTile, Input, P, Pressable, Screen, Silver, Title } from '../../src/ui';
 import { tone } from '../../src/look';
 
 export default function Lesson() {
@@ -90,6 +91,11 @@ export default function Lesson() {
         <Benefit icon={sent ? 'check' : 'hand'} title={l.task} />
         <Benefit icon={sent ? 'check' : 'camera'} title={t('sendPhoto')} />
       </Card>
+      {promptFile(n, lang) ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push(`/prompt/${n}`)}>
+          <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderColor: C.soft }}><IconTile name="doc" silver /><View style={{ flex: 1 }}><P bold>{t('promptT')}</P><P dim small>{t('promptSub')}</P></View><Icon name="next" size={18} color={C.sub} /></Card>
+        </Pressable>
+      ) : null}
     </Screen>
   );
   return (

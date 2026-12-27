@@ -1,0 +1,286 @@
+{
+ "de": {
+  "title": "Die 4 Werkzeuge",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Du brauchst *keine *zwanzig=20 Apps. ^keep:Du brauchst _vier.=4.",
+    0.4
+   ],
+   [
+    "b",
+    "Erstens:= ein *Chatbot, zum Beispiel *ChatGPT oder *Claude. ^plan:Er plant _Themen und ^draft:schreibt _Entwürfe.",
+    0.35
+   ],
+   [
+    "c",
+    "Zweitens:= *Canva. ^build:Damit baust du _Grafiken im ^style:*Stil des Ladens.",
+    0.35
+   ],
+   [
+    "d",
+    "Drittens:= *CapCut. ^cut:Damit schneidest du _Videos und setzt ^subs:_Untertitel.",
+    0.35
+   ],
+   [
+    "e",
+    "Viertens:= die *Meta *Business *Suite. ^pub:Sie veröffentlicht Beiträge zur ^time:_geplanten _Zeit.",
+    0.7
+   ],
+   [
+    "f",
+    "Jetzt kommt der *Unterschied. | *Anfänger schreiben: ^type:Mach mir einen Post für ein *Café.",
+    0.3
+   ],
+   [
+    "g",
+    "Das Ergebnis ^same:klingt wie bei ^all:#allen.",
+    0.7
+   ],
+   [
+    "h",
+    "*Profis geben dem Chatbot ^file:eine #Datei. | Darin steht, ^who:*wer der Laden ist, ^buy:*wer dort *kauft, ^tone:*wie er *spricht und ^ban:was _verboten ist.",
+    0.6
+   ],
+   [
+    "i",
+    "Dann kommt der *Auftrag. | ^ideas:_Zwölf=12 _Ideen für _vier=4 _Wochen. | Jede mit ^i1:*Ziel, ^i2:*erstem *Satz und ^i3:*Bildidee.",
+    0.4
+   ],
+   [
+    "j",
+    "*Prüf danach alles #selbst. | ^c1:*Preise, ^c2:*Zutaten, ^c3:*Öffnungszeiten. Chatbots ^inv:_erfinden manchmal Dinge.",
+    0.6
+   ],
+   [
+    "k",
+    "Die ^md:*Datei bekommst du zum Video. Füll die _Lücken und ^up:lade sie _hoch.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "match": {
+    "q": "Wer macht was? Tipp ein Werkzeug an, dann seine Aufgabe.",
+    "pairs": [
+     [
+      "Chatbot",
+      "Ideen und Texte"
+     ],
+     [
+      "Canva",
+      "Grafiken bauen"
+     ],
+     [
+      "CapCut",
+      "Videos schneiden"
+     ],
+     [
+      "Business Suite",
+      "Pünktlich posten"
+     ]
+    ],
+    "tip": "Denk an das, was du gerade gesehen hast.",
+    "why": "Vier Werkzeuge, vier Aufgaben. Mehr brauchst du am Anfang nicht."
+   },
+   "why": {
+    "q": "Warum klingt das wie bei allen?",
+    "right": "Der Chatbot kennt den Laden nicht",
+    "wrong": [
+     "Es fehlen Emojis",
+     "Der Chatbot ist kaputt"
+    ],
+    "tip": "Was wusste der Chatbot über das Café?",
+    "why": "Richtig. Wer nichts sagt, bekommt Einheitsbrei."
+   },
+   "file": {
+    "q": "Was gehört in die Datei?",
+    "left": "Rein damit",
+    "right": "Niemals",
+    "cards": [
+     [
+      "Kunden: Eltern mit Kindern",
+      0
+     ],
+     [
+      "Passwort von Instagram",
+      1
+     ],
+     [
+      "Stück Kuchen: 4,20 €",
+      0
+     ],
+     [
+      "Handynummer eines Gastes",
+      1
+     ],
+     [
+      "Ton: warm und kurz",
+      0
+     ]
+    ],
+    "tip": "Passwörter und private Daten gehören nie in einen Chatbot.",
+    "why": "Infos über den Laden: ja. Geheimnisse: nein."
+   },
+   "spot": {
+    "q": "Der Chatbot hat etwas erfunden. Vergleich und tipp es an.",
+    "file": [
+     "Stück Kuchen: 4,20 €",
+     "Di bis So, 8 bis 18 Uhr",
+     "Familienbetrieb"
+    ],
+    "post": [
+     "Hausgemachter Kuchen für 4,20 €.",
+     "Sonntag bis 18 Uhr geöffnet.",
+     "Bestes Café der Stadt 2026.",
+     "Von unserer Familie für deine."
+    ],
+    "right": 2,
+    "tip": "Das passt zur Datei. Such weiter.",
+    "why": "Von einem Titel steht nichts in der Datei. Also raus damit."
+   }
+  }
+ },
+ "en": {
+  "title": "The 4 tools",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "You *don't need *twenty=20 apps. ^keep:You need _four.=4.",
+    0.4
+   ],
+   [
+    "b",
+    "First:= a *chatbot, for example *ChatGPT or *Claude. ^plan:It plans _topics and ^draft:writes _drafts.",
+    0.35
+   ],
+   [
+    "c",
+    "Second:= *Canva. ^build:It makes _graphics in the ^style:*style of the shop.",
+    0.35
+   ],
+   [
+    "d",
+    "Third:= *CapCut. ^cut:It cuts your _videos and adds ^subs:_subtitles.",
+    0.35
+   ],
+   [
+    "e",
+    "Fourth:= *Meta *Business *Suite. ^pub:It publishes your posts at the ^time:_planned _time.",
+    0.7
+   ],
+   [
+    "f",
+    "Here comes the *difference. | *Beginners write: ^type:Make me a post for a *café.",
+    0.3
+   ],
+   [
+    "g",
+    "The result ^same:sounds like ^all:#everyone *else.",
+    0.7
+   ],
+   [
+    "h",
+    "*Pros give the chatbot ^file:a #file. | It says ^who:*who the shop is, ^buy:*who *buys there, ^tone:*how it *talks and ^ban:what is _forbidden.",
+    0.6
+   ],
+   [
+    "i",
+    "Then comes the *task. | ^ideas:_Twelve=12 _ideas for _four=4 _weeks. | Each with a ^i1:*goal, a ^i2:*first *line and a ^i3:*picture *idea.",
+    0.4
+   ],
+   [
+    "j",
+    "Then *check everything #yourself. | ^c1:*Prices, ^c2:*ingredients, ^c3:*opening *hours. Chatbots sometimes ^inv:_make _things _up.",
+    0.6
+   ],
+   [
+    "k",
+    "The ^md:*file comes with this video. Fill in the _gaps and ^up:_upload it.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "match": {
+    "q": "Who does what? Tap a tool, then its job.",
+    "pairs": [
+     [
+      "Chatbot",
+      "Ideas and texts"
+     ],
+     [
+      "Canva",
+      "Build graphics"
+     ],
+     [
+      "CapCut",
+      "Cut videos"
+     ],
+     [
+      "Business Suite",
+      "Post on time"
+     ]
+    ],
+    "tip": "Think of what you have just seen.",
+    "why": "Four tools, four jobs. That is all you need at the start."
+   },
+   "why": {
+    "q": "Why does it sound like everyone else?",
+    "right": "The chatbot does not know the shop",
+    "wrong": [
+     "There are too few emojis",
+     "The chatbot is broken"
+    ],
+    "tip": "What did the chatbot know about the café?",
+    "why": "Right. Tell it nothing, and you get the same as everybody."
+   },
+   "file": {
+    "q": "What belongs in the file?",
+    "left": "Put it in",
+    "right": "Never",
+    "cards": [
+     [
+      "Customers: parents with kids",
+      0
+     ],
+     [
+      "Instagram password",
+      1
+     ],
+     [
+      "Slice of cake: €4.20",
+      0
+     ],
+     [
+      "A guest's phone number",
+      1
+     ],
+     [
+      "Tone: warm and short",
+      0
+     ]
+    ],
+    "tip": "Passwords and private data never go into a chatbot.",
+    "why": "Facts about the shop: yes. Secrets: no."
+   },
+   "spot": {
+    "q": "The chatbot made something up. Compare, then tap it.",
+    "file": [
+     "Slice of cake: €4.20",
+     "Tue to Sun, 8 to 6",
+     "Family business"
+    ],
+    "post": [
+     "Homemade cake for €4.20.",
+     "Open until 6 on Sunday.",
+     "Best café in town 2026.",
+     "From our family to yours."
+    ],
+    "right": 2,
+    "tip": "That matches the file. Keep looking.",
+    "why": "The file says nothing about an award. So take it out."
+   }
+  }
+ }
+}

@@ -716,5 +716,9 @@
 "leadNext": "Follow up on {d}",
 "skipT": "Know all this already? Go straight to the exam.",
 "skipBtn": "Straight to the exam",
-"pwRow4": "Business cases"
+"pwRow4": "Business cases",
+"promptT": "Prompt file",
+"promptSub": "For ChatGPT, Claude and other chatbots",
+"promptShare": "Send or save the file",
+"promptNote": "Fill the gaps in [brackets]. No passwords, no private data. Chatbots have age rules: check with the provider."
 }

@@ -1,0 +1,274 @@
+{
+ "de": {
+  "title": "So funktioniert das Modell",
+  "next": "Weiter",
+  "lines": [
+   [
+    "a",
+    "Dieses Café backt *den *besten *Kuchen der Straße.",
+    0.7
+   ],
+   [
+    "b",
+    "Online sieht ^gray:*das #niemand. Der letzte ^old:Beitrag ist _acht=8 _Monate _alt.",
+    0.3
+   ],
+   [
+    "c",
+    "Die *Inhaberin weiß das. ^t0:Ihr fehlt *nur die #Zeit.",
+    0.3
+   ],
+   [
+    "d",
+    "Genau diese ^z:#Zeit *verkaufst *du.",
+    0.5
+   ],
+   [
+    "e",
+    "So läuft das Geschäft. Du ^plan:*planst, ^film:*filmst und ^post:*postest. Der Laden ^pay:zahlt dir *jeden *Monat einen ^fix:_festen _Betrag.",
+    0.35
+   ],
+   [
+    "f",
+    "Eine *Beispielrechnung: ^shops:_Vier=4 Läden zahlen je _dreihundert=300~€. Euro.= | Das sind ^tot:_zwölfhundert=1.200~€ Euro= *Umsatz im Monat.",
+    0.3
+   ],
+   [
+    "g",
+    "Davon gehen ^tool:*Werkzeuge und ^tax:*Steuern ab.",
+    0.2
+   ],
+   [
+    "g2",
+    "Und du brauchst etwa ^h8:_acht=8 _Stunden pro Laden.",
+    0.6
+   ],
+   [
+    "h0",
+    "Jetzt denk kurz *mit.",
+    0.6
+   ],
+   [
+    "h",
+    "Der *Hebel heißt #Bleiben. Wer ein Jahr ^stay:bleibt, zahlt ^tw:_zwölfmal.=12-mal. | Und du *suchst nur *einmal.=1-mal.",
+    0.4
+   ],
+   [
+    "i",
+    "Aber *Achtung. Kein Laden will ^posts:*Posts.",
+    0.6
+   ],
+   [
+    "i2",
+    "Er will ^r1:_Anfragen, ^r2:_Reservierungen, ^r3:_volle _Tische.",
+    0.6
+   ],
+   [
+    "j",
+    "Also *versprich ^no:*keine *Follower. | ^show:Zeig jeden Monat ^num:_ehrliche _Zahlen.",
+    0.4
+   ],
+   [
+    "k",
+    "Im nächsten Video: die ^tools:_Werkzeuge. Du brauchst nur ^four:_vier.=4.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "find": {
+    "q": "Tipp an: Was schreckt neue Gäste hier ab?",
+    "tip": "Das ist gut so. Schau, wie frisch das Profil ist.",
+    "why": "Genau. Wer das sieht, fragt sich: Haben die noch offen?"
+   },
+   "slide": {
+    "q": "Du hast vierzig Stunden im Monat. Wie viele Läden schaffst du höchstens?",
+    "low": "Da ist noch Zeit übrig.",
+    "tip": "Das sind mehr als vierzig Stunden.",
+    "why": "Fünf Läden mal acht Stunden. Genau vierzig."
+   },
+   "year": {
+    "q": "Was bringt in einem Jahr mehr Umsatz?",
+    "right": "1 Laden, 12 Monate",
+    "wrong": [
+     "3 Läden, je 3 Monate",
+     "5 Läden, je 2 Monate"
+    ],
+    "tip": "Zähl die Zahlungen. Jede bringt dreihundert Euro.",
+    "why": "Zwölf Zahlungen. Bei fünf Läden mal zwei Monaten sind es nur zehn."
+   },
+   "sort": {
+    "q": "Was davon bringt dem Laden Geld?",
+    "left": "Bringt Geld",
+    "right": "Sieht nur gut aus",
+    "cards": [
+     [
+      "Tisch für 6 reserviert",
+      0
+     ],
+     [
+      "500 neue Follower",
+      1
+     ],
+     [
+      "„Habt ihr auch Torten?“",
+      0
+     ],
+     [
+      "80 Herzen",
+      1
+     ]
+    ],
+    "tip": "Frag dich: Kommt dadurch jemand in den Laden?",
+    "why": "Herzen zahlen keine Miete."
+   },
+   "chat": {
+    "who": "Inhaberin",
+    "msg": "Garantierst du mir 1.000 Follower?",
+    "q": "Die Inhaberin will eine Garantie. Was antwortest du?",
+    "right": "Nein. Du bekommst jeden Monat ehrliche Zahlen.",
+    "wrong": [
+     "Klar, garantiert!",
+     "Weiß ich nicht."
+    ],
+    "tip": "Versprich nur, was du selbst steuern kannst.",
+    "why": "Stark. Ehrlich bleiben die Kunden länger."
+   }
+  }
+ },
+ "en": {
+  "title": "How this business works",
+  "next": "Continue",
+  "lines": [
+   [
+    "a",
+    "This café bakes *the *best *cake on the street.",
+    0.7
+   ],
+   [
+    "b",
+    "Online, ^gray:#nobody *sees it. The last ^old:post is _eight=8 _months _old.",
+    0.3
+   ],
+   [
+    "c",
+    "The *owner knows that. ^t0:She *just has no #time.",
+    0.3
+   ],
+   [
+    "d",
+    "That ^z:#time is *what *you *sell.",
+    0.5
+   ],
+   [
+    "e",
+    "Here is how it works. You ^plan:*plan, ^film:*film and ^post:*post. The shop ^pay:pays you a ^fix:_fixed _amount *every *month.",
+    0.35
+   ],
+   [
+    "f",
+    "Here is an *example: ^shops:_four=4 shops pay _three=€300 hundred= euros= each. | That makes ^tot:_twelve=€1,200 hundred= euros= in *revenue a month.",
+    0.3
+   ],
+   [
+    "g",
+    "^tool:*Tools and ^tax:*taxes come out of that.",
+    0.2
+   ],
+   [
+    "g2",
+    "And each shop takes you about ^h8:_eight=8 _hours.",
+    0.6
+   ],
+   [
+    "h0",
+    "Now think for a *second.",
+    0.6
+   ],
+   [
+    "h",
+    "The *lever is #staying. A shop that ^stay:stays a year pays ^tw:_twelve=12 _times. | And you *search only *once.",
+    0.4
+   ],
+   [
+    "i",
+    "But be *careful. No shop wants ^posts:*posts.",
+    0.6
+   ],
+   [
+    "i2",
+    "It wants ^r1:_questions, ^r2:_bookings, ^r3:_full _tables.",
+    0.6
+   ],
+   [
+    "j",
+    "So ^no:*never *promise *followers. | ^show:Show _honest ^num:_numbers every month.",
+    0.4
+   ],
+   [
+    "k",
+    "In the next video: the ^tools:_tools. You only need ^four:_four.=4.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "find": {
+    "q": "Tap it: what puts new guests off here?",
+    "tip": "That part is fine. Look at how fresh the profile is.",
+    "why": "Exactly. People see that and wonder: are they still open?"
+   },
+   "slide": {
+    "q": "You have forty hours a month. How many shops can you handle at most?",
+    "low": "You still have time left.",
+    "tip": "That is more than forty hours.",
+    "why": "Five shops times eight hours. Exactly forty."
+   },
+   "year": {
+    "q": "What brings more revenue in one year?",
+    "right": "1 shop, 12 months",
+    "wrong": [
+     "3 shops, 3 months each",
+     "5 shops, 2 months each"
+    ],
+    "tip": "Count the payments. Each one is three hundred euros.",
+    "why": "Twelve payments. Five shops times two months is only ten."
+   },
+   "sort": {
+    "q": "Which of these bring the shop money?",
+    "left": "Brings money",
+    "right": "Only looks good",
+    "cards": [
+     [
+      "Table for 6 booked",
+      0
+     ],
+     [
+      "500 new followers",
+      1
+     ],
+     [
+      "“Do you make cakes to order?”",
+      0
+     ],
+     [
+      "80 hearts",
+      1
+     ]
+    ],
+    "tip": "Ask yourself: does this bring someone into the shop?",
+    "why": "Hearts do not pay the rent."
+   },
+   "chat": {
+    "who": "Owner",
+    "msg": "Can you guarantee me 1,000 followers?",
+    "q": "The owner wants a guarantee. What do you answer?",
+    "right": "No. You get honest numbers every month.",
+    "wrong": [
+     "Sure, guaranteed!",
+     "I don't know."
+    ],
+    "tip": "Only promise what you control yourself.",
+    "why": "Strong. Customers stay longer when you are honest."
+   }
+  }
+ }
+}

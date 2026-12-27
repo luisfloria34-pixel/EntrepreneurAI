@@ -716,5 +716,9 @@
 "leadNext": "Falar em {d}",
 "skipT": "Já sabe tudo isso? Vá direto para a prova.",
 "skipBtn": "Direto para a prova",
-"pwRow4": "Casos de negócio"
+"pwRow4": "Casos de negócio",
+"promptT": "Arquivo de prompts",
+"promptSub": "Para ChatGPT, Claude e outros chatbots",
+"promptShare": "Enviar ou salvar o arquivo",
+"promptNote": "Preencha os [colchetes]. Sem senhas nem dados privados. Chatbots têm regras de idade: veja com o provedor."
 }
