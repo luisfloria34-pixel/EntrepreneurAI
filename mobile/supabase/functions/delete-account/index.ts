@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { revokeApple } from "./apple.ts";
 
 Deno.serve(async (req) => {
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -14,7 +15,12 @@ Deno.serve(async (req) => {
     const { error: rm } = await bucket.remove(files.map((f) => `${user.id}/${f.name}`));
     if (rm) return new Response("storage", { status: 500 });
   }
-  // TODO before iOS release: revoke Sign in with Apple token (needs Apple key)
+  // never a reason to keep an account that should go
+  const appleCode = (await req.json().catch(() => null))?.appleCode;
+  if (typeof appleCode === "string" && appleCode.length < 2000) {
+    const ok = await revokeApple(appleCode, { team: Deno.env.get("APPLE_TEAM_ID"), kid: Deno.env.get("APPLE_KEY_ID"), key: Deno.env.get("APPLE_PRIVATE_KEY") }).catch(() => false);
+    if (!ok) console.error("apple token not revoked");
+  }
   const { error } = await admin.auth.admin.deleteUser(user.id);
   return error ? new Response("delete", { status: 500 }) : new Response("ok");
 });

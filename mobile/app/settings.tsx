@@ -1,3 +1,4 @@
+import * as AppleAuthentication from 'expo-apple-authentication';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import Constants from 'expo-constants';
@@ -37,10 +38,15 @@ export default function Settings() {
     { text: t('cancel'), style: 'cancel' },
     { text: t('signout'), onPress: async () => { await reset(); router.dismissTo('/'); } },
   ]);
+  // Apple wants the sign-in ended together with the account; that needs a fresh one-time code. Without it the account is deleted all the same.
+  const appleCode = async () => {
+    if (Platform.OS !== 'ios' || !session?.user.app_metadata.providers?.includes('apple')) return null;
+    return AppleAuthentication.signInAsync().then((c) => c.authorizationCode, () => null);
+  };
   const remove = () => Alert.alert(t('deleteAccount'), t('deleteWarn'), [
     { text: t('cancel'), style: 'cancel' },
     { text: t('delete'), style: 'destructive', onPress: async () => {
-      const { error } = await supabase!.functions.invoke('delete-account');
+      const { error } = await supabase!.functions.invoke('delete-account', { body: { appleCode: await appleCode() } });
       if (error) return setMsg(t('error'));
       await reset(); router.dismissTo('/');
     } },

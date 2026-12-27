@@ -44,7 +44,7 @@ Apple zeigt damit zurzeit 13+ (Brasilien 16+, Südkorea 15+).
 
 ## Offen vor dem Einreichen
 - Prüfer-Konto: braucht Pro und bestandene Prüfungen, sonst sperrt die Tagesregel (`gate`) den Rest.
-- Anmelden mit Apple: beim Löschen des Kontos wird das Apple-Token noch nicht widerrufen (`delete-account`). Dafür fehlt ein Apple-Schlüssel.
+- Anmelden mit Apple: beim Löschen des Kontos wird das Apple-Token widerrufen, sobald in Supabase `APPLE_TEAM_ID`, `APPLE_KEY_ID` und `APPLE_PRIVATE_KEY` stehen.
 - `claim_test_pro()` gibt bis `app_info.beta_until` jedem Konto Pro (höchstens 100). Vor dem Store-Start `beta_until` auf die Vergangenheit setzen.
 - `runtimeVersion` steht auf `sdkVersion`. Seit der letzten APK gab es keine nativen Änderungen. Mit dem nächsten vollen Build auf `appVersion` umstellen und bei jeder nativen Änderung `version` erhöhen. Nicht vorher: die installierte Beta bekäme sonst keine Updates mehr.
 - Eigene Freischalt-Codes in der iPhone-App verbietet Apple (3.1.1). Die Aktion für die ersten 100 daher über die E-Mail zuordnen.
