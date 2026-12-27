@@ -10,4 +10,4 @@ alter table storage.objects enable row level security;
 create function storage.foldername(n text) returns text[] language sql as $$ select string_to_array(n, '/') $$;
 grant all on all tables in schema public to service_role;
 -- the website's list lives only on the server; the launch week needs it
-create table public.beta_signups (id uuid primary key default gen_random_uuid(), email text not null unique, confirmed_at timestamptz, launch_sent_at timestamptz);
+create table public.beta_signups (id uuid primary key default gen_random_uuid(), email text not null unique, created_at timestamptz not null default now(), confirmed_at timestamptz, launch_sent_at timestamptz);

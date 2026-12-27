@@ -73,7 +73,16 @@ set test.uid = '00000000-0000-0000-0000-00000000000d';
 do $$ begin assert start_trial() < now() + interval '73 hours', 'address not confirmed'; end $$;
 set test.uid = '00000000-0000-0000-0000-00000000000e';
 do $$ begin assert start_trial() < now() + interval '73 hours', 'no spot'; end $$;
+-- the promised month of Pro
 reset role;
+insert into auth.users values ('00000000-0000-0000-0000-00000000000f', 'pro@x.de', now());
+insert into beta_signups (email, confirmed_at, launch_sent_at, spot_at, spot_plan) values ('pro@x.de', now(), now(), now(), 'pro');
+set role authenticated; set test.uid = '00000000-0000-0000-0000-00000000000f';
+do $$ begin perform start_trial(); perform start_trial();
+  assert (select plan from subscriptions) = 'pro' and (select expires_at from subscriptions) between now() + interval '27 days' and now() + interval '32 days', 'month of Pro';
+end $$;
+reset role;
+delete from beta_signups where email = 'pro@x.de';
 do $$ begin
   assert beta_spot((select id from beta_signups where email = 'mia@x.de'), false) = 'used';
   insert into beta_signups (email, confirmed_at) select 'p' || i || '@x.de', now() from generate_series(1, 99) i;

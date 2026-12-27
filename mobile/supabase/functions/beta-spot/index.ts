@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
     if (b.action === "list") {
       const rows: unknown[] = [];
       for (let i = 0; i < 20; i++) {
-        const { data, error } = await db.from("beta_signups").select("id,email,confirmed_at,launch_sent_at,spot_at,spot_used_at").not("confirmed_at", "is", null).order("confirmed_at").order("id").range(i * 1000, i * 1000 + 999);
+        const { data, error } = await db.from("beta_signups").select("id,email,confirmed_at,launch_sent_at,spot_at,spot_used_at,spot_plan").not("confirmed_at", "is", null).order("confirmed_at").order("id").range(i * 1000, i * 1000 + 999);
         if (error) throw error;
         rows.push(...data); if (data.length < 1000) break;
       }

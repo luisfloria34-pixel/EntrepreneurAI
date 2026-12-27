@@ -3,7 +3,7 @@ export const SPOTS_HTML='<section id="spots"><h2>Gratis-Woche, erste 100</h2><p 
 export const addSpots=h=>h.replace('<section><div class="lh"><h2>Alle Anmeldungen',m=>SPOTS_HTML+m).replace('</head>','<script src="/spots.js" defer></script></head>');
 export const SPOTS_JS=`(() => {
   const $ = s => document.querySelector(s), board = $('#board'), root = $('.adm'); if (!board || !$('#spots')) return;
-  const TXT = { login: 'Bitte neu anmelden.', full: 'Alle 100 Plätze sind vergeben.', used: 'Woche läuft schon, geht nicht mehr zurück.', open: 'Adresse ist noch nicht bestätigt.', gone: 'Eintrag gibt es nicht mehr.' };
+  const TXT = { login: 'Bitte neu anmelden.', full: 'Alle 100 Plätze sind vergeben.', used: 'Läuft schon, geht nicht mehr zurück.', open: 'Adresse ist noch nicht bestätigt.', gone: 'Eintrag gibt es nicht mehr.' };
   let rows = [];
   const api = async (action, body) => {
     let key = ''; try { key = sessionStorage.getItem('beta') || ''; } catch {}
@@ -20,7 +20,7 @@ export const SPOTS_JS=`(() => {
       b.type = 'button'; b.className = 'txt'; b.textContent = r.spot_at ? 'Zurücknehmen' : 'Platz geben'; b.setAttribute('aria-label', r.email + ': ' + b.textContent);
       b.onclick = async () => { b.disabled = true; say(); try { await api('set', { id: r.id, on: !r.spot_at }); await load(); } catch (e) { say(e); b.disabled = false; } };
       if (!r.spot_used_at) last.append(b);
-      tr.append(td(r.email, 'name'), td(r.spot_used_at ? 'Woche gestartet' : r.spot_at ? 'Platz sicher' : 'Kein Platz', r.spot_at ? 'ok' : ''), last); return tr;
+      tr.append(td(r.email, 'name'), td((r.spot_used_at ? 'Gestartet' : r.spot_at ? 'Platz sicher' : 'Kein Platz') + (r.spot_plan === 'pro' ? ', Monat Pro' : ''), r.spot_at ? 'ok' : ''), last); return tr;
     }));
     if (list.length > 50) $('#sp-msg').textContent = '50 von ' + list.length + ' gezeigt. Suche die E-Mail.';
   };
