@@ -16,13 +16,14 @@ type Msg = { role: 'user' | 'assistant'; content: string; local?: boolean };
 export default function Chat() {
   const { t, lang, model, done, coachName, coachAvatar, session, ageBand, parentOk, aiConsent, tone, set } = useStore();
   const [askAi, setAskAi] = useState(true);
-  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const { mode, ask } = useLocalSearchParams<{ mode?: string; ask?: string }>();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<'' | 'limit' | 'error' | 'offline'>('');
   useEffect(() => { setMsgs([]); setNote(''); }, [mode, session?.user.id]);
 
+  useEffect(() => { if (ask) setText(ask); }, [ask]); // a prepared question: the user reads it before sending
   // free text needs account, age and consent; the quick help below works without them
   const blocked: [string, string, [string, () => void]?] | null =
     !session ? [coachName, t('aiLogin'), [t('register'), () => router.push('/save')]]

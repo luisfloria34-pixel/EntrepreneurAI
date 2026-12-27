@@ -1,0 +1,562 @@
+{
+ "de": [
+  [
+   "Die Rabatt-Falle",
+   "Dein Produkt kostet 50 €. Dich kostet es 35 €. Ein Kunde will 10 % Rabatt, du gibst ihn allen.",
+   "Wie viel mehr musst du verkaufen, damit dein Gewinn gleich bleibt?",
+   "50 % mehr",
+   "10 % mehr",
+   "20 % mehr",
+   "Vorher bleiben 15 €, jetzt nur 10 €. 15 geteilt durch 10 sind 1,5. Also die Hälfte mehr Arbeit für denselben Gewinn.",
+   "Rabatt geht komplett von deinem Gewinn ab.",
+   "Biete beim nächsten Mal weniger Leistung statt weniger Preis an."
+  ],
+  [
+   "Ab wann verdienst du?",
+   "Fixkosten: 600 € im Monat. Preis: 40 €. Kosten pro Stück: 16 €.",
+   "Ab wie vielen Verkäufen machst du keinen Verlust mehr?",
+   "25",
+   "15",
+   "38",
+   "Pro Verkauf bleiben 24 €. 600 geteilt durch 24 sind 25. Wer 600 durch 40 teilt, vergisst die Stückkosten.",
+   "Gewinnschwelle = Fixkosten geteilt durch Rest pro Verkauf.",
+   "Trag deine Zahlen im Business-Tab ein. Merk dir deine Gewinnschwelle."
+  ],
+  [
+   "Teure Kunden?",
+   "Du gibst 300 € für Werbung aus und bekommst 10 Kunden. Pro Kauf bleiben dir 20 €. Kunden kaufen im Schnitt dreimal.",
+   "Lohnt sich die Werbung?",
+   "Ja: 60 € Ertrag gegen 30 € Kosten",
+   "Nein: 20 € sind weniger als 30 €",
+   "Ja, denn 10 Kunden sind viele",
+   "Ein Kunde kostet 30 €. Er bringt aber drei Käufe mal 20 €, also 60 €. Nur der erste Kauf macht Verlust.",
+   "Rechne mit dem ganzen Kunden, nicht mit dem ersten Kauf.",
+   "Zähl nach: Wie oft kauft ein Kunde bei dir?"
+  ],
+  [
+   "Gewinn und trotzdem pleite",
+   "Dein Auftrag bringt 2.000 € Gewinn. Der Kunde zahlt in 60 Tagen. Material für 1.500 € brauchst du sofort. Auf dem Konto liegen 900 €.",
+   "Was hilft am meisten?",
+   "50 % Anzahlung verlangen",
+   "Mehr solche Aufträge annehmen",
+   "Den Preis um 5 % senken",
+   "Mehr Aufträge brauchen noch mehr Geld vorab. Eine Anzahlung kommt, bevor du das Material zahlst.",
+   "Gewinn steht auf Papier. Rechnungen zahlst du mit Geld auf dem Konto.",
+   "Schreib eine Anzahlung in dein nächstes Angebot."
+  ],
+  [
+   "Der Engpass",
+   "Du hast 40 Stunden. Angebot A bringt 60 € Gewinn in 3 Stunden. Angebot B bringt 40 € in 1 Stunde. Für beide gibt es genug Kunden.",
+   "Was machst du?",
+   "Nur B",
+   "Nur A, weil mehr Gewinn pro Auftrag",
+   "Halb A, halb B",
+   "A bringt 20 € pro Stunde, B 40 €. In 40 Stunden: A rund 800 €, B 1.600 €.",
+   "Miss Gewinn pro Stunde, wenn deine Zeit knapp ist.",
+   "Teile bei zwei Angeboten den Gewinn durch die Stunden."
+  ],
+  [
+   "Das undichte Abo",
+   "Du hast 100 Abo-Kunden. Jeden Monat kündigen 10 %. Jeden Monat kommen 8 neue.",
+   "Wo landet deine Kundenzahl auf Dauer?",
+   "Bei etwa 80",
+   "Sie wächst über 100",
+   "Sie bleibt bei 100",
+   "Bei 80 Kunden kündigen genau 8. So viele kommen neu. Dort bleibt die Zahl stehen.",
+   "Neue Kunden retten kein Angebot, das ständig Kunden verliert.",
+   "Frag einen verlorenen Kunden, warum er ging."
+  ],
+  [
+   "Zu früh gefreut",
+   "20 Leute sehen Preis A, 3 kaufen. 20 Leute sehen Preis B, 4 kaufen.",
+   "Ist Preis B besser?",
+   "Das weiß man noch nicht",
+   "Ja, B verkauft klar besser",
+   "Nein, A ist besser",
+   "Der Unterschied ist genau ein Käufer. Das kann Zufall sein. Erst viel mehr Leute zeigen ein klares Bild.",
+   "Ein Kunde Unterschied ist kein Beweis.",
+   "Lege vor deinem nächsten Test fest, wie viele Leute du brauchst."
+  ],
+  [
+   "Mut zum Preis",
+   "100 Verkäufe im Monat zu 40 €. Kosten: 20 € pro Stück. Du gehst auf 44 €.",
+   "Wie viele Käufer darfst du verlieren, ohne weniger zu verdienen?",
+   "Bis zu 16",
+   "Höchstens 10",
+   "Bis zu 40",
+   "Vorher: 100 mal 20 €, also 2.000 €. Jetzt bleiben 24 € pro Verkauf. 84 Verkäufe bringen 2.016 €.",
+   "Ein höherer Preis darf Kunden kosten. Rechne aus, wie viele.",
+   "Prüfe im Business-Tab, was 10 % mehr Preis bei dir bringt."
+  ],
+  [
+   "800 Euro sind weg",
+   "Du hast 800 € in ein Produkt gesteckt. Fertig wird es mit weiteren 200 €. Es bringt dann ehrlich geschätzt 150 €.",
+   "Was ist klug?",
+   "Stoppen",
+   "Fertig machen, sonst sind 800 € verloren",
+   "Nochmal 800 € investieren",
+   "Die 800 € sind in jedem Fall weg. Es zählt nur, was jetzt kommt: 200 € rein, 150 € raus.",
+   "Entscheide nach dem, was kommt. Nie nach dem, was weg ist.",
+   "Nenne eine Sache, die du nur aus Gewohnheit weitermachst."
+  ],
+  [
+   "Das größere Paket",
+   "10 Kunden kaufen für 50 €, Kosten 20 €. Neu gibt es ein Paket für 90 €, Kosten 35 €. 4 der 10 nehmen das Paket.",
+   "Wie ändert sich dein Gewinn?",
+   "100 € mehr",
+   "160 € mehr",
+   "Er bleibt gleich",
+   "Vorher: 10 mal 30 €, also 300 €. Jetzt: 6 mal 30 € plus 4 mal 55 €, also 400 €. 160 € sind nur mehr Umsatz.",
+   "Ein gutes größeres Paket hebt den Gewinn ohne neue Kunden.",
+   "Plane ein größeres Paket für deine besten Kunden."
+  ]
+ ],
+ "en": [
+  [
+   "The discount trap",
+   "Your product sells for €50 and costs you €35. One customer wants 10% off, so you give it to everyone.",
+   "How much more must you sell to keep the same profit?",
+   "50% more",
+   "10% more",
+   "20% more",
+   "You used to keep €15, now only €10. 15 divided by 10 is 1.5. That is half as much work again for the same profit.",
+   "A discount comes straight out of your profit.",
+   "Next time, offer less work instead of a lower price."
+  ],
+  [
+   "When do you start earning?",
+   "Fixed costs: €600 a month. Price: €40. Cost per item: €16.",
+   "From how many sales do you stop losing money?",
+   "25",
+   "15",
+   "38",
+   "Each sale leaves €24. 600 divided by 24 is 25. Dividing 600 by 40 forgets the cost per item.",
+   "Break-even = fixed costs divided by what each sale leaves.",
+   "Enter your numbers in the Business tab. Remember your break-even point."
+  ],
+  [
+   "Expensive customers?",
+   "You spend €300 on ads and win 10 customers. Each purchase leaves you €20. Customers buy three times on average.",
+   "Are the ads worth it?",
+   "Yes: €60 earned for €30 spent",
+   "No: €20 is less than €30",
+   "Yes, because 10 customers is a lot",
+   "One customer costs €30 but brings three purchases of €20, so €60. Only the first purchase loses money.",
+   "Count the whole customer, not the first purchase.",
+   "Check: how often does one customer buy from you?"
+  ],
+  [
+   "Profitable and still broke",
+   "Your order brings €2,000 profit. The customer pays in 60 days. You need €1,500 of material right now. Your account holds €900.",
+   "What helps most?",
+   "Ask for 50% up front",
+   "Take more orders like this",
+   "Cut the price by 5%",
+   "More orders need even more money in advance. A deposit arrives before you pay for the material.",
+   "Profit is on paper. Bills are paid with money in the account.",
+   "Put a deposit into your next offer."
+  ],
+  [
+   "The bottleneck",
+   "You have 40 hours. Offer A makes €60 profit in 3 hours. Offer B makes €40 in 1 hour. Both have enough customers.",
+   "What do you do?",
+   "Only B",
+   "Only A, more profit per order",
+   "Half A, half B",
+   "A earns €20 an hour, B €40. In 40 hours: about €800 with A, €1,600 with B.",
+   "When time is short, measure profit per hour.",
+   "Take two of your offers and divide profit by hours."
+  ],
+  [
+   "The leaking subscription",
+   "You have 100 subscribers. 10% cancel every month. 8 new ones join every month.",
+   "Where does your number end up in the long run?",
+   "At about 80",
+   "It grows past 100",
+   "It stays at 100",
+   "With 80 customers, exactly 8 cancel. That is how many join. The number stops there.",
+   "New customers cannot save an offer that keeps losing them.",
+   "Ask a customer you lost why they left."
+  ],
+  [
+   "Too early to cheer",
+   "20 people see price A, 3 buy. 20 people see price B, 4 buy.",
+   "Is price B better?",
+   "Nobody can tell yet",
+   "Yes, B clearly sells better",
+   "No, A is better",
+   "The difference is exactly one buyer. That can be chance. Only many more people show a clear picture.",
+   "One customer more is not proof.",
+   "Before your next test, decide how many people you need."
+  ],
+  [
+   "Dare to charge more",
+   "100 sales a month at €40. Cost: €20 each. You go up to €44.",
+   "How many buyers can you lose without earning less?",
+   "Up to 16",
+   "10 at most",
+   "Up to 40",
+   "Before: 100 times €20, so €2,000. Now each sale leaves €24. 84 sales make €2,016.",
+   "A higher price may cost you customers. Work out how many.",
+   "See in the Business tab what 10% more would do for you."
+  ],
+  [
+   "800 euros are gone",
+   "You put €800 into a product. Another €200 would finish it. Honestly, it would then bring in €150.",
+   "What is smart?",
+   "Stop",
+   "Finish it, or the €800 are lost",
+   "Invest another €800",
+   "The €800 are gone either way. Only what comes next counts: €200 in, €150 out.",
+   "Decide by what is ahead, never by what is gone.",
+   "Name one thing you only keep doing out of habit."
+  ],
+  [
+   "The bigger package",
+   "10 customers buy at €50, cost €20. Now there is a package at €90, cost €35. 4 of the 10 take it.",
+   "How does your profit change?",
+   "€100 more",
+   "€160 more",
+   "It stays the same",
+   "Before: 10 times €30, so €300. Now: 6 times €30 plus 4 times €55, so €400. The €160 is only extra revenue.",
+   "A good bigger package lifts profit without new customers.",
+   "Plan a bigger package for your best customers."
+  ]
+ ],
+ "fr": [
+  [
+   "Le piège de la remise",
+   "Ton produit se vend 50 € et te coûte 35 €. Un client veut 10 % de remise, tu la donnes à tous.",
+   "Combien dois-tu vendre en plus pour garder le même bénéfice ?",
+   "50 % de plus",
+   "10 % de plus",
+   "20 % de plus",
+   "Avant il te restait 15 €, maintenant 10 €. 15 divisé par 10 fait 1,5. C’est moitié plus de travail pour le même bénéfice.",
+   "Une remise se prend entièrement sur ton bénéfice.",
+   "La prochaine fois, propose moins de travail plutôt qu’un prix plus bas."
+  ],
+  [
+   "Quand gagnes-tu de l’argent ?",
+   "Coûts fixes : 600 € par mois. Prix : 40 €. Coût par pièce : 16 €.",
+   "À partir de combien de ventes ne perds-tu plus d’argent ?",
+   "25",
+   "15",
+   "38",
+   "Chaque vente laisse 24 €. 600 divisé par 24 fait 25. Diviser 600 par 40 oublie le coût par pièce.",
+   "Seuil de rentabilité = coûts fixes divisés par ce que laisse une vente.",
+   "Entre tes chiffres dans l’onglet Business. Retiens ton seuil."
+  ],
+  [
+   "Des clients trop chers ?",
+   "Tu dépenses 300 € en pub et gagnes 10 clients. Chaque achat te laisse 20 €. Un client achète trois fois en moyenne.",
+   "La pub vaut-elle le coup ?",
+   "Oui : 60 € gagnés pour 30 € dépensés",
+   "Non : 20 € sont moins que 30 €",
+   "Oui, car 10 clients, c’est beaucoup",
+   "Un client coûte 30 € mais apporte trois achats de 20 €, donc 60 €. Seul le premier achat est à perte.",
+   "Compte le client entier, pas le premier achat.",
+   "Vérifie : combien de fois un client achète-t-il chez toi ?"
+  ],
+  [
+   "Rentable et pourtant à sec",
+   "Ta commande rapporte 2 000 € de bénéfice. Le client paie dans 60 jours. Il te faut 1 500 € de matériel tout de suite. Tu as 900 € sur le compte.",
+   "Qu’est-ce qui aide le plus ?",
+   "Demander 50 % d’acompte",
+   "Prendre plus de commandes comme ça",
+   "Baisser le prix de 5 %",
+   "Plus de commandes demandent encore plus d’argent d’avance. Un acompte arrive avant l’achat du matériel.",
+   "Le bénéfice est sur le papier. Les factures se paient avec l’argent du compte.",
+   "Mets un acompte dans ta prochaine offre."
+  ],
+  [
+   "Le goulot",
+   "Tu as 40 heures. L’offre A rapporte 60 € en 3 heures. L’offre B rapporte 40 € en 1 heure. Les deux ont assez de clients.",
+   "Que fais-tu ?",
+   "Seulement B",
+   "Seulement A, plus de bénéfice par commande",
+   "Moitié A, moitié B",
+   "A rapporte 20 € par heure, B 40 €. En 40 heures : environ 800 € avec A, 1 600 € avec B.",
+   "Quand le temps manque, mesure le bénéfice par heure.",
+   "Pour deux de tes offres, divise le bénéfice par les heures."
+  ],
+  [
+   "L’abonnement qui fuit",
+   "Tu as 100 abonnés. 10 % partent chaque mois. 8 nouveaux arrivent chaque mois.",
+   "Où finit ton nombre de clients ?",
+   "Vers 80",
+   "Il dépasse 100",
+   "Il reste à 100",
+   "Avec 80 clients, exactement 8 partent. Autant arrivent. Le nombre s’arrête là.",
+   "De nouveaux clients ne sauvent pas une offre qui en perd sans cesse.",
+   "Demande à un client perdu pourquoi il est parti."
+  ],
+  [
+   "Joie trop rapide",
+   "20 personnes voient le prix A, 3 achètent. 20 voient le prix B, 4 achètent.",
+   "Le prix B est-il meilleur ?",
+   "On ne peut pas encore le dire",
+   "Oui, B vend clairement mieux",
+   "Non, A est meilleur",
+   "La différence est d’un seul acheteur. Cela peut être le hasard. Il faut bien plus de monde pour y voir clair.",
+   "Un client de plus n’est pas une preuve.",
+   "Avant ton prochain test, fixe le nombre de personnes nécessaire."
+  ],
+  [
+   "Oser le prix",
+   "100 ventes par mois à 40 €. Coût : 20 € pièce. Tu passes à 44 €.",
+   "Combien d’acheteurs peux-tu perdre sans gagner moins ?",
+   "Jusqu’à 16",
+   "10 au maximum",
+   "Jusqu’à 40",
+   "Avant : 100 fois 20 €, donc 2 000 €. Maintenant chaque vente laisse 24 €. 84 ventes font 2 016 €.",
+   "Un prix plus haut peut coûter des clients. Calcule combien.",
+   "Regarde dans l’onglet Business ce que 10 % de plus t’apporte."
+  ],
+  [
+   "800 euros envolés",
+   "Tu as mis 800 € dans un produit. Encore 200 € et il est fini. Il rapporterait alors, honnêtement, 150 €.",
+   "Qu’est-ce qui est malin ?",
+   "Arrêter",
+   "Le finir, sinon les 800 € sont perdus",
+   "Investir encore 800 €",
+   "Les 800 € sont perdus de toute façon. Seule la suite compte : 200 € à payer, 150 € à gagner.",
+   "Décide selon ce qui vient, jamais selon ce qui est perdu.",
+   "Nomme une chose que tu continues seulement par habitude."
+  ],
+  [
+   "Le grand pack",
+   "10 clients achètent à 50 €, coût 20 €. Tu ajoutes un pack à 90 €, coût 35 €. 4 sur 10 le prennent.",
+   "Comment change ton bénéfice ?",
+   "100 € de plus",
+   "160 € de plus",
+   "Il ne change pas",
+   "Avant : 10 fois 30 €, donc 300 €. Maintenant : 6 fois 30 € plus 4 fois 55 €, donc 400 €. Les 160 € ne sont que du chiffre d’affaires.",
+   "Un bon grand pack augmente le bénéfice sans nouveaux clients.",
+   "Prévois un pack plus grand pour tes meilleurs clients."
+  ]
+ ],
+ "es": [
+  [
+   "La trampa del descuento",
+   "Tu producto se vende a 50 € y te cuesta 35 €. Un cliente quiere un 10 % de descuento y se lo das a todos.",
+   "¿Cuánto más debes vender para ganar lo mismo?",
+   "Un 50 % más",
+   "Un 10 % más",
+   "Un 20 % más",
+   "Antes te quedaban 15 €, ahora solo 10 €. 15 entre 10 es 1,5. Es la mitad más de trabajo por la misma ganancia.",
+   "El descuento sale entero de tu ganancia.",
+   "La próxima vez, ofrece menos trabajo en vez de menos precio."
+  ],
+  [
+   "¿Cuándo empiezas a ganar?",
+   "Costes fijos: 600 € al mes. Precio: 40 €. Coste por unidad: 16 €.",
+   "¿Desde cuántas ventas dejas de perder dinero?",
+   "25",
+   "15",
+   "38",
+   "Cada venta deja 24 €. 600 entre 24 son 25. Quien divide 600 entre 40 olvida el coste por unidad.",
+   "Punto de equilibrio = costes fijos entre lo que deja cada venta.",
+   "Pon tus números en la pestaña Negocio. Recuerda tu punto de equilibrio."
+  ],
+  [
+   "¿Clientes caros?",
+   "Gastas 300 € en anuncios y consigues 10 clientes. Cada compra te deja 20 €. Compran tres veces de media.",
+   "¿Vale la pena el anuncio?",
+   "Sí: ganas 60 € por 30 € gastados",
+   "No: 20 € son menos que 30 €",
+   "Sí, porque 10 clientes son muchos",
+   "Un cliente cuesta 30 €, pero trae tres compras de 20 €, o sea 60 €. Solo la primera compra pierde dinero.",
+   "Cuenta el cliente entero, no la primera compra.",
+   "Comprueba: ¿cuántas veces te compra un cliente?"
+  ],
+  [
+   "Con ganancias y sin dinero",
+   "Tu pedido deja 2.000 € de ganancia. El cliente paga en 60 días. Necesitas ya 1.500 € en material. En la cuenta hay 900 €.",
+   "¿Qué ayuda más?",
+   "Pedir un 50 % por adelantado",
+   "Aceptar más pedidos así",
+   "Bajar el precio un 5 %",
+   "Más pedidos exigen aún más dinero por adelantado. Un anticipo llega antes de pagar el material.",
+   "La ganancia está en el papel. Las facturas se pagan con dinero en la cuenta.",
+   "Incluye un anticipo en tu próxima oferta."
+  ],
+  [
+   "El cuello de botella",
+   "Tienes 40 horas. La oferta A deja 60 € en 3 horas. La oferta B deja 40 € en 1 hora. Hay clientes de sobra para las dos.",
+   "¿Qué haces?",
+   "Solo B",
+   "Solo A, más ganancia por pedido",
+   "Mitad A, mitad B",
+   "A deja 20 € por hora, B 40 €. En 40 horas: unos 800 € con A, 1.600 € con B.",
+   "Si te falta tiempo, mide la ganancia por hora.",
+   "Divide la ganancia entre las horas en dos de tus ofertas."
+  ],
+  [
+   "La suscripción con fugas",
+   "Tienes 100 suscriptores. Cada mes se va el 10 %. Cada mes llegan 8 nuevos.",
+   "¿Dónde acaba tu número de clientes?",
+   "En unos 80",
+   "Crece por encima de 100",
+   "Se queda en 100",
+   "Con 80 clientes se van justo 8. Llegan los mismos. Ahí se detiene.",
+   "Los clientes nuevos no salvan una oferta que siempre los pierde.",
+   "Pregunta a un cliente perdido por qué se fue."
+  ],
+  [
+   "Celebrar demasiado pronto",
+   "20 personas ven el precio A y compran 3. 20 ven el precio B y compran 4.",
+   "¿Es mejor el precio B?",
+   "Aún no se puede saber",
+   "Sí, B vende claramente más",
+   "No, A es mejor",
+   "La diferencia es un solo comprador. Puede ser azar. Hace falta mucha más gente para verlo claro.",
+   "Un cliente de más no es una prueba.",
+   "Antes de tu próxima prueba, decide cuántas personas necesitas."
+  ],
+  [
+   "Atreverse con el precio",
+   "100 ventas al mes a 40 €. Coste: 20 € cada una. Subes a 44 €.",
+   "¿Cuántos compradores puedes perder sin ganar menos?",
+   "Hasta 16",
+   "10 como mucho",
+   "Hasta 40",
+   "Antes: 100 por 20 €, o sea 2.000 €. Ahora cada venta deja 24 €. 84 ventas dan 2.016 €.",
+   "Un precio mayor puede costar clientes. Calcula cuántos.",
+   "Mira en la pestaña Negocio qué te aporta un 10 % más de precio."
+  ],
+  [
+   "Los 800 euros ya no están",
+   "Has metido 800 € en un producto. Con 200 € más estaría listo. Siendo sincero, daría 150 €.",
+   "¿Qué es lo inteligente?",
+   "Parar",
+   "Terminarlo, o se pierden los 800 €",
+   "Invertir otros 800 €",
+   "Los 800 € se han ido en cualquier caso. Solo cuenta lo que viene: pones 200 €, sacas 150 €.",
+   "Decide por lo que viene, nunca por lo que ya se fue.",
+   "Nombra algo que sigues haciendo solo por costumbre."
+  ],
+  [
+   "El paquete grande",
+   "10 clientes compran a 50 €, coste 20 €. Ahora hay un paquete a 90 €, coste 35 €. 4 de los 10 lo eligen.",
+   "¿Cómo cambia tu ganancia?",
+   "100 € más",
+   "160 € más",
+   "No cambia",
+   "Antes: 10 por 30 €, o sea 300 €. Ahora: 6 por 30 € más 4 por 55 €, o sea 400 €. Los 160 € son solo más ingresos.",
+   "Un buen paquete grande sube la ganancia sin clientes nuevos.",
+   "Planea un paquete mayor para tus mejores clientes."
+  ]
+ ],
+ "pt": [
+  [
+   "A armadilha do desconto",
+   "Seu produto custa 50 € ao cliente e 35 € a você. Um cliente quer 10 % de desconto e você dá a todos.",
+   "Quanto a mais você precisa vender para lucrar o mesmo?",
+   "50 % a mais",
+   "10 % a mais",
+   "20 % a mais",
+   "Antes sobravam 15 €, agora só 10 €. 15 dividido por 10 é 1,5. É metade a mais de trabalho pelo mesmo lucro.",
+   "O desconto sai inteiro do seu lucro.",
+   "Da próxima vez, ofereça menos trabalho em vez de preço menor."
+  ],
+  [
+   "Quando você começa a lucrar?",
+   "Custos fixos: 600 € por mês. Preço: 40 €. Custo por unidade: 16 €.",
+   "A partir de quantas vendas você para de perder dinheiro?",
+   "25",
+   "15",
+   "38",
+   "Cada venda deixa 24 €. 600 dividido por 24 é 25. Quem divide 600 por 40 esquece o custo por unidade.",
+   "Ponto de equilíbrio = custos fixos divididos pelo que cada venda deixa.",
+   "Coloque seus números na aba Negócio. Guarde seu ponto de equilíbrio."
+  ],
+  [
+   "Clientes caros?",
+   "Você gasta 300 € em anúncios e ganha 10 clientes. Cada compra deixa 20 €. Eles compram três vezes em média.",
+   "O anúncio vale a pena?",
+   "Sim: 60 € ganhos por 30 € gastos",
+   "Não: 20 € é menos que 30 €",
+   "Sim, porque 10 clientes é muito",
+   "Um cliente custa 30 €, mas traz três compras de 20 €, ou seja, 60 €. Só a primeira compra dá prejuízo.",
+   "Conte o cliente inteiro, não a primeira compra.",
+   "Confira: quantas vezes um cliente compra de você?"
+  ],
+  [
+   "Com lucro e sem dinheiro",
+   "Seu pedido dá 2.000 € de lucro. O cliente paga em 60 dias. Você precisa de 1.500 € em material agora. Na conta há 900 €.",
+   "O que ajuda mais?",
+   "Pedir 50 % de entrada",
+   "Aceitar mais pedidos assim",
+   "Baixar o preço em 5 %",
+   "Mais pedidos exigem ainda mais dinheiro antes. A entrada chega antes de você pagar o material.",
+   "Lucro fica no papel. Contas se pagam com dinheiro na conta.",
+   "Coloque uma entrada na sua próxima proposta."
+  ],
+  [
+   "O gargalo",
+   "Você tem 40 horas. A oferta A dá 60 € em 3 horas. A oferta B dá 40 € em 1 hora. As duas têm clientes de sobra.",
+   "O que você faz?",
+   "Só B",
+   "Só A, mais lucro por pedido",
+   "Metade A, metade B",
+   "A rende 20 € por hora, B 40 €. Em 40 horas: cerca de 800 € com A, 1.600 € com B.",
+   "Quando falta tempo, meça o lucro por hora.",
+   "Em duas das suas ofertas, divida o lucro pelas horas."
+  ],
+  [
+   "A assinatura que vaza",
+   "Você tem 100 assinantes. 10 % cancelam todo mês. 8 novos chegam todo mês.",
+   "Onde o número de clientes vai parar?",
+   "Em cerca de 80",
+   "Passa de 100",
+   "Fica em 100",
+   "Com 80 clientes, exatamente 8 cancelam. Chegam outros 8. O número para ali.",
+   "Clientes novos não salvam uma oferta que sempre perde clientes.",
+   "Pergunte a um cliente perdido por que ele saiu."
+  ],
+  [
+   "Comemorar cedo demais",
+   "20 pessoas veem o preço A, 3 compram. 20 veem o preço B, 4 compram.",
+   "O preço B é melhor?",
+   "Ainda não dá para saber",
+   "Sim, B vende claramente mais",
+   "Não, A é melhor",
+   "A diferença é de um único comprador. Pode ser acaso. Só muito mais gente mostra um quadro claro.",
+   "Um cliente a mais não é prova.",
+   "Antes do próximo teste, defina de quantas pessoas você precisa."
+  ],
+  [
+   "Coragem no preço",
+   "100 vendas por mês a 40 €. Custo: 20 € cada. Você sobe para 44 €.",
+   "Quantos compradores pode perder sem ganhar menos?",
+   "Até 16",
+   "No máximo 10",
+   "Até 40",
+   "Antes: 100 vezes 20 €, ou seja, 2.000 €. Agora cada venda deixa 24 €. 84 vendas dão 2.016 €.",
+   "Um preço maior pode custar clientes. Calcule quantos.",
+   "Veja na aba Negócio o que 10 % a mais no preço traz."
+  ],
+  [
+   "Os 800 euros se foram",
+   "Você colocou 800 € em um produto. Com mais 200 € ele fica pronto. Sendo sincero, renderia 150 €.",
+   "O que é inteligente?",
+   "Parar",
+   "Terminar, senão os 800 € se perdem",
+   "Investir mais 800 €",
+   "Os 800 € se foram de qualquer jeito. Só conta o que vem: você paga 200 € e recebe 150 €.",
+   "Decida pelo que vem, nunca pelo que já foi.",
+   "Cite algo que você só continua por hábito."
+  ],
+  [
+   "O pacote maior",
+   "10 clientes compram por 50 €, custo 20 €. Agora há um pacote de 90 €, custo 35 €. 4 dos 10 escolhem o pacote.",
+   "Como muda o seu lucro?",
+   "100 € a mais",
+   "160 € a mais",
+   "Fica igual",
+   "Antes: 10 vezes 30 €, ou seja, 300 €. Agora: 6 vezes 30 € mais 4 vezes 55 €, ou seja, 400 €. Os 160 € são só mais receita.",
+   "Um bom pacote maior aumenta o lucro sem clientes novos.",
+   "Planeje um pacote maior para seus melhores clientes."
+  ]
+ ]
+}

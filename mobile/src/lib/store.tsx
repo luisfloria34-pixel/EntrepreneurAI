@@ -8,7 +8,7 @@ import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { lesson } from '../content';
-import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review } from './logic';
+import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review, type Biz, type Lead } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { setLook, type Look } from '../look';
 import { scheduleReminders } from './remind';
@@ -35,19 +35,22 @@ type Local = {
   look: Look; // colours the user picked
   trialEnd: string | null; // end of the 3 free days of Plus, decided by the server
   trialSeen: boolean; // the welcome was shown
+  biz: Biz | null; // price, costs and sales of the own business
+  cases: Record<number, [day: string, right: boolean]>; // solved business cases
+  leads: Lead[]; // customers to win; never sent to the server, they are other people
   dealSeen: number; // highest discount that was already shown by itself
   paywallSeen: string | null; // day the offer was last shown by itself
 };
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'look'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'exams', 'look', 'biz', 'cases'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, dealSeen: 0, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, biz: null, cases: {}, leads: [], dealSeen: 0, paywallSeen: null,
 };
 
 // the plain smile was the coach before there was a mascot

@@ -5,13 +5,13 @@ import { useStore } from '../../src/lib/store';
 import { C, Icon, Pressable, tap, Text, useKeyboard, type IconName } from '../../src/ui';
 import { tone } from '../../src/look';
 
-const TABS: Record<string, IconName> = { index: 'home', chat: 'chat', paths: 'paths', plan: 'plan', tools: 'tools' };
+const TABS: Record<string, IconName> = { index: 'home', chat: 'chat', paths: 'paths', business: 'chart', tools: 'tools' };
 
 function Bar({ state }: { state: { index: number; routes: { key: string; name: string }[] } }) {
   const { t, coachName } = useStore();
   const i = useSafeAreaInsets();
   if (useKeyboard()) return null;
-  const label: Record<string, string> = { index: t('tabToday'), chat: coachName, paths: t('tabPaths'), plan: t('tabPlan'), tools: t('tabTools') };
+  const label: Record<string, string> = { index: t('tabToday'), chat: coachName, paths: t('tabPaths'), business: t('tabBiz'), tools: t('tabTools') };
   return (
     <View style={{ position: 'absolute', left: 16, right: 16, bottom: i.bottom + 8, flexDirection: 'row', padding: 6, borderRadius: 26, backgroundColor: tone('#0B1228'), borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' }}>
       {state.routes.map((r, n) => {

@@ -209,6 +209,7 @@ const ICONS = {
   home: 'M3 11l9-8 9 8v10H3z',
   chat: 'M4 4h16v12H9l-5 4z',
   paths: 'M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8M6 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  chart: 'M3 21h18M6 21v-7M12 21V9M18 21V4',
   plan: 'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4',
   tools: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   camera: 'M3 8h4l2-3h6l2 3h4v11H3zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',

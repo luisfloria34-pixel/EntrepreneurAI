@@ -25,14 +25,15 @@ export const STEPS = MISSIONS + 3; // films plus one exam per chapter
 export type Step = { kind: 'film'; id: number; ch: Chapter } | { kind: 'exam'; ch: Chapter };
 export function nextStep(model: Model, done: number[], exams: Exams): Step | null {
   for (const ch of [1, 2, 3] as const) {
+    if (exams[examKey(model, ch)]) continue; // a passed exam closes the chapter, also for those who knew it all before
     const id = chapterMissions(model, ch).find((m) => !done.includes(m));
     if (id) return { kind: 'film', id, ch };
-    if (!exams[examKey(model, ch)]) return { kind: 'exam', ch };
+    return { kind: 'exam', ch };
   }
   return null;
 }
 export const stepsDone = (model: Model, done: number[], exams: Exams) =>
-  doneInCourse(model, done) + ([1, 2, 3] as const).filter((ch) => exams[examKey(model, ch)]).length;
+  ([1, 2, 3] as const).reduce((sum, ch) => { const all = chapterMissions(model, ch); return sum + (exams[examKey(model, ch)] ? all.length + 1 : all.filter((m) => done.includes(m)).length); }, 0);
 
 /** Chapter 1 is free. Plus opens the whole chosen course, Pro all ten. */
 export const mayOpen = (plan: 'plus' | 'pro' | null | undefined, ch: Chapter, own: boolean) =>
@@ -124,6 +125,27 @@ export function nextTier(live: number, exams: Exams): { off: Off; left: number }
 export function stepsToCert(model: Model, done: number[], exams: Exams): { ch: Chapter; left: number } | null {
   const ch = ([1, 2, 3] as const).find((c) => !exams[examKey(model, c)]);
   return ch ? { ch, left: chapterMissions(model, ch).filter((m) => !done.includes(m)).length + 1 } : null;
+}
+
+/** The numbers of the own business: per sale and per month */
+export type Biz = { price: number; cost: number; hours: number; sales: number; fixed: number; ads: number; buys: number };
+export type Lead = { id: number; name: string; value: number; stage: 0 | 1 | 2 | 3; next: string }; // contact, offer, won, lost
+export function bizStats(b: Biz) {
+  const unit = b.price - b.cost, month = b.fixed + b.ads, profit = unit * b.sales - month;
+  const breakEven = unit > 0 ? Math.ceil(month / unit - 1e-9) : null;
+  const buys = Math.max(1, b.buys), time = b.hours * b.sales;
+  // what a change of 10 percent brings, everything else unchanged
+  const levers = [
+    { kind: 'price' as const, gain: b.price * b.sales * 0.1 }, { kind: 'sales' as const, gain: unit * b.sales * 0.1 },
+    { kind: 'cost' as const, gain: b.cost * b.sales * 0.1 }, { kind: 'fixed' as const, gain: month * 0.1 },
+  ];
+  return {
+    unit, profit, breakEven, margin: b.price ? (unit / b.price) * 100 : 0, perHour: time ? profit / time : null,
+    missing: breakEven === null ? 0 : Math.max(0, breakEven - b.sales),
+    cac: b.ads && b.sales ? b.ads / (b.sales / buys) : null, worth: unit * buys, // cost to win a customer, and what the customer brings
+    lever: levers.reduce((a, x) => (x.gain > a.gain ? x : a)),
+    mayLose: unit > 0 ? Math.floor((b.price * 0.1) / (unit + b.price * 0.1) * 100 + 1e-9) : 0, // buyers in percent that a 10 percent higher price may cost
+  };
 }
 
 /** Reads an amount the way people type it: 3,50 · 3.50 · 1.000,50 · 1,000.50 · 1.000 · 3,50 € */

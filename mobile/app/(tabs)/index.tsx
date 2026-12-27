@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson } from '../../src/content';
+import { cases, FREE_CASES } from '../../src/content/cases';
 import { CoachBubble } from '../../src/coach';
 import { GoalCard } from '../../src/goalcard';
 import { coachLine, dayKey, liveStreak, mayOpen, nextStep, STEPS, stepsDone } from '../../src/lib/logic';
@@ -13,7 +14,7 @@ import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, 
 import { tone } from '../../src/look';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, proofs, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -29,6 +30,7 @@ export default function Today() {
   const plan = usePlan();
   const trial = useTrial();
   const flame = useFlame();
+  const free = Array.from({ length: plan === null ? FREE_CASES : cases(lang).length }, (_, i) => i).find((i) => !solved[i]) ?? -1; // next business case that is open
   const deal = plan !== 'pro' && plan !== undefined ? flame.off : 0;
 
   // once a day the goal comes first
@@ -98,10 +100,10 @@ export default function Today() {
           <Segments count={STEPS} filled={finished} height={6} silver />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name={proof ? 'check' : 'camera'} size={18} color={proof ? C.soft : C.warn} /><P small bold style={{ color: proof ? C.soft : C.warn, flex: 1 }}>{t(proof ? 'proofSent' : 'proofOpen')}</P></View>
           <Button pill title={t(next.kind === 'exam' ? 'toExam' : 'continueBtn')} onPress={() => router.push(!mayOpen(plan, next.ch, true) ? '/paywall' : next.kind === 'exam' ? `/exam/${next.ch}` : `/lesson/${next.id}`)} />
-          <Button variant="link" title={t('seePlan')} onPress={() => router.push('/plan')} />
+          <Button variant="link" title={t(next.kind === 'film' && next.ch === 1 ? 'skipBtn' : 'seePlan')} onPress={() => router.push(next.kind === 'film' && next.ch === 1 ? '/exam/1' : '/paths')} />
         </Card>
       ) : <Card><P>{t('allDone')}</P></Card>}
-      {doneToday ? null : <Button variant="ghost" title={t(live ? 'flTrain' : 'flLight')} onPress={() => router.push('/training')} />}
+      {doneToday ? null : <Button variant="ghost" title={t(live ? 'flTrain' : 'flLight')} onPress={() => router.push(free < 0 ? '/training' : `/case/${free}`)} />}
       {plan === null || typeof trial === 'number' ? <FlameCard href={deal ? '/paywall' : '/rewards'} /> : null}
       {plan === null || typeof trial === 'number' || deal ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/paywall')} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>

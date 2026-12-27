@@ -129,6 +129,24 @@ test('flame: 7 days and exam 1 give 30 percent, 30 days give 50, a broken streak
   assert.equal(soon.at(-1).date.toISOString(), '2026-12-28T12:00:00.000Z');
 });
 
+test('own numbers: profit, break-even, customer cost and the biggest lever', async () => {
+  const { bizStats, nextStep, stepsDone } = await import('../src/lib/logic.ts');
+  const b = { price: 40, cost: 16, hours: 1, sales: 50, fixed: 600, ads: 0, buys: 1 };
+  const s = bizStats(b);
+  assert.deepEqual([s.unit, s.profit, s.breakEven, s.missing, s.margin, s.perHour, s.cac], [24, 600, 25, 0, 60, 12, null]);
+  assert.deepEqual(s.lever, { kind: 'price', gain: 200 });
+  assert.equal(bizStats({ ...b, cost: 20 }).mayLose, 16); // the same answer as in the business case
+  assert.equal(bizStats({ ...b, sales: 10 }).missing, 15);
+  assert.equal(bizStats({ ...b, cost: 45 }).breakEven, null);
+  const ads = bizStats({ ...b, price: 40, cost: 20, sales: 30, ads: 300, buys: 3 });
+  assert.deepEqual([ads.cac, ads.worth], [30, 60]);
+  // whoever passes the exam first skips the films of that chapter
+  assert.equal(nextStep('S', [], { 1: ['x', 9] }).ch, 2);
+  assert.equal(stepsDone('S', [], { 1: ['x', 9] }), 8);
+  const c = JSON.parse(fs.readFileSync(new URL('../src/content/cases.json', import.meta.url)));
+  for (const l of ['de', 'en', 'fr', 'es', 'pt']) { assert.equal(c[l].length, c.de.length); c[l].forEach((x) => assert.equal(x.length, 9)); }
+});
+
 test('store events: refund ends the plan, cancelling does not, old events are ignored', async () => {
   const { decide } = await import('../supabase/functions/revenuecat-webhook/decide.ts');
   const now = Date.parse('2027-01-10T12:00:00Z'), end = Date.parse('2028-01-01T00:00:00Z');

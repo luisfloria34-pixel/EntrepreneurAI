@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { courseInfo, lesson, position } from '../../src/content';
-import { chapterMissions, examKey, mayOpen, nextStep, type Chapter } from '../../src/lib/logic';
+import { chapterMissions, examKey, mayOpen, nextStep, STEPS, stepsDone, type Chapter } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
-import { C, Icon, P, Pressable, Screen, Silver, Text, Title, type IconName } from '../../src/ui';
+import { C, Icon, P, Pressable, Screen, Segments, Silver, Text, Title, type IconName } from '../../src/ui';
 import { tone } from '../../src/look';
 
 const INDENT = [30, 90, 120, 70, 20];
@@ -19,14 +19,15 @@ export default function Paths() {
   const banner = (ch: Chapter, m: number, active: boolean) => {
     const ok = m ? done.includes(m) : !!exams[examKey(course, ch)]; // m = 0: the exam of the chapter
     const open = mayOpen(plan, ch, true);
+    const free = open && (!m || !!exams[examKey(course, ch)]); // an exam can be tried early, films of a passed chapter stay open
     return (
-    <Pressable key={m} accessibilityRole="button" disabled={open && !active && !ok} onPress={() => router.push(!open && !ok ? '/paywall' : m ? `/lesson/${m}` : `/exam/${ch}`)} style={{ backgroundColor: tone('#12244A'), borderRadius: 20, paddingBottom: 5, opacity: active || ok ? 1 : 0.55 }}>
+    <Pressable key={m} accessibilityRole="button" disabled={open && !active && !ok && !free} onPress={() => router.push(!open && !ok ? '/paywall' : m ? `/lesson/${m}` : `/exam/${ch}`)} style={{ backgroundColor: tone('#12244A'), borderRadius: 20, paddingBottom: 5, opacity: active || ok ? 1 : free ? 0.8 : 0.55 }}>
       <View style={{ backgroundColor: active ? C.navy : tone('#152449'), borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1 }}>
         <Text style={{ color: C.soft, fontSize: 13, fontWeight: '700' }}>{m ? t('unit').replace('{n}', String(position(course, m))) : t('examShort')}</Text>
         <Text style={{ color: C.text, fontSize: 20, fontWeight: '800' }}>{m ? lesson(lang, m, t)?.title : t('exam')}</Text>
         </View>
-        {ok ? <Icon name="check" color={C.soft} /> : active ? (m ? null : <Icon name="crown" color={C.soft} />) : <Icon name="lock" size={18} color={C.sub} />}
+        {ok ? <Icon name="check" color={C.soft} /> : active ? (m ? null : <Icon name="crown" color={C.soft} />) : free ? <Icon name={m ? 'play' : 'crown'} size={18} color={C.sub} /> : <Icon name="lock" size={18} color={C.sub} />}
       </View>
     </Pressable>
     );
@@ -37,6 +38,7 @@ export default function Paths() {
       <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, paddingVertical: 6 }}>
         <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>
       </Pressable>
+      <Segments count={STEPS} filled={stepsDone(course, done, exams)} height={6} silver />
       {([1, 2, 3] as Chapter[]).map((ch) => (
         <View key={ch} style={{ gap: 14 }}>
         <P bold>{t(`lv${ch}`)}</P>

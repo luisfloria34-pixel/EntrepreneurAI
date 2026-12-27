@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Purchases, { type PurchasesPackage } from 'react-native-purchases';
+import { FREE_CASES } from '../src/content/cases';
 import { FlameCard, useFlame } from '../src/flamecard';
 import { DAILY, PREVIEW, usePlan, useTrial, type Plan } from '../src/lib/plan';
 import { Mascot } from '../src/mascot';
@@ -162,6 +163,7 @@ export default function Paywall() {
         {row(t('pwRowCoach'), String(DAILY.free), String(DAILY.plus), String(DAILY.pro))}
         {row(t('pwRow1'), '✓', '✓', '✓')}
         {row(t('pwRow2'), '–', '✓', '✓')}
+        {row(t('pwRow4'), String(FREE_CASES), '✓', '✓')}
         {row(t('pwRow3'), '–', '–', '✓')}
       </Card>
       {active === plan ? null : <Button variant="link" title={`${t('pwInside')} ›`} onPress={() => router.push('/tour')} />}

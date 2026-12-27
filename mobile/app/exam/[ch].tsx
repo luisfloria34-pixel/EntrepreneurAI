@@ -27,9 +27,10 @@ export default function Exam() {
   const missing = chapterMissions(course, ch).filter((id) => !done.includes(id));
   const name = t(`lv${ch}`);
 
-  if (missing.length) return (
-    <Screen back footer={<Button title={t('toVideo')} onPress={() => router.replace(`/lesson/${missing[0]}`)} />}>
-      <Hero icon="lock" title={t('exam')} sub={t('examFirst').replace('{n}', String(missing.length))} />
+  const [skip, setSkip] = useState(false); // knows it already: straight to the exam
+  if (missing.length && !skip && !exams[key]) return (
+    <Screen back footer={<><Button title={t('toVideo')} onPress={() => router.replace(`/lesson/${missing[0]}`)} />{mayOpen(plan, ch, true) ? <Button variant="ghost" title={t('skipBtn')} onPress={() => setSkip(true)} /> : null}</>}>
+      <Hero icon="lock" title={t('exam')} sub={`${t('examFirst').replace('{n}', String(missing.length))}\n\n${t('skipT')}`} />
     </Screen>
   );
 
