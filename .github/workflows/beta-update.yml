@@ -29,13 +29,26 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
+      # Built here and not by eas-cli: that ignores .env.production, and the app would have no server (27 Dec 2026)
+      - name: Build
+        run: npx expo export --platform ios --platform android --output-dir dist
+        env:
+          EXPO_PUBLIC_BETA: '1'
+      - name: Server address and key inside?
+        run: |
+          set -a; . ./.env.production; set +a
+          for p in ios android; do
+            for v in "$EXPO_PUBLIC_SUPABASE_URL" "$EXPO_PUBLIC_SUPABASE_KEY"; do
+              test -n "$v" && grep -aqF -- "$v" dist/_expo/static/js/$p/*.hbc || { echo "::error::$p bundle has no server settings"; exit 1; }
+            done
+          done
       - name: Send the update
         # A pasted token can carry a line break, which is not allowed in a request header
         run: |
           EXPO_TOKEN="$(printf %s "$EXPO_TOKEN" | tr -d '[:space:]')"
           echo "::add-mask::$EXPO_TOKEN"
           export EXPO_TOKEN
-          npx --yes eas-cli@latest update --branch beta --environment production --platform all --message "beta" --non-interactive
+          npx --yes eas-cli@latest update --branch beta --environment production --platform all --skip-bundler --input-dir dist --message "beta" --non-interactive
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           EXPO_PUBLIC_BETA: '1'
