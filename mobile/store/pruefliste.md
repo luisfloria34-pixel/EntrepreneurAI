@@ -3,6 +3,7 @@
 ## Beta
 - Build: `eas build --profile beta --platform all`. Pro ist darin kostenlos, Kauf aus.
 - Tabelle `app_info`: `beta_until` beendet die Gratis-Phase, höchstens 100 Konten. `phone_login` auf `on` zeigt Telefon-Anmeldung (vorher Twilio-Upgrade). `operator_*` ist das Impressum.
+- Angebot erste 100 (Website-Anmeldung plus Story-Repost): 1 Woche Plus, kein Monat Pro. Plätze vergibt der Inhaber im Dashboard `/admin`. Startet nach der Start-Mail, `start_trial()` gibt 7 statt 3 Tage.
 - Apple: TestFlight. Externe Tester brauchen eine kurze Beta-Prüfung.
 - Google: geschlossener Test.
 

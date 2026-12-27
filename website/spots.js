@@ -20,7 +20,7 @@ export const SPOTS_JS=`(() => {
       b.type = 'button'; b.className = 'txt'; b.textContent = r.spot_at ? 'Zurücknehmen' : 'Platz geben'; b.setAttribute('aria-label', r.email + ': ' + b.textContent);
       b.onclick = async () => { b.disabled = true; say(); try { await api('set', { id: r.id, on: !r.spot_at }); await load(); } catch (e) { say(e); b.disabled = false; } };
       if (!r.spot_used_at) last.append(b);
-      tr.append(td(r.email, 'name'), td((r.spot_used_at ? 'Gestartet' : r.spot_at ? 'Platz sicher' : 'Kein Platz') + (r.spot_plan === 'pro' ? ', Monat Pro' : ''), r.spot_at ? 'ok' : ''), last); return tr;
+      tr.append(td(r.email, 'name'), td(r.spot_used_at ? 'Gestartet' : r.spot_at ? 'Platz sicher' : 'Kein Platz', r.spot_at ? 'ok' : ''), last); return tr;
     }));
     if (list.length > 50) $('#sp-msg').textContent = '50 von ' + list.length + ' gezeigt. Suche die E-Mail.';
   };
