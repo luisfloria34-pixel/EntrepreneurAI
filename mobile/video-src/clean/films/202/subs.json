@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Trois exemples",
+  "lines": {
+   "a": "Pas de clients, pas d’exemples. Pas grave : crée-les toi-même.",
+   "b": "Prends trois vrais commerces de ta rue. Améliore leur carte. Avant, après.",
+   "c": "Écris honnêtement : exercice, pas une commande. Et explique pourquoi c’est mieux.",
+   "d": "Montre trois bons exemples, pas dix moyens. On retient le plus faible."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qu’est-ce qui convainc un café sans vrais clients ?",
+    "right": "Avant et après d’une carte",
+    "wrong": [
+     "Logos de clients inventés",
+     "Prétendre dix ans d’expérience"
+    ],
+    "tip": "Montrer vaut mieux qu’affirmer.",
+    "why": "Exact. Et tu n’as jamais à mentir."
+   },
+   "t2": {
+    "q": "Ça va dans le portfolio ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Exemple perso, noté exercice",
+     "Travail d’un autre",
+     "Avant et après expliqué",
+     "Avis client inventé"
+    ],
+    "tip": "C’est de toi, et tout est vrai ?",
+    "why": "Parfait. Trois exemples honnêtes suffisent."
+   }
+  }
+ },
+ "es": {
+  "title": "Tres muestras",
+  "lines": {
+   "a": "Sin clientes, sin ejemplos. No pasa nada: créalos tú.",
+   "b": "Toma tres tiendas reales de tu calle. Mejora su carta. Antes, después.",
+   "c": "Escribe con honestidad: ejercicio, no un encargo. Y explica por qué es mejor.",
+   "d": "Enseña tres buenos, no diez regulares. Se recuerda el más flojo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué convence a una cafetería sin clientes reales?",
+    "right": "Antes y después de una carta",
+    "wrong": [
+     "Logos de clientes inventados",
+     "Decir que tienes diez años de experiencia"
+    ],
+    "tip": "Mostrar gana a afirmar.",
+    "why": "Exacto. Y nunca tienes que mentir."
+   },
+   "t2": {
+    "q": "¿Va en el portafolio?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Ejemplo propio, marcado como ejercicio",
+     "Trabajo de otra persona",
+     "Antes y después explicado",
+     "Elogio inventado"
+    ],
+    "tip": "¿Lo hiciste tú y es verdad?",
+    "why": "Perfecto. Bastan tres ejemplos honestos."
+   }
+  }
+ },
+ "pt": {
+  "title": "Três amostras",
+  "lines": {
+   "a": "Sem clientes, sem exemplos. Sem problema: crie você mesmo.",
+   "b": "Pegue três lojas reais da sua rua. Melhore o cardápio delas. Antes, depois.",
+   "c": "Escreva com honestidade: exercício, não um trabalho real. E explique por que é melhor.",
+   "d": "Mostre três bons, não dez medianos. As pessoas lembram do mais fraco."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O que convence um café sem clientes reais?",
+    "right": "Antes e depois de um cardápio",
+    "wrong": [
+     "Logos de clientes inventados",
+     "Dizer que tem dez anos de experiência"
+    ],
+    "tip": "Mostrar vale mais que afirmar.",
+    "why": "Exato. E nunca precisa mentir."
+   },
+   "t2": {
+    "q": "Isso entra no portfólio?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Exemplo próprio, marcado como exercício",
+     "Trabalho de outra pessoa",
+     "Antes e depois explicado",
+     "Elogio inventado"
+    ],
+    "tip": "Foi você que fez e é verdade?",
+    "why": "Perfeito. Três exemplos honestos bastam."
+   }
+  }
+ }
+}

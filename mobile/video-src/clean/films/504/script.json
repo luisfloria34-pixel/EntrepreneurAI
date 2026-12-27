@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Pflichtangaben",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Die Seite ist *fertig. ^1:Fast. | Es fehlen ^2:die ^3:#Pflichtseiten.",
+    0.55
+   ],
+   [
+    "b",
+    "In Deutschland braucht eine Geschäftsseite ^1:ein *Impressum ^2:und eine *Datenschutzerklärung. | ^3:_Von _jeder _Seite erreichbar.",
+    0.55
+   ],
+   [
+    "c",
+    "*Fotos und *Schriften: ^1:nur mit ^2:_Lizenz. | Aus der Bildersuche kopieren ist ^3:#teuer.",
+    0.55
+   ],
+   [
+    "d",
+    "Die *Texte dafür ^1:liefert der _Kunde. | Du baust sie ein. ^2:Du bist ^3:#kein *Anwalt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Darf das auf die Seite?",
+    "left": "Ja",
+    "right": "Nein",
+    "cards": [
+     [
+      "Eigenes Foto vom Laden",
+      0
+     ],
+     [
+      "Bild vom Konkurrenten",
+      1
+     ],
+     [
+      "Foto der Mitarbeiterin, gefragt",
+      0
+     ],
+     [
+      "Song aus den Charts",
+      1
+     ]
+    ],
+    "tip": "Gehört es dir, oder hast du die Erlaubnis?",
+    "why": "Sauber. Im Zweifel selbst fotografieren."
+   },
+   "t2": {
+    "q": "Der Kunde sagt: Schreib du das Impressum, egal was. Was tust du?",
+    "right": "Die richtigen Angaben von ihm holen",
+    "wrong": [
+     "Von einer anderen Seite kopieren",
+     "Etwas erfinden"
+    ],
+    "tip": "Wer haftet, wenn es falsch ist?",
+    "why": "Genau. Du baust, er liefert die Wahrheit."
+   }
+  }
+ },
+ "en": {
+  "title": "Legal pages",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "The site is *done. ^1:Almost. | What is missing ^2:are the ^3:#legal~pages.",
+    0.55
+   ],
+   [
+    "b",
+    "In the EU a business site usually needs ^1:*company *details ^2:and a *privacy *policy. | ^3:_Reachable _from _every _page.",
+    0.55
+   ],
+   [
+    "c",
+    "*Photos and *fonts: ^1:only with a ^2:_licence. | Copying from image search is ^3:#expensive.",
+    0.55
+   ],
+   [
+    "d",
+    "The *texts for this ^1:come from the _customer. | You build them in. ^2:You are ^3:#not a *lawyer.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "May this go on the site?",
+    "left": "Yes",
+    "right": "No",
+    "cards": [
+     [
+      "Your own photo of the shop",
+      0
+     ],
+     [
+      "Picture from a competitor",
+      1
+     ],
+     [
+      "Photo of an employee, asked",
+      0
+     ],
+     [
+      "A chart song",
+      1
+     ]
+    ],
+    "tip": "Is it yours, or do you have permission?",
+    "why": "Clean. If in doubt, take the photo yourself."
+   },
+   "t2": {
+    "q": "The customer says: write the legal text yourself, whatever. What do you do?",
+    "right": "Get the correct details from him",
+    "wrong": [
+     "Copy it from another site",
+     "Make something up"
+    ],
+    "tip": "Who is liable if it is wrong?",
+    "why": "Exactly. You build, he provides the facts."
+   }
+  }
+ }
+}

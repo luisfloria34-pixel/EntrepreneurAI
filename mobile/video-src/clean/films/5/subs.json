@@ -1,0 +1,128 @@
+{
+ "fr": {
+  "title": "Tester, pas deviner",
+  "lines": {
+   "a": "Beaucoup achètent d’abord plein de stock. Deux cents euros partis, et personne n’en veut.",
+   "b": "Un test a trois parties : petite quantité, peu de temps, un chiffre clair.",
+   "c": "Aucune demande ? Change une seule chose. D’abord la photo, puis le titre, puis le prix.",
+   "d": "Ancienne photo : zéro demande. Nouvelle photo : quatre. Maintenant, tu sais ce qui marche.",
+   "e": "Même un test sans acheteur te fait économiser. Tu perds peu et tu apprends beaucoup."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qu’est-ce qui aurait été plus malin ?",
+    "right": "Tester une seule coque",
+    "wrong": [
+     "En acheter cent d’un coup",
+     "Emprunter de l’argent"
+    ],
+    "tip": "Où perds-tu le moins si ça rate ?",
+    "why": "Exact. La preuve d’abord, l’argent ensuite."
+   },
+   "t2": {
+    "q": "Pourquoi changer une seule chose ?",
+    "right": "Pour voir ce qui a aidé",
+    "wrong": [
+     "Parce que c’est plus rapide",
+     "Parce que tout le monde le fait"
+    ],
+    "tip": "Imagine trois changements. Lequel a marché ?",
+    "why": "Oui. C’est ainsi que pensent les chercheurs. Et les bons vendeurs."
+   },
+   "t3": {
+    "q": "Tout essayé, trois semaines, personne n’en veut. Et maintenant ?",
+    "right": "Tester autre chose",
+    "wrong": [
+     "En acheter vingt de plus",
+     "Arrêter pour toujours"
+    ],
+    "tip": "Le test t’a dit quelque chose. Écoute-le.",
+    "why": "Bravo. Tu perds une idée, pas ton argent."
+   }
+  }
+ },
+ "es": {
+  "title": "Prueba, no adivines",
+  "lines": {
+   "a": "Muchos compran primero mucha mercancía. Doscientos euros menos, y nadie la quiere.",
+   "b": "Una prueba tiene tres partes: poca cantidad, poco tiempo, un número claro.",
+   "c": "¿Sin consultas? Cambia una sola cosa. Primero la foto, luego el título, luego el precio.",
+   "d": "Foto vieja: cero consultas. Foto nueva: cuatro. Ahora sabes qué funciona.",
+   "e": "Incluso una prueba sin compradores te ahorra dinero. Pierdes poco y aprendes mucho."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué habría sido más listo?",
+    "right": "Probar una sola funda",
+    "wrong": [
+     "Comprar cien de golpe",
+     "Pedir dinero prestado"
+    ],
+    "tip": "¿Dónde pierdes menos si sale mal?",
+    "why": "Exacto. Primero la prueba, luego el dinero."
+   },
+   "t2": {
+    "q": "¿Por qué cambiar solo una cosa?",
+    "right": "Así veo qué ayudó",
+    "wrong": [
+     "Porque es más rápido",
+     "Porque lo hacen todos"
+    ],
+    "tip": "Imagina que cambias tres cosas. ¿Cuál funcionó?",
+    "why": "Correcto. Así piensan los científicos. Y los buenos vendedores."
+   },
+   "t3": {
+    "q": "Lo probaste todo, tres semanas, nadie lo quiere. ¿Y ahora?",
+    "right": "Probar otra cosa",
+    "wrong": [
+     "Comprar veinte más",
+     "Dejarlo para siempre"
+    ],
+    "tip": "La prueba te dijo algo. Escúchala.",
+    "why": "Muy bien. Pierdes una idea, no tu dinero."
+   }
+  }
+ },
+ "pt": {
+  "title": "Teste, não adivinhe",
+  "lines": {
+   "a": "Muitos compram muito estoque primeiro. Duzentos euros perdidos, e ninguém quer.",
+   "b": "Um teste tem três partes: pouca quantidade, pouco tempo, um número claro.",
+   "c": "Nenhum pedido? Mude só uma coisa. Primeiro a foto, depois o título, depois o preço.",
+   "d": "Foto antiga: zero pedidos. Foto nova: quatro. Agora você sabe o que funciona.",
+   "e": "Até um teste sem compradores poupa dinheiro. Você perde pouco e aprende muito."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O que teria sido mais esperto?",
+    "right": "Testar uma só capinha",
+    "wrong": [
+     "Comprar cem de uma vez",
+     "Pegar dinheiro emprestado"
+    ],
+    "tip": "Onde você perde menos se der errado?",
+    "why": "Exato. Primeiro a prova, depois o dinheiro."
+   },
+   "t2": {
+    "q": "Por que mudar só uma coisa?",
+    "right": "Assim vejo o que ajudou",
+    "wrong": [
+     "Porque é mais rápido",
+     "Porque todo mundo faz"
+    ],
+    "tip": "Imagine que você muda três coisas. Qual funcionou?",
+    "why": "Certo. Assim pensam cientistas. E bons vendedores."
+   },
+   "t3": {
+    "q": "Tentou tudo, três semanas, ninguém quer. E agora?",
+    "right": "Testar outra coisa",
+    "wrong": [
+     "Comprar mais vinte",
+     "Parar para sempre"
+    ],
+    "tip": "O teste disse algo a você. Escute.",
+    "why": "Muito bem. Você perde uma ideia, não o dinheiro."
+   }
+  }
+ }
+}

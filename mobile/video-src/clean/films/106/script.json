@@ -1,0 +1,158 @@
+{
+ "de": {
+  "title": "Empfehlung holen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Dein bester Verkäufer bist ^1:#nicht~du. | Es ist dein ^2:_zufriedener _Kunde.",
+    0.55
+   ],
+   [
+    "b",
+    "Frag *konkret: ^1:Wer im Haus hat auch *schmutzige *Fenster? | Dann fällt ihr ^2:_jemand _ein.",
+    0.55
+   ],
+   [
+    "c",
+    "Ein Kunde bringt ^1:*zwei.=2. ^2:Die bringen *vier.=4. | So wächst du ^3:#ohne~Werbung.",
+    0.55
+   ],
+   [
+    "d",
+    "Sag *danke: ^1:eine *Nachricht, ^2:ein kleiner *Rabatt, ^3:_ehrlich gemeint.",
+    0.55
+   ],
+   [
+    "e",
+    "Läuft es *regelmäßig? Dann prüf ^1:*Anmeldung und ^2:*Steuern. | Unter achtzehn=18 zuerst mit ^3:_deinen _Eltern.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welche Frage bringt dir einen Namen?",
+    "right": "Wer im Haus hat auch ein Rad?",
+    "wrong": [
+     "Kennen Sie irgendwen?",
+     "Machen Sie Werbung für mich?"
+    ],
+    "tip": "Bei welcher Frage siehst du sofort ein Gesicht?",
+    "why": "Genau. Kleine Frage, klarer Name."
+   },
+   "t2": {
+    "q": "Fair oder unfair?",
+    "left": "Fair",
+    "right": "Unfair",
+    "cards": [
+     [
+      "Echte Kundin um Bewertung bitten",
+      0
+     ],
+     [
+      "Bewertung selbst erfinden",
+      1
+     ],
+     [
+      "3 € Rabatt als Dankeschön",
+      0
+     ],
+     [
+      "Nummer ungefragt weitergeben",
+      1
+     ]
+    ],
+    "tip": "Weiß jeder Bescheid, und stimmt alles?",
+    "why": "Sauber. Erfundene Bewertungen sind in Deutschland verboten."
+   },
+   "t3": {
+    "q": "Sie sagt: Mir fällt niemand ein. Und jetzt?",
+    "right": "Kein Problem. Hier ist meine Karte.",
+    "wrong": [
+     "Denken Sie noch mal nach!",
+     "Dann komme ich nicht mehr."
+    ],
+    "tip": "Fragen ja, drängen nein.",
+    "why": "Stark. Freundlich bleiben, und sie denkt später an dich."
+   }
+  }
+ },
+ "en": {
+  "title": "Get a referral",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Your best salesperson is ^1:#not~you. | It is your ^2:_happy _customer.",
+    0.55
+   ],
+   [
+    "b",
+    "Ask *something *specific: ^1:who else in the building has *dirty *windows? | Then ^2:_someone _comes _to _mind.",
+    0.55
+   ],
+   [
+    "c",
+    "One customer brings ^1:*two.=2. ^2:Those bring *four.=4. | You grow ^3:#without~ads.",
+    0.55
+   ],
+   [
+    "d",
+    "Say *thank *you: ^1:a *message, ^2:a small *discount, ^3:and _mean _it.",
+    0.55
+   ],
+   [
+    "e",
+    "Does it run *regularly? Then check ^1:*registration and ^2:*taxes. | Under eighteen,=18, start with ^3:_your _parents.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which question gets you a name?",
+    "right": "Who else here has a bike?",
+    "wrong": [
+     "Do you know anyone?",
+     "Will you advertise me?"
+    ],
+    "tip": "Which question makes you see a face at once?",
+    "why": "Exactly. Small question, clear name."
+   },
+   "t2": {
+    "q": "Fair or unfair?",
+    "left": "Fair",
+    "right": "Unfair",
+    "cards": [
+     [
+      "Ask a real customer for a review",
+      0
+     ],
+     [
+      "Invent a review yourself",
+      1
+     ],
+     [
+      "€3 off as a thank you",
+      0
+     ],
+     [
+      "Pass on a number without asking",
+      1
+     ]
+    ],
+    "tip": "Does everyone know, and is it all true?",
+    "why": "Clean. Fake reviews are illegal in many countries."
+   },
+   "t3": {
+    "q": "She says: nobody comes to mind. Now what?",
+    "right": "No problem. Here is my card.",
+    "wrong": [
+     "Think again!",
+     "Then I won't come again."
+    ],
+    "tip": "Ask, but don't push.",
+    "why": "Strong. Stay friendly, and she will think of you later."
+   }
+  }
+ }
+}

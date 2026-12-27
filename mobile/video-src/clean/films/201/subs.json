@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Ta niche",
+  "lines": {
+   "a": "Je fais tout en design. Mille autres disent pareil.",
+   "b": "Une niche, c’est un service plus un public. Des cartes pour petits cafés.",
+   "c": "Vérifie avec trois questions : puis-je citer dix clients ? Ont-ils de l’argent ? Est-ce que ça les gêne maintenant ?",
+   "d": "Tu n’y resteras pas toujours. Une niche est un départ, pas une cage."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Niche ou trop large ?",
+    "left": "Niche",
+    "right": "Trop large",
+    "cards": [
+     "Flyers pour clubs de sport",
+     "Un truc avec Internet",
+     "Textes pour bijouteries",
+     "Des logos pour tous"
+    ],
+    "tip": "Y a-t-il un service et un public ?",
+    "why": "Exact. Les bons clients se reconnaissent."
+   },
+   "t2": {
+    "q": "Un café veut une nouvelle carte. Qui appelle-t-il ?",
+    "right": "Cartes pour cafés",
+    "wrong": [
+     "Solutions créatives en tout genre",
+     "Design, déménagement et sites"
+    ],
+    "tip": "Qui l’a sûrement déjà fait ?",
+    "why": "Oui. Un spécialiste rassure."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu nicho",
+  "lines": {
+   "a": "Hago de todo en diseño. Mil más dicen lo mismo.",
+   "b": "Un nicho es un servicio más un público. Cartas para cafés pequeños.",
+   "c": "Compruébalo con tres preguntas: ¿puedo nombrar diez clientes? ¿Tienen dinero? ¿Les molesta ahora?",
+   "d": "No te quedarás ahí siempre. Un nicho es un inicio, no una jaula."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Nicho o demasiado amplio?",
+    "left": "Nicho",
+    "right": "Muy amplio",
+    "cards": [
+     "Folletos para clubes deportivos",
+     "Algo con internet",
+     "Textos para joyerías",
+     "Logos para todos"
+    ],
+    "tip": "¿Hay un servicio y un público?",
+    "why": "Exacto. Quien te necesita se reconoce."
+   },
+   "t2": {
+    "q": "Una cafetería quiere una carta nueva. ¿A quién llama?",
+    "right": "Cartas para cafés",
+    "wrong": [
+     "Soluciones creativas de todo tipo",
+     "Diseño, mudanzas y webs"
+    ],
+    "tip": "¿Quién seguro ya lo ha hecho?",
+    "why": "Correcto. Un especialista da seguridad."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu nicho",
+  "lines": {
+   "a": "Faço tudo de design. Milhares dizem o mesmo.",
+   "b": "Um nicho é um serviço mais um público. Cardápios para cafés pequenos.",
+   "c": "Teste com três perguntas: consigo citar dez clientes? Eles têm dinheiro? Isso incomoda agora?",
+   "d": "Você não ficará lá para sempre. Um nicho é um começo, não uma jaula."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Nicho ou amplo demais?",
+    "left": "Nicho",
+    "right": "Amplo demais",
+    "cards": [
+     "Panfletos para clubes esportivos",
+     "Algo com internet",
+     "Textos para joalherias",
+     "Logos para todos"
+    ],
+    "tip": "Há um serviço e um público?",
+    "why": "Exato. Quem precisa de você se reconhece."
+   },
+   "t2": {
+    "q": "Um café quer um cardápio novo. Quem ele chama?",
+    "right": "Cardápios para cafés",
+    "wrong": [
+     "Soluções criativas de todo tipo",
+     "Design, mudança e sites"
+    ],
+    "tip": "Quem com certeza já fez isso?",
+    "why": "Certo. Especialista passa segurança."
+   }
+  }
+ }
+}

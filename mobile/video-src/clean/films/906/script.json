@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Kasse führen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Fünfzehn=15 Teile verkauft. ^1:Hast du *Gewinn gemacht? | ^2:Keine ^3:#Ahnung?",
+    0.55
+   ],
+   [
+    "b",
+    "Pro Teil *eine *Zeile: ^1:*Einkauf, ^2:*Verkauf, ^3:*Kosten, ^4:_Gewinn.",
+    0.55
+   ],
+   [
+    "c",
+    "Die *Liste zeigt dir, ^1:was *läuft: | ^2:*Spiele _sieben~Euro,=7~€, ^3:*Kleidung *zwei.=2~€. Also mehr _Spiele!",
+    0.55
+   ],
+   [
+    "d",
+    "*Achtung in der EU: ^1:Ab *dreißig=30 Verkäufen ^2:oder *zweitausend~Euro=2.000~€ im Jahr ^3:_melden *Plattformen das. | Frag *früh nach *Gewerbe.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Einkauf 8 €, Verkauf 20 €, Versand 5 €, Gebühr 1 €. Gewinn?",
+    "right": "6 €",
+    "wrong": [
+     "12 €",
+     "20 €"
+    ],
+    "tip": "Zieh alle drei Kosten ab.",
+    "why": "Genau. Diese eine Zeile macht dich zum Profi."
+   },
+   "t2": {
+    "q": "Spiele bringen 7 €, Kleidung 2 €. Du hast 30 € zum Einkaufen. Wofür?",
+    "right": "Vor allem Spiele",
+    "wrong": [
+     "Nur Kleidung, macht mehr Spaß",
+     "Alles in eine teure Uhr"
+    ],
+    "tip": "Frag deine Liste.",
+    "why": "Stark. Du entscheidest mit Zahlen, nicht mit Gefühl."
+   }
+  }
+ },
+ "en": {
+  "title": "Keep the books",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Fifteen=15 items sold. ^1:Did you make a *profit? | ^2:No ^3:#idea?",
+    0.55
+   ],
+   [
+    "b",
+    "*One *line per item: ^1:*bought, ^2:*sold, ^3:*costs, ^4:_profit.",
+    0.55
+   ],
+   [
+    "c",
+    "The *list shows ^1:what *works: | ^2:*games _seven~euros,=€7, ^3:*clothes *two.=€2. So more _games!",
+    0.55
+   ],
+   [
+    "d",
+    "*Note for the EU: ^1:from *thirty=30 sales ^2:or *two~thousand~euros=€2,000 a year ^3:*platforms _report it. | Ask *early about *registration.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Bought €8, sold €20, shipping €5, fee €1. Profit?",
+    "right": "€6",
+    "wrong": [
+     "€12",
+     "€20"
+    ],
+    "tip": "Take off all three costs.",
+    "why": "Exactly. That one line makes you a pro."
+   },
+   "t2": {
+    "q": "Games bring €7, clothes €2. You have €30 to buy stock. What for?",
+    "right": "Mostly games",
+    "wrong": [
+     "Only clothes, more fun",
+     "All into one expensive watch"
+    ],
+    "tip": "Ask your list.",
+    "why": "Strong. You decide with numbers, not feelings."
+   }
+  }
+ }
+}

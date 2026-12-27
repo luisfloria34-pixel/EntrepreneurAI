@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Récolte des avis",
+  "lines": {
+   "a": "Une vraie voix vaut plus que dix promesses.",
+   "b": "Demande le résultat : qu’est-ce qui a changé ? Pas seulement : c’était bien ?",
+   "c": "Puis demande la permission : nom, phrase, endroit.",
+   "d": "Ne jamais inventer ni modifier. C’est interdit dans l’UE et ça coûte la confiance."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle phrase vend le mieux ?",
+    "right": "Les clients trouvent vite les prix.",
+    "wrong": [
+     "Super, à refaire !",
+     "Contact sympa, tout va bien."
+    ],
+    "tip": "Laquelle dit ce qui a changé ?",
+    "why": "Exact. Un résultat, ça se visualise."
+   },
+   "t2": {
+    "q": "Permis ou pas ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Vraie citation avec accord",
+     "Un ami écrit comme client",
+     "Embellir la phrase",
+     "Prénom et commerce, demandé"
+    ],
+    "tip": "Un vrai client l’a-t-il dit ainsi ?",
+    "why": "Parfait. Ta réputation reste intacte."
+   }
+  }
+ },
+ "es": {
+  "title": "Pide opiniones",
+  "lines": {
+   "a": "Una voz real vale más que diez promesas.",
+   "b": "Pregunta por el resultado: ¿qué ha cambiado? No solo: ¿estuvo bien?",
+   "c": "Luego pide permiso: nombre, frase, lugar.",
+   "d": "Nunca inventar ni cambiar. En la UE está prohibido y cuesta confianza."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué frase vende mejor?",
+    "right": "Los clientes ven los precios al instante.",
+    "wrong": [
+     "¡Genial, repetiría!",
+     "Trato amable, todo bien."
+    ],
+    "tip": "¿Cuál dice qué cambió?",
+    "why": "Exacto. Un resultado se imagina."
+   },
+   "t2": {
+    "q": "¿Vale o no?",
+    "left": "Vale",
+    "right": "No vale",
+    "cards": [
+     "Cita real con permiso",
+     "Un amigo escribe como cliente",
+     "Embellecer la frase",
+     "Nombre y tienda, preguntado"
+    ],
+    "tip": "¿Lo dijo así un cliente real?",
+    "why": "Perfecto. Así tu nombre queda limpio."
+   }
+  }
+ },
+ "pt": {
+  "title": "Junte avaliações",
+  "lines": {
+   "a": "Uma voz real vale mais que dez promessas.",
+   "b": "Pergunte pelo resultado: o que mudou? Não só: foi bom?",
+   "c": "Depois peça permissão: nome, frase, lugar.",
+   "d": "Nunca inventar nem mudar. Na UE é proibido e custa confiança."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual frase vende melhor?",
+    "right": "Os clientes acham os preços na hora.",
+    "wrong": [
+     "Foi ótimo, faria de novo!",
+     "Contato legal, tudo certo."
+    ],
+    "tip": "Qual diz o que mudou?",
+    "why": "Exato. Um resultado todo mundo imagina."
+   },
+   "t2": {
+    "q": "Pode ou não?",
+    "left": "Pode",
+    "right": "Não pode",
+    "cards": [
+     "Citação real com permissão",
+     "Amigo escreve como cliente",
+     "Enfeitar a frase",
+     "Nome e loja, perguntado"
+    ],
+    "tip": "Um cliente real disse exatamente isso?",
+    "why": "Perfeito. Assim seu nome fica limpo."
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "So lernst du richtig",
+  "next": "Los geht es",
+  "lines": [
+   [
+    "a",
+    "Willkommen. | ^1:Du musst noch #nichts können.",
+    0.55
+   ],
+   [
+    "b",
+    "So geht es: ^1:*Video ansehen, ^2:im Video *mitdenken, ^3:dann _selbst _machen.",
+    0.55
+   ],
+   [
+    "c",
+    "Wer nichts wiederholt, ^1:*vergisst schnell. | ^2:_Kurz _und _oft schlägt ^3:lang und einmal.",
+    0.55
+   ],
+   [
+    "d",
+    "Zehn=10 Minuten am Tag _reichen. | ^1:Die App *erinnert dich. ^2:Los geht es.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was macht dich wirklich besser?",
+    "right": "Selbst ausprobieren",
+    "wrong": [
+     "Nur zuschauen",
+     "Alles auswendig lernen"
+    ],
+    "tip": "Vom Zuschauen lernt keiner Fahrrad fahren.",
+    "why": "Genau. Darum gibt es nach jedem Video eine kleine Mission."
+   },
+   "t2": {
+    "q": "Du tippst etwas Falsches an. Ist das schlimm?",
+    "right": "Nein, daraus lerne ich",
+    "wrong": [
+     "Ja, wie peinlich",
+     "Ja, ich höre auf"
+    ],
+    "tip": "Wo sind Fehler billiger als hier?",
+    "why": "Richtig. Fehler kosten hier nichts. Draußen schon."
+   }
+  }
+ },
+ "en": {
+  "title": "How to learn here",
+  "next": "Let's go",
+  "lines": [
+   [
+    "a",
+    "Welcome. | ^1:You don't have to know #anything yet.",
+    0.55
+   ],
+   [
+    "b",
+    "Here is how: ^1:*watch the video, ^2:*think along, ^3:then _do it _yourself.",
+    0.55
+   ],
+   [
+    "c",
+    "Without repeating, you ^1:*forget fast. | ^2:_Short _and _often beats ^3:long and once.",
+    0.55
+   ],
+   [
+    "d",
+    "Ten=10 minutes a day are _enough. | ^1:The app *reminds you. ^2:Let's go.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What really makes you better?",
+    "right": "Trying it yourself",
+    "wrong": [
+     "Only watching",
+     "Learning it all by heart"
+    ],
+    "tip": "Nobody learns to ride a bike by watching.",
+    "why": "Exactly. That is why every video ends with a small mission."
+   },
+   "t2": {
+    "q": "You tap a wrong answer. Is that bad?",
+    "right": "No, I learn from it",
+    "wrong": [
+     "Yes, how embarrassing",
+     "Yes, I quit"
+    ],
+    "tip": "Where are mistakes cheaper than here?",
+    "why": "Right. Mistakes cost nothing here. Out there they do."
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Séance d’essai",
+  "lines": {
+   "a": "Le cours d’essai n’est pas un exposé. C’est un diagnostic.",
+   "b": "Cherche les erreurs qui se répètent. Trois fois les fractions : c’est là que ça bloque.",
+   "c": "Pose trois questions : que sais-tu bien faire ? Où bloques-tu ? Pour quand ?",
+   "d": "À la fin, tu dis : le problème, le plan, le prochain rendez-vous."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Comment commence le cours d’essai ?",
+    "right": "Avec le dernier contrôle",
+    "wrong": [
+     "Avec mes meilleures notes",
+     "Avec un long exposé"
+    ],
+    "tip": "Chercher d’abord, expliquer ensuite.",
+    "why": "Exact. Un médecin questionne aussi avant."
+   },
+   "t2": {
+    "q": "Cette question aide-t-elle ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Calcule à voix haute",
+     "Pourquoi es-tu si paresseux ?",
+     "Quel exercice était le plus dur ?",
+     "Compris ? Oui ou non ?"
+    ],
+    "tip": "En sais-tu plus après ?",
+    "why": "Bravo. Les bonnes questions ouvrent l’esprit."
+   }
+  }
+ },
+ "es": {
+  "title": "Clase de prueba",
+  "lines": {
+   "a": "La clase de prueba no es una charla. Es un diagnóstico.",
+   "b": "Busca errores que se repiten. Tres veces fracciones: ahí falla.",
+   "c": "Haz tres preguntas: ¿qué se te da bien? ¿Dónde te atascas? ¿Para cuándo?",
+   "d": "Al final dices: el problema, el plan, la próxima cita."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Cómo empieza la clase de prueba?",
+    "right": "Con el último examen",
+    "wrong": [
+     "Con mis mejores notas",
+     "Con una charla larga"
+    ],
+    "tip": "Primero averiguar, luego explicar.",
+    "why": "Exacto. Un médico también pregunta antes."
+   },
+   "t2": {
+    "q": "¿Ayuda esta pregunta?",
+    "left": "Ayuda",
+    "right": "No ayuda",
+    "cards": [
+     "Calcula en voz alta",
+     "¿Por qué eres tan vago?",
+     "¿Qué ejercicio fue el más difícil?",
+     "¿Entendido? ¿Sí o no?"
+    ],
+    "tip": "¿Sabes más del problema después?",
+    "why": "Muy bien. Las buenas preguntas abren la mente."
+   }
+  }
+ },
+ "pt": {
+  "title": "Aula teste",
+  "lines": {
+   "a": "A aula teste não é uma palestra. É um diagnóstico.",
+   "b": "Procure erros que se repetem. Três vezes frações: aí está o problema.",
+   "c": "Faça três perguntas: no que você é bom? Onde trava? Para quando precisa?",
+   "d": "No fim você diz: o problema, o plano, a próxima data."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Como começa a aula teste?",
+    "right": "Com a última prova",
+    "wrong": [
+     "Com minhas melhores notas",
+     "Com uma longa palestra"
+    ],
+    "tip": "Primeiro descobrir, depois explicar.",
+    "why": "Exato. Um médico também pergunta antes."
+   },
+   "t2": {
+    "q": "Essa pergunta ajuda?",
+    "left": "Ajuda",
+    "right": "Não ajuda",
+    "cards": [
+     "Calcule em voz alta",
+     "Por que você é tão preguiçoso?",
+     "Qual exercício foi o mais difícil?",
+     "Entendeu? Sim ou não?"
+    ],
+    "tip": "Você sabe mais do problema depois?",
+    "why": "Muito bem. Boas perguntas abrem a mente."
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Filme simple",
+  "lines": {
+   "a": "Pas de caméra, pas de studio. Juste un téléphone, une fenêtre et du calme.",
+   "b": "Lumière de face. La fenêtre est derrière le téléphone, pas derrière toi.",
+   "c": "Le son bat l’image. Petite pièce, rideaux, téléphone tout près.",
+   "d": "Beaucoup regardent sans son. Donc toujours des sous-titres. Et trois prises courtes, pas une longue."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ton visage est sombre. Que changes-tu d’abord ?",
+    "right": "Me tourner vers la fenêtre",
+    "wrong": [
+     "Acheter une caméra chère",
+     "Mettre un filtre"
+    ],
+    "tip": "D’où vient la lumière ?",
+    "why": "Exact. Zéro euro et deux secondes."
+   },
+   "t2": {
+    "q": "Utile maintenant ou plus tard ?",
+    "left": "Maintenant",
+    "right": "Plus tard",
+    "cards": [
+     "Nettoyer l’objectif",
+     "Anneau lumineux à 80 €",
+     "Sous-titres",
+     "Micro professionnel"
+    ],
+    "tip": "Peux-tu commencer sans ?",
+    "why": "Bravo. Dix clips d’abord, puis le matériel."
+   }
+  }
+ },
+ "es": {
+  "title": "Graba simple",
+  "lines": {
+   "a": "Ni cámara ni estudio. Solo móvil, ventana y silencio.",
+   "b": "Luz de frente. La ventana detrás del móvil, no detrás de ti.",
+   "c": "El sonido gana a la imagen. Cuarto pequeño, cortinas, móvil cerca.",
+   "d": "Muchos miran sin sonido. Así que siempre subtítulos. Y tres tomas cortas, no una larga."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Tu cara sale oscura. ¿Qué cambias primero?",
+    "right": "Girarme hacia la ventana",
+    "wrong": [
+     "Comprar una cámara cara",
+     "Poner un filtro"
+    ],
+    "tip": "¿De dónde viene la luz?",
+    "why": "Exacto. Cero euros y dos segundos."
+   },
+   "t2": {
+    "q": "¿Ahora o después?",
+    "left": "Ahora",
+    "right": "Después",
+    "cards": [
+     "Limpiar la lente",
+     "Aro de luz de 80 €",
+     "Subtítulos",
+     "Micrófono profesional"
+    ],
+    "tip": "¿Puedes empezar hoy sin eso?",
+    "why": "Muy bien. Primero diez clips, luego equipo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Grave simples",
+  "lines": {
+   "a": "Sem câmera, sem estúdio. Só celular, janela e silêncio.",
+   "b": "Luz de frente. A janela atrás do celular, não atrás de você.",
+   "c": "O som vence a imagem. Quarto pequeno, cortinas, celular perto.",
+   "d": "Muitos assistem sem som. Então sempre legendas. E três cenas curtas, não uma longa."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Seu rosto está escuro. O que muda primeiro?",
+    "right": "Virar para a janela",
+    "wrong": [
+     "Comprar uma câmera cara",
+     "Colocar um filtro"
+    ],
+    "tip": "De onde vem a luz?",
+    "why": "Exato. Zero euros e dois segundos."
+   },
+   "t2": {
+    "q": "Agora ou depois?",
+    "left": "Agora",
+    "right": "Depois",
+    "cards": [
+     "Limpar a lente",
+     "Ring light de 80 €",
+     "Legendas",
+     "Microfone profissional"
+    ],
+    "tip": "Dá para começar hoje sem isso?",
+    "why": "Muito bem. Primeiro dez clipes, depois equipamento."
+   }
+  }
+ }
+}

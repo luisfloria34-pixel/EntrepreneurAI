@@ -1,0 +1,110 @@
+{
+ "de": {
+  "title": "Preise erhöhen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Deine Woche ist *voll, und jeder sagt ^1:_sofort _Ja. | Dann ist dein Preis ^2:#zu~niedrig.",
+    0.55
+   ],
+   [
+    "b",
+    "Zehn=10 Kunden zu fünfzehn=15 sind ^1:*hundertfünfzig~Euro.=150~€. | Neun=9 zu achtzehn=18 sind ^2:#hundertzweiundsechzig.=162~€.",
+    0.55
+   ],
+   [
+    "c",
+    "Kündige es ^1:*vier *Wochen vorher an. ^2:Kurz, ^3:freundlich, ^4:_ohne _Entschuldigung.",
+    0.55
+   ],
+   [
+    "d",
+    "Neue Kunden zahlen ^1:#sofort den neuen Preis. | Alte bekommen ^2:_etwas _Zeit.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Zehn Kunden zahlen je fünfzehn Euro. Du erhöhst auf achtzehn. Wie viele müssen mindestens bleiben, damit du nicht weniger verdienst?",
+    "low": "Das ist noch weniger als vorher.",
+    "tip": "Schön, aber es reichen auch weniger.",
+    "why": "Neun. Einer darf gehen, und du hast mehr Zeit."
+   },
+   "t2": {
+    "q": "Wie sagst du es deinen Kunden?",
+    "right": "Ab März kostet es 18 €. Danke für Ihr Vertrauen!",
+    "wrong": [
+     "Sorry, tut mir so leid, aber ich muss leider …",
+     "Gar nicht. Ich nehme einfach mehr."
+    ],
+    "tip": "Klar und freundlich. Du hast nichts falsch gemacht.",
+    "why": "Genau. Guter Preis, gutes Gewissen."
+   },
+   "t3": {
+    "q": "Frau Klein sagt: Das ist mir zu viel. Was bietest du an?",
+    "right": "Nur die großen Fenster für 12 €",
+    "wrong": [
+     "Alles wie früher, aber heimlich",
+     "Dann suchen Sie sich jemand anderen"
+    ],
+    "tip": "Weniger Preis heißt weniger Umfang.",
+    "why": "Stark. Sie bleibt, und dein Stundenlohn auch."
+   }
+  }
+ },
+ "en": {
+  "title": "Raise your prices",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Your week is *full, and everyone says ^1:_yes _at _once. | Then your price is ^2:#too~low.",
+    0.55
+   ],
+   [
+    "b",
+    "Ten=10 customers at fifteen=15 make ^1:*one~hundred~fifty~euros.=€150. | Nine=9 at eighteen=18 make ^2:#one~hundred~sixty-two.=€162.",
+    0.55
+   ],
+   [
+    "c",
+    "Announce it ^1:*four *weeks ahead. ^2:Short, ^3:friendly, ^4:_no _apology.",
+    0.55
+   ],
+   [
+    "d",
+    "New customers pay the new price ^1:#now. | Old ones get ^2:_a _little _time.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Ten customers pay fifteen euros each. You raise to eighteen. How many must stay so you don't earn less?",
+    "low": "That is still less than before.",
+    "tip": "Nice, but fewer are enough.",
+    "why": "Nine. One may leave, and you have more time."
+   },
+   "t2": {
+    "q": "How do you tell your customers?",
+    "right": "From March it is €18. Thank you for your trust!",
+    "wrong": [
+     "Sorry, I feel so bad, but I have to …",
+     "Not at all. I just charge more."
+    ],
+    "tip": "Clear and friendly. You did nothing wrong.",
+    "why": "Exactly. Fair price, clear conscience."
+   },
+   "t3": {
+    "q": "Ms Klein says: that is too much for me. What do you offer?",
+    "right": "Only the big windows for €12",
+    "wrong": [
+     "Everything as before, in secret",
+     "Then find someone else"
+    ],
+    "tip": "A lower price means less work.",
+    "why": "Strong. She stays, and so does your hourly pay."
+   }
+  }
+ }
+}

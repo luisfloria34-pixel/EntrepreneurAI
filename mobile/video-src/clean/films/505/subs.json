@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Rédige l’offre",
+  "lines": {
+   "a": "Fais vite un site. C’est combien ? Stop. D’abord le contenu.",
+   "b": "Note cinq choses : pages, photos, prix, date et corrections.",
+   "c": "Voici le prix : construction, photos, corrections. En tout douze heures.",
+   "d": "Prends la moitié avant. Alors c’est sérieux pour les deux."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Deux cent quarante euros pour douze heures. Combien par heure ?",
+    "right": "20 €",
+    "wrong": [
+     "12 €",
+     "24 €"
+    ],
+    "tip": "Divise par douze.",
+    "why": "Oui. Calcule-le avant chaque offre."
+   },
+   "t2": {
+    "q": "Après deux corrections, il veut aussi une boutique. Que dis-tu ?",
+    "right": "Volontiers, je fais une nouvelle offre.",
+    "wrong": [
+     "Bon, c’est compris.",
+     "Non, jamais !"
+    ],
+    "tip": "Une boutique n’est pas une virgule.",
+    "why": "Bravo. Plus de contenu, nouveau prix, bonne ambiance."
+   }
+  }
+ },
+ "es": {
+  "title": "Escribe la oferta",
+  "lines": {
+   "a": "Haz una web rápida. ¿Cuánto cuesta? Alto. Primero el alcance.",
+   "b": "Apunta cinco cosas: páginas, fotos, precio, fecha y correcciones.",
+   "c": "Así sale el precio: montaje, fotos, correcciones. En total doce horas.",
+   "d": "Cobra la mitad antes. Así va en serio para ambos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Doscientos cuarenta euros por doce horas. ¿Cuánto por hora?",
+    "right": "20 €",
+    "wrong": [
+     "12 €",
+     "24 €"
+    ],
+    "tip": "Divide entre doce.",
+    "why": "Correcto. Calcúlalo antes de cada oferta."
+   },
+   "t2": {
+    "q": "Tras dos correcciones quiere también una tienda. ¿Qué dices?",
+    "right": "Claro, le hago otra oferta.",
+    "wrong": [
+     "Vale, va incluido.",
+     "¡No, nunca!"
+    ],
+    "tip": "Una tienda no es una coma.",
+    "why": "Muy bien. Más alcance, nuevo precio, buen ambiente."
+   }
+  }
+ },
+ "pt": {
+  "title": "Escreva a oferta",
+  "lines": {
+   "a": "Faça um site rápido. Quanto custa? Pare. Primeiro o escopo.",
+   "b": "Anote cinco coisas: páginas, fotos, preço, prazo e correções.",
+   "c": "Assim se forma o preço: montagem, fotos, correções. Ao todo doze horas.",
+   "d": "Receba metade antes. Aí é sério para os dois."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Duzentos e quarenta euros por doze horas. Quanto por hora?",
+    "right": "20 €",
+    "wrong": [
+     "12 €",
+     "24 €"
+    ],
+    "tip": "Divida por doze.",
+    "why": "Certo. Calcule antes de cada oferta."
+   },
+   "t2": {
+    "q": "Depois de duas correções ele quer também uma loja. O que diz?",
+    "right": "Claro, faço uma nova oferta.",
+    "wrong": [
+     "Tudo bem, está incluído.",
+     "Não, nunca!"
+    ],
+    "tip": "Uma loja não é uma vírgula.",
+    "why": "Muito bem. Mais escopo, novo preço, bom clima."
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Tes motifs",
+  "lines": {
+   "a": "Un personnage connu sur un t-shirt ? C’est rapide. Et ça coûte très cher.",
+   "b": "Trois choses sont interdites : marques, personnages, citations et paroles d’autrui.",
+   "c": "Sûr : dessiné par toi, écrit par toi, ou avec une licence de vente.",
+   "d": "Images d’IA ? Lis les règles de l’outil. Et jamais dans le style d’un personnage connu."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Peux-tu l’imprimer ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Ton dessin d’un brochet",
+     "Logo de sport un peu modifié",
+     "Ta phrase sur le café",
+     "Une ligne d’une chanson"
+    ],
+    "tip": "L’as-tu vraiment inventé ?",
+    "why": "Parfait. Un peu modifié ne suffit pas."
+   },
+   "t2": {
+    "q": "Tu trouves une belle image sans infos. Que fais-tu ?",
+    "right": "Ne pas l’utiliser, dessiner",
+    "wrong": [
+     "L’utiliser, rien n’est écrit",
+     "Changer la couleur"
+    ],
+    "tip": "Pas d’info ne veut pas dire permis.",
+    "why": "Exact. Chaque image appartient à quelqu’un."
+   }
+  }
+ },
+ "es": {
+  "title": "Diseños propios",
+  "lines": {
+   "a": "¿Un personaje famoso en la camiseta? Es rápido. Y sale carísimo.",
+   "b": "Tres cosas prohibidas: marcas, personajes, frases y letras ajenas.",
+   "c": "Seguro: dibujado por ti, escrito por ti o con licencia de venta.",
+   "d": "¿Imágenes de IA? Revisa las reglas. Y nunca al estilo de un personaje famoso."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Puedes imprimirlo?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Tu dibujo de un lucio",
+     "Logo deportivo algo cambiado",
+     "Tu frase sobre el café",
+     "Una línea de una canción"
+    ],
+    "tip": "¿Lo inventaste tú de verdad?",
+    "why": "Perfecto. Cambiarlo un poco no basta."
+   },
+   "t2": {
+    "q": "Encuentras una imagen bonita sin datos. ¿Qué haces?",
+    "right": "No usarla, dibujar yo",
+    "wrong": [
+     "Usarla, no pone nada",
+     "Cambiar el color y usarla"
+    ],
+    "tip": "Sin aviso no es permiso.",
+    "why": "Exacto. Toda imagen es de alguien."
+   }
+  }
+ },
+ "pt": {
+  "title": "Artes próprias",
+  "lines": {
+   "a": "Um personagem famoso na camiseta? É rápido. E sai muito caro.",
+   "b": "Três coisas proibidas: marcas, personagens, frases e letras de outros.",
+   "c": "Seguro: desenhado por você, escrito por você ou com licença para venda.",
+   "d": "Imagens de IA? Veja as regras da ferramenta. E nunca no estilo de um personagem famoso."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pode imprimir isso?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Seu desenho de um peixe",
+     "Logo esportivo um pouco mudado",
+     "Sua frase sobre café",
+     "Uma linha de uma música"
+    ],
+    "tip": "Você inventou mesmo?",
+    "why": "Perfeito. Mudar um pouco não basta."
+   },
+   "t2": {
+    "q": "Você acha uma imagem bonita sem dados. O que faz?",
+    "right": "Não usar, desenhar eu",
+    "wrong": [
+     "Usar, não diz nada",
+     "Mudar a cor e usar"
+    ],
+    "tip": "Sem aviso não é permissão.",
+    "why": "Exato. Toda imagem é de alguém."
+   }
+  }
+ }
+}

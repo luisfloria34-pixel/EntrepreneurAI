@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Premiers revenus",
+  "lines": {
+   "a": "La première demande : cinquante euros pour un post. Est-ce que ça va à ton public ?",
+   "b": "Demande-toi : l’achèterais-je ? Est-ce que ça les aide ? Est-ce vrai ?",
+   "c": "Payé ? Alors écris publicité. Au début, bien lisible. Même pour des cadeaux.",
+   "d": "Ton prix : tournage, montage, droits. Avant dix-huit ans, tes parents signent."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Des pilules de régime pour tes jeunes abonnés. Que réponds-tu ?",
+    "right": "Non merci, ça ne va pas",
+    "wrong": [
+     "Pour 100 €, volontiers",
+     "Oui, mais sans commentaire"
+    ],
+    "tip": "Et si ça fait du mal ?",
+    "why": "Bravo. La confiance vaut plus que cinquante euros."
+   },
+   "t2": {
+    "q": "Faut-il écrire « publicité » ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Reçu 50 € pour un post",
+     "Casserole offerte contre un post",
+     "Casserole achetée, sans contrat",
+     "Code promo avec commission"
+    ],
+    "tip": "Reçois-tu quelque chose ?",
+    "why": "Parfait. La transparence n’est pas un défaut."
+   }
+  }
+ },
+ "es": {
+  "title": "Primeros ingresos",
+  "lines": {
+   "a": "La primera oferta: cincuenta euros por un post. ¿Encaja con tu gente?",
+   "b": "Pregúntate: ¿lo compraría yo? ¿Les ayuda? ¿Es verdad lo que digo?",
+   "c": "¿Pagado? Entonces pon publicidad. Al inicio, bien legible. También con regalos.",
+   "d": "Tu precio: grabar, editar, derechos. Con menos de dieciocho firman tus padres."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pastillas de dieta para tus seguidores jóvenes. ¿Qué respondes?",
+    "right": "No, gracias, no encaja",
+    "wrong": [
+     "Por 100 €, claro",
+     "Sí, pero sin comentar"
+    ],
+    "tip": "¿Y si le hace daño a alguien?",
+    "why": "Muy bien. La confianza vale más que cincuenta euros."
+   },
+   "t2": {
+    "q": "¿Hay que poner «publicidad»?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Recibí 50 € por un post",
+     "Olla gratis a cambio de mostrarla",
+     "Olla comprada por mí, sin trato",
+     "Código con comisión"
+    ],
+    "tip": "¿Recibes algo a cambio?",
+    "why": "Perfecto. Ser abierto no es malo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Primeira renda",
+  "lines": {
+   "a": "A primeira proposta: cinquenta euros por um post. Combina com o seu público?",
+   "b": "Pergunte-se: eu compraria? Ajuda eles? O que digo é verdade?",
+   "c": "Pago? Então escreva publicidade. No início, bem legível. Até com presentes.",
+   "d": "Seu preço: gravar, editar, direitos. Com menos de dezoito, seus pais assinam."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pílulas de dieta para seus seguidores jovens. O que responde?",
+    "right": "Não, obrigado, não combina",
+    "wrong": [
+     "Por 100 €, claro",
+     "Sim, mas sem comentar"
+    ],
+    "tip": "E se fizer mal a alguém?",
+    "why": "Muito bem. Confiança vale mais que cinquenta euros."
+   },
+   "t2": {
+    "q": "Precisa escrever “publicidade”?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Recebi 50 € por um post",
+     "Panela grátis em troca de mostrar",
+     "Panela comprada por mim, sem acordo",
+     "Cupom com comissão"
+    ],
+    "tip": "Você recebe algo em troca?",
+    "why": "Perfeito. Ser aberto não é desvantagem."
+   }
+  }
+ }
+}

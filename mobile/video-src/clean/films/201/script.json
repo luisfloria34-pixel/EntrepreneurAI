@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Deine Nische",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Ich mache *alles mit Design. | Das sagen ^1:_tausend andere *auch.",
+    0.55
+   ],
+   [
+    "b",
+    "Eine Nische ist ^1:*eine *Leistung plus ^2:*eine *Kundschaft. | ^3:_Speisekarten für kleine Cafés.",
+    0.55
+   ],
+   [
+    "c",
+    "Prüf sie mit *drei Fragen: ^1:Kann ich *zehn=10 Kunden nennen? ^2:Haben sie *Geld? ^3:Nervt sie das _jetzt?",
+    0.55
+   ],
+   [
+    "d",
+    "Du bleibst nicht *ewig dort. | ^1:Eine Nische ist dein ^2:#Start, kein Käfig.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Nische oder zu breit?",
+    "left": "Nische",
+    "right": "Zu breit",
+    "cards": [
+     [
+      "Flyer für Sportvereine",
+      0
+     ],
+     [
+      "Irgendwas mit Internet",
+      1
+     ],
+     [
+      "Produkttexte für Schmuckläden",
+      0
+     ],
+     [
+      "Logos für alle",
+      1
+     ]
+    ],
+    "tip": "Stehen Leistung und Kundschaft drin?",
+    "why": "Genau. Wer dich braucht, erkennt sich sofort."
+   },
+   "t2": {
+    "q": "Ein Café sucht jemanden für die neue Karte. Wen ruft es an?",
+    "right": "Speisekarten für Cafés",
+    "wrong": [
+     "Kreative Lösungen aller Art",
+     "Design, Umzug und Webseiten"
+    ],
+    "tip": "Wer hat das sicher schon mal gemacht?",
+    "why": "Richtig. Spezialisten wirken sicherer."
+   }
+  }
+ },
+ "en": {
+  "title": "Your niche",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "I do *everything with design. | ^1:_Thousands of others say that *too.",
+    0.55
+   ],
+   [
+    "b",
+    "A niche is ^1:*one *service plus ^2:*one *group. | ^3:_Menus for small cafés.",
+    0.55
+   ],
+   [
+    "c",
+    "Check it with *three questions: ^1:can I name *ten=10 customers? ^2:Do they have *money? ^3:Does it annoy them _now?",
+    0.55
+   ],
+   [
+    "d",
+    "You won't stay there *forever. | ^1:A niche is your ^2:#start, not a cage.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Niche or too broad?",
+    "left": "Niche",
+    "right": "Too broad",
+    "cards": [
+     [
+      "Flyers for sports clubs",
+      0
+     ],
+     [
+      "Something with the internet",
+      1
+     ],
+     [
+      "Product texts for jewellers",
+      0
+     ],
+     [
+      "Logos for everyone",
+      1
+     ]
+    ],
+    "tip": "Does it name a service and a group?",
+    "why": "Exactly. The right people see themselves at once."
+   },
+   "t2": {
+    "q": "A café needs a new menu. Who does it call?",
+    "right": "Menus for cafés",
+    "wrong": [
+     "Creative solutions of all kinds",
+     "Design, moving and websites"
+    ],
+    "tip": "Who has surely done this before?",
+    "why": "Right. Specialists feel safer."
+   }
+  }
+ }
+}

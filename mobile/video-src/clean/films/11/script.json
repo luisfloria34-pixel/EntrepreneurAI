@@ -1,0 +1,148 @@
+{
+ "de": {
+  "title": "Kunden behalten",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Einen neuen Kunden *finden: ^1:_viele Gespräche. | Einen alten *behalten: ^2:#eine~Nachricht.",
+    0.55
+   ],
+   [
+    "b",
+    "Melde dich *von *allein: ^1:nach *drei *Tagen, ^2:nach *vier *Wochen, ^3:vor der _nächsten _Saison.",
+    0.55
+   ],
+   [
+    "c",
+    "Merk dir *Kleinigkeiten: ^1:den Hund, ^2:die kaputte Klingel. | Das macht dich ^3:#unersetzlich.",
+    0.55
+   ],
+   [
+    "d",
+    "Kommt jemand nicht wieder? ^1:*Frag, warum. | Die Antwort ist ^2:_mehr _wert als Lob.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Auftrag fertig, alle zufrieden. Was macht ein Profi drei Tage später?",
+    "right": "Kurz fragen, ob alles passt",
+    "wrong": [
+     "Warten, bis sich jemand meldet",
+     "Jeden Tag Werbung schicken"
+    ],
+    "tip": "Nicht stumm, aber auch nicht nervig.",
+    "why": "Genau. Eine Nachricht, zehn Sekunden, ein Kunde mehr."
+   },
+   "t2": {
+    "q": "Darf das in deine Kundenliste?",
+    "left": "Ja",
+    "right": "Lieber nicht",
+    "cards": [
+     [
+      "Mag Termine am Morgen",
+      0
+     ],
+     [
+      "Ist krank, hat Diabetes",
+      1
+     ],
+     [
+      "Letzter Auftrag: 12. Mai",
+      0
+     ],
+     [
+      "Schlüssel liegt unter der Matte",
+      1
+     ]
+    ],
+    "tip": "Wäre es schlimm, wenn jemand die Liste findet?",
+    "why": "Stark. Nur das Nötigste, nichts Privates."
+   },
+   "t3": {
+    "q": "Er sagt: Du kamst zweimal zu spät. Was antwortest du?",
+    "right": "Danke. Der nächste Termin ist pünktlich.",
+    "wrong": [
+     "Der Bus war schuld, nicht ich.",
+     "Andere sind viel schlimmer."
+    ],
+    "tip": "Kritik ist ein Geschenk. Nimm es an.",
+    "why": "Richtig. Bedanken, ändern, zeigen."
+   }
+  }
+ },
+ "en": {
+  "title": "Keep customers",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Finding a new customer: ^1:_many talks. | *Keeping an old one: ^2:#one~message.",
+    0.55
+   ],
+   [
+    "b",
+    "Get in touch *first: ^1:after *three *days, ^2:after *four *weeks, ^3:before the _next _season.",
+    0.55
+   ],
+   [
+    "c",
+    "Remember *small *things: ^1:the dog, ^2:the broken bell. | That makes you ^3:#hard~to~replace.",
+    0.55
+   ],
+   [
+    "d",
+    "Someone doesn't come back? ^1:*Ask why. | The answer is ^2:_worth _more than praise.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Job done, all happy. What does a pro do three days later?",
+    "right": "Briefly ask if all is well",
+    "wrong": [
+     "Wait until someone calls",
+     "Send ads every day"
+    ],
+    "tip": "Not silent, but not annoying either.",
+    "why": "Exactly. One message, ten seconds, one customer kept."
+   },
+   "t2": {
+    "q": "May this go into your customer list?",
+    "left": "Yes",
+    "right": "Better not",
+    "cards": [
+     [
+      "Likes morning dates",
+      0
+     ],
+     [
+      "Is ill, has diabetes",
+      1
+     ],
+     [
+      "Last job: 12 May",
+      0
+     ],
+     [
+      "Key is under the mat",
+      1
+     ]
+    ],
+    "tip": "Would it be bad if someone found the list?",
+    "why": "Strong. Only what you need, nothing private."
+   },
+   "t3": {
+    "q": "He says: you were late twice. What do you answer?",
+    "right": "Thanks. Next time I will be on time.",
+    "wrong": [
+     "It was the bus, not me.",
+     "Others are much worse."
+    ],
+    "tip": "Criticism is a gift. Take it.",
+    "why": "Right. Thank, change, show."
+   }
+  }
+ }
+}

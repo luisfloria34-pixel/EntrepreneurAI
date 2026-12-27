@@ -1,0 +1,124 @@
+{
+ "de": {
+  "title": "Sauber abliefern",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Du arbeitest *eine *Woche. ^1:Dann sagt sie: | Ich dachte an etwas ^2:#ganz~anderes.",
+    0.55
+   ],
+   [
+    "b",
+    "Darum *früh zeigen: ^1:_Skizze nach einem Tag, ^2:*Entwurf nach drei, ^3:dann *fertig.",
+    0.55
+   ],
+   [
+    "c",
+    "Frag nicht: ^1:Gefällt es dir? | Frag: ^2:Was soll der *Gast zuerst _sehen?",
+    0.55
+   ],
+   [
+    "d",
+    "Zum Schluss: ^1:*richtige *Datei, ^2:kurze *Anleitung, ^3:*Rechnung. | ^4:_Pünktlich.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Wie hättest du das früher gemerkt?",
+    "right": "Skizze nach einem Tag zeigen",
+    "wrong": [
+     "Noch länger daran arbeiten",
+     "Weniger fragen"
+    ],
+    "tip": "Was kostet dich eine Skizze? Zehn Minuten.",
+    "why": "Genau. Früh zeigen spart eine Woche."
+   },
+   "t2": {
+    "q": "Was passiert wann?",
+    "pairs": [
+     [
+      "Tag 1",
+      "Skizze zeigen"
+     ],
+     [
+      "Tag 3",
+      "Entwurf und Feedback"
+     ],
+     [
+      "Tag 5",
+      "Korrekturen einbauen"
+     ],
+     [
+      "Tag 7",
+      "Datei und Rechnung"
+     ]
+    ],
+    "tip": "Erst zeigen, dann verbessern, dann abgeben.",
+    "why": "Perfekt. So weiß jeder, was als Nächstes kommt."
+   }
+  }
+ },
+ "en": {
+  "title": "Deliver cleanly",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "You work for *a *week. ^1:Then she says: | I had something ^2:#totally~different in mind.",
+    0.55
+   ],
+   [
+    "b",
+    "So show it *early: ^1:_sketch after one day, ^2:*draft after three, ^3:then *final.",
+    0.55
+   ],
+   [
+    "c",
+    "Don't ask: ^1:do you like it? | Ask: ^2:what should the *guest _see first?",
+    0.55
+   ],
+   [
+    "d",
+    "At the end: ^1:the *right *file, ^2:a short *guide, ^3:the *invoice. | ^4:_On _time.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "How would you have noticed earlier?",
+    "right": "Show a sketch after one day",
+    "wrong": [
+     "Work on it even longer",
+     "Ask fewer questions"
+    ],
+    "tip": "What does a sketch cost you? Ten minutes.",
+    "why": "Exactly. Showing early saves a week."
+   },
+   "t2": {
+    "q": "What happens when?",
+    "pairs": [
+     [
+      "Day 1",
+      "Show the sketch"
+     ],
+     [
+      "Day 3",
+      "Draft and feedback"
+     ],
+     [
+      "Day 5",
+      "Build in the changes"
+     ],
+     [
+      "Day 7",
+      "File and invoice"
+     ]
+    ],
+    "tip": "Show first, then improve, then deliver.",
+    "why": "Perfect. Everyone knows what comes next."
+   }
+  }
+ }
+}

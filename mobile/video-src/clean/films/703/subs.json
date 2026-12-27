@@ -1,0 +1,83 @@
+{
+ "fr": {
+  "title": "Calcule la marge",
+  "lines": {
+   "a": "T-shirt à vingt-deux euros. Tu te vois déjà riche. Attends.",
+   "b": "D’abord : impression dix, envoi quatre, frais deux. Il reste six euros.",
+   "c": "Une remise ? Dix pour cent, c’est deux euros vingt. Plus d’un tiers de ton bénéfice.",
+   "d": "Calcule chaque produit avant. Moins de cinq euros de bénéfice ? Augmente le prix."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Coût par t-shirt : seize euros. Tu veux au moins huit euros. Quel prix suffit juste ?",
+    "low": "Le bénéfice est trop petit.",
+    "tip": "Ça suffit, mais moins cher marche.",
+    "why": "Vingt-quatre euros. Coûts plus bénéfice."
+   },
+   "t2": {
+    "q": "Un client veut 5 € de remise. Ton bénéfice est 6 €. Que dis-tu ?",
+    "right": "Pour deux t-shirts, l’envoi est offert",
+    "wrong": [
+     "D’accord, 5 € de moins",
+     "Va ailleurs"
+    ],
+    "tip": "Propose quelque chose de rentable aussi pour toi.",
+    "why": "Bravo. Il économise, tu gagnes quand même."
+   }
+  }
+ },
+ "es": {
+  "title": "Calcula el margen",
+  "lines": {
+   "a": "Camiseta a veintidós euros. Ya te ves rico. Espera.",
+   "b": "Primero: impresión diez, envío cuatro, comisión dos. Quedan seis euros.",
+   "c": "¿Un descuento? El diez por ciento son dos euros veinte. Más de un tercio de tu ganancia.",
+   "d": "Calcula cada producto antes. ¿Menos de cinco euros de ganancia? Sube el precio."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Coste por camiseta: dieciséis euros. Quieres al menos ocho. ¿Qué precio basta justo?",
+    "low": "La ganancia es aún poca.",
+    "tip": "Basta, pero puede ser menos.",
+    "why": "Veinticuatro euros. Costes más ganancia."
+   },
+   "t2": {
+    "q": "Un cliente pide 5 € menos. Tu ganancia es 6 €. ¿Qué dices?",
+    "right": "Con dos camisetas, el envío gratis",
+    "wrong": [
+     "Claro, 5 € menos",
+     "Compra en otro sitio"
+    ],
+    "tip": "Ofrece algo que también te convenga.",
+    "why": "Muy bien. Él ahorra, tú ganas igual."
+   }
+  }
+ },
+ "pt": {
+  "title": "Calcule a margem",
+  "lines": {
+   "a": "Camiseta por vinte e dois euros. Já se vê rico. Espere.",
+   "b": "Primeiro: impressão dez, envio quatro, taxa dois. Sobram seis euros.",
+   "c": "Um desconto? Dez por cento são dois euros e vinte. Mais de um terço do seu lucro.",
+   "d": "Calcule cada produto antes. Menos de cinco euros de lucro? Suba o preço."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Custo por camiseta: dezesseis euros. Você quer pelo menos oito. Que preço basta?",
+    "low": "O lucro ainda é pequeno.",
+    "tip": "Basta, mas dá para ser menos.",
+    "why": "Vinte e quatro euros. Custos mais lucro."
+   },
+   "t2": {
+    "q": "Um cliente pede 5 € de desconto. Seu lucro é 6 €. O que diz?",
+    "right": "Levando duas, o envio é grátis",
+    "wrong": [
+     "Claro, 5 € a menos",
+     "Compre em outro lugar"
+    ],
+    "tip": "Ofereça algo que valha para você também.",
+    "why": "Muito bem. Ele economiza, você ganha mesmo assim."
+   }
+  }
+ }
+}

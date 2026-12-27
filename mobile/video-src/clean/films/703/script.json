@@ -1,0 +1,90 @@
+{
+ "de": {
+  "title": "Marge rechnen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Shirt für ^1:*zweiundzwanzig~Euro.=22~€. | Du siehst schon den ^2:_Reichtum. ^3:#Moment.",
+    0.55
+   ],
+   [
+    "b",
+    "Erst gehen weg: ^1:*Druck *zehn,=10~€, ^2:*Versand *vier,=4~€, ^3:*Gebühr *zwei.=2~€. | ^4:_Sechs~Euro=6~€ bleiben.",
+    0.55
+   ],
+   [
+    "c",
+    "*Rabatt? ^1:Zehn~Prozent=10~% sind *zwei~Euro~zwanzig.=2,20~€. | Das ist mehr als ein ^2:#Drittel deines ^3:_Gewinns.",
+    0.55
+   ],
+   [
+    "d",
+    "Rechne *jedes Produkt ^1:*vorher durch. | ^2:Unter _fünf~Euro=5~€ Gewinn? ^3:#Preis~rauf.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Kosten pro Shirt: sechzehn Euro. Du willst mindestens acht Euro Gewinn. Welcher Preis reicht gerade?",
+    "low": "Der Gewinn ist noch zu klein.",
+    "tip": "Reicht, aber es geht günstiger.",
+    "why": "Vierundzwanzig Euro. Kosten plus Gewinn, fertig."
+   },
+   "t2": {
+    "q": "Kunde fragt nach 5 € Rabatt. Dein Gewinn ist 6 €. Was sagst du?",
+    "right": "Bei zwei Shirts schenke ich dir den Versand",
+    "wrong": [
+     "Klar, 5 € weniger",
+     "Geh woanders kaufen"
+    ],
+    "tip": "Biete etwas, das sich auch für dich lohnt.",
+    "why": "Stark. Er spart, du verdienst trotzdem."
+   }
+  }
+ },
+ "en": {
+  "title": "Work out margin",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Shirt for ^1:*twenty-two~euros.=€22. | You can already see the ^2:_riches. ^3:#Wait.",
+    0.55
+   ],
+   [
+    "b",
+    "First comes off: ^1:*print *ten,=€10, ^2:*shipping *four,=€4, ^3:*fee *two.=€2. | ^4:_Six~euros=€6 stay.",
+    0.55
+   ],
+   [
+    "c",
+    "A *discount? ^1:Ten~percent=10~% is *two~euros~twenty.=€2.20. | That is more than a ^2:#third of your ^3:_profit.",
+    0.55
+   ],
+   [
+    "d",
+    "Do the maths for *every product ^1:*first. | ^2:Under _five~euros=€5 profit? ^3:#Raise~the~price.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Cost per shirt: sixteen euros. You want at least eight euros profit. Which price is just enough?",
+    "low": "The profit is still too small.",
+    "tip": "Enough, but it could be cheaper.",
+    "why": "Twenty-four euros. Costs plus profit, done."
+   },
+   "t2": {
+    "q": "A customer asks for €5 off. Your profit is €6. What do you say?",
+    "right": "Buy two and shipping is free",
+    "wrong": [
+     "Sure, €5 less",
+     "Go shop elsewhere"
+    ],
+    "tip": "Offer something that pays for you too.",
+    "why": "Strong. He saves, you still earn."
+   }
+  }
+ }
+}

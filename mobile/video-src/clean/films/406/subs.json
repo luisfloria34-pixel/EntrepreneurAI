@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Bouche-à-oreille",
+  "lines": {
+   "a": "Tim a réussi. Sa mère rayonne. C’est le moment de demander.",
+   "b": "Demande une personne : quelqu’un de la classe de Tim a-t-il du mal en maths ?",
+   "c": "Deux élèves ensemble ? Chacun paie dix, tu gagnes vingt. Pour la même heure.",
+   "d": "Reste correct : jamais aborder un enfant, toujours passer par les parents. Note tes recettes."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle question amène un nouvel élève ?",
+    "right": "Quelqu’un de la classe a du mal ?",
+    "wrong": [
+     "Vous pouvez faire de la pub ?",
+     "Vous connaissez des gens ?"
+    ],
+    "tip": "Laquelle lui fait penser à un nom ?",
+    "why": "Exact. Classe, matière, nom."
+   },
+   "t2": {
+    "q": "Trois élèves, 8 € chacun. Combien rapporte l’heure ?",
+    "right": "24 €",
+    "wrong": [
+     "8 €",
+     "15 €"
+    ],
+    "tip": "Trois fois huit.",
+    "why": "Bravo. Moins cher pour eux, plus pour toi."
+   }
+  }
+ },
+ "es": {
+  "title": "Boca a boca",
+  "lines": {
+   "a": "Tim lo logró. Su madre está radiante. Ahora preguntas.",
+   "b": "Pregunta por una persona: ¿alguien de la clase de Tim va mal en matemáticas?",
+   "c": "¿Dos alumnos juntos? Cada uno paga diez, tú ganas veinte. Por la misma hora.",
+   "d": "Sé correcto: nunca abordes a niños, siempre con los padres. Apunta tus ingresos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué pregunta trae un alumno nuevo?",
+    "right": "¿Alguien de la clase va mal?",
+    "wrong": [
+     "¿Puede hacer publicidad?",
+     "¿Conoce gente?"
+    ],
+    "tip": "¿Con cuál piensa en un nombre?",
+    "why": "Exacto. Clase, materia, nombre."
+   },
+   "t2": {
+    "q": "Tres alumnos, 8 € cada uno. ¿Cuánto da la hora?",
+    "right": "24 €",
+    "wrong": [
+     "8 €",
+     "15 €"
+    ],
+    "tip": "Tres por ocho.",
+    "why": "Muy bien. Más barato para ellos, más para ti."
+   }
+  }
+ },
+ "pt": {
+  "title": "Boca a boca",
+  "lines": {
+   "a": "Tim conseguiu. A mãe está radiante. Agora você pergunta.",
+   "b": "Pergunte por uma pessoa: alguém da turma do Tim tem dificuldade em matemática?",
+   "c": "Dois alunos juntos? Cada um paga dez, você ganha vinte. Pela mesma hora.",
+   "d": "Seja correto: nunca aborde crianças, sempre pelos pais. Anote sua receita."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual pergunta traz um novo aluno?",
+    "right": "Alguém da turma tem dificuldade?",
+    "wrong": [
+     "Pode fazer propaganda?",
+     "Conhece gente?"
+    ],
+    "tip": "Com qual ela pensa em um nome?",
+    "why": "Exato. Turma, matéria, nome."
+   },
+   "t2": {
+    "q": "Três alunos, 8 € cada. Quanto rende a hora?",
+    "right": "24 €",
+    "wrong": [
+     "8 €",
+     "15 €"
+    ],
+    "tip": "Três vezes oito.",
+    "why": "Muito bem. Mais barato para eles, mais para você."
+   }
+  }
+ }
+}

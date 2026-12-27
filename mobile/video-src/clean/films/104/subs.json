@@ -1,0 +1,128 @@
+{
+ "fr": {
+  "title": "Livrer de façon fiable",
+  "lines": {
+   "a": "Le talent, c’est bien. Être à l’heure, c’est mieux. On peut compter dessus.",
+   "b": "Trois messages suffisent : confirmer, rappeler la veille, demander après.",
+   "c": "Tu n’y arrives pas ? Préviens tout de suite. Et propose une nouvelle date.",
+   "d": "Prends une photo avant et après. Elle montre ton travail et te protège."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qu’écris-tu et quand ?",
+    "pairs": [
+     "Confirmer le rendez-vous",
+     "Rappeler brièvement",
+     "Donner la nouvelle heure",
+     "Demander si tout va"
+    ],
+    "tip": "Que veut savoir la cliente à ce moment ?",
+    "why": "Parfait. Écrire, ça fait pro."
+   },
+   "t2": {
+    "q": "Tu es malade. Mme Klein attend à 10 h. Qu’écris-tu à 7 h ?",
+    "right": "Je suis malade. Mardi à 16 h, ça va ?",
+    "wrong": [
+     "Rien. Elle verra bien à 10 h.",
+     "Mon chien a mangé le planning."
+    ],
+    "tip": "Tôt, honnête, avec une solution.",
+    "why": "Exact. Annuler, c’est permis. Disparaître, non."
+   },
+   "t3": {
+    "q": "Le client dit : cette rayure vient de toi ! Qu’est-ce qui aide ?",
+    "right": "Ma photo d’avant",
+    "wrong": [
+     "Parler plus fort que lui",
+     "Ne plus répondre"
+    ],
+    "tip": "Qu’est-ce qui prouve l’état d’avant ?",
+    "why": "Oui. Montre-la calmement, clarifie, continue."
+   }
+  }
+ },
+ "es": {
+  "title": "Cumplir siempre",
+  "lines": {
+   "a": "El talento está bien. Ser puntual es mejor. Se puede contar con ello.",
+   "b": "Bastan tres mensajes: confirmar, recordar el día antes, preguntar después.",
+   "c": "¿No llegas? Avisa enseguida. Y propón una nueva fecha.",
+   "d": "Haz una foto antes y después. Muestra tu trabajo y te protege."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué escribes y cuándo?",
+    "pairs": [
+     "Confirmar la cita",
+     "Recordar brevemente",
+     "Decir la nueva hora",
+     "Preguntar si todo está bien"
+    ],
+    "tip": "¿Qué quiere saber la clienta en ese momento?",
+    "why": "Perfecto. Escribir te hace parecer un profesional."
+   },
+   "t2": {
+    "q": "Estás enfermo. La señora Klein espera a las 10. ¿Qué escribes a las 7?",
+    "right": "Estoy enfermo. ¿Le va bien el martes a las 16?",
+    "wrong": [
+     "Nada. Ya lo notará a las 10.",
+     "Mi perro se comió la agenda."
+    ],
+    "tip": "Pronto, honesto y con solución.",
+    "why": "Exacto. Cancelar está bien. Desaparecer, no."
+   },
+   "t3": {
+    "q": "El cliente dice: ¡ese arañazo es tuyo! ¿Qué ayuda ahora?",
+    "right": "Mi foto de antes",
+    "wrong": [
+     "Hablar más alto que él",
+     "No responder más"
+    ],
+    "tip": "¿Qué demuestra cómo estaba antes?",
+    "why": "Correcto. Enséñala con calma, aclara y sigue."
+   }
+  }
+ },
+ "pt": {
+  "title": "Entregar com confiança",
+  "lines": {
+   "a": "Talento é bom. Ser pontual é melhor. Dá para confiar nisso.",
+   "b": "Três mensagens bastam: confirmar, lembrar na véspera, perguntar depois.",
+   "c": "Não vai dar? Avise na hora. E já ofereça uma nova data.",
+   "d": "Tire uma foto antes e depois. Ela mostra seu trabalho e protege você."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O que você escreve e quando?",
+    "pairs": [
+     "Confirmar a data",
+     "Lembrar rapidinho",
+     "Dizer o novo horário",
+     "Perguntar se está tudo certo"
+    ],
+    "tip": "O que a cliente quer saber nesse momento?",
+    "why": "Perfeito. Quem escreve parece profissional."
+   },
+   "t2": {
+    "q": "Você está doente. A sra. Klein espera às 10. O que escreve às 7?",
+    "right": "Estou doente. Terça às 16 h funciona?",
+    "wrong": [
+     "Nada. Ela vai notar às 10.",
+     "Meu cachorro comeu a agenda."
+    ],
+    "tip": "Cedo, honesto e com solução.",
+    "why": "Exato. Cancelar tudo bem. Sumir, não."
+   },
+   "t3": {
+    "q": "O cliente diz: esse risco foi você! O que ajuda agora?",
+    "right": "Minha foto de antes",
+    "wrong": [
+     "Falar mais alto que ele",
+     "Não responder mais"
+    ],
+    "tip": "O que prova como estava antes?",
+    "why": "Certo. Mostre com calma, esclareça e siga."
+   }
+  }
+ }
+}

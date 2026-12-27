@@ -1,0 +1,98 @@
+{
+ "fr": {
+  "title": "Livre proprement",
+  "lines": {
+   "a": "Tu travailles une semaine. Puis elle dit : je pensais à tout autre chose.",
+   "b": "Alors montre tôt : croquis après un jour, projet après trois, puis final.",
+   "c": "Ne demande pas : ça vous plaît ? Demande : que doit voir le client en premier ?",
+   "d": "À la fin : le bon fichier, un court guide, la facture. À l’heure."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Comment l’aurais-tu su plus tôt ?",
+    "right": "Montrer un croquis après un jour",
+    "wrong": [
+     "Y travailler plus longtemps",
+     "Poser moins de questions"
+    ],
+    "tip": "Un croquis coûte quoi ? Dix minutes.",
+    "why": "Exact. Montrer tôt économise une semaine."
+   },
+   "t2": {
+    "q": "Que se passe-t-il quand ?",
+    "pairs": [
+     "Montrer le croquis",
+     "Projet et retours",
+     "Intégrer les corrections",
+     "Fichier et facture"
+    ],
+    "tip": "Montrer, améliorer, livrer.",
+    "why": "Parfait. Chacun sait la suite."
+   }
+  }
+ },
+ "es": {
+  "title": "Entrega bien",
+  "lines": {
+   "a": "Trabajas una semana. Luego dice: pensaba en algo muy distinto.",
+   "b": "Por eso enseña pronto: boceto tras un día, borrador tras tres, luego final.",
+   "c": "No preguntes: ¿le gusta? Pregunta: ¿qué debe ver primero el cliente?",
+   "d": "Al final: el archivo correcto, una guía breve, la factura. A tiempo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Cómo lo habrías notado antes?",
+    "right": "Enseñar un boceto tras un día",
+    "wrong": [
+     "Trabajar aún más",
+     "Preguntar menos"
+    ],
+    "tip": "¿Qué cuesta un boceto? Diez minutos.",
+    "why": "Exacto. Enseñar pronto ahorra una semana."
+   },
+   "t2": {
+    "q": "¿Qué pasa cuándo?",
+    "pairs": [
+     "Enseñar el boceto",
+     "Borrador y opinión",
+     "Hacer las correcciones",
+     "Archivo y factura"
+    ],
+    "tip": "Enseñar, mejorar, entregar.",
+    "why": "Perfecto. Todos saben qué viene."
+   }
+  }
+ },
+ "pt": {
+  "title": "Entregue bem",
+  "lines": {
+   "a": "Você trabalha uma semana. Aí ela diz: eu pensava em algo bem diferente.",
+   "b": "Então mostre cedo: esboço após um dia, rascunho após três, depois final.",
+   "c": "Não pergunte: gostou? Pergunte: o que o cliente deve ver primeiro?",
+   "d": "No fim: o arquivo certo, um guia curto, a fatura. No prazo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Como teria percebido antes?",
+    "right": "Mostrar um esboço após um dia",
+    "wrong": [
+     "Trabalhar ainda mais",
+     "Perguntar menos"
+    ],
+    "tip": "Quanto custa um esboço? Dez minutos.",
+    "why": "Exato. Mostrar cedo poupa uma semana."
+   },
+   "t2": {
+    "q": "O que acontece quando?",
+    "pairs": [
+     "Mostrar o esboço",
+     "Rascunho e retorno",
+     "Fazer as correções",
+     "Arquivo e fatura"
+    ],
+    "tip": "Mostrar, melhorar, entregar.",
+    "why": "Perfeito. Todos sabem o que vem depois."
+   }
+  }
+ }
+}

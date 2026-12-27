@@ -1,0 +1,158 @@
+{
+ "de": {
+  "title": "Dein nächster Sprung",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Du machst *vieles. Aber ^1:_wenig davon bringt das ^2:#meiste Geld.",
+    0.55
+   ],
+   [
+    "b",
+    "Frag bei jedem Angebot: ^1:*Mehr davon? ^2:*Besser machen? ^3:Oder #weglassen?",
+    0.55
+   ],
+   [
+    "c",
+    "Dann ein *Plan für neunzig=90 Tage. | ^1:Monat eins=1: *Angebot. ^2:Zwei=2: *Ablauf. ^3:Drei=3: _Stammkunden.",
+    0.55
+   ],
+   [
+    "d",
+    "Nur ^1:#ein _Ziel pro Monat. | ^2:Mit *Zahl und *Datum, sonst ist es ein Wunsch.",
+    0.55
+   ],
+   [
+    "e",
+    "Du hast alles, was du ^1:brauchst. | ^2:_Jetzt _bist _du _dran.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Fenster bringen am meisten. Was machst du?",
+    "right": "Mehr Fenster, weniger Einkauf",
+    "wrong": [
+     "Fünf neue Dinge starten",
+     "Alles genau so lassen"
+    ],
+    "tip": "Deine Zeit ist begrenzt. Wohin damit?",
+    "why": "Genau. Wachsen heißt auch weglassen."
+   },
+   "t2": {
+    "q": "Ziel oder Wunsch?",
+    "left": "Ziel",
+    "right": "Wunsch",
+    "cards": [
+     [
+      "3 Stammkunden bis 30. Juni",
+      0
+     ],
+     [
+      "Irgendwann reich werden",
+      1
+     ],
+     [
+      "Bis Freitag 5 Leute fragen",
+      0
+     ],
+     [
+      "Mehr Aufträge haben",
+      1
+     ]
+    ],
+    "tip": "Steht da eine Zahl und ein Datum?",
+    "why": "Stark. Was messbar ist, kannst du schaffen."
+   },
+   "t3": {
+    "q": "Nach zwei Wochen hast du erst einen neuen Kunden. Was tust du?",
+    "right": "Pro Woche mehr Leute fragen",
+    "wrong": [
+     "Das Ziel heimlich streichen",
+     "Nur noch hoffen"
+    ],
+    "tip": "Was kannst du selbst ändern?",
+    "why": "Richtig. Das Ziel bleibt, der Weg ändert sich."
+   }
+  }
+ },
+ "en": {
+  "title": "Your next leap",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "You do *many things. But ^1:_few of them bring ^2:#most of the money.",
+    0.55
+   ],
+   [
+    "b",
+    "Ask about every offer: ^1:*more of it? ^2:*Improve it? ^3:Or #drop~it?",
+    0.55
+   ],
+   [
+    "c",
+    "Then a *plan for ninety=90 days. | ^1:Month one=1: *offer. ^2:Two=2: *routine. ^3:Three=3: _regulars.",
+    0.55
+   ],
+   [
+    "d",
+    "Only ^1:#one _goal a month. | ^2:With a *number and a *date, or it is just a wish.",
+    0.55
+   ],
+   [
+    "e",
+    "You have everything you ^1:need. | ^2:_Now _it _is _your _turn.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Windows bring the most. What do you do?",
+    "right": "More windows, less shopping",
+    "wrong": [
+     "Start five new things",
+     "Leave everything as it is"
+    ],
+    "tip": "Your time is limited. Where should it go?",
+    "why": "Exactly. Growing also means dropping things."
+   },
+   "t2": {
+    "q": "Goal or wish?",
+    "left": "Goal",
+    "right": "Wish",
+    "cards": [
+     [
+      "3 regulars by 30 June",
+      0
+     ],
+     [
+      "Get rich someday",
+      1
+     ],
+     [
+      "Ask 5 people by Friday",
+      0
+     ],
+     [
+      "Have more jobs",
+      1
+     ]
+    ],
+    "tip": "Is there a number and a date?",
+    "why": "Strong. What you can measure, you can reach."
+   },
+   "t3": {
+    "q": "After two weeks you have only one new customer. What do you do?",
+    "right": "Ask more people each week",
+    "wrong": [
+     "Quietly drop the goal",
+     "Just keep hoping"
+    ],
+    "tip": "What can you change yourself?",
+    "why": "Right. The goal stays, the way changes."
+   }
+  }
+ }
+}

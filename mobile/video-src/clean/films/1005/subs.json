@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Protège ta vie privée",
+  "lines": {
+   "a": "Un clip innocent. Dans la fenêtre : le panneau de rue. Tout le monde sait où tu habites.",
+   "b": "Vérifie avant de publier : fenêtre, courrier et papiers, logo d’école, position.",
+   "c": "D’autres à l’image ? Demande avant. Pour les enfants, aux parents. Sinon, coupe.",
+   "d": "Publie plus tard, quand tu es déjà parti. En cas de menace : capture, blocage, aide."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ça peut rester ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Une casserole de pâtes",
+     "Colis avec ton adresse",
+     "Maillot au nom de l’école",
+     "Mur blanc"
+    ],
+    "tip": "Peut-on te trouver avec ça ?",
+    "why": "Parfait. Dix secondes te protègent longtemps."
+   },
+   "t2": {
+    "q": "On t’écrit : envoie une photo, sinon je publie. Que fais-tu ?",
+    "right": "Ne rien envoyer, demander de l’aide",
+    "wrong": [
+     "Envoyer une photo, puis c’est fini",
+     "Gérer ça seul"
+    ],
+    "tip": "Ça ne s’arrête jamais à une photo.",
+    "why": "Oui. C’est un délit, et ce n’est pas ta faute."
+   }
+  }
+ },
+ "es": {
+  "title": "Cuida tu privacidad",
+  "lines": {
+   "a": "Un clip inocente. En la ventana: el cartel de la calle. Todos saben dónde vives.",
+   "b": "Revisa antes de publicar: ventana, cartas y documentos, logo escolar, ubicación.",
+   "c": "¿Otras personas? Pregunta antes. Con niños, a los padres. Si no, corta.",
+   "d": "Publica después, cuando ya te fuiste. Con amenazas: captura, bloquea, pide ayuda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Puede quedarse?",
+    "left": "Se queda",
+    "right": "Fuera",
+    "cards": [
+     "Una olla de pasta",
+     "Paquete con tu dirección",
+     "Camiseta con tu escuela",
+     "Pared blanca"
+    ],
+    "tip": "¿Podrían encontrarte con eso?",
+    "why": "Perfecto. Diez segundos te protegen mucho."
+   },
+   "t2": {
+    "q": "Alguien escribe: manda una foto o publico algo. ¿Qué haces?",
+    "right": "No enviar nada, pedir ayuda ya",
+    "wrong": [
+     "Enviar una y ya está",
+     "Arreglármelas solo"
+    ],
+    "tip": "Nunca para con una foto.",
+    "why": "Correcto. Es delito y no es tu culpa."
+   }
+  }
+ },
+ "pt": {
+  "title": "Proteja a privacidade",
+  "lines": {
+   "a": "Um clipe inocente. Na janela: a placa da rua. Todos sabem onde você mora.",
+   "b": "Confira antes de postar: janela, cartas e documentos, logo da escola, localização.",
+   "c": "Outras pessoas? Pergunte antes. Com crianças, aos pais. Senão, corte.",
+   "d": "Poste depois, quando já saiu. Com ameaças: print, bloqueie, peça ajuda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pode ficar no clipe?",
+    "left": "Fica",
+    "right": "Corta",
+    "cards": [
+     "Uma panela de macarrão",
+     "Pacote com seu endereço",
+     "Camisa com nome da escola",
+     "Parede branca"
+    ],
+    "tip": "Alguém poderia achar você com isso?",
+    "why": "Perfeito. Dez segundos protegem por muito tempo."
+   },
+   "t2": {
+    "q": "Alguém escreve: mande uma foto ou publico algo. O que faz?",
+    "right": "Não enviar nada, pedir ajuda já",
+    "wrong": [
+     "Mandar uma e pronto",
+     "Lidar sozinho"
+    ],
+    "tip": "Nunca para em uma foto.",
+    "why": "Certo. É crime, e a culpa não é sua."
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Belles photos",
+  "lines": {
+   "a": "Sur la photo : un porte-clés. Taille d’un pouce ? Ou plaque de porte ?",
+   "b": "Quatre photos répondent à tout : entier, de près, en main, en usage.",
+   "c": "Une fenêtre, du papier clair dessous, pas de flash. Voilà ton studio.",
+   "d": "N’embellis pas la couleur. Sinon, le colis revient."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle photo montre la taille ?",
+    "right": "Porte-clés en main",
+    "wrong": [
+     "Porte-clés sur fond blanc",
+     "Très près et flou"
+    ],
+    "tip": "Quelle taille tout le monde connaît ?",
+    "why": "Exact. Une main n’a pas besoin de règle."
+   },
+   "t2": {
+    "q": "Bonne photo ?",
+    "left": "Oui",
+    "right": "À refaire",
+    "cards": [
+     "Lumière du jour, vraie couleur",
+     "Lumière de cuisine, jaune",
+     "Image d’une autre boutique",
+     "Sur un sac, dehors"
+    ],
+    "tip": "L’acheteur voit-il ce qui arrive ?",
+    "why": "Parfait. Les photos honnêtes ne reviennent pas."
+   }
+  }
+ },
+ "es": {
+  "title": "Buenas fotos",
+  "lines": {
+   "a": "En la foto: un llavero. ¿Del tamaño de un pulgar? ¿O un cartel?",
+   "b": "Cuatro fotos lo responden todo: entero, de cerca, en la mano, en uso.",
+   "c": "Una ventana, papel claro debajo, sin flash. Ese es tu estudio.",
+   "d": "No mejores el color. Si no, el paquete vuelve."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué foto muestra el tamaño?",
+    "right": "Llavero en la mano",
+    "wrong": [
+     "Llavero sobre blanco",
+     "Muy cerca y borroso"
+    ],
+    "tip": "¿Qué tamaño conocen todos?",
+    "why": "Exacto. Una mano no necesita regla."
+   },
+   "t2": {
+    "q": "¿Buena foto?",
+    "left": "Buena",
+    "right": "Repetir",
+    "cards": [
+     "Luz natural, color real",
+     "Luz de cocina, amarilla",
+     "Imagen de otra tienda",
+     "En una mochila, fuera"
+    ],
+    "tip": "¿Ve el comprador lo que llegará?",
+    "why": "Perfecto. Las fotos honestas no vuelven."
+   }
+  }
+ },
+ "pt": {
+  "title": "Boas fotos",
+  "lines": {
+   "a": "Na foto: um chaveiro. Do tamanho de um polegar? Ou uma placa de porta?",
+   "b": "Quatro fotos respondem tudo: inteiro, de perto, na mão, em uso.",
+   "c": "Uma janela, papel claro embaixo, sem flash. Pronto, seu estúdio.",
+   "d": "Não deixe a cor mais bonita. Senão o pacote volta."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual foto mostra o tamanho?",
+    "right": "Chaveiro na mão",
+    "wrong": [
+     "Chaveiro em fundo branco",
+     "Bem de perto e desfocado"
+    ],
+    "tip": "Que tamanho todos conhecem?",
+    "why": "Exato. Uma mão não precisa de régua."
+   },
+   "t2": {
+    "q": "Boa foto?",
+    "left": "Boa",
+    "right": "De novo",
+    "cards": [
+     "Luz do dia, cor real",
+     "Luz de cozinha, amarela",
+     "Imagem de outra loja",
+     "Na mochila, ao ar livre"
+    ],
+    "tip": "O comprador vê o que vai chegar?",
+    "why": "Perfeito. Fotos honestas não voltam."
+   }
+  }
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "fr": {
+  "title": "Ta première commande",
+  "lines": {
+   "a": "L’acheteur envoie une capture. Mais une image, ce n’est pas de l’argent.",
+   "b": "L’argent est là ? Alors : bien emballer, vérifier l’adresse, garder le reçu.",
+   "c": "Un lien de paiement inconnu ? Ne l’ouvre pas. C’est ainsi que des escrocs volent des données.",
+   "d": "Bien arrivé ? Demande un avis. Il amène le prochain acheteur.",
+   "e": "Note tout : recette, dépense, date. Dès la première vente."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quand envoies-tu le colis ?",
+    "right": "Quand l’argent est chez moi",
+    "wrong": [
+     "Tout de suite, il a une image",
+     "Demain, il a l’air gentil"
+    ],
+    "tip": "Une image, ça se falsifie.",
+    "why": "Oui. Vérifie toi-même le compte ou l’appli."
+   },
+   "t2": {
+    "q": "Mets dans le bon ordre.",
+    "pairs": [
+     "Vérifier l’argent",
+     "Bien emballer",
+     "Envoyer, garder le reçu",
+     "Demander un avis"
+    ],
+    "tip": "Que faut-il avant ?",
+    "why": "Parfait. Ainsi, tu ne perds ni colis ni argent."
+   },
+   "t3": {
+    "q": "Sûr ou arnaque ?",
+    "left": "Sûr",
+    "right": "Arnaque",
+    "cards": [
+     "Le paiement est dans ton appli",
+     "SMS : récupère ton argent ici",
+     "L’acheteur vient et paie en espèces",
+     "Envoie-moi ton code"
+    ],
+    "tip": "On veut des données, un code ou un clic ?",
+    "why": "Bravo. Codes et mots de passe : à personne. Jamais."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu primer pedido",
+  "lines": {
+   "a": "El comprador envía una captura. Pero una imagen no es dinero.",
+   "b": "¿Llegó el dinero? Entonces: embala bien, revisa la dirección, guarda el recibo.",
+   "c": "¿Un enlace de pago raro? No lo abras. Así roban datos los estafadores.",
+   "d": "¿Ha llegado? Pide una reseña. Trae al siguiente comprador.",
+   "e": "Apunta todo: ingreso, gasto, fecha. Desde la primera venta."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Cuándo envías el paquete?",
+    "right": "Cuando el dinero me llega",
+    "wrong": [
+     "Ya, tiene una imagen",
+     "Mañana, parece majo"
+    ],
+    "tip": "Las imágenes se falsifican.",
+    "why": "Correcto. Mira tú mismo la cuenta o la app."
+   },
+   "t2": {
+    "q": "Ponlo en el orden correcto.",
+    "pairs": [
+     "Revisar el dinero",
+     "Embalar bien",
+     "Enviar, guardar el recibo",
+     "Pedir una reseña"
+    ],
+    "tip": "¿Qué tiene que pasar antes?",
+    "why": "Perfecto. Así no pierdes ni paquete ni dinero."
+   },
+   "t3": {
+    "q": "¿Seguro o estafa?",
+    "left": "Seguro",
+    "right": "Estafa",
+    "cards": [
+     "El pago aparece en tu app",
+     "SMS: recoge tu dinero aquí",
+     "El comprador recoge y paga en efectivo",
+     "Envíame tu código"
+    ],
+    "tip": "¿Alguien quiere datos, códigos o un clic?",
+    "why": "Muy bien. Códigos y contraseñas, a nadie. Nunca."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu primeiro pedido",
+  "lines": {
+   "a": "O comprador manda um print. Mas uma imagem não é dinheiro.",
+   "b": "O dinheiro chegou? Então: embale bem, confira o endereço, guarde o recibo.",
+   "c": "Um link de pagamento estranho? Não abra. É assim que golpistas roubam dados.",
+   "d": "Chegou? Peça uma avaliação. Ela traz o próximo comprador.",
+   "e": "Anote tudo: receita, gasto, data. Desde a primeira venda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quando você envia o pacote?",
+    "right": "Quando o dinheiro chegar",
+    "wrong": [
+     "Já, ele tem uma imagem",
+     "Amanhã, ele parece legal"
+    ],
+    "tip": "Imagens podem ser falsas.",
+    "why": "Certo. Olhe você mesmo a conta ou o app."
+   },
+   "t2": {
+    "q": "Coloque na ordem certa.",
+    "pairs": [
+     "Conferir o dinheiro",
+     "Embalar bem",
+     "Enviar, guardar o recibo",
+     "Pedir avaliação"
+    ],
+    "tip": "O que precisa acontecer antes?",
+    "why": "Perfeito. Assim você não perde pacote nem dinheiro."
+   },
+   "t3": {
+    "q": "Seguro ou golpe?",
+    "left": "Seguro",
+    "right": "Golpe",
+    "cards": [
+     "O pagamento aparece no seu app",
+     "SMS: pegue seu dinheiro aqui",
+     "O comprador retira e paga em dinheiro",
+     "Me manda seu código"
+    ],
+    "tip": "Alguém quer dados, códigos ou um clique?",
+    "why": "Muito bem. Códigos e senhas, para ninguém. Nunca."
+   }
+  }
+ }
+}

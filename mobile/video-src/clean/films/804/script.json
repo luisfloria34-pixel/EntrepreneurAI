@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Erster Stand",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Online weißt du nicht, ^1:*warum keiner kauft. | Am *Stand ^2:_hörst du es.",
+    0.55
+   ],
+   [
+    "b",
+    "Pack ein: ^1:*zehn=10 *Stück, ^2:*Preisschild, ^3:*Wechselgeld, ^4:_Notizblock.",
+    0.55
+   ],
+   [
+    "c",
+    "*Steh, ^1:*lächle, ^2:*frag. | Nicht: ^3:Kann ich helfen? Sondern: ^4:_Für _wen _suchen _Sie?",
+    0.55
+   ],
+   [
+    "d",
+    "*Abends zählst du: ^1:Was wurde *angefasst? ^2:Was *gekauft? ^3:_Wonach wurde gefragt?",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Eine Frau nimmt den Anhänger in die Hand. Was sagst du?",
+    "right": "Der ist aus altem Eichenholz. Für wen ist er?",
+    "wrong": [
+     "Acht Euro. Kaufen?",
+     "Nichts, ich schaue aufs Handy"
+    ],
+    "tip": "Eine kleine Geschichte und eine Frage.",
+    "why": "Genau. Menschen kaufen Geschichten."
+   },
+   "t2": {
+    "q": "Neun Leute fragen nach Blau. Was tust du?",
+    "right": "Fünf blaue für nächsten Samstag",
+    "wrong": [
+     "Zweihundert blaue bestellen",
+     "Ignorieren, Rot ist schöner"
+    ],
+    "tip": "Teste klein, was sie sich wünschen.",
+    "why": "Stark. Erst testen, dann mehr machen."
+   }
+  }
+ },
+ "en": {
+  "title": "First stall",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Online you don't know ^1:*why nobody buys. | At a *stall ^2:you _hear it.",
+    0.55
+   ],
+   [
+    "b",
+    "Pack: ^1:*ten=10 *pieces, ^2:*price *tag, ^3:*change, ^4:_notepad.",
+    0.55
+   ],
+   [
+    "c",
+    "*Stand, ^1:*smile, ^2:*ask. | Not: ^3:can I help? But: ^4:_who _are _you _looking _for?",
+    0.55
+   ],
+   [
+    "d",
+    "In the *evening you count: ^1:what was *picked *up? ^2:What was *bought? ^3:_What did people ask for?",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "A woman picks up the key ring. What do you say?",
+    "right": "It's made of old oak. Who is it for?",
+    "wrong": [
+     "Eight euros. Buy it?",
+     "Nothing, I look at my phone"
+    ],
+    "tip": "A small story and a question.",
+    "why": "Exactly. People buy stories."
+   },
+   "t2": {
+    "q": "Nine people ask for blue. What do you do?",
+    "right": "Five blue ones for next Saturday",
+    "wrong": [
+     "Order two hundred blue ones",
+     "Ignore it, red is nicer"
+    ],
+    "tip": "Test their wish on a small scale.",
+    "why": "Strong. Test first, then make more."
+   }
+  }
+ }
+}

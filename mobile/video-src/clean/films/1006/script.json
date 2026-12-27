@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Erste Einnahmen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Die *erste *Anfrage: ^1:*Fünfzig~Euro=50~€ für einen *Post. | ^2:*Passt das zu ^3:_deinen _Leuten?",
+    0.55
+   ],
+   [
+    "b",
+    "*Frag *dich: ^1:Würde ich das *selbst *kaufen? ^2:*Hilft es ihnen? ^3:Stimmt, was ich _sage?",
+    0.55
+   ],
+   [
+    "c",
+    "*Bezahlt? ^1:Dann steht *Anzeige oder *Werbung drauf. | ^2:*Am *Anfang, ^3:*gut *lesbar. ^4:_Auch _bei _Geschenken.",
+    0.55
+   ],
+   [
+    "d",
+    "*Dein *Preis: ^1:*Drehen, ^2:*Schneiden, ^3:*Rechte. | ^4:Unter *achtzehn=18 unterschreiben _deine _Eltern.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Diät-Pillen für deine jungen Follower. Was antwortest du?",
+    "right": "Nein danke, das passt nicht",
+    "wrong": [
+     "Für 100 € gern",
+     "Ja, aber ich sage nichts dazu"
+    ],
+    "tip": "Was ist, wenn es jemandem schadet?",
+    "why": "Stark. Vertrauen ist mehr wert als fünfzig Euro."
+   },
+   "t2": {
+    "q": "Muss da „Anzeige“ stehen?",
+    "left": "Ja",
+    "right": "Nein",
+    "cards": [
+     [
+      "50 € für einen Post bekommen",
+      0
+     ],
+     [
+      "Topf gratis, dafür zeige ich ihn",
+      0
+     ],
+     [
+      "Topf selbst gekauft, kein Vertrag",
+      1
+     ],
+     [
+      "Rabattcode mit Provision",
+      0
+     ]
+    ],
+    "tip": "Bekommst du etwas dafür?",
+    "why": "Sauber. Offen gesagt ist kein Nachteil."
+   }
+  }
+ },
+ "en": {
+  "title": "First income",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "The *first *offer: ^1:*fifty~euros=€50 for one *post. | ^2:Does it *fit ^3:_your _people?",
+    0.55
+   ],
+   [
+    "b",
+    "*Ask *yourself: ^1:would I *buy it *myself? ^2:Does it *help them? ^3:Is what I _say true?",
+    0.55
+   ],
+   [
+    "c",
+    "*Paid? ^1:Then it must say *ad. | ^2:*At *the *start, ^3:*easy *to *read. ^4:_Even _for _free _products.",
+    0.55
+   ],
+   [
+    "d",
+    "*Your *price: ^1:*filming, ^2:*editing, ^3:*rights. | ^4:Under *eighteen,=18, _your _parents sign.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Diet pills for your young followers. What do you answer?",
+    "right": "No thanks, that doesn't fit",
+    "wrong": [
+     "For €100, sure",
+     "Yes, but I won't comment"
+    ],
+    "tip": "What if it harms someone?",
+    "why": "Strong. Trust is worth more than fifty euros."
+   },
+   "t2": {
+    "q": "Does it need the word “ad”?",
+    "left": "Yes",
+    "right": "No",
+    "cards": [
+     [
+      "Got €50 for a post",
+      0
+     ],
+     [
+      "Free pot in return for showing it",
+      0
+     ],
+     [
+      "Bought the pot myself, no deal",
+      1
+     ],
+     [
+      "Discount code with commission",
+      0
+     ]
+    ],
+    "tip": "Do you get something for it?",
+    "why": "Clean. Being open is no disadvantage."
+   }
+  }
+ }
+}

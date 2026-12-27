@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Lis les chiffres",
+  "lines": {
+   "a": "Dix motifs en ligne. Lequel est bon ? Ton instinct dit huit. Les chiffres disent trois.",
+   "b": "Regarde trois chiffres : vu, cliqué, acheté.",
+   "c": "Ils disent où ça bloque : pas de clic ? Image ou titre. Pas d’achat ? Prix ou texte.",
+   "d": "Une fois par mois : garder trois, améliorer trois, remplacer trois."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mille le voient, presque personne ne clique. Que changes-tu ?",
+    "right": "L’image et le titre",
+    "wrong": [
+     "Le texte des retours",
+     "L’imprimeur"
+    ],
+    "tip": "Que voit-on avant le clic ?",
+    "why": "Exact. Tu répares là où ça bloque."
+   },
+   "t2": {
+    "q": "Le motif 3 marche bien. Et ensuite ?",
+    "right": "La même idée sur tasse et casquette",
+    "wrong": [
+     "Un tout nouveau public",
+     "Réessayer le motif 8"
+    ],
+    "tip": "Que veulent ces gens ?",
+    "why": "Bravo. Développe ce qui marche."
+   }
+  }
+ },
+ "es": {
+  "title": "Lee las cifras",
+  "lines": {
+   "a": "Diez diseños en línea. ¿Cuál es bueno? Tu instinto dice ocho. Los números dicen tres.",
+   "b": "Mira tres números: visto, clicado, comprado.",
+   "c": "Dicen dónde falla: ¿sin clic? Imagen o título. ¿Sin compra? Precio o texto.",
+   "d": "Una vez al mes: conservar tres, mejorar tres, reemplazar tres."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mil lo ven, casi nadie hace clic. ¿Qué cambias?",
+    "right": "Imagen y título",
+    "wrong": [
+     "El texto de devoluciones",
+     "El proveedor de impresión"
+    ],
+    "tip": "¿Qué se ve antes del clic?",
+    "why": "Exacto. Arreglas donde falla."
+   },
+   "t2": {
+    "q": "El diseño 3 va genial. ¿Qué sigue?",
+    "right": "La misma idea en taza y gorra",
+    "wrong": [
+     "Un público totalmente nuevo",
+     "Probar otra vez el diseño 8"
+    ],
+    "tip": "¿Qué quiere esta gente?",
+    "why": "Muy bien. Amplía lo que funciona."
+   }
+  }
+ },
+ "pt": {
+  "title": "Leia os números",
+  "lines": {
+   "a": "Dez estampas online. Qual é boa? Seu instinto diz oito. Os números dizem três.",
+   "b": "Olhe três números: visto, clicado, comprado.",
+   "c": "Eles dizem onde trava: sem clique? Imagem ou título. Sem compra? Preço ou texto.",
+   "d": "Uma vez por mês: manter três, melhorar três, trocar três."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mil veem, quase ninguém clica. O que muda?",
+    "right": "Imagem e título",
+    "wrong": [
+     "O texto de trocas",
+     "O fornecedor de impressão"
+    ],
+    "tip": "O que se vê antes do clique?",
+    "why": "Exato. Você conserta onde trava."
+   },
+   "t2": {
+    "q": "A estampa 3 vai bem. O que vem depois?",
+    "right": "A mesma ideia em caneca e boné",
+    "wrong": [
+     "Um público totalmente novo",
+     "Tentar de novo a estampa 8"
+    ],
+    "tip": "O que essas pessoas querem?",
+    "why": "Muito bem. Amplie o que já funciona."
+   }
+  }
+ }
+}

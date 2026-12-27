@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Ton prochain saut",
+  "lines": {
+   "a": "Tu fais beaucoup de choses. Mais peu d’entre elles rapportent l’essentiel.",
+   "b": "Pour chaque offre, demande : en faire plus ? L’améliorer ? Ou l’arrêter ?",
+   "c": "Puis un plan de quatre-vingt-dix jours. Mois un : offre. Deux : routine. Trois : habitués.",
+   "d": "Un seul objectif par mois. Avec un chiffre et une date, sinon c’est un souhait.",
+   "e": "Tu as tout ce qu’il te faut. À toi de jouer."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Les vitres rapportent le plus. Que fais-tu ?",
+    "right": "Plus de vitres, moins de courses",
+    "wrong": [
+     "Lancer cinq nouveautés",
+     "Tout laisser pareil"
+    ],
+    "tip": "Ton temps est limité. Où le mettre ?",
+    "why": "Exact. Grandir, c’est aussi renoncer."
+   },
+   "t2": {
+    "q": "Objectif ou souhait ?",
+    "left": "Objectif",
+    "right": "Souhait",
+    "cards": [
+     "3 habitués d’ici le 30 juin",
+     "Devenir riche un jour",
+     "Demander à 5 personnes d’ici vendredi",
+     "Avoir plus de missions"
+    ],
+    "tip": "Y a-t-il un chiffre et une date ?",
+    "why": "Bravo. Ce qui se mesure s’atteint."
+   },
+   "t3": {
+    "q": "Après deux semaines, un seul nouveau client. Que fais-tu ?",
+    "right": "Demander à plus de gens",
+    "wrong": [
+     "Abandonner l’objectif",
+     "Juste espérer"
+    ],
+    "tip": "Que peux-tu changer toi-même ?",
+    "why": "Oui. L’objectif reste, le chemin change."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu próximo salto",
+  "lines": {
+   "a": "Haces muchas cosas. Pero pocas traen la mayor parte del dinero.",
+   "b": "Con cada oferta pregunta: ¿más? ¿Mejorarla? ¿O dejarla?",
+   "c": "Luego un plan de noventa días. Mes uno: oferta. Dos: rutina. Tres: clientes fijos.",
+   "d": "Solo un objetivo al mes. Con número y fecha, o es solo un deseo.",
+   "e": "Tienes todo lo que necesitas. Ahora te toca a ti."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Las ventanas dan más. ¿Qué haces?",
+    "right": "Más ventanas, menos compras",
+    "wrong": [
+     "Empezar cinco cosas nuevas",
+     "Dejar todo igual"
+    ],
+    "tip": "Tu tiempo es limitado. ¿Dónde lo pones?",
+    "why": "Exacto. Crecer también es dejar cosas."
+   },
+   "t2": {
+    "q": "¿Objetivo o deseo?",
+    "left": "Objetivo",
+    "right": "Deseo",
+    "cards": [
+     "3 clientes fijos hasta el 30 de junio",
+     "Ser rico algún día",
+     "Preguntar a 5 personas hasta el viernes",
+     "Tener más trabajos"
+    ],
+    "tip": "¿Hay un número y una fecha?",
+    "why": "Muy bien. Lo medible se puede lograr."
+   },
+   "t3": {
+    "q": "Tras dos semanas, solo un cliente nuevo. ¿Qué haces?",
+    "right": "Preguntar a más gente",
+    "wrong": [
+     "Borrar el objetivo",
+     "Solo esperar"
+    ],
+    "tip": "¿Qué puedes cambiar tú?",
+    "why": "Correcto. El objetivo queda, cambia el camino."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu próximo salto",
+  "lines": {
+   "a": "Você faz muita coisa. Mas pouca delas traz a maior parte do dinheiro.",
+   "b": "Para cada oferta pergunte: fazer mais? Melhorar? Ou cortar?",
+   "c": "Depois um plano de noventa dias. Mês um: oferta. Dois: rotina. Três: clientes fixos.",
+   "d": "Só uma meta por mês. Com número e data, senão é só um desejo.",
+   "e": "Você tem tudo de que precisa. Agora é a sua vez."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Janelas rendem mais. O que você faz?",
+    "right": "Mais janelas, menos compras",
+    "wrong": [
+     "Começar cinco coisas novas",
+     "Deixar tudo igual"
+    ],
+    "tip": "Seu tempo é limitado. Onde colocá-lo?",
+    "why": "Exato. Crescer também é cortar."
+   },
+   "t2": {
+    "q": "Meta ou desejo?",
+    "left": "Meta",
+    "right": "Desejo",
+    "cards": [
+     "3 clientes fixos até 30 de junho",
+     "Ficar rico um dia",
+     "Perguntar a 5 pessoas até sexta",
+     "Ter mais trabalhos"
+    ],
+    "tip": "Há um número e uma data?",
+    "why": "Muito bem. O que se mede se alcança."
+   },
+   "t3": {
+    "q": "Depois de duas semanas, só um cliente novo. O que faz?",
+    "right": "Perguntar a mais pessoas",
+    "wrong": [
+     "Apagar a meta",
+     "Só torcer"
+    ],
+    "tip": "O que você mesmo pode mudar?",
+    "why": "Certo. A meta fica, o caminho muda."
+   }
+  }
+ }
+}

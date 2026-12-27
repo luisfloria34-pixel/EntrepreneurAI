@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "La fiche",
+  "lines": {
+   "a": "Ton t-shirt s’appelle Design quarante-sept. Personne ne cherche ça.",
+   "b": "Un bon titre dit : quoi, pour qui, à quelle occasion.",
+   "c": "Pense comme l’acheteur. Il ne cherche pas un t-shirt. Il cherche un cadeau pour vendredi.",
+   "d": "Cinq images : motif de près, porté, tableau des tailles, en cadeau."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel titre sera trouvé ?",
+    "right": "T-shirt pêche papa, cadeau",
+    "wrong": [
+     "Truc cool avec poisson",
+     "Design 47 noir"
+    ],
+    "tip": "Que tape une fille avant l’anniversaire de papa ?",
+    "why": "Exact. Écris pour la recherche, pas pour toi."
+   },
+   "t2": {
+    "q": "Beaucoup demandent le délai. Que fais-tu ?",
+    "right": "L’écrire en haut de la description",
+    "wrong": [
+     "Répondre à chacun",
+     "Promettre deux jours"
+    ],
+    "tip": "Une réponse que tous lisent.",
+    "why": "Bravo. Moins de questions, plus de confiance."
+   }
+  }
+ },
+ "es": {
+  "title": "El anuncio",
+  "lines": {
+   "a": "Tu camiseta se llama Diseño cuarenta y siete. Nadie busca eso.",
+   "b": "Un buen título dice: qué, para quién, para qué ocasión.",
+   "c": "Piensa como el comprador. No busca una camiseta. Busca un regalo para el viernes.",
+   "d": "Cinco imágenes: diseño de cerca, puesta, tabla de tallas, como regalo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué título se encuentra?",
+    "right": "Camiseta pesca papá, regalo",
+    "wrong": [
+     "Cosa guay con pez",
+     "Diseño 47 negro"
+    ],
+    "tip": "¿Qué escribe una hija antes del cumple de papá?",
+    "why": "Exacto. Escribe para la búsqueda."
+   },
+   "t2": {
+    "q": "Muchos preguntan el plazo. ¿Qué haces?",
+    "right": "Ponerlo arriba en la descripción",
+    "wrong": [
+     "Responder a cada uno",
+     "Prometer dos días"
+    ],
+    "tip": "Una respuesta que todos lean.",
+    "why": "Muy bien. Menos preguntas, más confianza."
+   }
+  }
+ },
+ "pt": {
+  "title": "O anúncio",
+  "lines": {
+   "a": "Sua camiseta se chama Design quarenta e sete. Ninguém busca isso.",
+   "b": "Um bom título diz: o quê, para quem, para qual ocasião.",
+   "c": "Pense como o comprador. Ele não procura camiseta. Procura um presente até sexta.",
+   "d": "Cinco imagens: estampa de perto, vestida, tabela de tamanhos, como presente."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual título é encontrado?",
+    "right": "Camiseta pesca pai, presente",
+    "wrong": [
+     "Coisa legal com peixe",
+     "Design 47 preto"
+    ],
+    "tip": "O que uma filha digita antes do aniversário do pai?",
+    "why": "Exato. Escreva para a busca, não para você."
+   },
+   "t2": {
+    "q": "Muitos perguntam o prazo. O que faz?",
+    "right": "Colocar no topo da descrição",
+    "wrong": [
+     "Responder um por um",
+     "Prometer dois dias"
+    ],
+    "tip": "Uma resposta que todos leem.",
+    "why": "Muito bem. Menos perguntas, mais confiança."
+   }
+  }
+ }
+}

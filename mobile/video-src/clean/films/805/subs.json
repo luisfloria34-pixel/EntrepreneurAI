@@ -1,0 +1,98 @@
+{
+ "fr": {
+  "title": "Expédie bien",
+  "lines": {
+   "a": "Deux jours de travail. Une fine enveloppe. Chez le client : cassé.",
+   "b": "Le test de chute : emballe, secoue, laisse tomber à hauteur de hanche.",
+   "c": "Beaucoup de pays ont des règles d’emballage. En Allemagne, il faut s’enregistrer. Vérifie avant.",
+   "d": "Ajoute une carte : merci, ton prénom, et comment recommander."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Le porte-clés est arrivé cassé. Qu’écris-tu ?",
+    "right": "Désolé ! J’en renvoie un demain.",
+    "wrong": [
+     "C’est la poste, pas moi.",
+     "Vous avez une preuve ?"
+    ],
+    "tip": "Que veut-elle entendre ?",
+    "why": "Exact. Vite réglé, souvent félicité."
+   },
+   "t2": {
+    "q": "De la table à la poste.",
+    "pairs": [
+     "Envelopper en douceur",
+     "Dans un carton solide",
+     "Test de secousse",
+     "Adresse et reçu"
+    ],
+    "tip": "Que faut-il avant ?",
+    "why": "Parfait. Le colis peut tomber."
+   }
+  }
+ },
+ "es": {
+  "title": "Envía seguro",
+  "lines": {
+   "a": "Dos días de trabajo. Un sobre fino. En casa del cliente: roto.",
+   "b": "La prueba de caída: empaqueta, agita, déjalo caer desde la cadera.",
+   "c": "Muchos países tienen reglas de embalaje. En Alemania hay que registrarse. Compruébalo antes.",
+   "d": "Añade una tarjeta: gracias, tu nombre y cómo volver a pedir."
+  },
+  "tasks": {
+   "t1": {
+    "q": "El llavero llegó roto. ¿Qué escribes?",
+    "right": "¡Lo siento! Mañana envío otro.",
+    "wrong": [
+     "Fue correos, no yo.",
+     "¿Tiene pruebas?"
+    ],
+    "tip": "¿Qué quiere oír ahora?",
+    "why": "Exacto. Resuelto rápido, suele traer elogios."
+   },
+   "t2": {
+    "q": "De la mesa a correos.",
+    "pairs": [
+     "Envolver con cuidado",
+     "En caja resistente",
+     "Prueba de agitar",
+     "Dirección y recibo"
+    ],
+    "tip": "¿Qué va antes?",
+    "why": "Perfecto. El paquete ya puede caerse."
+   }
+  }
+ },
+ "pt": {
+  "title": "Envie seguro",
+  "lines": {
+   "a": "Dois dias de trabalho. Um envelope fino. No cliente: quebrado.",
+   "b": "O teste de queda: embale, sacuda, deixe cair da altura do quadril.",
+   "c": "Muitos países têm regras de embalagem. Na Alemanha é preciso se registrar. Verifique antes.",
+   "d": "Coloque um cartão: obrigado, seu nome e como pedir de novo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O chaveiro chegou quebrado. O que escreve?",
+    "right": "Desculpe! Amanhã envio outro.",
+    "wrong": [
+     "Foi o correio, não eu.",
+     "Tem alguma prova?"
+    ],
+    "tip": "O que ela quer ouvir agora?",
+    "why": "Exato. Resolvido rápido, muitas vezes vira elogio."
+   },
+   "t2": {
+    "q": "Da mesa ao correio.",
+    "pairs": [
+     "Embrulhar com cuidado",
+     "Em caixa firme",
+     "Teste de sacudir",
+     "Endereço e recibo"
+    ],
+    "tip": "O que vem antes?",
+    "why": "Perfeito. Agora o pacote pode cair."
+   }
+  }
+ }
+}

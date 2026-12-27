@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Décris honnêtement",
+  "lines": {
+   "a": "Parfait état ! Au déballage : une déchirure. L’acheteur est fâché.",
+   "b": "Décris les défauts précisément : où, quelle taille, avec photo.",
+   "c": "Des mots comme super, méga, rare ne disent rien.",
+   "d": "Les mesures évitent des questions : longueur, largeur, taille. Et moins de retours."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Tu vois la déchirure avant. Que fais-tu ?",
+    "right": "Photographier et le dire",
+    "wrong": [
+     "Plier pour le cacher",
+     "Espérer que ça passe"
+    ],
+    "tip": "Il le verra en dix secondes.",
+    "why": "Exact. Un défaut montré n’est pas un litige."
+   },
+   "t2": {
+    "q": "Utile ou vide ?",
+    "left": "Utile",
+    "right": "Vide",
+    "cards": [
+     "Manche 62 cm",
+     "Un must absolu",
+     "Batterie : encore 5 h",
+     "Faites vite !"
+    ],
+    "tip": "Peut-on le mesurer ?",
+    "why": "Parfait. Les faits vendent mieux."
+   }
+  }
+ },
+ "es": {
+  "title": "Describe honesto",
+  "lines": {
+   "a": "¡Estado perfecto! Al abrirlo: un roto. El comprador se enfada.",
+   "b": "Describe los fallos con precisión: dónde, tamaño, con foto.",
+   "c": "Palabras como súper, mega, raro no dicen nada.",
+   "d": "Las medidas ahorran preguntas: largo, ancho, talla. Y menos devoluciones."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ves el roto antes de publicar. ¿Qué haces?",
+    "right": "Fotografiarlo y decirlo",
+    "wrong": [
+     "Doblarla para ocultarlo",
+     "Esperar que no se note"
+    ],
+    "tip": "Lo notará en diez segundos.",
+    "why": "Exacto. Un fallo mostrado no es pelea."
+   },
+   "t2": {
+    "q": "¿Útil o vacío?",
+    "left": "Útil",
+    "right": "Vacío",
+    "cards": [
+     "Manga 62 cm",
+     "Un imprescindible total",
+     "La batería dura 5 horas",
+     "¡Date prisa!"
+    ],
+    "tip": "¿Se puede medir?",
+    "why": "Perfecto. Los datos venden mejor."
+   }
+  }
+ },
+ "pt": {
+  "title": "Descreva a verdade",
+  "lines": {
+   "a": "Estado perfeito! Ao abrir: um rasgo. O comprador fica bravo.",
+   "b": "Descreva os defeitos com precisão: onde, tamanho, com foto.",
+   "c": "Palavras como super, mega, raro não dizem nada.",
+   "d": "Medidas poupam perguntas: comprimento, largura, tamanho. E menos devoluções."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Você vê o rasgo antes de anunciar. O que faz?",
+    "right": "Fotografar e avisar",
+    "wrong": [
+     "Dobrar para esconder",
+     "Torcer para ninguém notar"
+    ],
+    "tip": "Ele nota em dez segundos.",
+    "why": "Exato. Defeito mostrado não vira briga."
+   },
+   "t2": {
+    "q": "Útil ou vazio?",
+    "left": "Útil",
+    "right": "Vazio",
+    "cards": [
+     "Manga 62 cm",
+     "Um item obrigatório",
+     "A bateria dura 5 horas",
+     "Corra!"
+    ],
+    "tip": "Dá para medir?",
+    "why": "Perfeito. Fatos vendem melhor."
+   }
+  }
+ }
+}

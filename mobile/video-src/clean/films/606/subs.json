@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Améliore",
+  "lines": {
+   "a": "Trois fois la même question : comment l’imprimer ? Ce n’est pas un souci. C’est un indice.",
+   "b": "Réponds à l’acheteur. Et intègre la réponse au produit.",
+   "c": "Note tes changements : version un, version deux. Les anciens acheteurs l’ont gratuitement.",
+   "d": "Le suivant seulement quand le premier marche. Planning, puis calcul de notes."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quatre acheteurs n’arrivent pas à imprimer. Le plus malin ?",
+    "right": "Répondre et ajouter un guide",
+    "wrong": [
+     "Expliquer à chacun, toujours",
+     "Ne plus répondre"
+    ],
+    "tip": "Règle-le une fois pour tous.",
+    "why": "Exact. Chaque question améliore ton produit."
+   },
+   "t2": {
+    "q": "Changer maintenant ou noter ?",
+    "left": "Maintenant",
+    "right": "Noter",
+    "cards": [
+     "Le fichier ne s’ouvre pas",
+     "Un préfère le vert",
+     "Cinq ne comprennent pas la case 2",
+     "Un veut une appli"
+    ],
+    "tip": "Combien de gens, et c’est grave ?",
+    "why": "Bravo. D’abord ce qui casse."
+   }
+  }
+ },
+ "es": {
+  "title": "Mejora",
+  "lines": {
+   "a": "Tres veces la misma pregunta: ¿cómo lo imprimo? No es un problema. Es una pista.",
+   "b": "Responde al comprador. Y mete la respuesta en el producto.",
+   "c": "Apunta qué cambias: versión uno, versión dos. Los compradores antiguos la tienen gratis.",
+   "d": "El siguiente solo cuando el primero funciona. Plan de estudio, luego calculadora de notas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Cuatro compradores no pueden imprimir. ¿Lo más listo?",
+    "right": "Responder y añadir una guía",
+    "wrong": [
+     "Explicar a cada uno, siempre",
+     "No responder más"
+    ],
+    "tip": "Resuélvelo una vez para todos.",
+    "why": "Exacto. Cada pregunta mejora tu producto."
+   },
+   "t2": {
+    "q": "¿Cambiar ya o solo anotar?",
+    "left": "Ya",
+    "right": "Anotar",
+    "cards": [
+     "El archivo no abre",
+     "Uno prefiere verde",
+     "Cinco no entienden la casilla 2",
+     "Uno quiere una app"
+    ],
+    "tip": "¿A cuántos afecta y cuánto?",
+    "why": "Muy bien. Primero lo roto."
+   }
+  }
+ },
+ "pt": {
+  "title": "Melhore",
+  "lines": {
+   "a": "Três vezes a mesma pergunta: como imprimo? Não é problema. É uma pista.",
+   "b": "Responda ao comprador. E coloque a resposta no produto.",
+   "c": "Anote o que muda: versão um, versão dois. Compradores antigos recebem de graça.",
+   "d": "O próximo só quando o primeiro funciona. Plano de estudo, depois calculadora de notas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quatro compradores não conseguem imprimir. O mais esperto?",
+    "right": "Responder e incluir um guia",
+    "wrong": [
+     "Explicar a cada um, sempre",
+     "Parar de responder"
+    ],
+    "tip": "Resolva uma vez para todos.",
+    "why": "Exato. Cada pergunta melhora seu produto."
+   },
+   "t2": {
+    "q": "Mudar já ou só anotar?",
+    "left": "Já",
+    "right": "Anotar",
+    "cards": [
+     "O arquivo não abre",
+     "Um prefere verde",
+     "Cinco não entendem o campo 2",
+     "Um quer um app"
+    ],
+    "tip": "Quantos afeta, e quão grave?",
+    "why": "Muito bem. Primeiro o que quebrou."
+   }
+  }
+ }
+}

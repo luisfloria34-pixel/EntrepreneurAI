@@ -1,0 +1,149 @@
+{
+ "fr": {
+  "title": "Le premier contact",
+  "lines": {
+   "a": "Ton premier message est là. Mia demande : encore disponible ?",
+   "b": "Une bonne réponse est rapide, aimable et finit par une question.",
+   "c": "Puis arrive : dernier prix ? Connais ta limite avant de répondre.",
+   "d": "Un non, c’est normal. Reste aimable. Le prochain arrive.",
+   "e": "Rencontre des inconnus seulement en public, de jour et jamais seul. Avant dix-huit ans, tes parents sont au courant."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Que réponds-tu ?",
+    "right": "Oui ! Retrait ou envoi ?",
+    "wrong": [
+     "Oui.",
+     "Qui veut savoir ?"
+    ],
+    "tip": "Facilite-lui la prochaine étape.",
+    "why": "Aimable, et ça avance tout de suite.",
+    "who": "Mia",
+    "msg": "Salut, la veste est encore là ?"
+   },
+   "t2": {
+    "q": "Ton souhait : 18 €. Ta limite : 15 €. Que réponds-tu ?",
+    "right": "Pour 17 €, elle est à toi.",
+    "wrong": [
+     "D’accord, 5 €.",
+     "Quel culot ! Oublie."
+    ],
+    "tip": "Laisse de la marge, mais reste au-dessus de ta limite.",
+    "why": "Bravo. Une contre-offre calme, et tu gardes de la marge.",
+    "who": "Mia",
+    "msg": "Dernier prix ? Je donne 5 €."
+   },
+   "t3": {
+    "q": "Bonne idée pour la remise ?",
+    "left": "Sûr",
+    "right": "Plutôt pas",
+    "cards": [
+     "Gare, 15 h, avec mon frère",
+     "Le soir chez lui",
+     "Devant le supermarché à midi",
+     "Monter en voiture pour tester"
+    ],
+    "tip": "Y a-t-il du monde, et quelqu’un est au courant ?",
+    "why": "Exact. Aucune vente ne vaut un risque."
+   }
+  }
+ },
+ "es": {
+  "title": "El primer contacto",
+  "lines": {
+   "a": "Llegó tu primer mensaje. Mia pregunta: ¿sigue disponible?",
+   "b": "Una buena respuesta es rápida, amable y termina con una pregunta.",
+   "c": "Luego viene: ¿último precio? Conoce tu límite antes de responder.",
+   "d": "Un no es normal. Sé amable. Vendrá el siguiente.",
+   "e": "Queda con desconocidos solo en público, de día y nunca solo. Con menos de dieciocho, tus padres lo saben."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué respondes?",
+    "right": "¡Sí! ¿Recoger o enviar?",
+    "wrong": [
+     "Sí.",
+     "¿Quién lo pregunta?"
+    ],
+    "tip": "Ponle fácil el siguiente paso.",
+    "why": "Amable, y sigue adelante.",
+    "who": "Mia",
+    "msg": "Hola, ¿sigue la chaqueta?"
+   },
+   "t2": {
+    "q": "Tu objetivo: 18 €. Tu límite: 15 €. ¿Qué respondes?",
+    "right": "Por 17 € es tuya.",
+    "wrong": [
+     "Vale, 5 €.",
+     "¡Qué cara! Olvídalo."
+    ],
+    "tip": "Deja margen, pero quédate sobre tu límite.",
+    "why": "Muy bien. Una contraoferta tranquila, y aún tienes margen.",
+    "who": "Mia",
+    "msg": "¿Último precio? Doy 5 €."
+   },
+   "t3": {
+    "q": "¿Buena idea para la entrega?",
+    "left": "Seguro",
+    "right": "Mejor no",
+    "cards": [
+     "Estación, 15 h, con mi hermano",
+     "De noche en su piso",
+     "Ante el supermercado al mediodía",
+     "Subir al coche para probar"
+    ],
+    "tip": "¿Hay gente cerca y alguien lo sabe?",
+    "why": "Exacto. Ninguna venta vale un riesgo."
+   }
+  }
+ },
+ "pt": {
+  "title": "O primeiro contato",
+  "lines": {
+   "a": "Chegou sua primeira mensagem. Mia pergunta: ainda tem?",
+   "b": "Uma boa resposta é rápida, gentil e termina com uma pergunta.",
+   "c": "Depois vem: último preço? Saiba seu limite antes de responder.",
+   "d": "Um não é normal. Seja gentil. O próximo vem.",
+   "e": "Encontre estranhos só em público, de dia e nunca sozinho. Com menos de dezoito, seus pais sabem."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O que você responde?",
+    "right": "Sim! Retirar ou enviar?",
+    "wrong": [
+     "Sim.",
+     "Quem quer saber?"
+    ],
+    "tip": "Facilite o próximo passo para ela.",
+    "why": "Gentil, e já segue em frente.",
+    "who": "Mia",
+    "msg": "Oi, a jaqueta ainda está disponível?"
+   },
+   "t2": {
+    "q": "Sua meta: 18 €. Seu limite: 15 €. O que responde?",
+    "right": "Por 17 € é sua.",
+    "wrong": [
+     "Tudo bem, 5 €.",
+     "Que abuso! Esquece."
+    ],
+    "tip": "Deixe margem, mas fique acima do limite.",
+    "why": "Muito bem. Uma contraproposta calma, e ainda há margem.",
+    "who": "Mia",
+    "msg": "Último preço? Dou 5 €."
+   },
+   "t3": {
+    "q": "Boa ideia para a entrega?",
+    "left": "Seguro",
+    "right": "Melhor não",
+    "cards": [
+     "Estação, 15 h, com meu irmão",
+     "À noite no apartamento dele",
+     "Em frente ao supermercado ao meio-dia",
+     "Entrar no carro para testar"
+    ],
+    "tip": "Há gente por perto e alguém sabe?",
+    "why": "Exato. Nenhuma venda vale um risco."
+   }
+  }
+ }
+}

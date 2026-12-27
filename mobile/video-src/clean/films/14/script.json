@@ -1,0 +1,174 @@
+{
+ "de": {
+  "title": "Abläufe bauen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Jedes Mal *neu *überlegen ^1:kostet _Zeit. | Und irgendwann ^2:#vergisst du etwas.",
+    0.55
+   ],
+   [
+    "b",
+    "Schreib jeden Schritt ^1:_einmal auf. | ^2:*Bestätigen, ^3:*erledigen, ^4:*Foto, *Rechnung.",
+    0.55
+   ],
+   [
+    "c",
+    "Nachrichten, die du oft schreibst, werden ^1:_Vorlagen. | Lücke füllen, ^2:#abschicken.",
+    0.55
+   ],
+   [
+    "d",
+    "Was sich ^1:*jede *Woche wiederholt, prüfst du: | ^2:Weglassen? ^3:Vorlage? ^4:_Computer?",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Baue den Ablauf für einen Auftrag.",
+    "pairs": [
+     [
+      "1",
+      "Termin bestätigen"
+     ],
+     [
+      "2",
+      "Foto vorher, dann arbeiten"
+     ],
+     [
+      "3",
+      "Foto nachher, Rechnung"
+     ],
+     [
+      "4",
+      "Nach drei Tagen nachfragen"
+     ]
+    ],
+    "tip": "Geh den Auftrag im Kopf durch.",
+    "why": "Stark. Diese Liste nutzt du ab jetzt jedes Mal."
+   },
+   "t2": {
+    "q": "Eine Vorlage spart dir viereinhalb Minuten. Du schreibst zwanzig pro Monat. Wie viel Zeit ist das?",
+    "right": "90 Minuten",
+    "wrong": [
+     "9 Minuten",
+     "45 Minuten"
+    ],
+    "tip": "Zehn Nachrichten sind schon fünfundvierzig.",
+    "why": "Genau. Eineinhalb Stunden, die du verkaufen kannst."
+   },
+   "t3": {
+    "q": "Vorlage oder selbst schreiben?",
+    "left": "Vorlage",
+    "right": "Selbst",
+    "cards": [
+     [
+      "Terminbestätigung",
+      0
+     ],
+     [
+      "Antwort auf eine Beschwerde",
+      1
+     ],
+     [
+      "Rechnung",
+      0
+     ],
+     [
+      "Glückwunsch zum Baby",
+      1
+     ]
+    ],
+    "tip": "Immer gleich, oder geht es um einen Menschen?",
+    "why": "Richtig. Routine automatisch, Gefühle von dir."
+   }
+  }
+ },
+ "en": {
+  "title": "Build routines",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Thinking it up *new *each *time ^1:costs _time. | And one day you ^2:#forget something.",
+    0.55
+   ],
+   [
+    "b",
+    "Write every step down ^1:_once. | ^2:*Confirm, ^3:*do it, ^4:*photo, *invoice.",
+    0.55
+   ],
+   [
+    "c",
+    "Messages you write often become ^1:_templates. | Fill the gap, ^2:#send.",
+    0.55
+   ],
+   [
+    "d",
+    "Whatever repeats ^1:*every *week, you check: | ^2:drop it? ^3:Template? ^4:_Computer?",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Build the routine for one job.",
+    "pairs": [
+     [
+      "1",
+      "Confirm the date"
+     ],
+     [
+      "2",
+      "Photo before, then work"
+     ],
+     [
+      "3",
+      "Photo after, invoice"
+     ],
+     [
+      "4",
+      "Follow up after three days"
+     ]
+    ],
+    "tip": "Walk through the job in your head.",
+    "why": "Strong. You use this list every time from now on."
+   },
+   "t2": {
+    "q": "A template saves four and a half minutes. You write twenty a month. How much time is that?",
+    "right": "90 minutes",
+    "wrong": [
+     "9 minutes",
+     "45 minutes"
+    ],
+    "tip": "Ten messages already make forty-five.",
+    "why": "Exactly. One and a half hours you can sell."
+   },
+   "t3": {
+    "q": "Template or write it yourself?",
+    "left": "Template",
+    "right": "Yourself",
+    "cards": [
+     [
+      "Date confirmation",
+      0
+     ],
+     [
+      "Answer to a complaint",
+      1
+     ],
+     [
+      "Invoice",
+      0
+     ],
+     [
+      "Congratulations on the baby",
+      1
+     ]
+    ],
+    "tip": "Always the same, or about a person?",
+    "why": "Right. Routine runs itself, feelings come from you."
+   }
+  }
+ }
+}

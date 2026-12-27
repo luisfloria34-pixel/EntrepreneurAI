@@ -1,0 +1,83 @@
+{
+ "fr": {
+  "title": "Prix du marché",
+  "lines": {
+   "a": "Proposé à quarante euros. Vendu vingt-deux. Lequel est vrai ?",
+   "b": "Cherche l’objet, puis le filtre : articles vendus. Prends le milieu de cinq prix.",
+   "c": "Puis à l’envers : vingt-deux, moins envoi cinq, moins bénéfice sept. Tu peux payer dix euros.",
+   "d": "C’est plus cher ? Passe ton chemin. La prochaine affaire arrive."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Vendus : 18, 20, 22, 24 et 60 €. Lequel prends-tu ?",
+    "right": "22 €",
+    "wrong": [
+     "60 €",
+     "29 €, la moyenne"
+    ],
+    "tip": "Une exception fausse tout.",
+    "why": "Exact. Le milieu ne se laisse pas tromper."
+   },
+   "t2": {
+    "q": "Tu vends trente euros. L’envoi coûte cinq. Tu veux au moins dix euros. Combien payer au maximum ?",
+    "low": "Tu peux payer un peu plus.",
+    "tip": "Il te reste trop peu.",
+    "why": "Quinze euros. Garde ce chiffre au marché."
+   }
+  }
+ },
+ "es": {
+  "title": "Precio real",
+  "lines": {
+   "a": "Ofrecido por cuarenta euros. Vendido por veintidós. ¿Cuál vale?",
+   "b": "Busca el artículo, luego el filtro: vendidos. Toma el del medio de cinco precios.",
+   "c": "Luego al revés: veintidós, menos envío cinco, menos ganancia siete. Puedes pagar diez euros.",
+   "d": "¿Cuesta más? Sigue adelante. Vendrá la próxima ganga."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Vendidos: 18, 20, 22, 24 y 60 €. ¿Cuál usas?",
+    "right": "22 €",
+    "wrong": [
+     "60 €",
+     "29 €, el promedio"
+    ],
+    "tip": "Un caso raro lo distorsiona.",
+    "why": "Exacto. El del medio no se deja engañar."
+   },
+   "t2": {
+    "q": "Vendes por treinta euros. El envío cuesta cinco. Quieres al menos diez. ¿Cuánto puedes pagar como máximo?",
+    "low": "Puedes pagar un poco más.",
+    "tip": "Te queda muy poco.",
+    "why": "Quince euros. Lleva ese número al mercadillo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Preço real",
+  "lines": {
+   "a": "Anunciado por quarenta euros. Vendido por vinte e dois. Qual vale?",
+   "b": "Procure o item, depois o filtro: vendidos. Pegue o do meio de cinco preços.",
+   "c": "Depois ao contrário: vinte e dois, menos envio cinco, menos lucro sete. Você pode pagar dez euros.",
+   "d": "Custa mais? Siga em frente. A próxima pechincha vem."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Vendidos: 18, 20, 22, 24 e 60 €. Qual usa?",
+    "right": "22 €",
+    "wrong": [
+     "60 €",
+     "29 €, a média"
+    ],
+    "tip": "Um caso raro distorce tudo.",
+    "why": "Exato. O do meio não se deixa enganar."
+   },
+   "t2": {
+    "q": "Você vende por trinta euros. O envio custa cinco. Quer pelo menos dez. Quanto pode pagar no máximo?",
+    "low": "Pode pagar um pouco mais.",
+    "tip": "Sobra pouco para você.",
+    "why": "Quinze euros. Leve esse número à feira."
+   }
+  }
+ }
+}

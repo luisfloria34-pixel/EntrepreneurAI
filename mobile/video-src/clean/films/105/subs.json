@@ -1,0 +1,134 @@
+{
+ "fr": {
+  "title": "Gagner des habitués",
+  "lines": {
+   "a": "Laver les vitres une fois : quinze euros. Et si tu viens toutes les deux semaines ?",
+   "b": "Ça fait trois cent quatre-vingt-dix euros de chiffre d’affaires par an. Avec un seul client.",
+   "c": "Demande juste après le travail : je reviens dans deux semaines ?",
+   "d": "Rends le oui facile : jour fixe, prix fixe, annulable à tout moment."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quinze euros, vingt-six visites. Combien par an ?",
+    "right": "390 €",
+    "wrong": [
+     "180 €",
+     "780 €"
+    ],
+    "tip": "Dix visites font déjà cent cinquante euros.",
+    "why": "Exact. Et tu ne cherches qu’une fois."
+   },
+   "t2": {
+    "q": "Quand demandes-tu le prochain rendez-vous ?",
+    "right": "Quand tout brille",
+    "wrong": [
+     "Avant de commencer",
+     "Dans six mois"
+    ],
+    "tip": "Quand est-elle la plus contente ?",
+    "why": "Oui. Le meilleur moment, c’est maintenant."
+   },
+   "t3": {
+    "q": "Ça aide à rester ?",
+    "left": "Aide",
+    "right": "Nuit",
+    "cards": [
+     "Toujours le samedi à 10 h",
+     "Un nouveau prix à chaque fois",
+     "Petit rappel le vendredi",
+     "Contrat de deux ans"
+    ],
+    "tip": "Ça simplifie la vie de la cliente ?",
+    "why": "Bravo. On reste parce que c’est simple."
+   }
+  }
+ },
+ "es": {
+  "title": "Conseguir clientes fijos",
+  "lines": {
+   "a": "Limpiar ventanas una vez: quince euros. ¿Y si vas cada dos semanas?",
+   "b": "Son trescientos noventa euros de ingresos al año. De un solo cliente.",
+   "c": "Pregunta justo después del trabajo: ¿vuelvo en dos semanas?",
+   "d": "Haz fácil el sí: día fijo, precio fijo, cancelable siempre."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quince euros, veintiséis visitas. ¿Cuánto al año?",
+    "right": "390 €",
+    "wrong": [
+     "180 €",
+     "780 €"
+    ],
+    "tip": "Diez visitas ya son ciento cincuenta euros.",
+    "why": "Exacto. Y solo buscas una vez."
+   },
+   "t2": {
+    "q": "¿Cuándo pides la próxima cita?",
+    "right": "Cuando todo brilla",
+    "wrong": [
+     "Antes de empezar",
+     "En medio año"
+    ],
+    "tip": "¿Cuándo está más contenta?",
+    "why": "Correcto. El mejor momento es ahora."
+   },
+   "t3": {
+    "q": "¿Ayuda a quedarse?",
+    "left": "Ayuda",
+    "right": "Perjudica",
+    "cards": [
+     "Siempre los sábados a las 10",
+     "Un precio nuevo cada vez",
+     "Recordatorio breve el viernes",
+     "Contrato de dos años"
+    ],
+    "tip": "¿Le facilita la vida a la clienta?",
+    "why": "Muy bien. La gente se queda porque es fácil."
+   }
+  }
+ },
+ "pt": {
+  "title": "Conquistar clientes fixos",
+  "lines": {
+   "a": "Limpar janelas uma vez: quinze euros. E se você for a cada duas semanas?",
+   "b": "São trezentos e noventa euros de receita por ano. De um único cliente.",
+   "c": "Pergunte logo depois do trabalho: volto em duas semanas?",
+   "d": "Facilite o sim: dia fixo, preço fixo, cancela quando quiser."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quinze euros, vinte e seis visitas. Quanto por ano?",
+    "right": "390 €",
+    "wrong": [
+     "180 €",
+     "780 €"
+    ],
+    "tip": "Dez visitas já são cento e cinquenta euros.",
+    "why": "Exato. E só precisa procurar uma vez."
+   },
+   "t2": {
+    "q": "Quando você pede a próxima data?",
+    "right": "Quando tudo brilha",
+    "wrong": [
+     "Antes de começar",
+     "Daqui a seis meses"
+    ],
+    "tip": "Quando ela está mais feliz?",
+    "why": "Certo. O melhor momento é agora."
+   },
+   "t3": {
+    "q": "Ajuda a ficar?",
+    "left": "Ajuda",
+    "right": "Atrapalha",
+    "cards": [
+     "Sempre aos sábados às 10",
+     "Um preço novo a cada vez",
+     "Lembrete curto na sexta",
+     "Contrato de dois anos"
+    ],
+    "tip": "Facilita a vida da cliente?",
+    "why": "Muito bem. As pessoas ficam porque é fácil."
+   }
+  }
+ }
+}

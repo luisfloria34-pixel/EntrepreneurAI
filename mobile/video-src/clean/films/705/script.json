@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Listing schreiben",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Dein Shirt heißt ^1:*Design *siebenundvierzig.=47. | ^2:So *sucht ^3:#niemand.",
+    0.55
+   ],
+   [
+    "b",
+    "Ein guter *Titel sagt: ^1:*was, ^2:für *wen, ^3:zu _welchem _Anlass.",
+    0.55
+   ],
+   [
+    "c",
+    "*Denk wie ein Käufer. ^1:Er sucht kein *Shirt. | ^2:Er sucht ein ^3:_Geschenk _bis _Freitag.",
+    0.55
+   ],
+   [
+    "d",
+    "*Fünf=5 Bilder: ^1:*Motiv *nah, ^2:*getragen, ^3:*Größentabelle, ^4:_als _Geschenk _verpackt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher Titel wird gefunden?",
+    "right": "Angler-Shirt Papa, Geschenk Geburtstag",
+    "wrong": [
+     "Cooles Teil mit Fisch",
+     "Design 47 schwarz"
+    ],
+    "tip": "Was tippt eine Tochter vor Papas Geburtstag?",
+    "why": "Genau. Schreib für die Suche, nicht für dich."
+   },
+   "t2": {
+    "q": "Viele fragen nach der Lieferzeit. Was tust du?",
+    "right": "Ganz oben in die Beschreibung schreiben",
+    "wrong": [
+     "Jeden einzeln beantworten",
+     "Zwei Tage versprechen, wird schon"
+    ],
+    "tip": "Eine Antwort, die alle lesen.",
+    "why": "Stark. Weniger Fragen, mehr Vertrauen."
+   }
+  }
+ },
+ "en": {
+  "title": "Write the listing",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Your shirt is called ^1:*Design *forty-seven.=47. | ^2:*Nobody ^3:#searches for that.",
+    0.55
+   ],
+   [
+    "b",
+    "A good *title says: ^1:*what, ^2:for *whom, ^3:for _which _occasion.",
+    0.55
+   ],
+   [
+    "c",
+    "*Think like a buyer. ^1:He is not looking for a *shirt. | ^2:He is looking for a ^3:_gift _by _Friday.",
+    0.55
+   ],
+   [
+    "d",
+    "*Five=5 pictures: ^1:*design *close, ^2:*worn, ^3:*size *chart, ^4:_wrapped _as _a _gift.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which title gets found?",
+    "right": "Fishing shirt dad, birthday gift",
+    "wrong": [
+     "Cool thing with a fish",
+     "Design 47 black"
+    ],
+    "tip": "What does a daughter type before Dad's birthday?",
+    "why": "Exactly. Write for the search, not for yourself."
+   },
+   "t2": {
+    "q": "Many people ask about delivery time. What do you do?",
+    "right": "Put it at the top of the description",
+    "wrong": [
+     "Answer each one",
+     "Promise two days, it'll be fine"
+    ],
+    "tip": "One answer that everyone reads.",
+    "why": "Strong. Fewer questions, more trust."
+   }
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Informer les parents",
+  "lines": {
+   "a": "Les parents ne voient pas le cours. Sans message, ils se demandent : ça sert ?",
+   "b": "Après quatre cours, écris trois phrases : ce qui marche. Ce qui bloque. La suite.",
+   "c": "Ne promets jamais une note. La note dépend de Tim. Toi, tu l’aides à s’exercer.",
+   "d": "Félicite devant les parents, mais précisément : aujourd’hui, il n’a pas abandonné."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel message est bon ?",
+    "right": "Fractions acquises, on travaille les problèmes.",
+    "wrong": [
+     "Tout roule, pas de souci !",
+     "Tim n’est pas très doué."
+    ],
+    "tip": "Laquelle est précise ?",
+    "why": "Exact. Honnête, aimable, avec un plan."
+   },
+   "t2": {
+    "q": "Le père demande : aura-t-il une bonne note ? Que dis-tu ?",
+    "right": "Je ne peux pas promettre. Il progresse.",
+    "wrong": [
+     "Bien sûr, garanti !",
+     "Peu probable, oubliez."
+    ],
+    "tip": "De quoi es-tu sûr ?",
+    "why": "Oui. L’honnêteté dure plus que l’espoir."
+   }
+  }
+ },
+ "es": {
+  "title": "Informa a padres",
+  "lines": {
+   "a": "Los padres no ven la clase. Sin mensaje se preguntan: ¿sirve?",
+   "b": "Tras cuatro clases escribe tres frases: qué va bien. Qué falla. Qué sigue.",
+   "c": "Nunca prometas una nota. La nota depende de Tim. Tú ayudas a practicar.",
+   "d": "Elogia ante los padres, pero concreto: hoy no se rindió."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué mensaje es bueno?",
+    "right": "Fracciones bien, practicamos problemas.",
+    "wrong": [
+     "¡Va genial, tranquila!",
+     "Tim no es muy listo."
+    ],
+    "tip": "¿Cuál dice algo concreto?",
+    "why": "Exacto. Honesto, amable y con plan."
+   },
+   "t2": {
+    "q": "El padre pregunta: ¿sacará buena nota? ¿Qué dices?",
+    "right": "No puedo prometerlo. Va mejorando.",
+    "wrong": [
+     "¡Claro, garantizado!",
+     "No creo, olvídelo."
+    ],
+    "tip": "¿Qué sabes seguro?",
+    "why": "Correcto. La honestidad dura más que la esperanza."
+   }
+  }
+ },
+ "pt": {
+  "title": "Informe os pais",
+  "lines": {
+   "a": "Os pais não veem a aula. Sem mensagem pensam: está ajudando?",
+   "b": "Depois de quatro aulas escreva três frases: o que vai bem. O que trava. O que vem.",
+   "c": "Nunca prometa uma nota. A nota depende do Tim. Você ajuda a praticar.",
+   "d": "Elogie na frente dos pais, mas seja concreto: hoje ele não desistiu."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual mensagem é boa?",
+    "right": "Frações ok, treinamos problemas.",
+    "wrong": [
+     "Vai ótimo, relaxa!",
+     "Tim não é muito esperto."
+    ],
+    "tip": "Qual diz algo preciso?",
+    "why": "Exato. Honesto, gentil e com plano."
+   },
+   "t2": {
+    "q": "O pai pergunta: ele vai tirar nota boa? O que diz?",
+    "right": "Não posso prometer. Ele está avançando.",
+    "wrong": [
+     "Claro, garantido!",
+     "Acho que não, esqueça."
+    ],
+    "tip": "O que você sabe com certeza?",
+    "why": "Certo. A honestidade dura mais que a esperança."
+   }
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Dein Produkt",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Ein *Einzelstück. ^1:Drei=3 Wochen *Arbeit. | ^2:Alle *staunen. ^3:#Einer kann es kaufen.",
+    0.55
+   ],
+   [
+    "b",
+    "Such etwas, das du ^1:*zwanzigmal=20-mal ^2:_gleich *gut machst.",
+    0.55
+   ],
+   [
+    "c",
+    "Mit *kleiner *Änderung ^1:wird es *persönlich: | ^2:ein _Name, ^3:eine *Farbe.",
+    0.55
+   ],
+   [
+    "d",
+    "*Vorsicht bei ^1:*Spielzeug, ^2:*Kosmetik ^3:und *Essen. | ^4:Da gelten _strenge _Regeln.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Gut zum Starten?",
+    "left": "Gut",
+    "right": "Schwierig",
+    "cards": [
+     [
+      "Anhänger aus Holz, 20 Minuten",
+      0
+     ],
+     [
+      "Schrank nach Maß",
+      1
+     ],
+     [
+      "Karten mit eigener Zeichnung",
+      0
+     ],
+     [
+      "Creme für empfindliche Haut",
+      1
+     ]
+    ],
+    "tip": "Schnell, wiederholbar, ungefährlich?",
+    "why": "Genau. Einfach anfangen heißt klug anfangen."
+   },
+   "t2": {
+    "q": "Ein Name kostet dich 5 Minuten mehr. Was verlangst du extra?",
+    "right": "2 €",
+    "wrong": [
+     "Nichts, ist nett",
+     "20 €"
+    ],
+    "tip": "Fünf Minuten Arbeit sind auch Arbeit.",
+    "why": "Stark. Persönlich darf etwas kosten."
+   }
+  }
+ },
+ "en": {
+  "title": "Your product",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "A *one-off *piece. ^1:Three=3 weeks of *work. | ^2:Everyone is *amazed. ^3:#One person can buy it.",
+    0.55
+   ],
+   [
+    "b",
+    "Find something you can make ^1:*twenty=20 *times, ^2:_equally *well.",
+    0.55
+   ],
+   [
+    "c",
+    "With a *small *change ^1:it becomes *personal: | ^2:a _name, ^3:a *colour.",
+    0.55
+   ],
+   [
+    "d",
+    "*Careful with ^1:*toys, ^2:*cosmetics ^3:and *food. | ^4:_Strict _rules apply.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Good to start with?",
+    "left": "Good",
+    "right": "Difficult",
+    "cards": [
+     [
+      "Wooden key ring, 20 minutes",
+      0
+     ],
+     [
+      "Custom wardrobe",
+      1
+     ],
+     [
+      "Cards with your own drawing",
+      0
+     ],
+     [
+      "Cream for sensitive skin",
+      1
+     ]
+    ],
+    "tip": "Fast, repeatable, harmless?",
+    "why": "Exactly. Starting simple is starting smart."
+   },
+   "t2": {
+    "q": "A name takes you 5 more minutes. What do you charge extra?",
+    "right": "€2",
+    "wrong": [
+     "Nothing, to be nice",
+     "€20"
+    ],
+    "tip": "Five minutes of work is still work.",
+    "why": "Strong. Personal may cost a bit."
+   }
+  }
+ }
+}

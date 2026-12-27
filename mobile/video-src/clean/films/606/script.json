@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Verbessern",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Dreimal=3-mal *dieselbe *Frage: ^1:Wie drucke ich das *aus? | ^2:Das ist kein Ärger. ^3:_Das _ist _ein _Hinweis.",
+    0.55
+   ],
+   [
+    "b",
+    "*Antworte dem Käufer. ^1:Und *bau die Antwort ^2:ins _Produkt.",
+    0.55
+   ],
+   [
+    "c",
+    "Schreib auf, *was du änderst: ^1:Version *eins,=1, ^2:Version *zwei.=2. | ^3:Alte Käufer bekommen sie _gratis.",
+    0.55
+   ],
+   [
+    "d",
+    "Erst wenn eins *läuft, ^1:kommt das _nächste. | ^2:*Lernplan, dann ^3:*Notenrechner.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Vier Käufer können nicht drucken. Was ist am klügsten?",
+    "right": "Antworten und Anleitung einbauen",
+    "wrong": [
+     "Jedem einzeln erklären, für immer",
+     "Nicht mehr antworten"
+    ],
+    "tip": "Löse es einmal für alle.",
+    "why": "Genau. Jede Frage macht dein Produkt besser."
+   },
+   "t2": {
+    "q": "Jetzt ändern oder nur notieren?",
+    "left": "Jetzt",
+    "right": "Notieren",
+    "cards": [
+     [
+      "Datei lässt sich nicht öffnen",
+      0
+     ],
+     [
+      "Einer mag Grün lieber",
+      1
+     ],
+     [
+      "Fünf verstehen Feld 2 nicht",
+      0
+     ],
+     [
+      "Einer wünscht sich eine App",
+      1
+     ]
+    ],
+    "tip": "Wie viele trifft es, und wie schlimm?",
+    "why": "Stark. Kaputtes zuerst, Wünsche später."
+   }
+  }
+ },
+ "en": {
+  "title": "Improve",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Same *question three=3 times: ^1:how do I *print it? | ^2:That is not trouble. ^3:_It _is _a _clue.",
+    0.55
+   ],
+   [
+    "b",
+    "*Answer the buyer. ^1:And *build the answer ^2:into the _product.",
+    0.55
+   ],
+   [
+    "c",
+    "Write down *what you change: ^1:version *one,=1, ^2:version *two.=2. | ^3:Old buyers get it for _free.",
+    0.55
+   ],
+   [
+    "d",
+    "Only when one *works ^1:comes the _next. | ^2:*Study plan, then ^3:*grade calculator.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Four buyers can't print. What is smartest?",
+    "right": "Answer and add a guide",
+    "wrong": [
+     "Explain to each one, forever",
+     "Stop answering"
+    ],
+    "tip": "Solve it once for everyone.",
+    "why": "Exactly. Every question improves your product."
+   },
+   "t2": {
+    "q": "Change now or just note it?",
+    "left": "Now",
+    "right": "Note",
+    "cards": [
+     [
+      "File won't open",
+      0
+     ],
+     [
+      "One person prefers green",
+      1
+     ],
+     [
+      "Five don't understand box 2",
+      0
+     ],
+     [
+      "One person wants an app",
+      1
+     ]
+    ],
+    "tip": "How many does it affect, and how badly?",
+    "why": "Strong. Broken things first, wishes later."
+   }
+  }
+ }
+}

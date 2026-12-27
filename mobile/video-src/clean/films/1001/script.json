@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Dein Thema",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Montag *Kochen, ^1:*Dienstag *Gaming, ^2:*Mittwoch *Katze. | ^3:Wer soll dir ^4:#folgen?",
+    0.55
+   ],
+   [
+    "b",
+    "*Ein *Versprechen: ^1:Für *wen, ^2:*was, ^3:_wie _oft. | Günstige *Rezepte für ^4:*Azubis, *dreimal=3-mal die *Woche.",
+    0.55
+   ],
+   [
+    "c",
+    "Der *Zehner-Test: ^1:Schreib *zehn=10 *Ideen in ^2:_zehn _Minuten. | ^3:Klappt es *nicht? ^4:#Falsches~Thema.",
+    0.55
+   ],
+   [
+    "d",
+    "Du musst *kein *Experte sein. | ^1:Zeig, wie du es ^2:_lernst. ^3:*Ehrlich *zieht.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welches Versprechen ist am klarsten?",
+    "right": "Kochen für 2 Euro, dreimal pro Woche",
+    "wrong": [
+     "Mein Leben und alles, was ich mag",
+     "Content für alle"
+    ],
+    "tip": "Weiß ich nach fünf Sekunden, ob es für mich ist?",
+    "why": "Genau. Klarheit ist der Grund zu folgen."
+   },
+   "t2": {
+    "q": "Hältst du das ein Jahr durch?",
+    "left": "Trägt",
+    "right": "Zu dünn",
+    "cards": [
+     [
+      "Fahrrad reparieren mit wenig Geld",
+      0
+     ],
+     [
+      "Der Tanz-Trend von gestern",
+      1
+     ],
+     [
+      "Lernen mit ADHS, mein Weg",
+      0
+     ],
+     [
+      "Mein neues Handy auspacken",
+      1
+     ]
+    ],
+    "tip": "Fallen dir dazu fünfzig Folgen ein?",
+    "why": "Stark. Ein Thema ist ein Marathon."
+   }
+  }
+ },
+ "en": {
+  "title": "Your topic",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Monday *cooking, ^1:*Tuesday *gaming, ^2:*Wednesday *cat. | ^3:Who should ^4:#follow you?",
+    0.55
+   ],
+   [
+    "b",
+    "*One *promise: ^1:for *whom, ^2:*what, ^3:_how _often. | Cheap *recipes for ^4:*trainees, *three=3 *times a week.",
+    0.55
+   ],
+   [
+    "c",
+    "The *ten *test: ^1:write *ten=10 *ideas in ^2:_ten _minutes. | ^3:*Doesn't work? ^4:#Wrong~topic.",
+    0.55
+   ],
+   [
+    "d",
+    "You *don't have to be an *expert. | ^1:Show how you ^2:_learn it. ^3:*Honest *works.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which promise is clearest?",
+    "right": "Cooking for 2 euros, three times a week",
+    "wrong": [
+     "My life and all I like",
+     "Content for everyone"
+    ],
+    "tip": "Do I know in five seconds if it's for me?",
+    "why": "Exactly. Clarity is the reason to follow."
+   },
+   "t2": {
+    "q": "Could you keep this up for a year?",
+    "left": "Lasts",
+    "right": "Too thin",
+    "cards": [
+     [
+      "Fixing bikes on a budget",
+      0
+     ],
+     [
+      "Yesterday's dance trend",
+      1
+     ],
+     [
+      "Studying with ADHD, my way",
+      0
+     ],
+     [
+      "Unboxing my new phone",
+      1
+     ]
+    ],
+    "tip": "Can you think of fifty episodes?",
+    "why": "Strong. A topic is a marathon."
+   }
+  }
+ }
+}

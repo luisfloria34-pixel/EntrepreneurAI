@@ -1,0 +1,134 @@
+{
+ "fr": {
+  "title": "Garder ses clients",
+  "lines": {
+   "a": "Trouver un nouveau client : beaucoup de discussions. En garder un : un seul message.",
+   "b": "Reprends contact toi-même : après trois jours, après quatre semaines, avant la prochaine saison.",
+   "c": "Retiens les détails : le chien, la sonnette cassée. Ça te rend irremplaçable.",
+   "d": "Quelqu’un ne revient pas ? Demande pourquoi. La réponse vaut plus qu’un compliment."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mission finie, tous contents. Que fait un pro trois jours après ?",
+    "right": "Demander si tout va bien",
+    "wrong": [
+     "Attendre un appel",
+     "Envoyer de la pub chaque jour"
+    ],
+    "tip": "Ni muet, ni agaçant.",
+    "why": "Exact. Un message, dix secondes, un client gardé."
+   },
+   "t2": {
+    "q": "Ça va dans ta liste clients ?",
+    "left": "Oui",
+    "right": "Plutôt pas",
+    "cards": [
+     "Préfère le matin",
+     "Est malade, diabète",
+     "Dernière mission : 12 mai",
+     "Clé sous le paillasson"
+    ],
+    "tip": "Serait-ce grave si on trouvait la liste ?",
+    "why": "Bravo. Le strict nécessaire, rien de privé."
+   },
+   "t3": {
+    "q": "Il dit : tu es arrivé deux fois en retard. Que réponds-tu ?",
+    "right": "Merci. La prochaine fois, je serai à l’heure.",
+    "wrong": [
+     "C’était le bus, pas moi.",
+     "D’autres sont bien pires."
+    ],
+    "tip": "La critique est un cadeau. Prends-le.",
+    "why": "Oui. Remercier, changer, prouver."
+   }
+  }
+ },
+ "es": {
+  "title": "Conservar clientes",
+  "lines": {
+   "a": "Encontrar un cliente nuevo: muchas charlas. Conservar uno: un solo mensaje.",
+   "b": "Escribe tú primero: a los tres días, a las cuatro semanas, antes de la próxima temporada.",
+   "c": "Recuerda los detalles: el perro, el timbre roto. Eso te hace irreemplazable.",
+   "d": "¿Alguien no vuelve? Pregunta por qué. La respuesta vale más que un elogio."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Trabajo hecho, todos contentos. ¿Qué hace un profesional tres días después?",
+    "right": "Preguntar si todo va bien",
+    "wrong": [
+     "Esperar a que llamen",
+     "Enviar publicidad a diario"
+    ],
+    "tip": "Ni mudo ni pesado.",
+    "why": "Exacto. Un mensaje, diez segundos, un cliente conservado."
+   },
+   "t2": {
+    "q": "¿Va en tu lista de clientes?",
+    "left": "Sí",
+    "right": "Mejor no",
+    "cards": [
+     "Prefiere por la mañana",
+     "Está enfermo, diabetes",
+     "Último trabajo: 12 de mayo",
+     "Llave bajo el felpudo"
+    ],
+    "tip": "¿Sería grave que alguien la encontrara?",
+    "why": "Muy bien. Solo lo necesario, nada privado."
+   },
+   "t3": {
+    "q": "Dice: llegaste tarde dos veces. ¿Qué respondes?",
+    "right": "Gracias. La próxima vez seré puntual.",
+    "wrong": [
+     "Fue el autobús, no yo.",
+     "Otros son mucho peores."
+    ],
+    "tip": "La crítica es un regalo. Acéptalo.",
+    "why": "Correcto. Agradecer, cambiar, demostrar."
+   }
+  }
+ },
+ "pt": {
+  "title": "Manter clientes",
+  "lines": {
+   "a": "Achar um cliente novo: muitas conversas. Manter um antigo: uma mensagem.",
+   "b": "Entre em contato você: depois de três dias, de quatro semanas, antes da próxima temporada.",
+   "c": "Lembre dos detalhes: o cachorro, a campainha quebrada. Isso torna você insubstituível.",
+   "d": "Alguém não voltou? Pergunte por quê. A resposta vale mais que elogio."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Trabalho feito, todos felizes. O que um profissional faz três dias depois?",
+    "right": "Perguntar se está tudo bem",
+    "wrong": [
+     "Esperar alguém ligar",
+     "Mandar propaganda todo dia"
+    ],
+    "tip": "Nem mudo, nem chato.",
+    "why": "Exato. Uma mensagem, dez segundos, um cliente mantido."
+   },
+   "t2": {
+    "q": "Isso vai na sua lista de clientes?",
+    "left": "Sim",
+    "right": "Melhor não",
+    "cards": [
+     "Prefere de manhã",
+     "Está doente, diabetes",
+     "Último trabalho: 12 de maio",
+     "Chave embaixo do tapete"
+    ],
+    "tip": "Seria grave se alguém achasse a lista?",
+    "why": "Muito bem. Só o necessário, nada privado."
+   },
+   "t3": {
+    "q": "Ele diz: você se atrasou duas vezes. O que responde?",
+    "right": "Obrigado. Da próxima vez serei pontual.",
+    "wrong": [
+     "Foi o ônibus, não eu.",
+     "Outros são bem piores."
+    ],
+    "tip": "Crítica é um presente. Aceite.",
+    "why": "Certo. Agradecer, mudar, mostrar."
+   }
+  }
+ }
+}

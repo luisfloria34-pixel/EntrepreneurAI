@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Pflege verkaufen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Weihnachten. ^1:*Andere *Zeiten. | Wer ändert das? ^2:_Du.",
+    0.55
+   ],
+   [
+    "b",
+    "Ein *Pflegepaket: ^1:*Zeiten, ^2:*Fotos, ^3:*Prüfen, ob alles läuft. | ^4:_Fünfzehn~Euro=15~€ im Monat.",
+    0.55
+   ],
+   [
+    "c",
+    "Ein Kunde ist *nett. ^1:Zehn=10 Kunden ^2:sind *hundertfünfzig~Euro=150~€ ^3:_jeden _Monat.",
+    0.55
+   ],
+   [
+    "d",
+    "Biete es bei der ^1:*Übergabe an. | ^2:Dann ist die Freude am ^3:#größten.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Zehn Kunden, je fünfzehn Euro im Monat. Was ist das im Jahr?",
+    "right": "1.800 €",
+    "wrong": [
+     "150 €",
+     "15.000 €"
+    ],
+    "tip": "Hundertfünfzig im Monat, mal zwölf.",
+    "why": "Genau. Planbares Geld, ohne neue Kunden zu suchen."
+   },
+   "t2": {
+    "q": "Im Pflegepaket oder extra?",
+    "left": "Drin",
+    "right": "Extra",
+    "cards": [
+     [
+      "Öffnungszeiten ändern",
+      0
+     ],
+     [
+      "Komplett neues Design",
+      1
+     ],
+     [
+      "Zwei neue Fotos",
+      0
+     ],
+     [
+      "Online-Shop bauen",
+      1
+     ]
+    ],
+    "tip": "Dauert es zehn Minuten oder zehn Stunden?",
+    "why": "Sauber. Klare Grenzen halten Kunden zufrieden."
+   }
+  }
+ },
+ "en": {
+  "title": "Sell upkeep",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Christmas. ^1:*Different *hours. | Who changes that? ^2:_You.",
+    0.55
+   ],
+   [
+    "b",
+    "A *care plan: ^1:*hours, ^2:*photos, ^3:*checking that all works. | ^4:_Fifteen~euros=€15 a month.",
+    0.55
+   ],
+   [
+    "c",
+    "One customer is *nice. ^1:Ten=10 customers ^2:are *one~hundred~fifty~euros=€150 ^3:_every _month.",
+    0.55
+   ],
+   [
+    "d",
+    "Offer it at the ^1:*handover. | ^2:That is when they are ^3:#happiest.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Ten customers, fifteen euros a month each. How much a year?",
+    "right": "€1,800",
+    "wrong": [
+     "€150",
+     "€15,000"
+    ],
+    "tip": "One hundred fifty a month, times twelve.",
+    "why": "Exactly. Steady money without new customers."
+   },
+   "t2": {
+    "q": "In the care plan or extra?",
+    "left": "Included",
+    "right": "Extra",
+    "cards": [
+     [
+      "Change opening hours",
+      0
+     ],
+     [
+      "A completely new design",
+      1
+     ],
+     [
+      "Two new photos",
+      0
+     ],
+     [
+      "Build an online shop",
+      1
+     ]
+    ],
+    "tip": "Ten minutes or ten hours?",
+    "why": "Clean. Clear limits keep customers happy."
+   }
+  }
+ }
+}

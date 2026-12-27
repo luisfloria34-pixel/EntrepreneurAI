@@ -1,0 +1,98 @@
+{
+ "fr": {
+  "title": "Explique simplement",
+  "lines": {
+   "a": "Un tiers plus un quart. Les chiffres seuls font peur. Une pizza, non.",
+   "b": "Trois étapes : je montre. On le fait ensemble. Tu le fais seul.",
+   "c": "Le stylo est à l’élève. Celui qui écrit réfléchit.",
+   "d": "Faux ? Ne donne pas la solution. Demande : qu’as-tu fait à la ligne deux ?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Construis le cours.",
+    "pairs": [
+     "Montrer un exemple",
+     "Un exercice ensemble",
+     "Trois exercices seul",
+     "Il te l’explique"
+    ],
+    "tip": "L’aide diminue à chaque fois.",
+    "why": "Parfait. Qui sait l’expliquer l’a compris."
+   },
+   "t2": {
+    "q": "Tim regarde depuis dix minutes. Que changes-tu ?",
+    "right": "Lui donner le stylo",
+    "wrong": [
+     "Montrer plus en détail",
+     "Parler plus fort"
+    ],
+    "tip": "Qui travaille en ce moment ?",
+    "why": "Exact. On apprend en faisant."
+   }
+  }
+ },
+ "es": {
+  "title": "Explica fácil",
+  "lines": {
+   "a": "Un tercio más un cuarto. Los números solos dan miedo. Una pizza no.",
+   "b": "Tres pasos: yo lo enseño. Lo hacemos juntos. Tú lo haces solo.",
+   "c": "El lápiz es del alumno. Quien escribe piensa.",
+   "d": "¿Mal? No des la solución. Pregunta: ¿qué hiciste en la línea dos?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Monta la clase.",
+    "pairs": [
+     "Mostrar un ejemplo",
+     "Un ejercicio juntos",
+     "Tres ejercicios solo",
+     "Él te lo explica"
+    ],
+    "tip": "La ayuda baja cada vez.",
+    "why": "Perfecto. Quien lo explica, lo entendió."
+   },
+   "t2": {
+    "q": "Tim lleva diez minutos solo mirando. ¿Qué cambias?",
+    "right": "Darle el lápiz",
+    "wrong": [
+     "Explicar aún más",
+     "Hablar más alto"
+    ],
+    "tip": "¿Quién trabaja ahora?",
+    "why": "Exacto. Se aprende haciendo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Explique fácil",
+  "lines": {
+   "a": "Um terço mais um quarto. Números sozinhos assustam. Uma pizza não.",
+   "b": "Três passos: eu mostro. Fazemos juntos. Você faz sozinho.",
+   "c": "A caneta é do aluno. Quem escreve pensa.",
+   "d": "Errado? Não dê a resposta. Pergunte: o que você fez na linha dois?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Monte a aula.",
+    "pairs": [
+     "Mostrar um exemplo",
+     "Um exercício juntos",
+     "Três exercícios sozinho",
+     "Ele explica para você"
+    ],
+    "tip": "A ajuda diminui a cada vez.",
+    "why": "Perfeito. Quem explica entendeu."
+   },
+   "t2": {
+    "q": "Tim só olha há dez minutos. O que você muda?",
+    "right": "Dar a caneta a ele",
+    "wrong": [
+     "Mostrar com mais detalhes",
+     "Falar mais alto"
+    ],
+    "tip": "Quem está trabalhando agora?",
+    "why": "Exato. Aprende-se fazendo."
+   }
+  }
+ }
+}

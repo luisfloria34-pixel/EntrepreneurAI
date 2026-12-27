@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Mobile d’abord",
+  "lines": {
+   "a": "Tu construis sur un grand écran. Le client est sous la pluie avec son téléphone.",
+   "b": "Le test du pouce : bouton assez grand ? Texte lisible ? Appel en une touche ?",
+   "c": "Les grosses photos ralentissent le site. Réduis-les avant.",
+   "d": "Donne ton téléphone à quelqu’un. Dis juste : appelle le magasin. Puis tais-toi."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Le bouton d’appel est petit et tout en bas. Que fais-tu ?",
+    "right": "L’agrandir et le monter",
+    "wrong": [
+     "Dessiner une flèche",
+     "Laisser, c’est élégant"
+    ],
+    "tip": "Que veut le client sous la pluie ?",
+    "why": "Exact. Important veut dire grand et en haut."
+   },
+   "t2": {
+    "q": "Mamie ne trouve pas le numéro. À qui la faute ?",
+    "right": "Mon site",
+    "wrong": [
+     "Mamie",
+     "Le téléphone"
+    ],
+    "tip": "Lequel des trois peux-tu changer ?",
+    "why": "Bravo. Les utilisateurs perdus te guident."
+   }
+  }
+ },
+ "es": {
+  "title": "Móvil primero",
+  "lines": {
+   "a": "Construyes en una pantalla grande. El cliente está con el móvil bajo la lluvia.",
+   "b": "La prueba del pulgar: ¿botón grande? ¿Texto legible? ¿Llamar con un toque?",
+   "c": "Las fotos grandes hacen lenta la web. Redúcelas antes.",
+   "d": "Dale tu móvil a otra persona. Di solo: llama a la tienda. Y calla."
+  },
+  "tasks": {
+   "t1": {
+    "q": "El botón de llamar es pequeño y está abajo. ¿Qué haces?",
+    "right": "Hacerlo grande y subirlo",
+    "wrong": [
+     "Dibujar una flecha",
+     "Dejarlo, es elegante"
+    ],
+    "tip": "¿Qué quiere el cliente bajo la lluvia?",
+    "why": "Exacto. Importante es grande y arriba."
+   },
+   "t2": {
+    "q": "La abuela no encuentra el número. ¿De quién es la culpa?",
+    "right": "Mi web",
+    "wrong": [
+     "La abuela",
+     "El móvil"
+    ],
+    "tip": "¿Cuál de los tres puedes cambiar?",
+    "why": "Muy bien. Los usuarios confundidos te guían."
+   }
+  }
+ },
+ "pt": {
+  "title": "Celular primeiro",
+  "lines": {
+   "a": "Você constrói em uma tela grande. O cliente está com o celular na chuva.",
+   "b": "O teste do polegar: botão grande? Texto legível? Ligar com um toque?",
+   "c": "Fotos grandes deixam o site lento. Reduza antes.",
+   "d": "Dê seu celular a outra pessoa. Diga só: ligue para a loja. E fique quieto."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O botão de ligar é pequeno e lá embaixo. O que faz?",
+    "right": "Aumentar e subir",
+    "wrong": [
+     "Desenhar uma seta",
+     "Deixar, é elegante"
+    ],
+    "tip": "O que o cliente na chuva quer?",
+    "why": "Exato. Importante é grande e no topo."
+   },
+   "t2": {
+    "q": "A avó não acha o número. De quem é a culpa?",
+    "right": "Meu site",
+    "wrong": [
+     "A avó",
+     "O celular"
+    ],
+    "tip": "Qual dos três você pode mudar?",
+    "why": "Muito bem. Usuários confusos mostram o que arrumar."
+   }
+  }
+ }
+}

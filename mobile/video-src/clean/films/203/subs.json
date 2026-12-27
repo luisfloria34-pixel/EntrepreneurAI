@@ -1,0 +1,83 @@
+{
+ "fr": {
+  "title": "Ton forfait",
+  "lines": {
+   "a": "Combien coûte un logo ? Sans formule, les questions n’en finissent pas.",
+   "b": "Une formule dit quatre choses : contenu, prix, date, corrections.",
+   "c": "Calcule à l’envers : quatre heures, soixante euros. Ça fait quinze euros de l’heure.",
+   "d": "D’autres souhaits ? Volontiers. Avec un supplément. C’est juste pour les deux."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qu’est-ce qui aurait évité ça ?",
+    "right": "Un contenu clair avant",
+    "wrong": [
+     "Un plus beau projet",
+     "Un prix plus bas"
+    ],
+    "tip": "Que ne savait pas le client ?",
+    "why": "Exact. Des limites connues sont souvent respectées."
+   },
+   "t2": {
+    "q": "Ta formule coûte soixante euros. Tu veux au moins douze euros de l’heure. Combien d’heures au maximum ?",
+    "low": "Il te reste de la marge.",
+    "tip": "Il reste trop peu par heure.",
+    "why": "Cinq heures. Au-delà, tu te brades."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu paquete",
+  "lines": {
+   "a": "¿Cuánto cuesta un logo? Sin paquete empiezan preguntas sin fin.",
+   "b": "Un paquete dice cuatro cosas: contenido, precio, fecha, correcciones.",
+   "c": "Calcula al revés: cuatro horas, sesenta euros. Son quince euros por hora.",
+   "d": "¿Más deseos? Claro. Con un extra. Así es justo para ambos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué lo habría evitado?",
+    "right": "Un alcance claro antes",
+    "wrong": [
+     "Un borrador más bonito",
+     "Un precio más bajo"
+    ],
+    "tip": "¿Qué no sabía el cliente?",
+    "why": "Exacto. Los límites claros suelen respetarse."
+   },
+   "t2": {
+    "q": "Tu paquete cuesta sesenta euros. Quieres al menos doce euros por hora. ¿Cuántas horas como máximo?",
+    "low": "Aún tienes margen.",
+    "tip": "Queda muy poco por hora.",
+    "why": "Cinco horas. Después trabajas por debajo de tu valor."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu pacote",
+  "lines": {
+   "a": "Quanto custa um logo? Sem pacote começam perguntas sem fim.",
+   "b": "Um pacote diz quatro coisas: conteúdo, preço, prazo, correções.",
+   "c": "Calcule ao contrário: quatro horas, sessenta euros. São quinze euros por hora.",
+   "d": "Mais desejos? Claro. Com um extra. Assim fica justo para os dois."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O que teria evitado isso?",
+    "right": "Um escopo claro antes",
+    "wrong": [
+     "Um rascunho mais bonito",
+     "Um preço mais baixo"
+    ],
+    "tip": "O que o cliente não sabia?",
+    "why": "Exato. Limites claros costumam ser respeitados."
+   },
+   "t2": {
+    "q": "Seu pacote custa sessenta euros. Você quer pelo menos doze euros por hora. Quantas horas no máximo?",
+    "low": "Ainda há folga.",
+    "tip": "Sobra pouco por hora.",
+    "why": "Cinco horas. Depois disso, você trabalha abaixo do valor."
+   }
+  }
+ }
+}

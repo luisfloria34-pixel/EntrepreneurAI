@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Tes chiffres",
+  "lines": {
+   "a": "Deux cents euros sur le compte. Sont-ils à toi ? Pas tout à fait.",
+   "b": "D’abord les frais : soixante-dix. Puis une réserve pour les impôts : quarante. Il reste quatre-vingt-dix euros.",
+   "c": "Un rendez-vous par mois suffit : recettes, dépenses, réserve, une phrase.",
+   "d": "Combien mettre de côté ? Ça dépend du pays et du bénéfice. Demande à tes parents ou à un conseiller."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Deux cents euros de recettes, soixante-dix de frais, quarante de réserve. Que reste-t-il ?",
+    "right": "90 €",
+    "wrong": [
+     "130 €",
+     "160 €"
+    ],
+    "tip": "Retire les deux, pas un seul.",
+    "why": "Exact. Tu ne peux dépenser que ça."
+   },
+   "t2": {
+    "q": "Recette ou dépense ?",
+    "left": "Recette",
+    "right": "Dépense",
+    "cards": [
+     "Mme Klein paie 18 €",
+     "Nouvelle éponge, 3 €",
+     "Frais de la plateforme",
+     "Pourboire, 2 €",
+     "Ticket de bus vers un client"
+    ],
+    "tip": "L’argent entre ou sort ?",
+    "why": "Parfait. Les petites sommes comptent aussi."
+   },
+   "t3": {
+    "q": "En juin : plus de recettes, mais moins de reste. Où regardes-tu ?",
+    "right": "Les dépenses",
+    "wrong": [
+     "Les abonnés",
+     "La météo"
+    ],
+    "tip": "Qu’y a-t-il entre les recettes et le reste ?",
+    "why": "Oui. Les chiffres montrent où ça fuit."
+   }
+  }
+ },
+ "es": {
+  "title": "Tus números",
+  "lines": {
+   "a": "Doscientos euros en la cuenta. ¿Son tuyos? No del todo.",
+   "b": "Primero los gastos: setenta. Luego una reserva para impuestos: cuarenta. Quedan noventa euros.",
+   "c": "Basta una cita al mes: ingresos, gastos, reserva, una frase.",
+   "d": "¿Cuánto reservar? Depende del país y de la ganancia. Pregunta a tus padres o a un asesor."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Doscientos euros de ingresos, setenta de gastos, cuarenta de reserva. ¿Qué queda?",
+    "right": "90 €",
+    "wrong": [
+     "130 €",
+     "160 €"
+    ],
+    "tip": "Resta ambos, no solo uno.",
+    "why": "Exacto. Solo eso puedes gastar."
+   },
+   "t2": {
+    "q": "¿Ingreso o gasto?",
+    "left": "Ingreso",
+    "right": "Gasto",
+    "cards": [
+     "La señora Klein paga 18 €",
+     "Esponja nueva, 3 €",
+     "Comisión de la plataforma",
+     "Propina, 2 €",
+     "Billete de bus al cliente"
+    ],
+    "tip": "¿Entra dinero o sale?",
+    "why": "Perfecto. Las cantidades pequeñas también cuentan."
+   },
+   "t3": {
+    "q": "En junio: más ingresos, pero queda menos. ¿Dónde miras primero?",
+    "right": "En los gastos",
+    "wrong": [
+     "En los seguidores",
+     "En el tiempo"
+    ],
+    "tip": "¿Qué hay entre los ingresos y el resto?",
+    "why": "Correcto. Los números dicen dónde gotea."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seus números",
+  "lines": {
+   "a": "Duzentos euros na conta. São seus? Não exatamente.",
+   "b": "Primeiro os custos: setenta. Depois uma reserva para impostos: quarenta. Sobram noventa euros.",
+   "c": "Basta um encontro por mês: receitas, gastos, reserva, uma frase.",
+   "d": "Quanto guardar? Depende do país e do lucro. Pergunte aos pais ou a um contador."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Duzentos euros de receita, setenta de custos, quarenta de reserva. O que sobra?",
+    "right": "90 €",
+    "wrong": [
+     "130 €",
+     "160 €"
+    ],
+    "tip": "Tire os dois, não só um.",
+    "why": "Exato. Só isso você pode gastar."
+   },
+   "t2": {
+    "q": "Receita ou gasto?",
+    "left": "Receita",
+    "right": "Gasto",
+    "cards": [
+     "A sra. Klein paga 18 €",
+     "Esponja nova, 3 €",
+     "Taxa da plataforma",
+     "Gorjeta, 2 €",
+     "Passagem de ônibus até o cliente"
+    ],
+    "tip": "O dinheiro entra ou sai?",
+    "why": "Perfeito. Valores pequenos também contam."
+   },
+   "t3": {
+    "q": "Em junho: mais receita, mas sobra menos. Onde você olha primeiro?",
+    "right": "Nos gastos",
+    "wrong": [
+     "Nos seguidores",
+     "No clima"
+    ],
+    "tip": "O que fica entre receita e sobra?",
+    "why": "Certo. Os números mostram onde vaza."
+   }
+  }
+ }
+}

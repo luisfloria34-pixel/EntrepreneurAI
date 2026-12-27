@@ -1,0 +1,125 @@
+{
+ "fr": {
+  "title": "Prix fixe, sans deviner",
+  "lines": {
+   "a": "Ça coûte combien ? On verra. Avec cette réponse, tu perds la confiance.",
+   "b": "Calcule ainsi : travail, plus trajet, plus matériel. C’est ton prix fixe.",
+   "c": "Donne le prix avant le travail. Et dis ce qui n’est pas inclus.",
+   "d": "C’était plus long ? Garde le prix. Note le temps. La prochaine fois, ce sera plus cher."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Travail douze euros, trajet deux, essence un. Ton prix fixe ?",
+    "right": "15 €",
+    "wrong": [
+     "12 €",
+     "14 €"
+    ],
+    "tip": "Additionne les trois.",
+    "why": "Exact. Rien d’oublié, rien de deviné."
+   },
+   "t2": {
+    "q": "Il y a soudain un tas de feuilles. Que fais-tu ?",
+    "right": "Annoncer un supplément, puis commencer",
+    "wrong": [
+     "Le faire en silence, agacé",
+     "Demander plus à la fin"
+    ],
+    "tip": "Personne n’aime les surprises. Ni toi, ni elle.",
+    "why": "Oui. Parler d’abord, travailler ensuite."
+   },
+   "t3": {
+    "q": "Une heure prévue, deux passées. Et pour le prochain jardin pareil ?",
+    "right": "Compter deux heures",
+    "wrong": [
+     "Espérer encore une heure",
+     "Bâcler le travail"
+    ],
+    "tip": "Ta note montre le vrai temps.",
+    "why": "Bravo. Ainsi, chaque prix devient plus juste."
+   }
+  }
+ },
+ "es": {
+  "title": "Precio fijo, sin adivinar",
+  "lines": {
+   "a": "¿Cuánto cuesta? Ya veremos. Con esa respuesta pierdes confianza.",
+   "b": "Suma así: trabajo, más camino, más material. Ese es tu precio fijo.",
+   "c": "Di el precio antes del trabajo. Y di qué no está incluido.",
+   "d": "¿Tardó más? Mantén el precio. Apunta el tiempo. La próxima vez costará más."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Trabajo doce euros, camino dos, gasolina uno. ¿Tu precio fijo?",
+    "right": "15 €",
+    "wrong": [
+     "12 €",
+     "14 €"
+    ],
+    "tip": "Suma los tres.",
+    "why": "Exacto. Nada olvidado, nada adivinado."
+   },
+   "t2": {
+    "q": "De pronto hay un montón de hojas. ¿Qué haces?",
+    "right": "Decir un precio extra y empezar",
+    "wrong": [
+     "Hacerlo callado y molesto",
+     "Pedir más al final"
+    ],
+    "tip": "A nadie le gustan las sorpresas.",
+    "why": "Correcto. Primero hablar, luego trabajar."
+   },
+   "t3": {
+    "q": "Planeaste una hora, fueron dos. ¿Y el próximo jardín igual?",
+    "right": "Calcular dos horas",
+    "wrong": [
+     "Esperar otra vez una hora",
+     "Trabajar peor"
+    ],
+    "tip": "Tu nota muestra el tiempo real.",
+    "why": "Muy bien. Así cada precio es más exacto."
+   }
+  }
+ },
+ "pt": {
+  "title": "Preço fixo, sem chute",
+  "lines": {
+   "a": "Quanto custa? Vamos ver. Com essa resposta você perde confiança.",
+   "b": "Some assim: trabalho, mais trajeto, mais material. Esse é o seu preço fixo.",
+   "c": "Diga o preço antes do trabalho. E diga o que não está incluído.",
+   "d": "Demorou mais? Mantenha o preço. Anote o tempo. Na próxima vez custa mais."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Trabalho doze euros, trajeto dois, gasolina um. Seu preço fixo?",
+    "right": "15 €",
+    "wrong": [
+     "12 €",
+     "14 €"
+    ],
+    "tip": "Some os três.",
+    "why": "Exato. Nada esquecido, nada chutado."
+   },
+   "t2": {
+    "q": "De repente há um monte de folhas. O que você faz?",
+    "right": "Dizer um preço extra e começar",
+    "wrong": [
+     "Fazer calado e irritado",
+     "Cobrar mais no final"
+    ],
+    "tip": "Ninguém gosta de surpresas.",
+    "why": "Certo. Primeiro conversar, depois trabalhar."
+   },
+   "t3": {
+    "q": "Planejou uma hora, foram duas. E o próximo jardim igual?",
+    "right": "Calcular duas horas",
+    "wrong": [
+     "Torcer por uma hora de novo",
+     "Trabalhar de qualquer jeito"
+    ],
+    "tip": "Sua anotação mostra o tempo real.",
+    "why": "Muito bem. Assim cada preço fica mais certo."
+   }
+  }
+ }
+}

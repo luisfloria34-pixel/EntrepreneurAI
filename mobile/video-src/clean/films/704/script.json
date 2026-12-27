@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Probedruck",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Am *Bildschirm: ^1:_perfekt. | Auf dem *Shirt: ^2:#zu~dunkel.",
+    0.55
+   ],
+   [
+    "b",
+    "Bestell *ein *Muster. ^1:*Anziehen. ^2:*Waschen. ^3:_Noch _mal _ansehen.",
+    0.55
+   ],
+   [
+    "c",
+    "Prüf *vier Dinge: ^1:*Farbe, ^2:*Größe, ^3:*Stoff, ^4:_Lieferzeit.",
+    0.55
+   ],
+   [
+    "d",
+    "Das *Muster ist auch dein ^1:*Fotomodell. | ^2:_Echte *Bilder schlagen jedes ^3:#Mockup.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Warum bestellst du dein eigenes Shirt?",
+    "right": "Ich will Fehler vor dem Kunden finden",
+    "wrong": [
+     "Damit es wie ein Verkauf aussieht",
+     "Weil Pakete Spaß machen"
+    ],
+    "tip": "Wer merkt es sonst zuerst?",
+    "why": "Genau. Ein Muster ist billiger als zehn Rückgaben."
+   },
+   "t2": {
+    "q": "Verkaufen oder erst ändern?",
+    "left": "Verkaufen",
+    "right": "Ändern",
+    "cards": [
+     [
+      "Druck hält nach drei Wäschen",
+      0
+     ],
+     [
+      "Schrift ist kaum lesbar",
+      1
+     ],
+     [
+      "Motiv sitzt schief",
+      1
+     ],
+     [
+      "Farben leuchten wie geplant",
+      0
+     ]
+    ],
+    "tip": "Würdest du dafür selbst Geld zahlen?",
+    "why": "Sauber. Dein Auge ist die letzte Kontrolle."
+   }
+  }
+ },
+ "en": {
+  "title": "Sample print",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "On *screen: ^1:_perfect. | On the *shirt: ^2:#too~dark.",
+    0.55
+   ],
+   [
+    "b",
+    "Order *one *sample. ^1:*Wear it. ^2:*Wash it. ^3:_Look _again.",
+    0.55
+   ],
+   [
+    "c",
+    "Check *four things: ^1:*colour, ^2:*size, ^3:*fabric, ^4:_delivery _time.",
+    0.55
+   ],
+   [
+    "d",
+    "The *sample is also your ^1:*photo *model. | ^2:_Real *pictures beat any ^3:#mock-up.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Why do you order your own shirt?",
+    "right": "To find flaws before the customer does",
+    "wrong": [
+     "So it looks like a sale",
+     "Because parcels are fun"
+    ],
+    "tip": "Who would notice first otherwise?",
+    "why": "Exactly. One sample costs less than ten returns."
+   },
+   "t2": {
+    "q": "Sell or fix first?",
+    "left": "Sell",
+    "right": "Fix",
+    "cards": [
+     [
+      "Print holds after three washes",
+      0
+     ],
+     [
+      "Text is hard to read",
+      1
+     ],
+     [
+      "Design sits crooked",
+      1
+     ],
+     [
+      "Colours shine as planned",
+      0
+     ]
+    ],
+    "tip": "Would you pay for it yourself?",
+    "why": "Clean. Your eye is the final check."
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Ton thème",
+  "lines": {
+   "a": "Lundi cuisine, mardi jeux, mercredi chat. Qui doit te suivre ?",
+   "b": "Une promesse : pour qui, quoi, combien de fois. Recettes pas chères pour apprentis, trois fois par semaine.",
+   "c": "Le test des dix : écris dix idées en dix minutes. Ça ne marche pas ? Mauvais sujet.",
+   "d": "Pas besoin d’être expert. Montre comment tu apprends. L’honnêteté attire."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle promesse est la plus claire ?",
+    "right": "Cuisiner pour 2 euros, 3 fois par semaine",
+    "wrong": [
+     "Ma vie et ce que j’aime",
+     "Du contenu pour tous"
+    ],
+    "tip": "Sais-je en cinq secondes si c’est pour moi ?",
+    "why": "Exact. La clarté donne envie de suivre."
+   },
+   "t2": {
+    "q": "Tenable un an ?",
+    "left": "Oui",
+    "right": "Trop mince",
+    "cards": [
+     "Réparer son vélo pas cher",
+     "La danse d’hier",
+     "Étudier avec un TDAH",
+     "Déballer mon téléphone"
+    ],
+    "tip": "Cinquante épisodes possibles ?",
+    "why": "Bravo. Un sujet, c’est un marathon."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu tema",
+  "lines": {
+   "a": "Lunes cocina, martes juegos, miércoles gato. ¿Quién te va a seguir?",
+   "b": "Una promesa: para quién, qué, cada cuánto. Recetas baratas para aprendices, tres veces por semana.",
+   "c": "La prueba de diez: escribe diez ideas en diez minutos. ¿No sale? Tema equivocado.",
+   "d": "No hace falta ser experto. Muestra cómo aprendes. La honestidad atrae."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué promesa es más clara?",
+    "right": "Cocinar por 2 euros, 3 veces por semana",
+    "wrong": [
+     "Mi vida y lo que me gusta",
+     "Contenido para todos"
+    ],
+    "tip": "¿Sé en cinco segundos si es para mí?",
+    "why": "Exacto. La claridad es el motivo para seguir."
+   },
+   "t2": {
+    "q": "¿Aguanta un año?",
+    "left": "Sí",
+    "right": "Muy poco",
+    "cards": [
+     "Arreglar bicis con poco dinero",
+     "El baile viral de ayer",
+     "Estudiar con TDAH",
+     "Abrir mi móvil nuevo"
+    ],
+    "tip": "¿Se te ocurren cincuenta capítulos?",
+    "why": "Muy bien. Un tema es un maratón."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu tema",
+  "lines": {
+   "a": "Segunda cozinha, terça games, quarta gato. Quem vai seguir você?",
+   "b": "Uma promessa: para quem, o quê, com que frequência. Receitas baratas para aprendizes, três vezes por semana.",
+   "c": "O teste dos dez: escreva dez ideias em dez minutos. Não deu? Tema errado.",
+   "d": "Não precisa ser especialista. Mostre como você aprende. Honestidade atrai."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual promessa é mais clara?",
+    "right": "Cozinhar por 2 euros, 3 vezes por semana",
+    "wrong": [
+     "Minha vida e tudo que gosto",
+     "Conteúdo para todos"
+    ],
+    "tip": "Sei em cinco segundos se é para mim?",
+    "why": "Exato. Clareza é o motivo para seguir."
+   },
+   "t2": {
+    "q": "Dá para manter um ano?",
+    "left": "Sim",
+    "right": "Pouco demais",
+    "cards": [
+     "Consertar bicicleta gastando pouco",
+     "A dança viral de ontem",
+     "Estudar com TDAH",
+     "Abrir meu celular novo"
+    ],
+    "tip": "Consegue pensar em cinquenta episódios?",
+    "why": "Muito bem. Um tema é uma maratona."
+   }
+  }
+ }
+}

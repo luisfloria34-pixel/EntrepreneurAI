@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Erste Verkäufe",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Fertig heißt ^1:nicht *verkauft. | ^2:_Jemand muss es ^3:#sehen.",
+    0.55
+   ],
+   [
+    "b",
+    "*Hilf zuerst: ^1:ein *Tipp, ^2:ein *Beispiel, ^3:_dann der *Link.",
+    0.55
+   ],
+   [
+    "c",
+    "Aus *hundert=100 Besuchern ^1:kaufen vielleicht _zwei.=2. | ^2:Das ist *normal, ^3:kein #Fehler.",
+    0.55
+   ],
+   [
+    "d",
+    "In *Gruppen gilt: ^1:erst *Regeln lesen, ^2:dann *fragen, ^3:dann _posten.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher Post bringt eher Käufer?",
+    "right": "So plane ich 3 Prüfungen in 10 Minuten",
+    "wrong": [
+     "Kauft meine Vorlage!!!",
+     "Link in Bio."
+    ],
+    "tip": "Wer hilft dir, ohne dass du zahlst?",
+    "why": "Genau. Nützlich zuerst, verkaufen danach."
+   },
+   "t2": {
+    "q": "Zwei von hundert kaufen. Wie viele Besucher brauchst du für zehn Verkäufe?",
+    "right": "500",
+    "wrong": [
+     "100",
+     "1.000"
+    ],
+    "tip": "Zehn ist fünfmal zwei.",
+    "why": "Stark. Jetzt kennst du dein Ziel für die Woche."
+   }
+  }
+ },
+ "en": {
+  "title": "First sales",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Finished ^1:does not mean *sold. | ^2:_Someone has to ^3:#see it.",
+    0.55
+   ],
+   [
+    "b",
+    "*Help first: ^1:a *tip, ^2:an *example, ^3:_then the *link.",
+    0.55
+   ],
+   [
+    "c",
+    "Out of *one~hundred=100 visitors ^1:maybe _two=2 buy. | ^2:That is *normal, ^3:not a #failure.",
+    0.55
+   ],
+   [
+    "d",
+    "In *groups: ^1:read the *rules first, ^2:then *ask, ^3:then _post.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which post brings buyers?",
+    "right": "How I plan 3 exams in 10 minutes",
+    "wrong": [
+     "Buy my template!!!",
+     "Link in bio."
+    ],
+    "tip": "Which one helps you for free?",
+    "why": "Exactly. Useful first, selling second."
+   },
+   "t2": {
+    "q": "Two in a hundred buy. How many visitors for ten sales?",
+    "right": "500",
+    "wrong": [
+     "100",
+     "1,000"
+    ],
+    "tip": "Ten is five times two.",
+    "why": "Strong. Now you know your goal for the week."
+   }
+  }
+ }
+}

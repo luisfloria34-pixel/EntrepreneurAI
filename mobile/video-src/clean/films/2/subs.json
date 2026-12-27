@@ -1,0 +1,134 @@
+{
+ "fr": {
+  "title": "Choisis ton client",
+  "lines": {
+   "a": "Deux stands au marché. L’un vend de tout. L’autre, seulement des vêtements d’enfants.",
+   "b": "Décris ton client précisément : qui est-ce ? Que veut-il ? Où le trouves-tu ?",
+   "c": "Tout le monde, c’est personne. Les parents de ton quartier, c’est quelqu’un.",
+   "d": "Commence là où tu t’y connais : loisir, école, famille. Là, tu entends les problèmes en premier."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Une mère cherche un pantalon d’enfant. Où va-t-elle ?",
+    "right": "Au stand pour enfants",
+    "wrong": [
+     "Au stand qui vend de tout",
+     "À aucun des deux"
+    ],
+    "tip": "Où le trouve-t-elle plus vite ?",
+    "why": "Exact. Offre claire, client clair."
+   },
+   "t2": {
+    "q": "Clair ou flou ?",
+    "left": "Clair",
+    "right": "Flou",
+    "cards": [
+     "Parents d’enfants en crèche du quartier",
+     "Tous ceux qui ont un téléphone",
+     "Pêcheurs amateurs de mon club",
+     "Tous ceux qui ont de l’argent"
+    ],
+    "tip": "Pourrais-tu rencontrer cette personne demain ?",
+    "why": "Super. Un client clair, tu peux le trouver et l’interroger."
+   },
+   "t3": {
+    "q": "Tu joues à la console depuis des années. Quelle niche te va ?",
+    "right": "Jeux de console d’occasion",
+    "wrong": [
+     "Bijoux en or",
+     "Sacs de créateur"
+    ],
+    "tip": "Où repères-tu un bon prix tout de suite ?",
+    "why": "Oui. Ton savoir est ton avance."
+   }
+  }
+ },
+ "es": {
+  "title": "Elige a tu cliente",
+  "lines": {
+   "a": "Dos puestos en el mercado. Uno vende de todo. El otro solo ropa de niños.",
+   "b": "Describe a tu cliente con precisión: ¿quién es? ¿Qué quiere? ¿Dónde lo encuentras?",
+   "c": "Todos es nadie. Los padres de tu barrio: eso es alguien.",
+   "d": "Empieza donde sabes: afición, escuela, familia. Ahí oyes los problemas primero."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Una madre busca un pantalón de niño. ¿Adónde va?",
+    "right": "Al puesto de ropa de niños",
+    "wrong": [
+     "Al puesto con de todo",
+     "A ninguno de los dos"
+    ],
+    "tip": "¿Dónde lo encuentra más rápido?",
+    "why": "Exacto. Oferta clara, cliente claro."
+   },
+   "t2": {
+    "q": "¿Claro o vago?",
+    "left": "Claro",
+    "right": "Vago",
+    "cards": [
+     "Padres con niños de guardería del barrio",
+     "Todos los que tienen móvil",
+     "Pescadores de mi club",
+     "Cualquiera con dinero"
+    ],
+    "tip": "¿Podrías conocer a esa persona mañana?",
+    "why": "Genial. A un cliente claro lo puedes encontrar y preguntar."
+   },
+   "t3": {
+    "q": "Llevas años jugando a la consola. ¿Qué nicho encaja?",
+    "right": "Juegos de consola usados",
+    "wrong": [
+     "Joyas de oro",
+     "Bolsos de diseño"
+    ],
+    "tip": "¿Dónde ves un buen precio al instante?",
+    "why": "Correcto. Lo que sabes es tu ventaja."
+   }
+  }
+ },
+ "pt": {
+  "title": "Escolha seu cliente",
+  "lines": {
+   "a": "Duas barracas na feira. Uma vende de tudo. A outra só roupa infantil.",
+   "b": "Descreva seu cliente com precisão: quem é? O que quer? Onde você o encontra?",
+   "c": "Todo mundo é ninguém. Os pais do seu bairro: isso é alguém.",
+   "d": "Comece onde você entende: hobby, escola, família. Lá você ouve os problemas primeiro."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Uma mãe procura uma calça infantil. Aonde ela vai?",
+    "right": "À barraca infantil",
+    "wrong": [
+     "À barraca que vende tudo",
+     "A nenhuma das duas"
+    ],
+    "tip": "Onde ela encontra mais rápido?",
+    "why": "Exato. Oferta clara, cliente claro."
+   },
+   "t2": {
+    "q": "Claro ou vago?",
+    "left": "Claro",
+    "right": "Vago",
+    "cards": [
+     "Pais de crianças da creche do bairro",
+     "Todos que têm celular",
+     "Pescadores do meu clube",
+     "Qualquer um com dinheiro"
+    ],
+    "tip": "Você poderia encontrar essa pessoa amanhã?",
+    "why": "Ótimo. Um cliente claro você pode achar e perguntar."
+   },
+   "t3": {
+    "q": "Você joga console há anos. Qual nicho combina?",
+    "right": "Jogos de console usados",
+    "wrong": [
+     "Joias de ouro",
+     "Bolsas de grife"
+    ],
+    "tip": "Onde você reconhece um bom preço na hora?",
+    "why": "Certo. O que você sabe é a sua vantagem."
+   }
+  }
+ }
+}

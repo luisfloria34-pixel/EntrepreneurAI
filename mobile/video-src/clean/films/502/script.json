@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Vier Bausteine",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Besucher haben *vier=4 Fragen: ^1:Was *gibt es? ^2:Ist es *gut? ^3:Wann ist *offen? ^4:_Wie _komme _ich _hin?",
+    0.55
+   ],
+   [
+    "b",
+    "Das *Wichtigste nach ^1:_oben: | ein *Satz, ein *Foto, ^2:#ein~Knopf.",
+    0.55
+   ],
+   [
+    "c",
+    "Was *niemand sucht, ^1:fliegt #raus: | ^2:Musik, ^3:Zähler, ^4:Willkommen auf unserer Seite.",
+    0.55
+   ],
+   [
+    "d",
+    "Zeichne *erst auf Papier. | ^1:Fünf=5 *Kästen, ^2:fünf=5 _Minuten.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Muss das auf die Seite?",
+    "left": "Rein",
+    "right": "Raus",
+    "cards": [
+     [
+      "Telefonnummer zum Antippen",
+      0
+     ],
+     [
+      "Automatische Musik",
+      1
+     ],
+     [
+      "Preise für Haarschnitte",
+      0
+     ],
+     [
+      "Geschichte seit 1974, zwölf Absätze",
+      1
+     ]
+    ],
+    "tip": "Welche der vier Fragen beantwortet das?",
+    "why": "Sauber. Kurz ist freundlich."
+   },
+   "t2": {
+    "q": "Welche Überschrift hilft dem Besucher?",
+    "right": "Haarschnitt ohne Termin in der Nordstadt",
+    "wrong": [
+     "Willkommen bei uns im Internet",
+     "Leidenschaft trifft Perfektion"
+    ],
+    "tip": "Was, wo, wie einfach?",
+    "why": "Genau. In drei Sekunden ist alles klar."
+   }
+  }
+ },
+ "en": {
+  "title": "Four blocks",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Visitors have *four=4 questions: ^1:what *is it? ^2:Is it *good? ^3:When is it *open? ^4:_How _do _I _get _there?",
+    0.55
+   ],
+   [
+    "b",
+    "The *most important thing goes ^1:_on _top: | one *line, one *photo, ^2:#one~button.",
+    0.55
+   ],
+   [
+    "c",
+    "What *nobody looks for ^1:goes #out: | ^2:music, ^3:counters, ^4:welcome to our site.",
+    0.55
+   ],
+   [
+    "d",
+    "Draw it on paper *first. | ^1:Five=5 *boxes, ^2:five=5 _minutes.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Does this belong on the site?",
+    "left": "In",
+    "right": "Out",
+    "cards": [
+     [
+      "Phone number to tap",
+      0
+     ],
+     [
+      "Automatic music",
+      1
+     ],
+     [
+      "Haircut prices",
+      0
+     ],
+     [
+      "History since 1974, twelve paragraphs",
+      1
+     ]
+    ],
+    "tip": "Which of the four questions does it answer?",
+    "why": "Clean. Short is kind."
+   },
+   "t2": {
+    "q": "Which headline helps the visitor?",
+    "right": "Haircut without booking in Northtown",
+    "wrong": [
+     "Welcome to us on the internet",
+     "Passion meets perfection"
+    ],
+    "tip": "What, where, how easy?",
+    "why": "Exactly. Clear in three seconds."
+   }
+  }
+ }
+}

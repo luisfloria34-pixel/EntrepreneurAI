@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Tiens les comptes",
+  "lines": {
+   "a": "Quinze articles vendus. As-tu gagné de l’argent ? Aucune idée ?",
+   "b": "Une ligne par article : achat, vente, frais, bénéfice.",
+   "c": "La liste montre ce qui marche : jeux sept euros, vêtements deux. Donc plus de jeux !",
+   "d": "Attention dans l’UE : dès trente ventes ou deux mille euros par an, les plateformes le déclarent. Renseigne-toi tôt."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Achat 8 €, vente 20 €, envoi 5 €, frais 1 €. Bénéfice ?",
+    "right": "6 €",
+    "wrong": [
+     "12 €",
+     "20 €"
+    ],
+    "tip": "Retire les trois frais.",
+    "why": "Exact. Cette ligne fait de toi un pro."
+   },
+   "t2": {
+    "q": "Jeux 7 €, vêtements 2 €. Tu as 30 €. Pour quoi ?",
+    "right": "Surtout des jeux",
+    "wrong": [
+     "Seulement des vêtements",
+     "Tout dans une montre chère"
+    ],
+    "tip": "Demande à ta liste.",
+    "why": "Bravo. Tu décides avec des chiffres."
+   }
+  }
+ },
+ "es": {
+  "title": "Lleva cuentas",
+  "lines": {
+   "a": "Quince artículos vendidos. ¿Ganaste dinero? ¿Ni idea?",
+   "b": "Una línea por artículo: compra, venta, gastos, ganancia.",
+   "c": "La lista muestra qué funciona: juegos siete euros, ropa dos. ¡Más juegos!",
+   "d": "Ojo en la UE: desde treinta ventas o dos mil euros al año, las plataformas lo comunican. Pregunta pronto por el registro."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Compra 8 €, venta 20 €, envío 5 €, comisión 1 €. ¿Ganancia?",
+    "right": "6 €",
+    "wrong": [
+     "12 €",
+     "20 €"
+    ],
+    "tip": "Resta los tres gastos.",
+    "why": "Exacto. Esa línea te hace profesional."
+   },
+   "t2": {
+    "q": "Juegos 7 €, ropa 2 €. Tienes 30 €. ¿Para qué?",
+    "right": "Sobre todo juegos",
+    "wrong": [
+     "Solo ropa, más divertido",
+     "Todo en un reloj caro"
+    ],
+    "tip": "Pregunta a tu lista.",
+    "why": "Muy bien. Decides con números."
+   }
+  }
+ },
+ "pt": {
+  "title": "Faça o caixa",
+  "lines": {
+   "a": "Quinze itens vendidos. Teve lucro? Nem ideia?",
+   "b": "Uma linha por item: compra, venda, custos, lucro.",
+   "c": "A lista mostra o que funciona: jogos sete euros, roupas dois. Então mais jogos!",
+   "d": "Atenção na UE: a partir de trinta vendas ou dois mil euros por ano, as plataformas informam. Pergunte cedo sobre registro."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Compra 8 €, venda 20 €, envio 5 €, taxa 1 €. Lucro?",
+    "right": "6 €",
+    "wrong": [
+     "12 €",
+     "20 €"
+    ],
+    "tip": "Tire os três custos.",
+    "why": "Exato. Essa linha faz de você um profissional."
+   },
+   "t2": {
+    "q": "Jogos 7 €, roupas 2 €. Você tem 30 €. Para quê?",
+    "right": "Principalmente jogos",
+    "wrong": [
+     "Só roupas, mais divertido",
+     "Tudo em um relógio caro"
+    ],
+    "tip": "Pergunte à sua lista.",
+    "why": "Muito bem. Você decide com números."
+   }
+  }
+ }
+}

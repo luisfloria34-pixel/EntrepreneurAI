@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Page produit",
+  "lines": {
+   "a": "En ligne, on ne peut pas feuilleter. Alors montre ce qu’il y a dedans.",
+   "b": "La page doit montrer : résultat, aperçu, contenu, prix et format.",
+   "c": "Les faux comptes à rebours ou fausses étoiles sont interdits.",
+   "d": "Dis aussi pour qui ça ne convient pas. Moins de remboursements, plus de confiance."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel titre vend mieux ?",
+    "right": "Planifie ta semaine en 10 minutes",
+    "wrong": [
+     "Fichier PDF, 1 page, 300 dpi",
+     "Le meilleur planner du monde !!!"
+    ],
+    "tip": "Qu’y gagne l’acheteur ?",
+    "why": "Exact. Le résultat, puis la technique."
+   },
+   "t2": {
+    "q": "Honnête ou piège ?",
+    "left": "Honnête",
+    "right": "Piège",
+    "cards": [
+     "Trois vrais aperçus",
+     "Un minuteur qui recommence",
+     "Remise jusqu’à dimanche, vraiment",
+     "1 000 acheteurs, en fait 4"
+    ],
+    "tip": "Le dirais-tu à ta sœur ?",
+    "why": "Parfait. L’honnêteté vend deux fois."
+   }
+  }
+ },
+ "es": {
+  "title": "Página de producto",
+  "lines": {
+   "a": "En internet nadie puede hojear. Así que muestra qué hay dentro.",
+   "b": "La página necesita: resultado, vista previa, contenido, precio y formato.",
+   "c": "Trucos como cuentas atrás falsas o estrellas inventadas están prohibidos.",
+   "d": "Di también para quién no es. Menos devoluciones, más confianza."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué título vende mejor?",
+    "right": "Planea tu semana en 10 minutos",
+    "wrong": [
+     "Archivo PDF, 1 página, 300 dpi",
+     "¡¡¡El mejor planificador del mundo!!!"
+    ],
+    "tip": "¿Qué gana el comprador?",
+    "why": "Exacto. Primero el resultado."
+   },
+   "t2": {
+    "q": "¿Honesto o truco?",
+    "left": "Honesto",
+    "right": "Truco",
+    "cards": [
+     "Tres vistas reales",
+     "Un reloj que se reinicia",
+     "Descuento hasta el domingo, de verdad",
+     "1.000 compradores, pero son 4"
+    ],
+    "tip": "¿Se lo dirías a tu hermana?",
+    "why": "Perfecto. Quien vende honesto vende dos veces."
+   }
+  }
+ },
+ "pt": {
+  "title": "Página do produto",
+  "lines": {
+   "a": "Online ninguém folheia. Então mostre o que tem dentro.",
+   "b": "A página precisa: resultado, prévia, conteúdo, preço e formato.",
+   "c": "Truques como contagem falsa ou estrelas inventadas são proibidos.",
+   "d": "Diga também para quem não serve. Menos reembolsos, mais confiança."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual título vende melhor?",
+    "right": "Planeje sua semana em 10 minutos",
+    "wrong": [
+     "Arquivo PDF, 1 página, 300 dpi",
+     "O melhor planner do mundo!!!"
+    ],
+    "tip": "O que o comprador ganha?",
+    "why": "Exato. Primeiro o resultado."
+   },
+   "t2": {
+    "q": "Honesto ou truque?",
+    "left": "Honesto",
+    "right": "Truque",
+    "cards": [
+     "Três prévias reais",
+     "Um timer que reinicia",
+     "Desconto até domingo, de verdade",
+     "1.000 compradores, mas são 4"
+    ],
+    "tip": "Você diria isso à sua irmã?",
+    "why": "Perfeito. Quem vende honesto vende duas vezes."
+   }
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "fr": {
+  "title": "Quand un client est fâché",
+  "lines": {
+   "a": "Un message fâché. Ton pouls monte. Attends deux minutes avant de taper.",
+   "b": "Puis en trois étapes : comprendre, proposer une solution, tenir la date.",
+   "c": "Ça donne : ça m’ennuie aussi. Je viens demain à neuf heures et je refais tout.",
+   "d": "Quelqu’un t’insulte ? Reste factuel. Pose une limite. Demande de l’aide."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ta première phrase à M. Demir ?",
+    "right": "Où sont les traces exactement ?",
+    "wrong": [
+     "C’est impossible.",
+     "Pour 15 €, c’est comme ça."
+    ],
+    "tip": "Comprendre d’abord, parler ensuite.",
+    "why": "Exact. Une question fait baisser la pression."
+   },
+   "t2": {
+    "q": "Quelle solution convainc ?",
+    "right": "Demain à 9 h, je recommence.",
+    "wrong": [
+     "Je verrai quand c’est possible.",
+     "La prochaine fois, ce sera mieux."
+    ],
+    "tip": "Où y a-t-il une date ?",
+    "why": "Oui. Une date est une promesse."
+   },
+   "t3": {
+    "q": "Régler seul ou demander de l’aide ?",
+    "left": "Seul",
+    "right": "Aide",
+    "cards": [
+     "Le client trouve une trace",
+     "Quelqu’un te menace",
+     "Erreur de date",
+     "Lettre d’un avocat"
+    ],
+    "tip": "Une erreur ou un danger ?",
+    "why": "Bravo. Demander de l’aide, c’est malin."
+   }
+  }
+ },
+ "es": {
+  "title": "Cuando un cliente se enfada",
+  "lines": {
+   "a": "Un mensaje enfadado. Te late el corazón. Espera dos minutos antes de escribir.",
+   "b": "Luego en tres pasos: entender, dar una solución, cumplir la fecha.",
+   "c": "Suena así: a mí también me molesta. Voy mañana a las nueve y lo repito.",
+   "d": "¿Alguien te insulta? Mantente objetivo. Pon un límite. Pide ayuda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Tu primera frase al señor Demir?",
+    "right": "¿Dónde están las marcas exactamente?",
+    "wrong": [
+     "Eso es imposible.",
+     "Por 15 € es lo que hay."
+    ],
+    "tip": "Primero entender, luego hablar.",
+    "why": "Exacto. Una pregunta quita presión."
+   },
+   "t2": {
+    "q": "¿Qué solución convence?",
+    "right": "Mañana a las 9 lo repito.",
+    "wrong": [
+     "Ya veré cuándo puedo.",
+     "La próxima vez será mejor."
+    ],
+    "tip": "¿Dónde hay una fecha?",
+    "why": "Correcto. Una fecha es una promesa."
+   },
+   "t3": {
+    "q": "¿Resolverlo o pedir ayuda?",
+    "left": "Yo solo",
+    "right": "Ayuda",
+    "cards": [
+     "El cliente ve una marca",
+     "Alguien te amenaza",
+     "Confusión de fecha",
+     "Carta de un abogado"
+    ],
+    "tip": "¿Es un error o un peligro?",
+    "why": "Muy bien. Pedir ayuda es inteligente."
+   }
+  }
+ },
+ "pt": {
+  "title": "Quando o cliente fica bravo",
+  "lines": {
+   "a": "Uma mensagem brava. Seu pulso sobe. Espere dois minutos antes de digitar.",
+   "b": "Depois em três passos: entender, dar uma solução, cumprir a data.",
+   "c": "Soa assim: isso me incomoda também. Vou amanhã às nove e refaço.",
+   "d": "Alguém ofende você? Fique objetivo. Ponha um limite. Peça ajuda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Sua primeira frase ao sr. Demir?",
+    "right": "Onde estão as marcas exatamente?",
+    "wrong": [
+     "Isso é impossível.",
+     "Por 15 € é isso mesmo."
+    ],
+    "tip": "Primeiro entender, depois falar.",
+    "why": "Exato. Uma pergunta tira a pressão."
+   },
+   "t2": {
+    "q": "Qual solução convence?",
+    "right": "Amanhã às 9 eu refaço.",
+    "wrong": [
+     "Vou ver quando dá.",
+     "Da próxima vez será melhor."
+    ],
+    "tip": "Onde há uma data?",
+    "why": "Certo. Uma data é uma promessa."
+   },
+   "t3": {
+    "q": "Resolver sozinho ou pedir ajuda?",
+    "left": "Sozinho",
+    "right": "Ajuda",
+    "cards": [
+     "O cliente vê uma marca",
+     "Alguém ameaça você",
+     "Confusão de data",
+     "Carta de um advogado"
+    ],
+    "tip": "É um erro ou um perigo?",
+    "why": "Muito bem. Pedir ajuda é inteligente."
+   }
+  }
+ }
+}

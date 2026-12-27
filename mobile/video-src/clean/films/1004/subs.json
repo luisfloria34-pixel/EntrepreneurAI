@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Tiens le rythme",
+  "lines": {
+   "a": "Semaine un : vingt clips. Semaine deux : zéro.",
+   "b": "Trois par semaine, ça fait cent cinquante-six chances par an.",
+   "c": "Dimanche, tu filmes les trois. Lundi, mercredi, vendredi, ils sortent tout seuls.",
+   "d": "Peu de vues ? Normal. Ne regarde pas chaque jour, mais une fois par mois. Et fais des pauses."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Semaine d’examens. Trois clips, c’est trop. Que faire ?",
+    "right": "En publier un, puis revenir à trois",
+    "wrong": [
+     "Filmer la nuit",
+     "Tout arrêter"
+    ],
+    "tip": "Le rythme peut ralentir, pas disparaître.",
+    "why": "Exact. L’école d’abord, mais continue."
+   },
+   "t2": {
+    "q": "Le clip 7 a 43 vues. Qu’apprends-tu ?",
+    "right": "Je teste un autre début",
+    "wrong": [
+     "Je n’ai pas de talent",
+     "J’achète des vues"
+    ],
+    "tip": "43 personnes, c’est plus qu’une classe.",
+    "why": "Bravo. Chaque clip est un test."
+   }
+  }
+ },
+ "es": {
+  "title": "Sé constante",
+  "lines": {
+   "a": "Semana uno: veinte clips. Semana dos: cero.",
+   "b": "Tres por semana son ciento cincuenta y seis oportunidades al año.",
+   "c": "El domingo grabas los tres. Lunes, miércoles y viernes salen solos.",
+   "d": "¿Pocas vistas? Normal. No mires a diario, sino una vez al mes. Y descansa."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Semana de exámenes. No puedes con tres. ¿Qué es listo?",
+    "right": "Publicar uno, luego otra vez tres",
+    "wrong": [
+     "Grabar de noche",
+     "Dejarlo del todo"
+    ],
+    "tip": "El ritmo puede bajar, no desaparecer.",
+    "why": "Exacto. Primero la escuela, pero sigue."
+   },
+   "t2": {
+    "q": "El clip 7 tiene 43 vistas. ¿Qué aprendes?",
+    "right": "Pruebo otro inicio",
+    "wrong": [
+     "No tengo talento",
+     "Compro vistas"
+    ],
+    "tip": "43 personas son más que una clase.",
+    "why": "Muy bien. Cada clip es una prueba."
+   }
+  }
+ },
+ "pt": {
+  "title": "Mantenha o ritmo",
+  "lines": {
+   "a": "Semana um: vinte clipes. Semana dois: zero.",
+   "b": "Três por semana são cento e cinquenta e seis chances por ano.",
+   "c": "No domingo você grava os três. Segunda, quarta e sexta saem sozinhos.",
+   "d": "Poucas visualizações? Normal. Não olhe todo dia, mas uma vez por mês. E descanse."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Semana de provas. Três não dá. O que é esperto?",
+    "right": "Postar um, depois voltar a três",
+    "wrong": [
+     "Gravar de madrugada",
+     "Parar de vez"
+    ],
+    "tip": "O ritmo pode diminuir, não sumir.",
+    "why": "Exato. Escola primeiro, mas continue."
+   },
+   "t2": {
+    "q": "O clipe 7 tem 43 visualizações. O que aprende?",
+    "right": "Testo outro começo",
+    "wrong": [
+     "Não tenho talento",
+     "Compro visualizações"
+    ],
+    "tip": "43 pessoas são mais que uma turma.",
+    "why": "Muito bem. Cada clipe é um teste."
+   }
+  }
+ }
+}

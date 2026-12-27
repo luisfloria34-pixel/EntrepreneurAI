@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Ta matière",
+  "lines": {
+   "a": "Pas besoin d’être un génie. Il suffit d’avoir deux pas d’avance.",
+   "b": "Choisis une matière et un niveau. Maths, sixième à quatrième. C’est tout.",
+   "c": "Teste-toi : peux-tu l’expliquer sans livre ? Avec un exemple ? En deux minutes ?",
+   "d": "Commencer étroit, c’est moins de préparation. Et tu progresses vite."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Tu es en troisième, bon en maths, moyen en anglais. Par quoi commences-tu ?",
+    "right": "Maths, niveau collège",
+    "wrong": [
+     "Maths et anglais, tous niveaux",
+     "Maths pour le bac"
+    ],
+    "tip": "Que peux-tu expliquer sans préparer ?",
+    "why": "Exact. La maîtrise vaut mieux que l’étendue."
+   },
+   "t2": {
+    "q": "En expliquant, tu vois que les pourcentages sont fragiles. Que fais-tu ?",
+    "right": "M’entraîner, puis proposer",
+    "wrong": [
+     "Le proposer quand même",
+     "Laisser l’élève faire, sans rien dire"
+    ],
+    "tip": "L’élève compte sur toi.",
+    "why": "Bravo. Honnête avec toi, bon pour tous."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu materia",
+  "lines": {
+   "a": "No hace falta ser un genio. Basta con ir dos pasos por delante.",
+   "b": "Elige una materia y un nivel. Matemáticas, de quinto a séptimo. Listo.",
+   "c": "Ponte a prueba: ¿lo explicas sin libro? ¿Con un ejemplo? ¿En dos minutos?",
+   "d": "Empezar acotado es menos preparación. Y mejoras rápido."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Estás en noveno, bueno en matemáticas, regular en inglés. ¿Con qué empiezas?",
+    "right": "Matemáticas, 5 a 7",
+    "wrong": [
+     "Matemáticas e inglés, todo",
+     "Matemáticas para el examen final"
+    ],
+    "tip": "¿Qué explicas sin preparar?",
+    "why": "Exacto. Dominar gana a abarcar."
+   },
+   "t2": {
+    "q": "Al explicar notas que los porcentajes fallan. ¿Qué haces?",
+    "right": "Practicar primero, luego ofrecer",
+    "wrong": [
+     "Ofrecerlo igual",
+     "Dejar al alumno solo y callar"
+    ],
+    "tip": "El alumno confía en ti.",
+    "why": "Muy bien. Honesto contigo, bueno para todos."
+   }
+  }
+ },
+ "pt": {
+  "title": "Sua matéria",
+  "lines": {
+   "a": "Não precisa ser gênio. Basta estar dois passos à frente.",
+   "b": "Escolha uma matéria e um nível. Matemática, do quinto ao sétimo ano. Pronto.",
+   "c": "Teste-se: explica sem livro? Com um exemplo? Em dois minutos?",
+   "d": "Começar restrito é menos preparo. E você melhora rápido."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Você está no nono ano, bom em matemática, médio em inglês. Por onde começa?",
+    "right": "Matemática, 5º ao 7º",
+    "wrong": [
+     "Matemática e inglês, tudo",
+     "Matemática para o vestibular"
+    ],
+    "tip": "O que você explica sem preparar?",
+    "why": "Exato. Dominar vale mais que abranger."
+   },
+   "t2": {
+    "q": "Ao explicar você nota que porcentagem está fraca. O que faz?",
+    "right": "Praticar antes, depois oferecer",
+    "wrong": [
+     "Oferecer mesmo assim",
+     "Deixar o aluno fazer e calar"
+    ],
+    "tip": "O aluno confia em você.",
+    "why": "Muito bem. Honesto consigo, bom para todos."
+   }
+  }
+ }
+}

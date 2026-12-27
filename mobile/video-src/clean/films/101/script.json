@@ -1,0 +1,158 @@
+{
+ "de": {
+  "title": "Wähle einen Service",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Ich mache ^1:*alles rund ums Haus. | Das merkt sich ^2:#keiner.",
+    0.55
+   ],
+   [
+    "b",
+    "Nimm *einen Service. ^1:Du kannst ihn *sicher. ^2:Leute brauchen ihn *oft. ^3:Er ist _schnell _fertig.",
+    0.55
+   ],
+   [
+    "c",
+    "Rechne den ^1:*Weg mit ein. ^2:Eine Stunde Arbeit, ^3:dreißig=30 Minuten Weg. | Das sind ^4:#eineinhalb=1,5 Stunden.",
+    0.55
+   ],
+   [
+    "d",
+    "Such Kunden in ^1:_einer _Straße. | Weniger ^2:Weg, mehr ^3:*Geld *pro *Stunde.",
+    0.55
+   ],
+   [
+    "e",
+    "Dein Satz: ^1:Ich *putze *Fahrräder in der *Nordstadt. ^2:_Samstags, ^3:#fünfzehn~Euro.=15~€.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Guter erster Service?",
+    "left": "Ja",
+    "right": "Nein",
+    "cards": [
+     [
+      "Fahrräder putzen",
+      0
+     ],
+     [
+      "Dach decken",
+      1
+     ],
+     [
+      "Hunde ausführen",
+      0
+     ],
+     [
+      "Steckdosen reparieren",
+      1
+     ]
+    ],
+    "tip": "Kannst du das sicher, oder ist es gefährlich?",
+    "why": "Genau. Dach und Strom gehören zu Profis."
+   },
+   "t2": {
+    "q": "Fünfzehn Euro für eineinhalb Stunden. Was verdienst du pro Stunde?",
+    "right": "10 €",
+    "wrong": [
+     "15 €",
+     "30 €"
+    ],
+    "tip": "Teil fünfzehn durch eineinhalb.",
+    "why": "Richtig. Der Weg frisst ein Drittel deiner Zeit."
+   },
+   "t3": {
+    "q": "Welcher Samstag bringt mehr pro Stunde?",
+    "right": "Drei Räder in einem Haus",
+    "wrong": [
+     "Drei Räder in drei Vierteln",
+     "Ein Rad am Stadtrand"
+    ],
+    "tip": "Wo läufst du am wenigsten?",
+    "why": "Stark. Ein Haus, drei Aufträge, kein Weg dazwischen."
+   }
+  }
+ },
+ "en": {
+  "title": "Pick one service",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "I do ^1:*everything around the house. | ^2:#Nobody remembers that.",
+    0.55
+   ],
+   [
+    "b",
+    "Take *one service. ^1:You do it *safely. ^2:People need it *often. ^3:It is _done _fast.",
+    0.55
+   ],
+   [
+    "c",
+    "Count the ^1:*trip too. ^2:One hour of work, ^3:thirty=30 minutes of travel. | That is ^4:#one~and~a~half=1.5 hours.",
+    0.55
+   ],
+   [
+    "d",
+    "Find customers on ^1:_one _street. | Less ^2:travel, more ^3:*money *per *hour.",
+    0.55
+   ],
+   [
+    "e",
+    "Your sentence: ^1:I *clean *bikes in *Northtown. ^2:_Saturdays, ^3:#fifteen~euros.=€15.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Good first service?",
+    "left": "Yes",
+    "right": "No",
+    "cards": [
+     [
+      "Clean bikes",
+      0
+     ],
+     [
+      "Fix roofs",
+      1
+     ],
+     [
+      "Walk dogs",
+      0
+     ],
+     [
+      "Repair power sockets",
+      1
+     ]
+    ],
+    "tip": "Can you do it safely, or is it dangerous?",
+    "why": "Exactly. Roofs and power are for professionals."
+   },
+   "t2": {
+    "q": "Fifteen euros for one and a half hours. What do you make per hour?",
+    "right": "€10",
+    "wrong": [
+     "€15",
+     "€30"
+    ],
+    "tip": "Divide fifteen by one and a half.",
+    "why": "Right. Travel eats a third of your time."
+   },
+   "t3": {
+    "q": "Which Saturday pays more per hour?",
+    "right": "Three bikes in one house",
+    "wrong": [
+     "Three bikes in three districts",
+     "One bike at the edge of town"
+    ],
+    "tip": "Where do you travel least?",
+    "why": "Strong. One house, three jobs, no travel between."
+   }
+  }
+ }
+}

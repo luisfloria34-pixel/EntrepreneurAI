@@ -1,0 +1,158 @@
+{
+ "de": {
+  "title": "Finde ein Problem",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Jedes Geschäft löst ein _Problem. | Ohne Problem zahlt ^1:#niemand.",
+    0.55
+   ],
+   [
+    "b",
+    "Dein Nachbar braucht ein *Schulbuch. ^1:Neu kostet es *zweiunddreißig~Euro.=32~€. | ^2:Bei dir liegt es _im _Regal.",
+    0.55
+   ],
+   [
+    "c",
+    "Gute Probleme haben *drei Zeichen: ^1:Sie kommen *oft. ^2:Sie *nerven. ^3:Jemand _zahlt schon dafür.",
+    0.55
+   ],
+   [
+    "d",
+    "Frag nie: ^1:Findest du meine *Idee gut? | Frag: ^2:Was hat dich _zuletzt _genervt?",
+    0.55
+   ],
+   [
+    "e",
+    "Frag *drei Menschen und ^1:schreib mit. | Was sich ^2:#wiederholt, ist deine ^3:_Idee.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was ist hier das Problem?",
+    "right": "Neu ist ihm das Buch zu teuer",
+    "wrong": [
+     "Dein Regal ist zu voll",
+     "Du hast noch kein Logo"
+    ],
+    "tip": "Schau auf ihn, nicht auf dich.",
+    "why": "Genau. Ein echter Mensch mit einem echten Problem."
+   },
+   "t2": {
+    "q": "Lohnt sich dieses Problem?",
+    "left": "Lohnt sich",
+    "right": "Eher nicht",
+    "cards": [
+     [
+      "Eltern suchen jede Woche Nachhilfe",
+      0
+     ],
+     [
+      "Ein Fenster klemmt einmal im Jahr",
+      1
+     ],
+     [
+      "Räder quietschen, Werkstatt ist voll",
+      0
+     ],
+     [
+      "Jemand will fliegende Schuhe",
+      1
+     ]
+    ],
+    "tip": "Denk an oft, nervig und bezahlt.",
+    "why": "Stark. Du hörst jetzt wie ein Unternehmer zu."
+   },
+   "t3": {
+    "q": "Welche Frage bringt dich weiter?",
+    "right": "Wie löst du das heute?",
+    "wrong": [
+     "Würdest du das kaufen?",
+     "Meine Idee ist super, oder?"
+    ],
+    "tip": "Freunde sagen aus Höflichkeit gern Ja.",
+    "why": "Richtig. Was Leute tun, ist ehrlicher als was sie sagen."
+   }
+  }
+ },
+ "en": {
+  "title": "Find a problem",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Every business solves a _problem. | Without a problem, ^1:#nobody pays.",
+    0.55
+   ],
+   [
+    "b",
+    "Your neighbour needs a *school *book. ^1:New, it costs *thirty-two~euros.=€32. | ^2:Yours just sits _on _the _shelf.",
+    0.55
+   ],
+   [
+    "c",
+    "Good problems have *three signs: ^1:They happen *often. ^2:They *annoy. ^3:Someone already _pays for a fix.",
+    0.55
+   ],
+   [
+    "d",
+    "Never ask: ^1:Do you like my *idea? | Ask: ^2:What _annoyed you _lately?",
+    0.55
+   ],
+   [
+    "e",
+    "Ask *three people and ^1:take notes. | What ^2:#repeats is your ^3:_idea.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What is the problem here?",
+    "right": "A new book is too expensive for him",
+    "wrong": [
+     "Your shelf is too full",
+     "You have no logo yet"
+    ],
+    "tip": "Look at him, not at yourself.",
+    "why": "Exactly. A real person with a real problem."
+   },
+   "t2": {
+    "q": "Is this problem worth it?",
+    "left": "Worth it",
+    "right": "Rather not",
+    "cards": [
+     [
+      "Parents need tutoring every week",
+      0
+     ],
+     [
+      "A window sticks once a year",
+      1
+     ],
+     [
+      "Bikes squeak, repair shop is full",
+      0
+     ],
+     [
+      "Someone wants flying shoes",
+      1
+     ]
+    ],
+    "tip": "Think: often, annoying, paid.",
+    "why": "Strong. You now listen like an entrepreneur."
+   },
+   "t3": {
+    "q": "Which question helps you most?",
+    "right": "How do you solve that today?",
+    "wrong": [
+     "Would you buy this?",
+     "My idea is great, right?"
+    ],
+    "tip": "Friends like to say yes to be polite.",
+    "why": "Right. What people do is more honest than what they say."
+   }
+  }
+ }
+}

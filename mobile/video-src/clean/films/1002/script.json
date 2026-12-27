@@ -1,0 +1,124 @@
+{
+ "de": {
+  "title": "Starker Anfang",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Hallo *Leute, ^1:heute *zeige ich euch … | ^2:#Weg. *Weitergewischt.",
+    0.55
+   ],
+   [
+    "b",
+    "Beginne mit ^1:dem *Ergebnis, ^2:einer *Frage ^3:oder einem _Fehler.",
+    0.55
+   ],
+   [
+    "c",
+    "Dann *halt das *Versprechen. ^1:*Schnell. | ^2:Jeder *Satz verdient ^3:den _nächsten.",
+    0.55
+   ],
+   [
+    "d",
+    "*Clickbait? ^1:*Einmal *geklickt, ^2:_nie _wieder. | ^3:Versprich nur, was du ^4:#zeigst.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher Anfang hält dich fest?",
+    "right": "Drei Euro, vier Personen, zehn Minuten",
+    "wrong": [
+     "Hi, ich bin wieder da!",
+     "Bevor es losgeht: Abo dalassen"
+    ],
+    "tip": "Was habe ich davon, in zwei Sekunden?",
+    "why": "Genau. Der Nutzen steht ganz vorne."
+   },
+   "t2": {
+    "q": "Ordne den Clip.",
+    "pairs": [
+     [
+      "1",
+      "Abendessen für 2 Euro"
+     ],
+     [
+      "2",
+      "Zutaten in 3 Sekunden"
+     ],
+     [
+      "3",
+      "Kochen im Zeitraffer"
+     ],
+     [
+      "4",
+      "Fertiger Teller, ein Tipp"
+     ]
+    ],
+    "tip": "Erst neugierig machen, dann zeigen.",
+    "why": "Perfekt. Fünfzehn Sekunden, nichts verschwendet."
+   }
+  }
+ },
+ "en": {
+  "title": "Strong opening",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Hey *guys, ^1:today I'll *show you … | ^2:#Gone. *Swiped away.",
+    0.55
+   ],
+   [
+    "b",
+    "Start with ^1:the *result, ^2:a *question ^3:or a _mistake.",
+    0.55
+   ],
+   [
+    "c",
+    "Then *keep the *promise. ^1:*Fast. | ^2:Every *line earns ^3:the _next one.",
+    0.55
+   ],
+   [
+    "d",
+    "*Clickbait? ^1:*Clicked *once, ^2:_never _again. | ^3:Only promise what you ^4:#show.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which opening keeps you watching?",
+    "right": "Three euros, four people, ten minutes",
+    "wrong": [
+     "Hi, I'm back!",
+     "Before we start: subscribe"
+    ],
+    "tip": "What's in it for me, in two seconds?",
+    "why": "Exactly. The benefit comes first."
+   },
+   "t2": {
+    "q": "Put the clip in order.",
+    "pairs": [
+     [
+      "1",
+      "Dinner for 2 euros"
+     ],
+     [
+      "2",
+      "Ingredients in 3 seconds"
+     ],
+     [
+      "3",
+      "Cooking in fast motion"
+     ],
+     [
+      "4",
+      "Finished plate, one tip"
+     ]
+    ],
+    "tip": "First make them curious, then show.",
+    "why": "Perfect. Fifteen seconds, nothing wasted."
+   }
+  }
+ }
+}

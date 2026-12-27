@@ -1,0 +1,148 @@
+{
+ "de": {
+  "title": "Wenn Kunden sauer sind",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Eine böse *Nachricht. ^1:Dein Puls steigt. | ^2:#Warte zwei Minuten, bevor du tippst.",
+    0.55
+   ],
+   [
+    "b",
+    "Dann in *drei Schritten: ^1:*verstehen, ^2:*Lösung nennen, ^3:_Termin _halten.",
+    0.55
+   ],
+   [
+    "c",
+    "So klingt es: ^1:Das *ärgert mich auch. ^2:Ich komme *morgen um *neun=9 und mache es _neu.",
+    0.55
+   ],
+   [
+    "d",
+    "Wird jemand *beleidigend? | ^1:Bleib *sachlich. ^2:Setz eine _Grenze. ^3:Hol dir #Hilfe.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Dein erster Satz an Herrn Demir?",
+    "right": "Wo genau sind die Streifen?",
+    "wrong": [
+     "Das kann gar nicht sein.",
+     "Für 15 € ist das eben so."
+    ],
+    "tip": "Erst verstehen, dann reden.",
+    "why": "Genau. Eine Frage nimmt den Druck raus."
+   },
+   "t2": {
+    "q": "Welche Lösung überzeugt?",
+    "right": "Morgen um 9 putze ich neu.",
+    "wrong": [
+     "Ich schaue mal, wann es passt.",
+     "Beim nächsten Mal wird es besser."
+    ],
+    "tip": "Wo steht ein Datum?",
+    "why": "Richtig. Ein Datum ist ein Versprechen."
+   },
+   "t3": {
+    "q": "Selbst lösen oder Hilfe holen?",
+    "left": "Selbst",
+    "right": "Hilfe",
+    "cards": [
+     [
+      "Kunde findet einen Streifen",
+      0
+     ],
+     [
+      "Jemand droht dir",
+      1
+     ],
+     [
+      "Termin wurde verwechselt",
+      0
+     ],
+     [
+      "Brief vom Anwalt",
+      1
+     ]
+    ],
+    "tip": "Geht es um einen Fehler oder um Gefahr?",
+    "why": "Stark. Hilfe holen ist klug, nicht schwach."
+   }
+  }
+ },
+ "en": {
+  "title": "When customers are angry",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "An angry *message. ^1:Your pulse goes up. | ^2:#Wait two minutes before you type.",
+    0.55
+   ],
+   [
+    "b",
+    "Then in *three steps: ^1:*understand, ^2:*offer a fix, ^3:_keep _the _date.",
+    0.55
+   ],
+   [
+    "c",
+    "It sounds like this: ^1:that *annoys me too. ^2:I will come *tomorrow at *nine=9 and _redo it.",
+    0.55
+   ],
+   [
+    "d",
+    "Does someone *insult you? | ^1:Stay *calm. ^2:Set a _limit. ^3:Get #help.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Your first sentence to Mr Demir?",
+    "right": "Where exactly are the streaks?",
+    "wrong": [
+     "That is impossible.",
+     "That is what you get for €15."
+    ],
+    "tip": "Understand first, then talk.",
+    "why": "Exactly. A question takes the pressure out."
+   },
+   "t2": {
+    "q": "Which solution convinces?",
+    "right": "Tomorrow at 9 I redo it.",
+    "wrong": [
+     "I'll see when it fits.",
+     "Next time it will be better."
+    ],
+    "tip": "Where is there a date?",
+    "why": "Right. A date is a promise."
+   },
+   "t3": {
+    "q": "Solve it yourself or get help?",
+    "left": "Myself",
+    "right": "Help",
+    "cards": [
+     [
+      "Customer finds a streak",
+      0
+     ],
+     [
+      "Someone threatens you",
+      1
+     ],
+     [
+      "The date got mixed up",
+      0
+     ],
+     [
+      "Letter from a lawyer",
+      1
+     ]
+    ],
+    "tip": "Is it a mistake or a danger?",
+    "why": "Strong. Getting help is smart, not weak."
+   }
+  }
+ }
+}

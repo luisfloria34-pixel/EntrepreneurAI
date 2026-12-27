@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Créer des routines",
+  "lines": {
+   "a": "Tout repenser à chaque fois coûte du temps. Et un jour, tu oublies quelque chose.",
+   "b": "Note chaque étape une fois. Confirmer, faire, photo, facture.",
+   "c": "Les messages fréquents deviennent des modèles. Remplis le blanc, envoie.",
+   "d": "Ce qui revient chaque semaine, tu l’examines : supprimer ? Modèle ? Ordinateur ?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Construis la routine d’une mission.",
+    "pairs": [
+     "Confirmer la date",
+     "Photo avant, puis travailler",
+     "Photo après, facture",
+     "Demander après trois jours"
+    ],
+    "tip": "Imagine la mission étape par étape.",
+    "why": "Bravo. Tu utiliseras cette liste à chaque fois."
+   },
+   "t2": {
+    "q": "Un modèle économise quatre minutes et demie. Tu en écris vingt par mois. Combien de temps ?",
+    "right": "90 minutes",
+    "wrong": [
+     "9 minutes",
+     "45 minutes"
+    ],
+    "tip": "Dix messages font déjà quarante-cinq.",
+    "why": "Exact. Une heure et demie que tu peux vendre."
+   },
+   "t3": {
+    "q": "Modèle ou à écrire soi-même ?",
+    "left": "Modèle",
+    "right": "Soi-même",
+    "cards": [
+     "Confirmation de date",
+     "Réponse à une plainte",
+     "Facture",
+     "Félicitations pour le bébé"
+    ],
+    "tip": "Toujours pareil, ou une personne ?",
+    "why": "Oui. La routine automatique, l’émotion de toi."
+   }
+  }
+ },
+ "es": {
+  "title": "Crear rutinas",
+  "lines": {
+   "a": "Pensarlo todo cada vez cuesta tiempo. Y un día olvidas algo.",
+   "b": "Apunta cada paso una vez. Confirmar, hacer, foto, factura.",
+   "c": "Los mensajes frecuentes se vuelven plantillas. Rellena el hueco y envía.",
+   "d": "Lo que se repite cada semana, lo revisas: ¿quitar? ¿Plantilla? ¿Ordenador?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Crea la rutina de un trabajo.",
+    "pairs": [
+     "Confirmar la fecha",
+     "Foto antes y trabajar",
+     "Foto después, factura",
+     "Preguntar a los tres días"
+    ],
+    "tip": "Recorre el trabajo en tu cabeza.",
+    "why": "Muy bien. Usarás esta lista siempre."
+   },
+   "t2": {
+    "q": "Una plantilla ahorra cuatro minutos y medio. Escribes veinte al mes. ¿Cuánto tiempo es?",
+    "right": "90 minutos",
+    "wrong": [
+     "9 minutos",
+     "45 minutos"
+    ],
+    "tip": "Diez mensajes ya son cuarenta y cinco.",
+    "why": "Exacto. Hora y media que puedes vender."
+   },
+   "t3": {
+    "q": "¿Plantilla o escribirlo tú?",
+    "left": "Plantilla",
+    "right": "Tú mismo",
+    "cards": [
+     "Confirmación de cita",
+     "Respuesta a una queja",
+     "Factura",
+     "Felicitación por el bebé"
+    ],
+    "tip": "¿Siempre igual, o se trata de una persona?",
+    "why": "Correcto. La rutina automática, los sentimientos de ti."
+   }
+  }
+ },
+ "pt": {
+  "title": "Criar rotinas",
+  "lines": {
+   "a": "Pensar tudo de novo custa tempo. E um dia você esquece algo.",
+   "b": "Anote cada passo uma vez. Confirmar, fazer, foto, fatura.",
+   "c": "Mensagens frequentes viram modelos. Preencha o espaço e envie.",
+   "d": "O que se repete toda semana, você revisa: cortar? Modelo? Computador?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Monte a rotina de um trabalho.",
+    "pairs": [
+     "Confirmar a data",
+     "Foto antes, depois trabalhar",
+     "Foto depois, fatura",
+     "Perguntar após três dias"
+    ],
+    "tip": "Percorra o trabalho na cabeça.",
+    "why": "Muito bem. Você usará essa lista sempre."
+   },
+   "t2": {
+    "q": "Um modelo poupa quatro minutos e meio. Você escreve vinte por mês. Quanto tempo é?",
+    "right": "90 minutos",
+    "wrong": [
+     "9 minutos",
+     "45 minutos"
+    ],
+    "tip": "Dez mensagens já são quarenta e cinco.",
+    "why": "Exato. Uma hora e meia que você pode vender."
+   },
+   "t3": {
+    "q": "Modelo ou escrever você mesmo?",
+    "left": "Modelo",
+    "right": "Você",
+    "cards": [
+     "Confirmação de data",
+     "Resposta a uma reclamação",
+     "Fatura",
+     "Parabéns pelo bebê"
+    ],
+    "tip": "Sempre igual, ou é sobre uma pessoa?",
+    "why": "Certo. Rotina automática, sentimentos de você."
+   }
+  }
+ }
+}

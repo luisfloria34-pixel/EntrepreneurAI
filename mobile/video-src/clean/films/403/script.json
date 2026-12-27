@@ -1,0 +1,124 @@
+{
+ "de": {
+  "title": "Einfach erklären",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Ein Drittel plus ein Viertel. ^1:*Zahlen allein machen *Angst. | ^2:Eine _Pizza nicht.",
+    0.55
+   ],
+   [
+    "b",
+    "Drei Schritte: ^1:*Ich zeige es. ^2:*Wir machen es zusammen. ^3:_Du machst es *allein.",
+    0.55
+   ],
+   [
+    "c",
+    "Der *Stift gehört dem ^1:_Schüler. | Wer schreibt, ^2:#denkt.",
+    0.55
+   ],
+   [
+    "d",
+    "Falsch? ^1:Sag *nicht die Lösung. | Frag: ^2:Was hast du in _Zeile _zwei gemacht?",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Baue die Stunde.",
+    "pairs": [
+     [
+      "Zuerst",
+      "Ein Beispiel vormachen"
+     ],
+     [
+      "Dann",
+      "Eine Aufgabe zusammen"
+     ],
+     [
+      "Danach",
+      "Drei Aufgaben allein"
+     ],
+     [
+      "Zum Schluss",
+      "Er erklärt es dir"
+     ]
+    ],
+    "tip": "Die Hilfe wird jedes Mal kleiner.",
+    "why": "Perfekt. Wer es erklären kann, hat es verstanden."
+   },
+   "t2": {
+    "q": "Tim schaut seit zehn Minuten nur zu. Was änderst du?",
+    "right": "Ihm den Stift geben",
+    "wrong": [
+     "Noch genauer vorrechnen",
+     "Lauter sprechen"
+    ],
+    "tip": "Wer arbeitet hier gerade?",
+    "why": "Genau. Lernen passiert beim Machen."
+   }
+  }
+ },
+ "en": {
+  "title": "Explain simply",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "One third plus one quarter. ^1:*Numbers alone are *scary. | ^2:A _pizza is not.",
+    0.55
+   ],
+   [
+    "b",
+    "Three steps: ^1:*I show it. ^2:*We do it together. ^3:_You do it *alone.",
+    0.55
+   ],
+   [
+    "c",
+    "The *pen belongs to the ^1:_pupil. | Whoever writes ^2:#thinks.",
+    0.55
+   ],
+   [
+    "d",
+    "Wrong? ^1:*Don't give the answer. | Ask: ^2:what did you do in _line _two?",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Build the lesson.",
+    "pairs": [
+     [
+      "First",
+      "Show one example"
+     ],
+     [
+      "Then",
+      "One task together"
+     ],
+     [
+      "After that",
+      "Three tasks alone"
+     ],
+     [
+      "Finally",
+      "He explains it to you"
+     ]
+    ],
+    "tip": "The help gets smaller each time.",
+    "why": "Perfect. If he can explain it, he has understood."
+   },
+   "t2": {
+    "q": "Tim has only been watching for ten minutes. What do you change?",
+    "right": "Give him the pen",
+    "wrong": [
+     "Show it in more detail",
+     "Speak louder"
+    ],
+    "tip": "Who is doing the work here?",
+    "why": "Exactly. Learning happens by doing."
+   }
+  }
+ }
+}

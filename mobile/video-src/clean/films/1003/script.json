@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Einfach drehen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Du brauchst ^1:*keine *Kamera, ^2:*kein *Studio. | ^3:Nur *Handy, *Fenster und ^4:_Ruhe.",
+    0.55
+   ],
+   [
+    "b",
+    "*Licht *von *vorne. ^1:Das *Fenster ist ^2:_hinter dem *Handy, ^3:#nicht hinter *dir.",
+    0.55
+   ],
+   [
+    "c",
+    "*Ton *schlägt *Bild. ^1:*Kleines *Zimmer, ^2:*Vorhänge, ^3:Handy _nah _dran.",
+    0.55
+   ],
+   [
+    "d",
+    "Viele schauen ^1:*ohne *Ton. | ^2:Also immer ^3:_Untertitel. ^4:Und *drei=3 kurze *Teile statt #einem langen.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Dein Gesicht ist ganz dunkel. Was änderst du zuerst?",
+    "right": "Mich zum Fenster drehen",
+    "wrong": [
+     "Eine teure Kamera kaufen",
+     "Einen Filter drüberlegen"
+    ],
+    "tip": "Wo kommt das Licht her?",
+    "why": "Genau. Kostet null Euro und zwei Sekunden."
+   },
+   "t2": {
+    "q": "Jetzt nötig oder später?",
+    "left": "Jetzt",
+    "right": "Später",
+    "cards": [
+     [
+      "Linse putzen",
+      0
+     ],
+     [
+      "Ringlicht für 80 €",
+      1
+     ],
+     [
+      "Untertitel",
+      0
+     ],
+     [
+      "Profi-Mikrofon",
+      1
+     ]
+    ],
+    "tip": "Kannst du heute ohne das starten?",
+    "why": "Stark. Erst zehn Clips, dann vielleicht Technik."
+   }
+  }
+ },
+ "en": {
+  "title": "Film simply",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "You need ^1:*no *camera, ^2:*no *studio. | ^3:Just a *phone, a *window and ^4:_quiet.",
+    0.55
+   ],
+   [
+    "b",
+    "*Light *from *the *front. ^1:The *window is ^2:_behind the *phone, ^3:#not behind *you.",
+    0.55
+   ],
+   [
+    "c",
+    "*Sound *beats *picture. ^1:*Small *room, ^2:*curtains, ^3:phone _close _by.",
+    0.55
+   ],
+   [
+    "d",
+    "Many watch ^1:*without *sound. | ^2:So always add ^3:_captions. ^4:And *three=3 short *takes, not #one long one.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Your face is dark. What do you change first?",
+    "right": "Turn towards the window",
+    "wrong": [
+     "Buy an expensive camera",
+     "Put a filter on it"
+    ],
+    "tip": "Where does the light come from?",
+    "why": "Exactly. Costs nothing and two seconds."
+   },
+   "t2": {
+    "q": "Needed now or later?",
+    "left": "Now",
+    "right": "Later",
+    "cards": [
+     [
+      "Clean the lens",
+      0
+     ],
+     [
+      "Ring light for €80",
+      1
+     ],
+     [
+      "Captions",
+      0
+     ],
+     [
+      "Professional microphone",
+      1
+     ]
+    ],
+    "tip": "Can you start today without it?",
+    "why": "Strong. Ten clips first, then maybe gear."
+   }
+  }
+ }
+}

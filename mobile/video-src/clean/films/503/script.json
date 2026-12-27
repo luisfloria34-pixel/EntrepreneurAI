@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Mobil zuerst",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Du baust am *großen Bildschirm. | ^1:Der Kunde steht mit dem _Handy ^2:im Regen.",
+    0.55
+   ],
+   [
+    "b",
+    "Der *Daumentest: ^1:Knopf *groß genug? ^2:Text *lesbar? ^3:Anruf mit _einem _Tipp?",
+    0.55
+   ],
+   [
+    "c",
+    "Große *Fotos machen die Seite ^1:#langsam. | ^2:Verkleinere sie *vorher.",
+    0.55
+   ],
+   [
+    "d",
+    "Gib dein Handy *jemand *anderem. ^1:Sag nur: *Ruf *den *Laden *an. | ^2:Und dann ^3:#schweig.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Der Anruf-Knopf ist klein und ganz unten. Was tust du?",
+    "right": "Groß machen und nach oben",
+    "wrong": [
+     "Einen Pfeil dazumalen",
+     "So lassen, sieht elegant aus"
+    ],
+    "tip": "Was will der Kunde im Regen?",
+    "why": "Genau. Wichtig heißt groß und oben."
+   },
+   "t2": {
+    "q": "Oma findet die Nummer nicht. Wer ist schuld?",
+    "right": "Meine Seite",
+    "wrong": [
+     "Oma",
+     "Das Handy"
+    ],
+    "tip": "Wer von den dreien lässt sich ändern?",
+    "why": "Stark. Verwirrte Nutzer zeigen dir, was du bauen musst."
+   }
+  }
+ },
+ "en": {
+  "title": "Mobile first",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "You build on a *big screen. | ^1:The customer stands with a _phone ^2:in the rain.",
+    0.55
+   ],
+   [
+    "b",
+    "The *thumb test: ^1:button *big enough? ^2:Text *readable? ^3:Call with _one _tap?",
+    0.55
+   ],
+   [
+    "c",
+    "Huge *photos make the site ^1:#slow. | ^2:Shrink them *first.",
+    0.55
+   ],
+   [
+    "d",
+    "Give your phone to *someone *else. ^1:Just say: *call *the *shop. | ^2:And then ^3:#stay~quiet.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "The call button is tiny and at the bottom. What do you do?",
+    "right": "Make it big and move it up",
+    "wrong": [
+     "Draw an arrow to it",
+     "Leave it, looks elegant"
+    ],
+    "tip": "What does the customer in the rain want?",
+    "why": "Exactly. Important means big and on top."
+   },
+   "t2": {
+    "q": "Grandma can't find the number. Whose fault is it?",
+    "right": "My website",
+    "wrong": [
+     "Grandma",
+     "The phone"
+    ],
+    "tip": "Which of the three can you change?",
+    "why": "Strong. Confused users show you what to fix."
+   }
+  }
+ }
+}

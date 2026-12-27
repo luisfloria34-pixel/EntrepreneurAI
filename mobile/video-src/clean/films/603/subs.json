@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Fais tester",
+  "lines": {
+   "a": "Les amis disent : c’est super ! Ça ne t’aide pas du tout.",
+   "b": "Donne-le à cinq personnes qui ont vraiment le problème. Et regarde.",
+   "c": "Demande ensuite : où as-tu bloqué ? Qu’as-tu sauté ? Paierais-tu trois euros ?",
+   "d": "Trois sur cinq disent la même chose ? Alors change-le. Tout de suite."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mina ne comprend pas une case. Que fais-tu ?",
+    "right": "Noter et changer la case",
+    "wrong": [
+     "Lui expliquer longuement",
+     "Chercher une autre testeuse"
+    ],
+    "tip": "Tu ne seras pas à côté de l’acheteur.",
+    "why": "Exact. Le produit doit s’expliquer seul."
+   },
+   "t2": {
+    "q": "Quatre aiment, personne ne paierait. Et maintenant ?",
+    "right": "Demander ce qui manque",
+    "wrong": [
+     "Demander 20 € quand même",
+     "Écrire de faux avis"
+    ],
+    "tip": "Sympa n’est pas encore utile.",
+    "why": "Bravo. Mieux vaut demander maintenant."
+   }
+  }
+ },
+ "es": {
+  "title": "Que prueben",
+  "lines": {
+   "a": "Los amigos dicen: ¡se ve genial! Eso no te ayuda nada.",
+   "b": "Dáselo a cinco personas que de verdad tienen el problema. Y mira.",
+   "c": "Pregunta después: ¿dónde te atascaste? ¿Qué te saltaste? ¿Pagarías tres euros?",
+   "d": "¿Tres de cinco dicen lo mismo? Cámbialo. Ya."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mina no entiende una casilla. ¿Qué haces?",
+    "right": "Anotar y cambiar la casilla",
+    "wrong": [
+     "Explicárselo largo rato",
+     "Buscar otra probadora"
+    ],
+    "tip": "No estarás junto al comprador.",
+    "why": "Exacto. El producto debe explicarse solo."
+   },
+   "t2": {
+    "q": "A cuatro les gusta, nadie pagaría. ¿Y ahora?",
+    "right": "Preguntar qué falta",
+    "wrong": [
+     "Cobrar 20 € igual",
+     "Escribir reseñas falsas"
+    ],
+    "tip": "Bonito no es suficiente.",
+    "why": "Muy bien. Mejor preguntar ahora que adivinar luego."
+   }
+  }
+ },
+ "pt": {
+  "title": "Peça testes",
+  "lines": {
+   "a": "Amigos dizem: ficou ótimo! Isso não ajuda nada.",
+   "b": "Dê a cinco pessoas que realmente têm o problema. E observe.",
+   "c": "Pergunte depois: onde você travou? O que pulou? Pagaria três euros?",
+   "d": "Três de cinco dizem o mesmo? Mude. Já."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Mina não entende um campo. O que faz?",
+    "right": "Anotar e mudar o campo",
+    "wrong": [
+     "Explicar longamente",
+     "Procurar outra testadora"
+    ],
+    "tip": "Você não estará ao lado do comprador.",
+    "why": "Exato. O produto deve se explicar sozinho."
+   },
+   "t2": {
+    "q": "Quatro gostam, ninguém pagaria. E agora?",
+    "right": "Perguntar o que falta",
+    "wrong": [
+     "Cobrar 20 € mesmo assim",
+     "Escrever avaliações falsas"
+    ],
+    "tip": "Legal ainda não é útil o bastante.",
+    "why": "Muito bem. Melhor perguntar agora do que chutar depois."
+   }
+  }
+ }
+}

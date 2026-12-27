@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Testen lassen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Freunde sagen: ^1:Sieht *super aus! | Das hilft dir ^2:#gar~nicht.",
+    0.55
+   ],
+   [
+    "b",
+    "Gib es *fünf=5 Leuten, ^1:die das Problem _wirklich haben. | ^2:Und schau *zu.",
+    0.55
+   ],
+   [
+    "c",
+    "Frag *danach: ^1:Wo bist du *hängen geblieben? ^2:Was hast du *übersprungen? ^3:Würdest du _drei~Euro=3~€ zahlen?",
+    0.55
+   ],
+   [
+    "d",
+    "Sagen *drei=3 von fünf=5 ^1:*dasselbe? | ^2:Dann *änder es. ^3:#Sofort.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Mina versteht ein Feld nicht. Was machst du?",
+    "right": "Notieren und das Feld ändern",
+    "wrong": [
+     "Es ihr lange erklären",
+     "Eine andere Testerin suchen"
+    ],
+    "tip": "Beim Käufer sitzt du später nicht daneben.",
+    "why": "Genau. Das Produkt muss sich selbst erklären."
+   },
+   "t2": {
+    "q": "Vier finden es gut, keiner würde zahlen. Was nun?",
+    "right": "Fragen, was fehlt, damit es Geld wert ist",
+    "wrong": [
+     "Trotzdem 20 € verlangen",
+     "Fünf-Sterne-Bewertungen schreiben"
+    ],
+    "tip": "Nett ist noch nicht nützlich genug.",
+    "why": "Stark. Besser jetzt fragen als später raten."
+   }
+  }
+ },
+ "en": {
+  "title": "Let people test",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Friends say: ^1:looks *great! | That helps you ^2:#not~at~all.",
+    0.55
+   ],
+   [
+    "b",
+    "Give it to *five=5 people ^1:who _really have the problem. | ^2:And *watch.",
+    0.55
+   ],
+   [
+    "c",
+    "Ask *afterwards: ^1:where did you get *stuck? ^2:What did you *skip? ^3:Would you pay _three~euros?=€3?",
+    0.55
+   ],
+   [
+    "d",
+    "Do *three=3 out of five=5 ^1:say *the *same? | ^2:Then *change it. ^3:#Now.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Mina doesn't understand a box. What do you do?",
+    "right": "Note it and change the box",
+    "wrong": [
+     "Explain it to her at length",
+     "Look for another tester"
+    ],
+    "tip": "You won't sit next to the buyer later.",
+    "why": "Exactly. The product must explain itself."
+   },
+   "t2": {
+    "q": "Four like it, nobody would pay. Now what?",
+    "right": "Ask what is missing to be worth money",
+    "wrong": [
+     "Charge €20 anyway",
+     "Write five-star reviews"
+    ],
+    "tip": "Nice is not useful enough yet.",
+    "why": "Strong. Better to ask now than guess later."
+   }
+  }
+ }
+}

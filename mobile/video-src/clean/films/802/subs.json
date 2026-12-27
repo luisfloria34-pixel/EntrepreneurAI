@@ -1,0 +1,83 @@
+{
+ "fr": {
+  "title": "Connais tes coûts",
+  "lines": {
+   "a": "Matériel deux euros. Vente huit. Six euros de bénéfice ? Faux.",
+   "b": "Ajoute : emballage un euro, frais un euro, trente minutes de travail.",
+   "c": "Quatre euros pour une demi-heure. Ça fait huit euros de l’heure.",
+   "d": "Trois leviers : prix plus haut, matériel moins cher, en faire dix d’un coup."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quatre euros restent, trente minutes. Salaire horaire ?",
+    "right": "8 €",
+    "wrong": [
+     "4 €",
+     "12 €"
+    ],
+    "tip": "Tu en fais deux par heure.",
+    "why": "Exact. Tu sais si ton prix vaut le coup."
+   },
+   "t2": {
+    "q": "Quatre euros de coût par pièce. Trois pièces par heure. Quel prix donne au moins quinze euros de l’heure ?",
+    "low": "C’est moins de quinze euros.",
+    "tip": "Ça va, mais moins suffit.",
+    "why": "Neuf euros. Cinq euros, trois fois par heure."
+   }
+  }
+ },
+ "es": {
+  "title": "Conoce costes",
+  "lines": {
+   "a": "Material dos euros. Venta ocho. ¿Seis euros de ganancia? Falso.",
+   "b": "Suma: embalaje un euro, comisión un euro, treinta minutos de trabajo.",
+   "c": "Cuatro euros por media hora. Son ocho euros por hora.",
+   "d": "Tres palancas: subir el precio, material más barato, hacer diez de una vez."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quedan cuatro euros, treinta minutos. ¿Por hora?",
+    "right": "8 €",
+    "wrong": [
+     "4 €",
+     "12 €"
+    ],
+    "tip": "Haces dos en una hora.",
+    "why": "Exacto. Ahora sabes si tu precio compensa."
+   },
+   "t2": {
+    "q": "Cuatro euros de coste por pieza. Haces tres por hora. ¿Qué precio da al menos quince euros por hora?",
+    "low": "Son menos de quince euros.",
+    "tip": "Vale, pero basta menos.",
+    "why": "Nueve euros. Cinco de ganancia, tres veces por hora."
+   }
+  }
+ },
+ "pt": {
+  "title": "Saiba os custos",
+  "lines": {
+   "a": "Material dois euros. Venda oito. Seis euros de lucro? Errado.",
+   "b": "Some: embalagem um euro, taxa um euro, trinta minutos de trabalho.",
+   "c": "Quatro euros por meia hora. São oito euros por hora.",
+   "d": "Três alavancas: preço maior, material mais barato, fazer dez de uma vez."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Sobram quatro euros, trinta minutos. Por hora?",
+    "right": "8 €",
+    "wrong": [
+     "4 €",
+     "12 €"
+    ],
+    "tip": "Você faz dois por hora.",
+    "why": "Exato. Agora sabe se o preço compensa."
+   },
+   "t2": {
+    "q": "Quatro euros de custo por peça. Três por hora. Que preço dá pelo menos quinze euros por hora?",
+    "low": "É menos de quinze euros.",
+    "tip": "Dá, mas menos basta.",
+    "why": "Nove euros. Cinco de lucro, três vezes por hora."
+   }
+  }
+ }
+}

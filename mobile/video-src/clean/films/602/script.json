@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Mini-Version",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Fünfzig=50 Seiten *planen, ^1:drei=3 Monate *bauen, | ^2:und dann ^3:#will~es~keiner.",
+    0.55
+   ],
+   [
+    "b",
+    "Bau das *Kleinste, ^1:das schon _hilft. | ^2:*Eine Seite. ^3:*Ein Nachmittag.",
+    0.55
+   ],
+   [
+    "c",
+    "*Streich alles, ^1:was *schön, aber nicht *nötig ist: ^2:Farben, ^3:Extras, ^4:Bonusseiten.",
+    0.55
+   ],
+   [
+    "d",
+    "Benutz es *selbst. ^1:Eine *Woche. | Dann weißt du, ^2:was _nervt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Version eins oder später?",
+    "left": "Version 1",
+    "right": "Später",
+    "cards": [
+     [
+      "Felder für jeden Tag",
+      0
+     ],
+     [
+      "Zwölf Farbvarianten",
+      1
+     ],
+     [
+      "Platz für die wichtigste Aufgabe",
+      0
+     ],
+     [
+      "Eigene App dazu",
+      1
+     ]
+    ],
+    "tip": "Hilft es schon ohne das?",
+    "why": "Genau. Klein starten, schnell lernen."
+   },
+   "t2": {
+    "q": "Du nutzt den Plan drei Tage, dann nicht mehr. Was heißt das?",
+    "right": "Etwas daran ist zu mühsam",
+    "wrong": [
+     "Ich bin faul",
+     "Pläne funktionieren nie"
+    ],
+    "tip": "Deine Käufer würden auch aufhören.",
+    "why": "Stark. Mach es einfacher, nicht hübscher."
+   }
+  }
+ },
+ "en": {
+  "title": "Mini version",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Plan fifty=50 pages, ^1:*build for three=3 months, | ^2:and then ^3:#nobody~wants~it.",
+    0.55
+   ],
+   [
+    "b",
+    "Build the *smallest thing ^1:that already _helps. | ^2:*One page. ^3:*One afternoon.",
+    0.55
+   ],
+   [
+    "c",
+    "*Cut everything ^1:that is *nice but not *needed: ^2:colours, ^3:extras, ^4:bonus pages.",
+    0.55
+   ],
+   [
+    "d",
+    "Use it *yourself. ^1:For a *week. | Then you know ^2:what is _annoying.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Version one or later?",
+    "left": "Version 1",
+    "right": "Later",
+    "cards": [
+     [
+      "Boxes for each day",
+      0
+     ],
+     [
+      "Twelve colour versions",
+      1
+     ],
+     [
+      "Space for the main task",
+      0
+     ],
+     [
+      "An app to go with it",
+      1
+     ]
+    ],
+    "tip": "Does it help without this?",
+    "why": "Exactly. Start small, learn fast."
+   },
+   "t2": {
+    "q": "You use the plan for three days, then stop. What does that mean?",
+    "right": "Something about it is too much effort",
+    "wrong": [
+     "I am lazy",
+     "Plans never work"
+    ],
+    "tip": "Your buyers would stop too.",
+    "why": "Strong. Make it easier, not prettier."
+   }
+  }
+ }
+}

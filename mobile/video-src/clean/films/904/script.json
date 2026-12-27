@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Echtheit",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Markenschuhe. ^1:*Neu *hundertachtzig~Euro.=180~€. ^2:Hier *fünfunddreißig.=35~€. | ^3:#Glück? ^4:Oder _Fälschung?",
+    0.55
+   ],
+   [
+    "b",
+    "*Warnzeichen: ^1:*kein *Beleg, ^2:*schiefe *Nähte, ^3:*viele *Größen, ^4:_Eile.",
+    0.55
+   ],
+   [
+    "c",
+    "Fälschungen *verkaufen ist ^1:#strafbar. | ^2:*Auch, ^3:wenn du es *nicht *wusstest, ^4:gibt es _Ärger.",
+    0.55
+   ],
+   [
+    "d",
+    "Die *Regel ist einfach: | ^1:*Zweifel ^2:heißt ^3:#Nein.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Der Verkäufer sagt: Beleg habe ich verloren, aber die sind echt! Was tust du?",
+    "right": "Freundlich weitergehen",
+    "wrong": [
+     "Kaufen, er klingt ehrlich",
+     "Kaufen und schnell weiterverkaufen"
+    ],
+    "tip": "Wer trägt das Risiko, wenn er lügt?",
+    "why": "Genau. Zweifel heißt Nein. Immer."
+   },
+   "t2": {
+    "q": "Kaufen oder Finger weg?",
+    "left": "Kaufen",
+    "right": "Weg",
+    "cards": [
+     [
+      "Jacke mit Kassenbon, Flohmarkt",
+      0
+     ],
+     [
+      "Luxustasche, 25 €, neu, nur heute",
+      1
+     ],
+     [
+      "Brettspiel, vollständig, 4 €",
+      0
+     ],
+     [
+      "Kopfhörer ohne Seriennummer",
+      1
+     ]
+    ],
+    "tip": "Kannst du die Herkunft erklären?",
+    "why": "Stark. Lieber Brettspiele als Bauchschmerzen."
+   }
+  }
+ },
+ "en": {
+  "title": "Authenticity",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Brand *shoes. ^1:*New *one~hundred~eighty~euros.=€180. ^2:Here *thirty-five.=€35. | ^3:#Luck? ^4:Or _fake?",
+    0.55
+   ],
+   [
+    "b",
+    "*Warning *signs: ^1:*no *receipt, ^2:*crooked *seams, ^3:*many *sizes, ^4:_hurry.",
+    0.55
+   ],
+   [
+    "c",
+    "*Selling fakes is ^1:#illegal. | ^2:*Even ^3:if you *didn't *know, ^4:you get _trouble.",
+    0.55
+   ],
+   [
+    "d",
+    "The *rule is simple: | ^1:*doubt ^2:means ^3:#no.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "The seller says: I lost the receipt, but they're real! What do you do?",
+    "right": "Politely walk on",
+    "wrong": [
+     "Buy, he sounds honest",
+     "Buy and quickly resell"
+    ],
+    "tip": "Who carries the risk if he lies?",
+    "why": "Exactly. Doubt means no. Always."
+   },
+   "t2": {
+    "q": "Buy or stay away?",
+    "left": "Buy",
+    "right": "Away",
+    "cards": [
+     [
+      "Jacket with receipt, flea market",
+      0
+     ],
+     [
+      "Luxury bag, €25, new, today only",
+      1
+     ],
+     [
+      "Board game, complete, €4",
+      0
+     ],
+     [
+      "Headphones without serial number",
+      1
+     ]
+    ],
+    "tip": "Can you explain where it's from?",
+    "why": "Strong. Better board games than a bad feeling."
+   }
+  }
+ }
+}

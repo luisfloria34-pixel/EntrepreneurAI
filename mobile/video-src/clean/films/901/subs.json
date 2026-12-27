@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Tes objets d’abord",
+  "lines": {
+   "a": "Ton armoire est un stock. Gratuit et sans risque.",
+   "b": "Pour chaque objet : inutilisé depuis un an ? Il marche ? Il est à moi ?",
+   "c": "Tu t’exerces à tout : photo, texte, négociation, emballage.",
+   "d": "Ne dépense pas tout le premier argent. C’est ton capital de départ."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Commencer avec ça ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Mon vieux skate",
+     "La montre de papa",
+     "Manteau trop petit",
+     "20 coques à crédit"
+    ],
+    "tip": "C’est à toi, et ça ne coûte rien ?",
+    "why": "Exact. Demande d’abord. Même à la maison."
+   },
+   "t2": {
+    "q": "Tu as gagné 35 €. Le plus malin ensuite ?",
+    "right": "Tester un article à 10 €",
+    "wrong": [
+     "Tout mettre dans un article",
+     "Emprunter 100 €"
+    ],
+    "tip": "Et si personne n’en veut ?",
+    "why": "Bravo. Teste petit, garde le reste."
+   }
+  }
+ },
+ "es": {
+  "title": "Lo tuyo primero",
+  "lines": {
+   "a": "Tu armario es un almacén. Gratis y sin riesgo.",
+   "b": "Con cada cosa pregunta: ¿sin usar hace un año? ¿Funciona? ¿Es mía?",
+   "c": "Practicas todo: foto, texto, negociar, embalar.",
+   "d": "No gastes todo el primer dinero. Es tu capital inicial."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Empezar con esto?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Mi viejo monopatín",
+     "El reloj de papá",
+     "Abrigo pequeño",
+     "20 fundas a crédito"
+    ],
+    "tip": "¿Es tuyo y no te cuesta nada?",
+    "why": "Exacto. Pregunta primero. También en casa."
+   },
+   "t2": {
+    "q": "Ganaste 35 €. ¿El paso más listo?",
+    "right": "Probar un artículo de 10 €",
+    "wrong": [
+     "Meterlo todo en uno",
+     "Pedir 100 € prestados"
+    ],
+    "tip": "¿Y si nadie lo quiere?",
+    "why": "Muy bien. Prueba poco, guarda el resto."
+   }
+  }
+ },
+ "pt": {
+  "title": "O seu primeiro",
+  "lines": {
+   "a": "Seu armário é um estoque. Grátis e sem risco.",
+   "b": "Com cada coisa pergunte: sem uso há um ano? Funciona? É minha?",
+   "c": "Você pratica tudo: foto, texto, negociação, embalagem.",
+   "d": "Não gaste todo o primeiro dinheiro. É seu capital inicial."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Começar com isso?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Meu skate antigo",
+     "O relógio do pai",
+     "Casaco pequeno demais",
+     "20 capinhas a crédito"
+    ],
+    "tip": "É seu e não custa nada?",
+    "why": "Exato. Pergunte antes. Em casa também."
+   },
+   "t2": {
+    "q": "Você ganhou 35 €. O passo mais esperto?",
+    "right": "Testar um item de 10 €",
+    "wrong": [
+     "Colocar tudo em um item",
+     "Pegar 100 € emprestados"
+    ],
+    "tip": "E se ninguém quiser?",
+    "why": "Muito bem. Teste pouco, guarde o resto."
+   }
+  }
+ }
+}

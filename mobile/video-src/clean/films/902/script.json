@@ -1,0 +1,90 @@
+{
+ "de": {
+  "title": "Marktpreis prüfen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Angeboten für ^1:*vierzig~Euro.=40~€. | *Verkauft für ^2:_zweiundzwanzig.=22~€. ^3:Was *stimmt?",
+    0.55
+   ],
+   [
+    "b",
+    "Such die *Sache, ^1:dann den *Filter: ^2:_Verkaufte _Artikel. | ^3:Nimm die *Mitte ^4:aus *fünf=5 Preisen.",
+    0.55
+   ],
+   [
+    "c",
+    "Dann *rückwärts: ^1:*zweiundzwanzig,=22~€, ^2:minus *Versand *fünf,=5~€, ^3:minus *Gewinn *sieben.=7~€. | ^4:_Zehn~Euro=10~€ darfst du zahlen.",
+    0.55
+   ],
+   [
+    "d",
+    "Kostet es *mehr? ^1:Dann ^2:#geh~weiter. | ^3:Das nächste *Schnäppchen _kommt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Verkauft wurden: 18, 20, 22, 24 und 60 €. Womit rechnest du?",
+    "right": "22 €",
+    "wrong": [
+     "60 €",
+     "29 €, der Durchschnitt"
+    ],
+    "tip": "Ein Ausreißer verzerrt alles.",
+    "why": "Genau. Die Mitte lässt sich nicht täuschen."
+   },
+   "t2": {
+    "q": "Du verkaufst für dreißig Euro. Der Versand kostet fünf. Du willst mindestens zehn Euro Gewinn. Wie viel darfst du höchstens zahlen?",
+    "low": "Du darfst sogar etwas mehr zahlen.",
+    "tip": "Dann bleibt zu wenig für dich.",
+    "why": "Fünfzehn Euro. Diese Zahl nimmst du mit zum Flohmarkt."
+   }
+  }
+ },
+ "en": {
+  "title": "Check market price",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Listed at ^1:*forty~euros.=€40. | *Sold for ^2:_twenty-two.=€22. ^3:Which is *true?",
+    0.55
+   ],
+   [
+    "b",
+    "Search the *item, ^1:then the *filter: ^2:_sold _items. | ^3:Take the *middle ^4:of *five=5 prices.",
+    0.55
+   ],
+   [
+    "c",
+    "Then *backwards: ^1:*twenty-two,=€22, ^2:minus *shipping *five,=€5, ^3:minus *profit *seven.=€7. | ^4:You may pay _ten~euros.=€10.",
+    0.55
+   ],
+   [
+    "d",
+    "Does it cost *more? ^1:Then ^2:#walk~on. | ^3:The next *bargain _will _come.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Sold prices: 18, 20, 22, 24 and €60. Which do you use?",
+    "right": "€22",
+    "wrong": [
+     "€60",
+     "€29, the average"
+    ],
+    "tip": "One outlier distorts it all.",
+    "why": "Exactly. The middle can't be fooled."
+   },
+   "t2": {
+    "q": "You sell for thirty euros. Shipping costs five. You want at least ten euros profit. How much may you pay at most?",
+    "low": "You may even pay a bit more.",
+    "tip": "Then too little is left for you.",
+    "why": "Fifteen euros. Take that number to the flea market."
+   }
+  }
+ }
+}

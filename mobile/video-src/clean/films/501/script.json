@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Kunden ohne Seite",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Der Friseur um die Ecke. ^1:Du *suchst ihn online. | ^2:#Nichts.",
+    0.55
+   ],
+   [
+    "b",
+    "Such Betriebe mit *drei Zeichen: ^1:*keine Seite, ^2:*alte Zeiten, ^3:_viele _Kunden.",
+    0.55
+   ],
+   [
+    "c",
+    "Was *kostet das den Laden? ^1:Jeder, der *nicht findet, ^2:geht zum _Nachbarn.",
+    0.55
+   ],
+   [
+    "d",
+    "Schreib *zehn=10 auf eine Liste. ^1:*Name, ^2:*Problem, ^3:_nächster _Schritt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Lohnt sich ein Besuch?",
+    "left": "Hingehen",
+    "right": "Lassen",
+    "cards": [
+     [
+      "Volle Bäckerei ohne Website",
+      0
+     ],
+     [
+      "Kette mit eigenem Webteam",
+      1
+     ],
+     [
+      "Maler, Seite von 2009",
+      0
+     ],
+     [
+      "Laden schließt nächsten Monat",
+      1
+     ]
+    ],
+    "tip": "Hat der Laden Kunden und ein Problem im Netz?",
+    "why": "Genau. Gutes Geschäft, schlechte Seite: dein Kunde."
+   },
+   "t2": {
+    "q": "Wie sprichst du den Friseur an?",
+    "right": "Online steht, Sie haben montags offen. Stimmt das?",
+    "wrong": [
+     "Sie brauchen dringend eine Website!",
+     "Ich verkaufe Websites. Interesse?"
+    ],
+    "tip": "Zeig ihm sein Problem, nicht dein Produkt.",
+    "why": "Stark. Jetzt will er mehr wissen."
+   }
+  }
+ },
+ "en": {
+  "title": "Clients without a site",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "The hairdresser on the corner. ^1:You *search online. | ^2:#Nothing.",
+    0.55
+   ],
+   [
+    "b",
+    "Look for businesses with *three signs: ^1:*no site, ^2:*old hours, ^3:_many _customers.",
+    0.55
+   ],
+   [
+    "c",
+    "What does it *cost the shop? ^1:Everyone who *can't find it ^2:goes to the _neighbour.",
+    0.55
+   ],
+   [
+    "d",
+    "Put *ten=10 on a list. ^1:*Name, ^2:*problem, ^3:_next _step.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Worth a visit?",
+    "left": "Go",
+    "right": "Skip",
+    "cards": [
+     [
+      "Busy bakery without a site",
+      0
+     ],
+     [
+      "Chain with its own web team",
+      1
+     ],
+     [
+      "Painter, site from 2009",
+      0
+     ],
+     [
+      "Shop closes next month",
+      1
+     ]
+    ],
+    "tip": "Does it have customers and a problem online?",
+    "why": "Exactly. Good business, bad site: your customer."
+   },
+   "t2": {
+    "q": "How do you approach the hairdresser?",
+    "right": "Online it says you open on Mondays. Is that right?",
+    "wrong": [
+     "You urgently need a website!",
+     "I sell websites. Interested?"
+    ],
+    "tip": "Show his problem, not your product.",
+    "why": "Strong. Now he wants to know more."
+   }
+  }
+ }
+}

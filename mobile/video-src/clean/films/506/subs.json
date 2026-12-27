@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Vends l’entretien",
+  "lines": {
+   "a": "Noël. Autres horaires. Qui change ça ? Toi.",
+   "b": "Un forfait d’entretien : horaires, photos, vérification. Quinze euros par mois.",
+   "c": "Un client, c’est bien. Dix clients, c’est cent cinquante euros chaque mois.",
+   "d": "Propose-le à la livraison. C’est là que la joie est la plus grande."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Dix clients à quinze euros par mois. Combien par an ?",
+    "right": "1 800 €",
+    "wrong": [
+     "150 €",
+     "15 000 €"
+    ],
+    "tip": "Cent cinquante par mois, fois douze.",
+    "why": "Exact. Un revenu stable sans nouveaux clients."
+   },
+   "t2": {
+    "q": "Inclus ou en supplément ?",
+    "left": "Inclus",
+    "right": "Supplément",
+    "cards": [
+     "Changer les horaires",
+     "Tout nouveau design",
+     "Deux nouvelles photos",
+     "Créer une boutique"
+    ],
+    "tip": "Dix minutes ou dix heures ?",
+    "why": "Parfait. Des limites claires, des clients contents."
+   }
+  }
+ },
+ "es": {
+  "title": "Vende mantenimiento",
+  "lines": {
+   "a": "Navidad. Otros horarios. ¿Quién lo cambia? Tú.",
+   "b": "Un plan de cuidado: horarios, fotos, revisión. Quince euros al mes.",
+   "c": "Un cliente está bien. Diez clientes son ciento cincuenta euros cada mes.",
+   "d": "Ofrécelo en la entrega. Es cuando están más contentos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Diez clientes a quince euros al mes. ¿Cuánto al año?",
+    "right": "1.800 €",
+    "wrong": [
+     "150 €",
+     "15.000 €"
+    ],
+    "tip": "Ciento cincuenta al mes, por doce.",
+    "why": "Exacto. Ingresos estables sin clientes nuevos."
+   },
+   "t2": {
+    "q": "¿Incluido o extra?",
+    "left": "Incluido",
+    "right": "Extra",
+    "cards": [
+     "Cambiar horarios",
+     "Diseño totalmente nuevo",
+     "Dos fotos nuevas",
+     "Crear una tienda online"
+    ],
+    "tip": "¿Diez minutos o diez horas?",
+    "why": "Perfecto. Límites claros, clientes contentos."
+   }
+  }
+ },
+ "pt": {
+  "title": "Venda manutenção",
+  "lines": {
+   "a": "Natal. Outros horários. Quem muda isso? Você.",
+   "b": "Um plano de manutenção: horários, fotos, verificação. Quinze euros por mês.",
+   "c": "Um cliente é bom. Dez clientes são cento e cinquenta euros todo mês.",
+   "d": "Ofereça na entrega. É quando estão mais felizes."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Dez clientes a quinze euros por mês. Quanto por ano?",
+    "right": "1.800 €",
+    "wrong": [
+     "150 €",
+     "15.000 €"
+    ],
+    "tip": "Cento e cinquenta por mês, vezes doze.",
+    "why": "Exato. Dinheiro estável sem novos clientes."
+   },
+   "t2": {
+    "q": "Incluído ou extra?",
+    "left": "Incluído",
+    "right": "Extra",
+    "cards": [
+     "Mudar horários",
+     "Design totalmente novo",
+     "Duas fotos novas",
+     "Criar uma loja online"
+    ],
+    "tip": "Dez minutos ou dez horas?",
+    "why": "Perfeito. Limites claros, clientes felizes."
+   }
+  }
+ }
+}

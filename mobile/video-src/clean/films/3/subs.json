@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Ton offre",
+  "lines": {
+   "a": "Personne ne répond à cette annonce : je vends des choses.",
+   "b": "Une bonne offre dit quatre choses : quoi, l’état, le prix, la remise.",
+   "c": "Les acheteurs tapent des mots précis. Ils vont dans ton titre.",
+   "d": "Montre les défauts ouvertement. Ça crée la confiance et évite les ennuis."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ça va dans l’annonce ?",
+    "left": "Dedans",
+    "right": "Dehors",
+    "cards": [
+     "Veste en jean homme, M, bleue",
+     "Super article !!!",
+     "Petite tache sur la manche",
+     "Je mesure 1,75 m",
+     "22 €, envoi possible"
+    ],
+    "tip": "Ça aide l’acheteur à décider ?",
+    "why": "Parfait. Tout l’essentiel, rien de trop."
+   },
+   "t2": {
+    "q": "Quel titre sera trouvé ?",
+    "right": "Veste en jean homme M bleue",
+    "wrong": [
+     "Superbe pièce, presque neuve !",
+     "Jette un œil, ça vaut le coup"
+    ],
+    "tip": "Que taperais-tu toi-même ?",
+    "why": "Les acheteurs tapent exactement ces mots."
+   },
+   "t3": {
+    "q": "Tu découvres un trou dans la poche. Que fais-tu ?",
+    "right": "Prendre une photo et l’écrire",
+    "wrong": [
+     "Le dire seulement s’il demande",
+     "Effacer le trou sur la photo"
+    ],
+    "tip": "Il le verra au plus tard chez lui.",
+    "why": "Bravo. L’honnêteté vend mieux, et sans retour."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu oferta",
+  "lines": {
+   "a": "Nadie responde a este anuncio: vendo cosas.",
+   "b": "Una buena oferta dice cuatro cosas: qué, estado, precio, entrega.",
+   "c": "Los compradores escriben palabras exactas. Van en tu título.",
+   "d": "Muestra los fallos abiertamente. Eso crea confianza y ahorra problemas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Va en el anuncio?",
+    "left": "Dentro",
+    "right": "Fuera",
+    "cards": [
+     "Chaqueta vaquera hombre, M, azul",
+     "¡¡¡Cosa bonita!!!",
+     "Pequeña mancha en la manga",
+     "Mido 1,75 m",
+     "22 €, envío posible"
+    ],
+    "tip": "¿Ayuda al comprador a decidir?",
+    "why": "Perfecto. Todo lo importante, nada de más."
+   },
+   "t2": {
+    "q": "¿Qué título se encuentra?",
+    "right": "Chaqueta vaquera hombre M azul",
+    "wrong": [
+     "¡Pieza genial, casi nueva!",
+     "Échale un ojo, vale la pena"
+    ],
+    "tip": "¿Qué escribirías tú en la búsqueda?",
+    "why": "Los compradores escriben justo esas palabras."
+   },
+   "t3": {
+    "q": "Descubres un agujero en el bolsillo. ¿Qué haces?",
+    "right": "Hacer una foto y escribirlo",
+    "wrong": [
+     "Decirlo solo si pregunta",
+     "Borrar el agujero de la foto"
+    ],
+    "tip": "Lo verá como tarde en casa.",
+    "why": "Muy bien. Lo honesto vende mejor y no vuelve."
+   }
+  }
+ },
+ "pt": {
+  "title": "Sua oferta",
+  "lines": {
+   "a": "Ninguém responde a este anúncio: vendo coisas.",
+   "b": "Uma boa oferta diz quatro coisas: o quê, estado, preço, entrega.",
+   "c": "Compradores digitam palavras exatas. Elas vão no seu título.",
+   "d": "Mostre os defeitos abertamente. Isso gera confiança e evita problemas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Isso vai no anúncio?",
+    "left": "Entra",
+    "right": "Fora",
+    "cards": [
+     "Jaqueta jeans masculina, M, azul",
+     "Coisa linda!!!",
+     "Pequena mancha na manga",
+     "Tenho 1,75 m",
+     "22 €, envio possível"
+    ],
+    "tip": "Isso ajuda o comprador a decidir?",
+    "why": "Perfeito. Tudo que importa, nada a mais."
+   },
+   "t2": {
+    "q": "Qual título é encontrado?",
+    "right": "Jaqueta jeans masculina M azul",
+    "wrong": [
+     "Peça ótima, quase nova!",
+     "Dá uma olhada, vale a pena"
+    ],
+    "tip": "O que você digitaria na busca?",
+    "why": "Compradores digitam exatamente essas palavras."
+   },
+   "t3": {
+    "q": "Você acha um furo no bolso. O que faz?",
+    "right": "Tirar foto e escrever",
+    "wrong": [
+     "Só dizer se perguntarem",
+     "Apagar o furo da foto"
+    ],
+    "tip": "Ele vai ver em casa, no máximo.",
+    "why": "Muito bem. Honesto vende melhor e não volta."
+   }
+  }
+ }
+}

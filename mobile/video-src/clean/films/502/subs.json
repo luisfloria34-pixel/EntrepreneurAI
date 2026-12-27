@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Quatre blocs",
+  "lines": {
+   "a": "Les visiteurs ont quatre questions : que propose-t-on ? Est-ce bien ? Quand est-ce ouvert ? Comment y aller ?",
+   "b": "Le plus important en haut : une phrase, une photo, un bouton.",
+   "c": "Ce que personne ne cherche disparaît : musique, compteurs, bienvenue sur notre site.",
+   "d": "Dessine d’abord sur papier. Cinq cases, cinq minutes."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ça va sur le site ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Numéro à toucher",
+     "Musique automatique",
+     "Prix des coupes",
+     "Histoire depuis 1974, douze paragraphes"
+    ],
+    "tip": "À quelle question ça répond ?",
+    "why": "Parfait. Court, c’est aimable."
+   },
+   "t2": {
+    "q": "Quel titre aide le visiteur ?",
+    "right": "Coupe sans rendez-vous, quartier nord",
+    "wrong": [
+     "Bienvenue chez nous sur Internet",
+     "La passion rencontre la perfection"
+    ],
+    "tip": "Quoi, où, comment ?",
+    "why": "Exact. Clair en trois secondes."
+   }
+  }
+ },
+ "es": {
+  "title": "Cuatro bloques",
+  "lines": {
+   "a": "Los visitantes tienen cuatro preguntas: ¿qué hay? ¿Es bueno? ¿Cuándo abre? ¿Cómo llego?",
+   "b": "Lo más importante arriba: una frase, una foto, un botón.",
+   "c": "Lo que nadie busca se va: música, contadores, bienvenidos a nuestra web.",
+   "d": "Dibuja primero en papel. Cinco cajas, cinco minutos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Va en la web?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Teléfono para tocar",
+     "Música automática",
+     "Precios de cortes",
+     "Historia desde 1974, doce párrafos"
+    ],
+    "tip": "¿Qué pregunta responde?",
+    "why": "Perfecto. Lo breve es amable."
+   },
+   "t2": {
+    "q": "¿Qué título ayuda al visitante?",
+    "right": "Corte sin cita en el barrio norte",
+    "wrong": [
+     "Bienvenidos a nuestra web",
+     "Pasión y perfección"
+    ],
+    "tip": "¿Qué, dónde, cómo?",
+    "why": "Exacto. Claro en tres segundos."
+   }
+  }
+ },
+ "pt": {
+  "title": "Quatro blocos",
+  "lines": {
+   "a": "Visitantes têm quatro perguntas: o que há? É bom? Quando abre? Como chego?",
+   "b": "O mais importante no topo: uma frase, uma foto, um botão.",
+   "c": "O que ninguém procura sai: música, contadores, bem-vindo ao nosso site.",
+   "d": "Desenhe antes no papel. Cinco caixas, cinco minutos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Isso vai no site?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Telefone para tocar",
+     "Música automática",
+     "Preços dos cortes",
+     "História desde 1974, doze parágrafos"
+    ],
+    "tip": "Qual pergunta isso responde?",
+    "why": "Perfeito. Curto é gentil."
+   },
+   "t2": {
+    "q": "Qual título ajuda o visitante?",
+    "right": "Corte sem hora marcada no bairro norte",
+    "wrong": [
+     "Bem-vindo ao nosso site",
+     "Paixão encontra perfeição"
+    ],
+    "tip": "O quê, onde, como?",
+    "why": "Exato. Claro em três segundos."
+   }
+  }
+ }
+}

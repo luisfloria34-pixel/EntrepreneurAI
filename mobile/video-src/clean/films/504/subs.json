@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Pages légales",
+  "lines": {
+   "a": "Le site est fini. Presque. Il manque les pages légales.",
+   "b": "Dans l’UE, un site d’entreprise a souvent besoin de mentions légales et d’une politique de confidentialité. Accessibles partout.",
+   "c": "Photos et polices : seulement avec licence. Copier depuis la recherche d’images coûte cher.",
+   "d": "Les textes viennent du client. Toi, tu les intègres. Tu n’es pas avocat."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ça peut aller sur le site ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Ta photo du magasin",
+     "Image du concurrent",
+     "Photo d’une employée, d’accord",
+     "Un tube"
+    ],
+    "tip": "C’est à toi, ou autorisé ?",
+    "why": "Parfait. En cas de doute, photographie toi-même."
+   },
+   "t2": {
+    "q": "Le client dit : écris les mentions, peu importe. Que fais-tu ?",
+    "right": "Lui demander les vraies infos",
+    "wrong": [
+     "Copier un autre site",
+     "Inventer"
+    ],
+    "tip": "Qui est responsable si c’est faux ?",
+    "why": "Exact. Tu construis, il fournit les faits."
+   }
+  }
+ },
+ "es": {
+  "title": "Textos legales",
+  "lines": {
+   "a": "La web está lista. Casi. Faltan las páginas legales.",
+   "b": "En la UE, una web de negocio suele necesitar aviso legal y política de privacidad. Accesibles desde cada página.",
+   "c": "Fotos y fuentes: solo con licencia. Copiar de la búsqueda de imágenes sale caro.",
+   "d": "Los textos los da el cliente. Tú los incluyes. No eres abogado."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Puede ir en la web?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Tu foto de la tienda",
+     "Imagen de la competencia",
+     "Foto de empleada, preguntada",
+     "Una canción famosa"
+    ],
+    "tip": "¿Es tuyo o tienes permiso?",
+    "why": "Perfecto. Si dudas, haz tú la foto."
+   },
+   "t2": {
+    "q": "El cliente dice: escribe tú el aviso legal, da igual. ¿Qué haces?",
+    "right": "Pedirle los datos correctos",
+    "wrong": [
+     "Copiar de otra web",
+     "Inventar algo"
+    ],
+    "tip": "¿Quién responde si está mal?",
+    "why": "Exacto. Tú construyes, él da los datos."
+   }
+  }
+ },
+ "pt": {
+  "title": "Textos legais",
+  "lines": {
+   "a": "O site está pronto. Quase. Faltam as páginas legais.",
+   "b": "Na UE, um site comercial costuma precisar de dados da empresa e política de privacidade. Acessíveis de toda página.",
+   "c": "Fotos e fontes: só com licença. Copiar da busca de imagens sai caro.",
+   "d": "Os textos vêm do cliente. Você só insere. Você não é advogado."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pode ir no site?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Sua foto da loja",
+     "Imagem do concorrente",
+     "Foto da funcionária, perguntada",
+     "Uma música famosa"
+    ],
+    "tip": "É seu ou tem permissão?",
+    "why": "Perfeito. Na dúvida, tire você a foto."
+   },
+   "t2": {
+    "q": "O cliente diz: escreva você o texto legal, tanto faz. O que faz?",
+    "right": "Pedir os dados corretos",
+    "wrong": [
+     "Copiar de outro site",
+     "Inventar algo"
+    ],
+    "tip": "Quem responde se estiver errado?",
+    "why": "Exato. Você constrói, ele dá os fatos."
+   }
+  }
+ }
+}

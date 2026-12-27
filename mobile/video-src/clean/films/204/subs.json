@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Message court",
+  "lines": {
+   "a": "Cinq cents e-mails identiques ? Pénible, et souvent interdit sans accord.",
+   "b": "Mieux vaut en personne : au magasin, par des amis, ou quand ils cherchent de l’aide.",
+   "c": "Trois phrases : ce que tu as remarqué, ce que tu as fait, une petite question.",
+   "d": "Pas de réponse ? Relance une fois. Puis lâche. Le prochain commerce attend."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle première phrase rend curieux ?",
+    "right": "Votre carte est dure à lire le soir.",
+    "wrong": [
+     "Je suis Lisa et je fais du design.",
+     "Voulez-vous plus de ventes ?"
+    ],
+    "tip": "Quelle phrase ne va qu’à ce commerce ?",
+    "why": "Exact. Tu as vraiment regardé."
+   },
+   "t2": {
+    "q": "Deux semaines de silence malgré la relance. Que fais-tu ?",
+    "right": "Garder l’exemple, commerce suivant",
+    "wrong": [
+     "Appeler chaque jour",
+     "Laisser un mauvais avis"
+    ],
+    "tip": "Ton travail n’est pas perdu.",
+    "why": "Bravo. L’exemple servira au suivant."
+   }
+  }
+ },
+ "es": {
+  "title": "Mensaje corto",
+  "lines": {
+   "a": "¿Quinientos correos iguales? Molesto, y sin permiso a menudo prohibido.",
+   "b": "Mejor en persona: en la tienda, por conocidos, o cuando ellos buscan ayuda.",
+   "c": "Tres frases: qué viste, qué hiciste, una pequeña pregunta.",
+   "d": "¿Sin respuesta? Insiste una vez. Luego suelta. La próxima tienda espera."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué primera frase da curiosidad?",
+    "right": "Su carta se lee mal en la oscuridad.",
+    "wrong": [
+     "Soy Lisa y hago diseño.",
+     "¿Quiere vender más?"
+    ],
+    "tip": "¿Qué frase solo vale para esa tienda?",
+    "why": "Exacto. De verdad miraste."
+   },
+   "t2": {
+    "q": "Dos semanas de silencio pese a insistir. ¿Qué haces?",
+    "right": "Guardar el ejemplo, otra tienda",
+    "wrong": [
+     "Llamar cada día",
+     "Poner una mala reseña"
+    ],
+    "tip": "Tu trabajo no se pierde.",
+    "why": "Muy bien. El ejemplo ayuda con el siguiente."
+   }
+  }
+ },
+ "pt": {
+  "title": "Mensagem curta",
+  "lines": {
+   "a": "Quinhentos e-mails iguais? Chato, e sem permissão muitas vezes proibido.",
+   "b": "Melhor pessoalmente: na loja, por conhecidos, ou quando eles procuram ajuda.",
+   "c": "Três frases: o que você notou, o que fez, uma pequena pergunta.",
+   "d": "Sem resposta? Insista uma vez. Depois solte. A próxima loja espera."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual primeira frase dá curiosidade?",
+    "right": "Seu cardápio é difícil de ler no escuro.",
+    "wrong": [
+     "Sou a Lisa e faço design.",
+     "Quer vender mais?"
+    ],
+    "tip": "Qual frase só serve para essa loja?",
+    "why": "Exato. Você olhou de verdade."
+   },
+   "t2": {
+    "q": "Duas semanas de silêncio mesmo insistindo. O que faz?",
+    "right": "Guardar o exemplo, próxima loja",
+    "wrong": [
+     "Ligar todo dia",
+     "Deixar uma avaliação ruim"
+    ],
+    "tip": "Seu trabalho não se perde.",
+    "why": "Muito bem. O exemplo ajuda com o próximo."
+   }
+  }
+ }
+}

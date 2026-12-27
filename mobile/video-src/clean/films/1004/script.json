@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Dranbleiben",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Woche *eins:=1: ^1:*zwanzig=20 Clips. | *Woche *zwei:=2: ^2:#null.=0.",
+    0.55
+   ],
+   [
+    "b",
+    "*Drei=3 pro Woche ^1:sind im Jahr ^2:_hundertsechsundfünfzig=156 *Chancen.",
+    0.55
+   ],
+   [
+    "c",
+    "*Sonntag *drehst du ^1:*alle *drei. | ^2:*Montag, *Mittwoch, *Freitag ^3:gehen sie _von _allein raus.",
+    0.55
+   ],
+   [
+    "d",
+    "*Wenig *Aufrufe? ^1:*Normal. | ^2:Schau *nicht *täglich, ^3:sondern _einmal _im _Monat. ^4:Und mach auch mal #Pause.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Klausurwoche. Du schaffst keine drei Clips. Was ist klug?",
+    "right": "Einen posten, danach wieder drei",
+    "wrong": [
+     "Nachts drehen",
+     "Ganz aufhören"
+    ],
+    "tip": "Der Rhythmus darf kleiner werden, nicht verschwinden.",
+    "why": "Genau. Schule zuerst, dranbleiben trotzdem."
+   },
+   "t2": {
+    "q": "Clip 7 hat nur 43 Aufrufe. Was lernst du daraus?",
+    "right": "Ich teste einen anderen Anfang",
+    "wrong": [
+     "Ich habe kein Talent",
+     "Ich kaufe Aufrufe"
+    ],
+    "tip": "43 Menschen sind eine volle Klasse.",
+    "why": "Stark. Jeder Clip ist ein Test."
+   }
+  }
+ },
+ "en": {
+  "title": "Keep going",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Week *one:=1: ^1:*twenty=20 clips. | *Week *two:=2: ^2:#zero.=0.",
+    0.55
+   ],
+   [
+    "b",
+    "*Three=3 a week ^1:is ^2:_one~hundred~fifty-six=156 *chances a year.",
+    0.55
+   ],
+   [
+    "c",
+    "On *Sunday you *film ^1:*all *three. | ^2:*Monday, *Wednesday, *Friday ^3:they go out _by _themselves.",
+    0.55
+   ],
+   [
+    "d",
+    "*Few *views? ^1:*Normal. | ^2:*Don't check *daily, ^3:check _once _a _month. ^4:And take a #break sometimes.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Exam week. You can't do three clips. What is smart?",
+    "right": "Post one, then back to three",
+    "wrong": [
+     "Film at night",
+     "Quit completely"
+    ],
+    "tip": "The rhythm may shrink, not vanish.",
+    "why": "Exactly. School first, but keep going."
+   },
+   "t2": {
+    "q": "Clip 7 has only 43 views. What do you learn?",
+    "right": "I test a different opening",
+    "wrong": [
+     "I have no talent",
+     "I buy views"
+    ],
+    "tip": "43 people are more than a full class.",
+    "why": "Strong. Every clip is a test."
+   }
+  }
+ }
+}

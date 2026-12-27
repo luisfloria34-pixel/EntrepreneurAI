@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Drei Muster",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Keine Kunden, keine *Beispiele. Kein Problem: ^1:_Bau sie *selbst.",
+    0.55
+   ],
+   [
+    "b",
+    "Nimm *drei echte Läden aus deiner Straße. | ^1:Mach ihre Karte ^2:_besser. *Vorher, *nachher.",
+    0.55
+   ],
+   [
+    "c",
+    "Schreib *ehrlich dazu: ^1:_Übungsstück, kein Auftrag. | Und erklär *kurz, ^2:#warum es besser ist.",
+    0.55
+   ],
+   [
+    "d",
+    "Zeig *drei gute statt ^1:zehn=10 mittelmäßige. | Das ^2:#schwächste Stück bleibt im Kopf.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was überzeugt ein Café ohne echte Kunden?",
+    "right": "Vorher und nachher einer Karte",
+    "wrong": [
+     "Logos erfundener Kunden",
+     "Zehn Jahre Erfahrung behaupten"
+    ],
+    "tip": "Zeigen ist stärker als behaupten.",
+    "why": "Genau. Und du musst nie lügen."
+   },
+   "t2": {
+    "q": "Darf das ins Portfolio?",
+    "left": "Rein",
+    "right": "Raus",
+    "cards": [
+     [
+      "Eigenes Muster, als Übung markiert",
+      0
+     ],
+     [
+      "Arbeit von jemand anderem",
+      1
+     ],
+     [
+      "Vorher und nachher mit Erklärung",
+      0
+     ],
+     [
+      "Erfundenes Kundenlob",
+      1
+     ]
+    ],
+    "tip": "Hast du es gemacht, und stimmt alles?",
+    "why": "Sauber. Drei ehrliche Muster reichen."
+   }
+  }
+ },
+ "en": {
+  "title": "Three samples",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "No customers, no *samples. No problem: ^1:_make them *yourself.",
+    0.55
+   ],
+   [
+    "b",
+    "Take *three real shops on your street. | ^1:Make their menu ^2:_better. *Before, *after.",
+    0.55
+   ],
+   [
+    "c",
+    "Label it *honestly: ^1:_practice piece, not a real job. | And explain *briefly ^2:#why it is better.",
+    0.55
+   ],
+   [
+    "d",
+    "Show *three good ones, not ^1:ten=10 average ones. | People remember the ^2:#weakest piece.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What convinces a café without real customers?",
+    "right": "Before and after of a menu",
+    "wrong": [
+     "Logos of invented customers",
+     "Claiming ten years of experience"
+    ],
+    "tip": "Showing beats claiming.",
+    "why": "Exactly. And you never have to lie."
+   },
+   "t2": {
+    "q": "May this go into the portfolio?",
+    "left": "In",
+    "right": "Out",
+    "cards": [
+     [
+      "Own sample, marked as practice",
+      0
+     ],
+     [
+      "Someone else's work",
+      1
+     ],
+     [
+      "Before and after with a note",
+      0
+     ],
+     [
+      "Invented customer praise",
+      1
+     ]
+    ],
+    "tip": "Did you make it, and is it all true?",
+    "why": "Clean. Three honest samples are enough."
+   }
+  }
+ }
+}

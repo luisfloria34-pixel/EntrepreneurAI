@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Sois visible",
+  "lines": {
+   "a": "Ton affiche a trois secondes. Il doit être clair ce que tu résous.",
+   "b": "Il faut quatre choses : problème, offre, prix, contact.",
+   "c": "Affiche-la là où sont tes clients : supermarché, club, hall d’immeuble. Demande d’abord.",
+   "d": "Plus fort que le papier : quelqu’un te connaît. Dis à dix personnes ce que tu proposes.",
+   "e": "Protège-toi : prénom seulement, pas d’adresse. Avant dix-huit ans, le numéro de tes parents."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Ça va sur l’affiche ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Vitres, 15 €",
+     "Ton CV complet",
+     "Samedi, quartier nord",
+     "Ton adresse exacte"
+    ],
+    "tip": "Ça aide le client, et c’est sûr pour toi ?",
+    "why": "Parfait. Court, clair et sûr."
+   },
+   "t2": {
+    "q": "Tu proposes des courses pour les aînés. Où mettre l’affiche ?",
+    "right": "À la pharmacie",
+    "wrong": [
+     "À la salle de sport",
+     "À l’école"
+    ],
+    "tip": "Où vont les aînés chaque semaine ?",
+    "why": "Exact. Va là où le client est déjà."
+   },
+   "t3": {
+    "q": "D’où viendra sans doute ta première mission ?",
+    "right": "De gens qui me connaissent",
+    "wrong": [
+     "D’une pub chère",
+     "D’inconnus en ligne"
+    ],
+    "tip": "Qui te fait déjà confiance ?",
+    "why": "Oui. La confiance est là. Il suffit de le dire."
+   }
+  }
+ },
+ "es": {
+  "title": "Hazte visible",
+  "lines": {
+   "a": "Tu cartel tiene tres segundos. Debe quedar claro qué resuelves.",
+   "b": "Lleva cuatro cosas: problema, oferta, precio, contacto.",
+   "c": "Cuélgalo donde están tus clientes: supermercado, club, portal. Pregunta primero.",
+   "d": "Más fuerte que el papel: alguien te conoce. Diles a diez personas qué ofreces.",
+   "e": "Protégete: solo el nombre, sin dirección. Con menos de dieciocho, el número de tus padres."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Va en el cartel?",
+    "left": "Sí",
+    "right": "Fuera",
+    "cards": [
+     "Ventanas, 15 €",
+     "Todo tu currículum",
+     "Sábados, barrio norte",
+     "Tu dirección exacta"
+    ],
+    "tip": "¿Ayuda al cliente y es seguro para ti?",
+    "why": "Perfecto. Corto, claro y seguro."
+   },
+   "t2": {
+    "q": "Ofreces ayuda con la compra a mayores. ¿Dónde va mejor el cartel?",
+    "right": "En la farmacia",
+    "wrong": [
+     "En el gimnasio",
+     "En la escuela"
+    ],
+    "tip": "¿Adónde van los mayores cada semana?",
+    "why": "Exacto. Ve donde el cliente ya está."
+   },
+   "t3": {
+    "q": "¿De dónde vendrá tu primer trabajo?",
+    "right": "De gente que me conoce",
+    "wrong": [
+     "De publicidad cara",
+     "De desconocidos en internet"
+    ],
+    "tip": "¿Quién confía ya en ti?",
+    "why": "Correcto. La confianza ya está. Solo tienes que decirlo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seja visto",
+  "lines": {
+   "a": "Seu cartaz tem três segundos. Precisa ficar claro o que você resolve.",
+   "b": "Leva quatro coisas: problema, oferta, preço, contato.",
+   "c": "Pendure onde seus clientes estão: supermercado, clube, corredor. Pergunte antes.",
+   "d": "Mais forte que papel: alguém conhece você. Conte a dez pessoas o que oferece.",
+   "e": "Proteja-se: só o primeiro nome, sem endereço. Com menos de dezoito, o número dos seus pais."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Isso vai no cartaz?",
+    "left": "Sim",
+    "right": "Fora",
+    "cards": [
+     "Janelas, 15 €",
+     "Seu currículo inteiro",
+     "Sábados, bairro norte",
+     "Seu endereço exato"
+    ],
+    "tip": "Ajuda o cliente e é seguro para você?",
+    "why": "Perfeito. Curto, claro e seguro."
+   },
+   "t2": {
+    "q": "Você oferece ajuda nas compras para idosos. Onde o cartaz funciona melhor?",
+    "right": "Na farmácia",
+    "wrong": [
+     "Na academia",
+     "Na escola"
+    ],
+    "tip": "Aonde idosos vão toda semana?",
+    "why": "Exato. Vá onde o cliente já está."
+   },
+   "t3": {
+    "q": "De onde virá seu primeiro trabalho?",
+    "right": "De quem me conhece",
+    "wrong": [
+     "De anúncio caro",
+     "De estranhos na internet"
+    ],
+    "tip": "Quem já confia em você?",
+    "why": "Certo. A confiança já existe. Basta avisar."
+   }
+  }
+ }
+}

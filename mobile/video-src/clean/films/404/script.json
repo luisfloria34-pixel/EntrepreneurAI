@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Preis und Absage",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Donnerstag, vier Uhr. ^1:Du wartest. ^2:#Keiner~kommt. | Bekommst du jetzt *Geld?",
+    0.55
+   ],
+   [
+    "b",
+    "Klär *vor der ersten Stunde: ^1:*Preis, ^2:*Ort, ^3:*Dauer, ^4:_Absage.",
+    0.55
+   ],
+   [
+    "c",
+    "Schick es als *Nachricht. ^1:_Freundlich. | ^2:Ein *Okay reicht als ^3:#Ja.",
+    0.55
+   ],
+   [
+    "d",
+    "Bist du *unter achtzehn,=18, ^1:lernt ihr an einem ^2:_sicheren *Ort. | Eltern *wissen immer, ^3:wo du bist.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Tims Mutter sagt um 15 Uhr für 16 Uhr ab. Was gilt?",
+    "right": "Halber Preis, wie vereinbart",
+    "wrong": [
+     "Voller Preis plus Strafe",
+     "Nichts, aber ich bin sauer"
+    ],
+    "tip": "Schau in eure Regeln.",
+    "why": "Genau. Regeln ersparen dir peinliche Gespräche."
+   },
+   "t2": {
+    "q": "Guter Ort für die erste Stunde?",
+    "left": "Gut",
+    "right": "Lieber nicht",
+    "cards": [
+     [
+      "Stadtbibliothek",
+      0
+     ],
+     [
+      "Wohnung eines Fremden, allein",
+      1
+     ],
+     [
+      "Küche, Eltern sind da",
+      0
+     ],
+     [
+      "Lautes Einkaufszentrum",
+      1
+     ]
+    ],
+    "tip": "Sicher und ruhig?",
+    "why": "Sauber. Erst Sicherheit, dann Brüche."
+   }
+  }
+ },
+ "en": {
+  "title": "Price and cancelling",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Thursday, four o'clock. ^1:You wait. ^2:#Nobody~comes. | Do you get *paid now?",
+    0.55
+   ],
+   [
+    "b",
+    "Agree *before the first lesson: ^1:*price, ^2:*place, ^3:*length, ^4:_cancelling.",
+    0.55
+   ],
+   [
+    "c",
+    "Send it as a *message. ^1:_Friendly. | ^2:An *okay is enough as a ^3:#yes.",
+    0.55
+   ],
+   [
+    "d",
+    "If you are *under eighteen,=18, ^1:teach in a ^2:_safe *place. | Your parents *always know ^3:where you are.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Tim's mother cancels at 3 pm for 4 pm. What applies?",
+    "right": "Half price, as agreed",
+    "wrong": [
+     "Full price plus a fine",
+     "Nothing, but I am angry"
+    ],
+    "tip": "Look at your rules.",
+    "why": "Exactly. Rules spare you awkward talks."
+   },
+   "t2": {
+    "q": "Good place for the first lesson?",
+    "left": "Good",
+    "right": "Better not",
+    "cards": [
+     [
+      "City library",
+      0
+     ],
+     [
+      "A stranger's flat, alone",
+      1
+     ],
+     [
+      "Kitchen, parents at home",
+      0
+     ],
+     [
+      "Loud shopping centre",
+      1
+     ]
+    ],
+    "tip": "Safe and quiet?",
+    "why": "Clean. Safety first, then fractions."
+   }
+  }
+ }
+}

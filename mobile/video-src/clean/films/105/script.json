@@ -1,0 +1,148 @@
+{
+ "de": {
+  "title": "Stammkunden gewinnen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Einmal Fenster putzen: ^1:*fünfzehn~Euro.=15~€. | Und wenn du ^2:_alle _zwei _Wochen kommst?",
+    0.55
+   ],
+   [
+    "b",
+    "Das sind ^1:#dreihundertneunzig~Euro=390~€ Umsatz im Jahr. | Von ^2:_einem _einzigen Kunden.",
+    0.55
+   ],
+   [
+    "c",
+    "Frag direkt ^1:*nach der Arbeit: ^2:Soll ich in zwei Wochen _wiederkommen?",
+    0.55
+   ],
+   [
+    "d",
+    "Mach das Ja *leicht: ^1:fester *Tag, ^2:fester *Preis, ^3:jederzeit _kündbar.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Fünfzehn Euro, sechsundzwanzig Besuche. Wie viel ist das im Jahr?",
+    "right": "390 €",
+    "wrong": [
+     "180 €",
+     "780 €"
+    ],
+    "tip": "Zehn Besuche sind schon hundertfünfzig Euro.",
+    "why": "Genau. Und du musst nur einmal suchen."
+   },
+   "t2": {
+    "q": "Wann fragst du nach dem nächsten Termin?",
+    "right": "Wenn alles frisch glänzt",
+    "wrong": [
+     "Bevor ich anfange",
+     "In einem halben Jahr"
+    ],
+    "tip": "Wann freut sie sich am meisten?",
+    "why": "Richtig. Der beste Moment ist jetzt."
+   },
+   "t3": {
+    "q": "Hilft das beim Bleiben?",
+    "left": "Hilft",
+    "right": "Schadet",
+    "cards": [
+     [
+      "Immer samstags um 10",
+      0
+     ],
+     [
+      "Jedes Mal ein neuer Preis",
+      1
+     ],
+     [
+      "Kurze Erinnerung am Freitag",
+      0
+     ],
+     [
+      "Zwei Jahre Vertrag",
+      1
+     ]
+    ],
+    "tip": "Macht es das Leben der Kundin leichter?",
+    "why": "Stark. Leute bleiben, weil es einfach ist."
+   }
+  }
+ },
+ "en": {
+  "title": "Win regulars",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Cleaning windows once: ^1:*fifteen~euros.=€15. | And if you come ^2:_every _two _weeks?",
+    0.55
+   ],
+   [
+    "b",
+    "That is ^1:#three~hundred~ninety~euros=€390 revenue a year. | From ^2:_one _single customer.",
+    0.55
+   ],
+   [
+    "c",
+    "Ask right ^1:*after the job: ^2:shall I _come _back in two weeks?",
+    0.55
+   ],
+   [
+    "d",
+    "Make the yes *easy: ^1:fixed *day, ^2:fixed *price, ^3:_cancel any time.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Fifteen euros, twenty-six visits. How much is that a year?",
+    "right": "€390",
+    "wrong": [
+     "€180",
+     "€780"
+    ],
+    "tip": "Ten visits already make one hundred fifty euros.",
+    "why": "Exactly. And you only have to search once."
+   },
+   "t2": {
+    "q": "When do you ask for the next date?",
+    "right": "When everything shines",
+    "wrong": [
+     "Before I start",
+     "In half a year"
+    ],
+    "tip": "When is she happiest?",
+    "why": "Right. The best moment is now."
+   },
+   "t3": {
+    "q": "Does it make people stay?",
+    "left": "Helps",
+    "right": "Hurts",
+    "cards": [
+     [
+      "Always Saturdays at 10",
+      0
+     ],
+     [
+      "A new price each time",
+      1
+     ],
+     [
+      "Short reminder on Friday",
+      0
+     ],
+     [
+      "A two-year contract",
+      1
+     ]
+    ],
+    "tip": "Does it make the customer's life easier?",
+    "why": "Strong. People stay because it is easy."
+   }
+  }
+ }
+}

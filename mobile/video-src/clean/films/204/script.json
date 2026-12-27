@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Kurz anschreiben",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Fünfhundert=500 gleiche *Mails? | ^1:Nervig, und ohne Zustimmung oft ^2:#verboten.",
+    0.55
+   ],
+   [
+    "b",
+    "Besser *persönlich: ^1:im Laden, ^2:über Bekannte, ^3:oder wenn *sie nach Hilfe _suchen.",
+    0.55
+   ],
+   [
+    "c",
+    "Drei Sätze: ^1:was dir *auffiel, ^2:was du *gebaut hast, ^3:eine _kleine _Frage.",
+    0.55
+   ],
+   [
+    "d",
+    "Keine Antwort? ^1:*Einmal nachfragen. ^2:Dann ^3:#loslassen. | Der nächste Laden _wartet.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher erste Satz macht neugierig?",
+    "right": "Ihre Karte ist im Dunkeln schwer lesbar.",
+    "wrong": [
+     "Ich bin Lisa und mache Design.",
+     "Wollen Sie mehr Umsatz machen?"
+    ],
+    "tip": "Welcher Satz passt nur zu diesem Laden?",
+    "why": "Genau. Du hast wirklich hingeschaut."
+   },
+   "t2": {
+    "q": "Zwei Wochen Stille, trotz Nachfrage. Was tust du?",
+    "right": "Muster behalten, nächster Laden",
+    "wrong": [
+     "Jeden Tag anrufen",
+     "Schlechte Bewertung schreiben"
+    ],
+    "tip": "Deine Arbeit ist nicht verloren.",
+    "why": "Stark. Das Muster hilft dir beim Nächsten."
+   }
+  }
+ },
+ "en": {
+  "title": "Short outreach",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Five~hundred=500 identical *emails? | ^1:Annoying, and without consent often ^2:#illegal.",
+    0.55
+   ],
+   [
+    "b",
+    "Better in *person: ^1:in the shop, ^2:through friends, ^3:or when *they _look for help.",
+    0.55
+   ],
+   [
+    "c",
+    "Three sentences: ^1:what you *noticed, ^2:what you *made, ^3:one _small _question.",
+    0.55
+   ],
+   [
+    "d",
+    "No answer? ^1:Follow up *once. ^2:Then ^3:#let~go. | The next shop is _waiting.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which first line makes people curious?",
+    "right": "Your menu is hard to read in the dark.",
+    "wrong": [
+     "I'm Lisa and I do design.",
+     "Do you want more revenue?"
+    ],
+    "tip": "Which line fits only this shop?",
+    "why": "Exactly. You really looked."
+   },
+   "t2": {
+    "q": "Two weeks of silence, even after your follow-up. What do you do?",
+    "right": "Keep the sample, next shop",
+    "wrong": [
+     "Call every day",
+     "Write a bad review"
+    ],
+    "tip": "Your work is not lost.",
+    "why": "Strong. The sample helps with the next one."
+   }
+  }
+ }
+}

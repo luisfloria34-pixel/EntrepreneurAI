@@ -1,0 +1,158 @@
+{
+ "de": {
+  "title": "Werde sichtbar",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Dein Zettel hat ^1:#drei~Sekunden.=3~Sekunden. | Dann muss klar sein, ^2:was du _löst.",
+    0.55
+   ],
+   [
+    "b",
+    "Drauf gehören vier Dinge: ^1:*Problem, ^2:*Angebot, ^3:*Preis, ^4:_Kontakt.",
+    0.55
+   ],
+   [
+    "c",
+    "Häng ihn dort auf, wo deine Kunden sind: ^1:*Supermarkt, ^2:*Verein, ^3:*Hausflur. | Erst ^4:#fragen.",
+    0.55
+   ],
+   [
+    "d",
+    "Noch stärker als Papier: ^1:Jemand *kennt dich. | Sag ^2:_zehn=10 _Leuten, was du anbietest.",
+    0.55
+   ],
+   [
+    "e",
+    "Schütz dich: ^1:nur *Vorname, ^2:keine *Adresse. | Unter achtzehn=18 die ^3:_Nummer _deiner _Eltern.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Kommt das auf den Zettel?",
+    "left": "Drauf",
+    "right": "Weglassen",
+    "cards": [
+     [
+      "Fenster putzen, 15 €",
+      0
+     ],
+     [
+      "Dein ganzer Lebenslauf",
+      1
+     ],
+     [
+      "Samstags, Nordstadt",
+      0
+     ],
+     [
+      "Deine genaue Adresse",
+      1
+     ]
+    ],
+    "tip": "Hilft es dem Kunden, und ist es sicher für dich?",
+    "why": "Sauber. Kurz, klar und sicher."
+   },
+   "t2": {
+    "q": "Du bietest Einkaufshilfe für Ältere an. Wo hängt der Zettel am besten?",
+    "right": "In der Apotheke",
+    "wrong": [
+     "Im Fitnessstudio",
+     "An der Schule"
+    ],
+    "tip": "Wo gehen ältere Leute jede Woche hin?",
+    "why": "Genau. Geh dahin, wo der Kunde schon ist."
+   },
+   "t3": {
+    "q": "Woher kommt dein erster Auftrag wahrscheinlich?",
+    "right": "Von Leuten, die mich kennen",
+    "wrong": [
+     "Von teurer Werbung",
+     "Von Fremden im Internet"
+    ],
+    "tip": "Wer vertraut dir heute schon?",
+    "why": "Richtig. Vertrauen ist schon da. Du musst nur Bescheid sagen."
+   }
+  }
+ },
+ "en": {
+  "title": "Get seen",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Your flyer gets ^1:#three~seconds.=3~seconds. | By then it must be clear ^2:what you _solve.",
+    0.55
+   ],
+   [
+    "b",
+    "Four things go on it: ^1:*problem, ^2:*offer, ^3:*price, ^4:_contact.",
+    0.55
+   ],
+   [
+    "c",
+    "Hang it where your customers are: ^1:*supermarket, ^2:*club, ^3:*hallway. | ^4:#Ask first.",
+    0.55
+   ],
+   [
+    "d",
+    "Stronger than paper: ^1:someone *knows you. | Tell ^2:_ten=10 _people what you offer.",
+    0.55
+   ],
+   [
+    "e",
+    "Protect yourself: ^1:*first name only, ^2:no *address. | Under eighteen,=18, use ^3:_your _parents' _number.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Does this go on the flyer?",
+    "left": "On it",
+    "right": "Leave out",
+    "cards": [
+     [
+      "Window cleaning, €15",
+      0
+     ],
+     [
+      "Your whole CV",
+      1
+     ],
+     [
+      "Saturdays, Northtown",
+      0
+     ],
+     [
+      "Your exact address",
+      1
+     ]
+    ],
+    "tip": "Does it help the customer, and is it safe for you?",
+    "why": "Clean. Short, clear and safe."
+   },
+   "t2": {
+    "q": "You offer shopping help for older people. Where does the flyer work best?",
+    "right": "At the pharmacy",
+    "wrong": [
+     "At the gym",
+     "At the school"
+    ],
+    "tip": "Where do older people go every week?",
+    "why": "Exactly. Go where the customer already is."
+   },
+   "t3": {
+    "q": "Where will your first job probably come from?",
+    "right": "From people who know me",
+    "wrong": [
+     "From expensive ads",
+     "From strangers online"
+    ],
+    "tip": "Who trusts you already today?",
+    "why": "Right. The trust is there. You only have to tell them."
+   }
+  }
+ }
+}

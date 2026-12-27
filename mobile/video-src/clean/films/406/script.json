@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Weiterempfehlung",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Tim hat es *geschafft. ^1:Seine Mutter *strahlt. | ^2:_Jetzt fragst du.",
+    0.55
+   ],
+   [
+    "b",
+    "Frag nach *einer *Person: ^1:Hat jemand aus Tims _Klasse gerade *Mühe mit Mathe?",
+    0.55
+   ],
+   [
+    "c",
+    "Zwei *Schüler zusammen? ^1:Jeder zahlt *zehn,=10~€, ^2:du verdienst _zwanzig.=20~€. | Für ^3:#dieselbe Stunde.",
+    0.55
+   ],
+   [
+    "d",
+    "Bleib *fair: ^1:Nie Kinder *direkt ansprechen, ^2:*immer über die Eltern. | ^3:_Einnahmen notieren.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welche Frage bringt am ehesten einen neuen Schüler?",
+    "right": "Hat jemand aus der Klasse Mühe?",
+    "wrong": [
+     "Können Sie Werbung machen?",
+     "Kennen Sie Leute?"
+    ],
+    "tip": "Bei welcher Frage fällt ihr ein Name ein?",
+    "why": "Genau. Klasse, Fach, Name."
+   },
+   "t2": {
+    "q": "Drei Schüler, jeder zahlt 8 €. Was bringt die Stunde?",
+    "right": "24 €",
+    "wrong": [
+     "8 €",
+     "15 €"
+    ],
+    "tip": "Drei mal acht.",
+    "why": "Stark. Für Eltern billiger, für dich mehr."
+   }
+  }
+ },
+ "en": {
+  "title": "Referrals",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Tim *did it. ^1:His mother is *beaming. | ^2:_Now you ask.",
+    0.55
+   ],
+   [
+    "b",
+    "Ask for *one *person: ^1:is anyone in Tim's _class *struggling with maths?",
+    0.55
+   ],
+   [
+    "c",
+    "Two *pupils together? ^1:Each pays *ten,=€10, ^2:you earn _twenty.=€20. | For ^3:#the~same hour.",
+    0.55
+   ],
+   [
+    "d",
+    "Play *fair: ^1:never approach children *directly, ^2:*always go through parents. | ^3:_Note your income.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which question most likely brings a new pupil?",
+    "right": "Is anyone in class struggling?",
+    "wrong": [
+     "Can you advertise for me?",
+     "Do you know people?"
+    ],
+    "tip": "Which one makes her think of a name?",
+    "why": "Exactly. Class, subject, name."
+   },
+   "t2": {
+    "q": "Three pupils, each pays €8. What does the hour bring?",
+    "right": "€24",
+    "wrong": [
+     "€8",
+     "€15"
+    ],
+    "tip": "Three times eight.",
+    "why": "Strong. Cheaper for parents, more for you."
+   }
+  }
+ }
+}

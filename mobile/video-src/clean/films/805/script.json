@@ -1,0 +1,124 @@
+{
+ "de": {
+  "title": "Sicher verschicken",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Zwei=2 Tage *Arbeit. ^1:Ein *dünner *Umschlag. | ^2:Beim Kunden: ^3:#zerbrochen.",
+    0.55
+   ],
+   [
+    "b",
+    "Der *Falltest: ^1:*einpacken, ^2:*schütteln, ^3:*aus *Hüfthöhe ^4:_fallen _lassen.",
+    0.55
+   ],
+   [
+    "c",
+    "In Deutschland gilt: ^1:Wer *Verpackung verschickt, ^2:muss sich bei *LUCID _registrieren. | ^3:Prüf das *vorher.",
+    0.55
+   ],
+   [
+    "d",
+    "Leg eine *Karte dazu: ^1:_Danke, *Name, ^2:und *wie *man ^3:*nachbestellt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Der Anhänger kam kaputt an. Was schreibst du?",
+    "right": "Tut mir leid! Ersatz geht morgen raus.",
+    "wrong": [
+     "Das war die Post, nicht ich.",
+     "Haben Sie einen Beweis?"
+    ],
+    "tip": "Was will sie jetzt hören?",
+    "why": "Genau. Schnell gelöst wird oft zum Lob."
+   },
+   "t2": {
+    "q": "Vom Tisch bis zur Post.",
+    "pairs": [
+     [
+      "1",
+      "Weich einwickeln"
+     ],
+     [
+      "2",
+      "In stabilen Karton"
+     ],
+     [
+      "3",
+      "Schütteltest"
+     ],
+     [
+      "4",
+      "Adresse und Beleg"
+     ]
+    ],
+    "tip": "Was muss vorher fertig sein?",
+    "why": "Perfekt. Jetzt darf das Paket auch mal fallen."
+   }
+  }
+ },
+ "en": {
+  "title": "Ship safely",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Two=2 days of *work. ^1:A *thin *envelope. | ^2:At the customer's: ^3:#broken.",
+    0.55
+   ],
+   [
+    "b",
+    "The *drop *test: ^1:*pack it, ^2:*shake it, ^3:*from *hip *height ^4:_let _it _fall.",
+    0.55
+   ],
+   [
+    "c",
+    "Many countries have ^1:*packaging *rules for sellers. | ^2:In *Germany you must _register. ^3:Check *first.",
+    0.55
+   ],
+   [
+    "d",
+    "Add a *card: ^1:_thanks, your *name, ^2:and *how *to ^3:*order *again.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "The key ring arrived broken. What do you write?",
+    "right": "I'm sorry! A new one ships tomorrow.",
+    "wrong": [
+     "That was the post, not me.",
+     "Do you have proof?"
+    ],
+    "tip": "What does she want to hear now?",
+    "why": "Exactly. A quick fix often turns into praise."
+   },
+   "t2": {
+    "q": "From your desk to the post office.",
+    "pairs": [
+     [
+      "1",
+      "Wrap it softly"
+     ],
+     [
+      "2",
+      "Into a sturdy box"
+     ],
+     [
+      "3",
+      "Shake test"
+     ],
+     [
+      "4",
+      "Address and receipt"
+     ]
+    ],
+    "tip": "What has to be done before?",
+    "why": "Perfect. Now the parcel may take a fall."
+   }
+  }
+ }
+}

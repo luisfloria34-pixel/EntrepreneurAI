@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Sortiment wachsen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Ein Anhänger läuft. ^1:Jetzt *Kerzen, *Seife, *Taschen? | ^2:#Langsam.",
+    0.55
+   ],
+   [
+    "b",
+    "*Neues, das ^1:*gleiches *Material und ^2:*gleiches *Werkzeug nutzt, ^3:ist _leicht.",
+    0.55
+   ],
+   [
+    "c",
+    "Oder *bündle: ^1:*Einer acht,=8~€, ^2:*drei _zwanzig.=20~€. | ^3:*Ein Paket, ^4:*mehr *Umsatz.",
+    0.55
+   ],
+   [
+    "d",
+    "*Was *liegen bleibt, ^1:kommt *weg. | ^2:Mach Platz für ^3:_Bestseller.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welche Erweiterung ist am klügsten?",
+    "right": "Lesezeichen aus Holzresten",
+    "wrong": [
+     "Gestrickte Pullover",
+     "Selbst gemachte Hautcreme"
+    ],
+    "tip": "Welches Material hast du schon?",
+    "why": "Genau. Gleiches Holz, gleiche Säge, neues Produkt."
+   },
+   "t2": {
+    "q": "Dreier-Set für zwanzig Euro. Kosten pro Stück vier Euro. Was bleibt?",
+    "right": "8 €",
+    "wrong": [
+     "16 €",
+     "4 €"
+    ],
+    "tip": "Dreimal vier sind zwölf.",
+    "why": "Stark. Acht statt vier, und nur ein Paket."
+   }
+  }
+ },
+ "en": {
+  "title": "Grow the range",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*One key ring sells. ^1:Now *candles, *soap, *bags? | ^2:#Slow~down.",
+    0.55
+   ],
+   [
+    "b",
+    "*New things that use ^1:the *same *material and ^2:the *same *tools ^3:are _easy.",
+    0.55
+   ],
+   [
+    "c",
+    "Or *bundle: ^1:*one for eight,=€8, ^2:*three for _twenty.=€20. | ^3:*One parcel, ^4:*more *revenue.",
+    0.55
+   ],
+   [
+    "d",
+    "*What *doesn't *sell ^1:has to *go. | ^2:Make room for ^3:_bestsellers.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which addition is smartest?",
+    "right": "Bookmarks from wood scraps",
+    "wrong": [
+     "Knitted jumpers",
+     "Home-made skin cream"
+    ],
+    "tip": "Which material do you already have?",
+    "why": "Exactly. Same wood, same saw, new product."
+   },
+   "t2": {
+    "q": "A set of three for twenty euros. Four euros cost each. What is left?",
+    "right": "€8",
+    "wrong": [
+     "€16",
+     "€4"
+    ],
+    "tip": "Three times four is twelve.",
+    "why": "Strong. Eight instead of four, and just one parcel."
+   }
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "de": {
+  "title": "Festpreis statt Raten",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Was kostet das? ^1:Mal *sehen. | Mit dieser Antwort verlierst du ^2:#Vertrauen.",
+    0.55
+   ],
+   [
+    "b",
+    "So rechnest du: ^1:*Arbeit, plus ^2:*Weg, plus ^3:*Material. | Das ist dein ^4:#Festpreis.",
+    0.55
+   ],
+   [
+    "c",
+    "Nenn den Preis ^1:#vor der Arbeit. | Und sag, was ^2:*nicht drin ist.",
+    0.55
+   ],
+   [
+    "d",
+    "Hat es *länger gedauert? | ^1:Halt den Preis. ^2:Schreib die Zeit auf. ^3:_Nächstes _Mal kostet es mehr.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Arbeit zwölf Euro, Weg zwei Euro, Benzin ein Euro. Dein Festpreis?",
+    "right": "15 €",
+    "wrong": [
+     "12 €",
+     "14 €"
+    ],
+    "tip": "Zähl alle drei zusammen.",
+    "why": "Genau. Nichts vergessen, nichts geraten."
+   },
+   "t2": {
+    "q": "Im Garten liegt plötzlich ein Berg Laub. Was tust du?",
+    "right": "Extrapreis nennen, dann starten",
+    "wrong": [
+     "Still mitmachen und ärgern",
+     "Am Ende einfach mehr verlangen"
+    ],
+    "tip": "Überraschungen mag keiner. Du nicht, sie nicht.",
+    "why": "Richtig. Erst reden, dann arbeiten."
+   },
+   "t3": {
+    "q": "Geplant war eine Stunde, es wurden zwei. Was machst du beim nächsten Garten dieser Größe?",
+    "right": "Für zwei Stunden rechnen",
+    "wrong": [
+     "Wieder eine Stunde hoffen",
+     "Einfach schlampiger arbeiten"
+    ],
+    "tip": "Deine Notiz zeigt dir die echte Zeit.",
+    "why": "Stark. So wird jeder Preis genauer."
+   }
+  }
+ },
+ "en": {
+  "title": "Fixed price, no guessing",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "What does it cost? ^1:Let's *see. | With that answer you lose ^2:#trust.",
+    0.55
+   ],
+   [
+    "b",
+    "Add it up: ^1:*work, plus ^2:*travel, plus ^3:*material. | That is your ^4:#fixed~price.",
+    0.55
+   ],
+   [
+    "c",
+    "Name the price ^1:#before the work. | And say what is ^2:*not included.",
+    0.55
+   ],
+   [
+    "d",
+    "Did it take *longer? | ^1:Keep the price. ^2:Write down the time. ^3:_Next _time it costs more.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Work twelve euros, travel two, fuel one. Your fixed price?",
+    "right": "€15",
+    "wrong": [
+     "€12",
+     "€14"
+    ],
+    "tip": "Add up all three.",
+    "why": "Exactly. Nothing forgotten, nothing guessed."
+   },
+   "t2": {
+    "q": "Suddenly there is a pile of leaves in the garden. What do you do?",
+    "right": "Name an extra price, then start",
+    "wrong": [
+     "Do it silently and be annoyed",
+     "Just ask for more at the end"
+    ],
+    "tip": "Nobody likes surprises. Not you, not her.",
+    "why": "Right. Talk first, then work."
+   },
+   "t3": {
+    "q": "You planned one hour, it took two. What about the next garden of that size?",
+    "right": "Price it for two hours",
+    "wrong": [
+     "Hope for one hour again",
+     "Just work sloppily"
+    ],
+    "tip": "Your note shows the real time.",
+    "why": "Strong. That way every price gets more exact."
+   }
+  }
+ }
+}

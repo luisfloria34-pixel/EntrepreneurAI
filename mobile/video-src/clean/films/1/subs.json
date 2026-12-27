@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Trouve un problème",
+  "lines": {
+   "a": "Chaque entreprise résout un problème. Sans problème, personne ne paie.",
+   "b": "Ton voisin a besoin d’un manuel. Neuf, il coûte trente-deux euros. Le tien dort sur l’étagère.",
+   "c": "Les bons problèmes ont trois signes : ils reviennent souvent. Ils agacent. Quelqu’un paie déjà pour ça.",
+   "d": "Ne demande jamais : tu aimes mon idée ? Demande : qu’est-ce qui t’a agacé dernièrement ?",
+   "e": "Demande à trois personnes et prends des notes. Ce qui se répète, c’est ton idée."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel est le problème ici ?",
+    "right": "Neuf, le livre est trop cher pour lui",
+    "wrong": [
+     "Ton étagère est trop pleine",
+     "Tu n’as pas encore de logo"
+    ],
+    "tip": "Regarde-le lui, pas toi.",
+    "why": "Exact. Une vraie personne avec un vrai problème."
+   },
+   "t2": {
+    "q": "Ce problème vaut-il le coup ?",
+    "left": "Oui",
+    "right": "Plutôt non",
+    "cards": [
+     "Des parents cherchent du soutien chaque semaine",
+     "Une fenêtre coince une fois par an",
+     "Vélos qui grincent, atelier plein",
+     "Quelqu’un veut des chaussures volantes"
+    ],
+    "tip": "Pense : souvent, agaçant, payé.",
+    "why": "Bravo. Tu écoutes comme un entrepreneur."
+   },
+   "t3": {
+    "q": "Quelle question t’aide le plus ?",
+    "right": "Comment tu règles ça aujourd’hui ?",
+    "wrong": [
+     "Tu achèterais ça ?",
+     "Mon idée est top, non ?"
+    ],
+    "tip": "Les amis disent oui par politesse.",
+    "why": "Oui. Ce que les gens font est plus honnête que ce qu’ils disent."
+   }
+  }
+ },
+ "es": {
+  "title": "Encuentra un problema",
+  "lines": {
+   "a": "Cada negocio resuelve un problema. Sin problema, nadie paga.",
+   "b": "Tu vecino necesita un libro escolar. Nuevo cuesta treinta y dos euros. El tuyo está en la estantería.",
+   "c": "Los buenos problemas tienen tres señales: pasan a menudo. Molestan. Alguien ya paga por ello.",
+   "d": "Nunca preguntes: ¿te gusta mi idea? Pregunta: ¿qué te molestó últimamente?",
+   "e": "Pregunta a tres personas y apunta. Lo que se repite es tu idea."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Cuál es el problema aquí?",
+    "right": "Nuevo, el libro le resulta caro",
+    "wrong": [
+     "Tu estantería está muy llena",
+     "Aún no tienes logo"
+    ],
+    "tip": "Míralo a él, no a ti.",
+    "why": "Exacto. Una persona real con un problema real."
+   },
+   "t2": {
+    "q": "¿Vale la pena este problema?",
+    "left": "Vale la pena",
+    "right": "Mejor no",
+    "cards": [
+     "Padres buscan clases cada semana",
+     "Una ventana se atasca una vez al año",
+     "Bicis que chirrían, taller lleno",
+     "Alguien quiere zapatos voladores"
+    ],
+    "tip": "Piensa: a menudo, molesto, pagado.",
+    "why": "Muy bien. Ya escuchas como un emprendedor."
+   },
+   "t3": {
+    "q": "¿Qué pregunta te ayuda más?",
+    "right": "¿Cómo lo resuelves hoy?",
+    "wrong": [
+     "¿Comprarías esto?",
+     "Mi idea es genial, ¿no?"
+    ],
+    "tip": "Los amigos dicen que sí por cortesía.",
+    "why": "Correcto. Lo que la gente hace es más honesto que lo que dice."
+   }
+  }
+ },
+ "pt": {
+  "title": "Ache um problema",
+  "lines": {
+   "a": "Todo negócio resolve um problema. Sem problema, ninguém paga.",
+   "b": "Seu vizinho precisa de um livro escolar. Novo, custa trinta e dois euros. O seu está parado na estante.",
+   "c": "Bons problemas têm três sinais: acontecem muito. Incomodam. Alguém já paga por isso.",
+   "d": "Nunca pergunte: gostou da minha ideia? Pergunte: o que incomodou você ultimamente?",
+   "e": "Pergunte a três pessoas e anote. O que se repete é a sua ideia."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual é o problema aqui?",
+    "right": "Novo, o livro é caro para ele",
+    "wrong": [
+     "Sua estante está cheia demais",
+     "Você ainda não tem logo"
+    ],
+    "tip": "Olhe para ele, não para você.",
+    "why": "Exato. Uma pessoa real com um problema real."
+   },
+   "t2": {
+    "q": "Este problema vale a pena?",
+    "left": "Vale a pena",
+    "right": "Melhor não",
+    "cards": [
+     "Pais procuram aulas toda semana",
+     "Uma janela emperra uma vez por ano",
+     "Bicicletas rangem, oficina cheia",
+     "Alguém quer sapatos voadores"
+    ],
+    "tip": "Pense: frequente, chato, pago.",
+    "why": "Muito bem. Você já escuta como empreendedor."
+   },
+   "t3": {
+    "q": "Qual pergunta ajuda mais?",
+    "right": "Como você resolve isso hoje?",
+    "wrong": [
+     "Você compraria isso?",
+     "Minha ideia é ótima, né?"
+    ],
+    "tip": "Amigos dizem sim por educação.",
+    "why": "Certo. O que as pessoas fazem é mais honesto do que o que dizem."
+   }
+  }
+ }
+}

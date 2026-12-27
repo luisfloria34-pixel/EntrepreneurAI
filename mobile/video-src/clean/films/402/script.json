@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Probestunde",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Die *Probestunde ist kein ^1:Vortrag. | Sie ist eine ^2:#Untersuchung.",
+    0.55
+   ],
+   [
+    "b",
+    "Schau auf *Fehler, die sich ^1:_wiederholen. | ^2:Dreimal=3-mal *Brüche: ^3:Da *hakt es.",
+    0.55
+   ],
+   [
+    "c",
+    "Stell drei *Fragen: ^1:Was kannst du *gut? ^2:Wo hörst du *auf? ^3:Bis _wann brauchst du es?",
+    0.55
+   ],
+   [
+    "d",
+    "Am Ende sagst du: ^1:das *Problem, ^2:der *Plan, ^3:der _nächste _Termin.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Womit beginnt die Probestunde?",
+    "right": "Mit der letzten Arbeit",
+    "wrong": [
+     "Mit meinen besten Noten",
+     "Mit einem langen Vortrag"
+    ],
+    "tip": "Erst herausfinden, dann erklären.",
+    "why": "Genau. Ein Arzt fragt auch, bevor er etwas verschreibt."
+   },
+   "t2": {
+    "q": "Hilft die Frage beim Finden?",
+    "left": "Hilft",
+    "right": "Hilft nicht",
+    "cards": [
+     [
+      "Rechne laut, ich höre zu",
+      0
+     ],
+     [
+      "Warum bist du so faul?",
+      1
+     ],
+     [
+      "Welche Aufgabe war die schwerste?",
+      0
+     ],
+     [
+      "Verstanden? Ja oder nein?",
+      1
+     ]
+    ],
+    "tip": "Erfährst du danach mehr über das Problem?",
+    "why": "Stark. Gute Fragen machen den Kopf auf."
+   }
+  }
+ },
+ "en": {
+  "title": "Trial lesson",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "The *trial lesson is not a ^1:lecture. | It is a ^2:#check-up.",
+    0.55
+   ],
+   [
+    "b",
+    "Look for *mistakes that ^1:_repeat. | ^2:Three=3 times *fractions: ^3:that is the *gap.",
+    0.55
+   ],
+   [
+    "c",
+    "Ask three *questions: ^1:what are you *good at? ^2:Where do you get *stuck? ^3:By _when do you need it?",
+    0.55
+   ],
+   [
+    "d",
+    "At the end you say: ^1:the *problem, ^2:the *plan, ^3:the _next _date.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "How does the trial lesson begin?",
+    "right": "With the last test",
+    "wrong": [
+     "With my best marks",
+     "With a long lecture"
+    ],
+    "tip": "Find out first, then explain.",
+    "why": "Exactly. A doctor asks before prescribing, too."
+   },
+   "t2": {
+    "q": "Does the question help you find the gap?",
+    "left": "Helps",
+    "right": "Doesn't help",
+    "cards": [
+     [
+      "Work it out aloud, I'll listen",
+      0
+     ],
+     [
+      "Why are you so lazy?",
+      1
+     ],
+     [
+      "Which task was the hardest?",
+      0
+     ],
+     [
+      "Got it? Yes or no?",
+      1
+     ]
+    ],
+    "tip": "Do you know more about the problem afterwards?",
+    "why": "Strong. Good questions open minds."
+   }
+  }
+ }
+}

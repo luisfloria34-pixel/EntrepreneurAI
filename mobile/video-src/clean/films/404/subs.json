@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Prix et annulation",
+  "lines": {
+   "a": "Jeudi, seize heures. Tu attends. Personne ne vient. Es-tu payé ?",
+   "b": "Avant le premier cours, fixe : prix, lieu, durée, annulation.",
+   "c": "Envoie-le par message. Aimable. Un okay suffit comme oui.",
+   "d": "Avant dix-huit ans, enseigne dans un lieu sûr. Tes parents savent toujours où tu es."
+  },
+  "tasks": {
+   "t1": {
+    "q": "La mère annule à 15 h pour 16 h. Que faire ?",
+    "right": "Demi-tarif, comme convenu",
+    "wrong": [
+     "Plein tarif plus amende",
+     "Rien, mais je suis fâché"
+    ],
+    "tip": "Regarde vos règles.",
+    "why": "Exact. Les règles évitent les gênes."
+   },
+   "t2": {
+    "q": "Bon lieu pour le premier cours ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Bibliothèque",
+     "Chez un inconnu, seul",
+     "Cuisine, parents présents",
+     "Centre commercial bruyant"
+    ],
+    "tip": "Sûr et calme ?",
+    "why": "Parfait. La sécurité d’abord."
+   }
+  }
+ },
+ "es": {
+  "title": "Precio y anulación",
+  "lines": {
+   "a": "Jueves, las cuatro. Esperas. No viene nadie. ¿Cobras?",
+   "b": "Antes de la primera clase acuerda: precio, lugar, duración, cancelación.",
+   "c": "Envíalo por mensaje. Amable. Un vale basta como sí.",
+   "d": "Con menos de dieciocho, enseña en un lugar seguro. Tus padres siempre saben dónde estás."
+  },
+  "tasks": {
+   "t1": {
+    "q": "La madre cancela a las 15 para las 16. ¿Qué vale?",
+    "right": "Medio precio, como acordado",
+    "wrong": [
+     "Precio completo más multa",
+     "Nada, pero me enfado"
+    ],
+    "tip": "Mira vuestras reglas.",
+    "why": "Exacto. Las reglas evitan momentos incómodos."
+   },
+   "t2": {
+    "q": "¿Buen lugar para la primera clase?",
+    "left": "Bueno",
+    "right": "Mejor no",
+    "cards": [
+     "Biblioteca",
+     "Piso de un desconocido, solo",
+     "Cocina, padres en casa",
+     "Centro comercial ruidoso"
+    ],
+    "tip": "¿Seguro y tranquilo?",
+    "why": "Perfecto. Primero la seguridad."
+   }
+  }
+ },
+ "pt": {
+  "title": "Preço e falta",
+  "lines": {
+   "a": "Quinta, quatro horas. Você espera. Ninguém vem. Você recebe?",
+   "b": "Antes da primeira aula combine: preço, local, duração, cancelamento.",
+   "c": "Mande por mensagem. Gentil. Um ok basta como sim.",
+   "d": "Com menos de dezoito, ensine em um lugar seguro. Seus pais sempre sabem onde você está."
+  },
+  "tasks": {
+   "t1": {
+    "q": "A mãe cancela às 15 h para as 16 h. O que vale?",
+    "right": "Metade do preço, como combinado",
+    "wrong": [
+     "Preço cheio mais multa",
+     "Nada, mas fico bravo"
+    ],
+    "tip": "Olhe as regras de vocês.",
+    "why": "Exato. Regras evitam conversas chatas."
+   },
+   "t2": {
+    "q": "Bom lugar para a primeira aula?",
+    "left": "Bom",
+    "right": "Melhor não",
+    "cards": [
+     "Biblioteca",
+     "Casa de um estranho, sozinho",
+     "Cozinha, pais em casa",
+     "Shopping barulhento"
+    ],
+    "tip": "Seguro e calmo?",
+    "why": "Perfeito. Segurança primeiro."
+   }
+  }
+ }
+}

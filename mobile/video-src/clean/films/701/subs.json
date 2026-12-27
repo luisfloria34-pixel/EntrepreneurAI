@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Ton public",
+  "lines": {
+   "a": "Un t-shirt pour tous. Personne ne le porte.",
+   "b": "Les bons groupes ont leurs mots, leurs blagues et un lieu de rencontre.",
+   "c": "Écoute-les. Que disent-ils sans arrêt ? C’est ton slogan.",
+   "d": "Demande avant de dessiner : tu le porterais ? Ou tu l’offrirais ?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Bon public ?",
+    "left": "Oui",
+    "right": "Trop large",
+    "cards": [
+     "Fans de levain",
+     "Gens qui portent des t-shirts",
+     "Classe de fin d’année 10b",
+     "Tous ceux qui aiment rire"
+    ],
+    "tip": "Ont-ils une blague commune ?",
+    "why": "Exact. Les initiés achètent des clins d’œil."
+   },
+   "t2": {
+    "q": "Dix pêcheurs rient, aucun n’achèterait. Que fais-tu ?",
+    "right": "Demander pour qui ils l’achèteraient",
+    "wrong": [
+     "En imprimer cent",
+     "Oublier les pêcheurs"
+    ],
+    "tip": "Un rire est un début.",
+    "why": "Bravo. Souvent, un autre achète : en cadeau."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu público",
+  "lines": {
+   "a": "Una camiseta para todos. Nadie la lleva.",
+   "b": "Los buenos grupos tienen palabras propias, chistes propios y un lugar de encuentro.",
+   "c": "Escúchalos. ¿Qué dicen siempre? Ese es tu eslogan.",
+   "d": "Pregunta antes de dibujar: ¿te lo pondrías? ¿O lo regalarías?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Buen público?",
+    "left": "Bueno",
+    "right": "Muy amplio",
+    "cards": [
+     "Aficionados a la masa madre",
+     "Gente que usa camisetas",
+     "Clase de graduación 10b",
+     "Todos los que ríen"
+    ],
+    "tip": "¿Comparten un chiste?",
+    "why": "Exacto. Los de dentro compran guiños."
+   },
+   "t2": {
+    "q": "Diez pescadores ríen, ninguno compraría. ¿Qué haces?",
+    "right": "Preguntar para quién lo comprarían",
+    "wrong": [
+     "Imprimir cien",
+     "Olvidar a los pescadores"
+    ],
+    "tip": "Reír es un inicio.",
+    "why": "Muy bien. A menudo compra otro: de regalo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu público",
+  "lines": {
+   "a": "Uma camiseta para todos. Ninguém usa.",
+   "b": "Bons grupos têm palavras próprias, piadas próprias e um ponto de encontro.",
+   "c": "Escute-os. O que dizem o tempo todo? Esse é o seu slogan.",
+   "d": "Pergunte antes de desenhar: você usaria? Ou daria de presente?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Bom público?",
+    "left": "Bom",
+    "right": "Amplo demais",
+    "cards": [
+     "Fãs de fermentação natural",
+     "Pessoas que usam camiseta",
+     "Turma de formandos 10b",
+     "Todos que gostam de rir"
+    ],
+    "tip": "Têm uma piada em comum?",
+    "why": "Exato. Quem é do grupo compra a piada interna."
+   },
+   "t2": {
+    "q": "Dez pescadores riem, nenhum compraria. O que faz?",
+    "right": "Perguntar para quem comprariam",
+    "wrong": [
+     "Imprimir cem",
+     "Esquecer os pescadores"
+    ],
+    "tip": "Rir é um começo.",
+    "why": "Muito bem. Muitas vezes outro compra: de presente."
+   }
+  }
+ }
+}

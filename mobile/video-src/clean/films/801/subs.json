@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Ton produit",
+  "lines": {
+   "a": "Une pièce unique. Trois semaines de travail. Tous admirent. Une seule personne peut l’acheter.",
+   "b": "Trouve un objet que tu réussis vingt fois de la même façon.",
+   "c": "Avec un petit changement, il devient personnel : un nom, une couleur.",
+   "d": "Attention aux jouets, cosmétiques et aliments. Les règles sont strictes."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Bon pour débuter ?",
+    "left": "Oui",
+    "right": "Difficile",
+    "cards": [
+     "Porte-clés en bois, 20 min",
+     "Armoire sur mesure",
+     "Cartes dessinées main",
+     "Crème peau sensible"
+    ],
+    "tip": "Rapide, répétable, sans danger ?",
+    "why": "Exact. Commencer simple, c’est malin."
+   },
+   "t2": {
+    "q": "Un nom te prend 5 minutes. Quel supplément ?",
+    "right": "2 €",
+    "wrong": [
+     "Rien, c’est sympa",
+     "20 €"
+    ],
+    "tip": "Cinq minutes, c’est du travail aussi.",
+    "why": "Bravo. Le personnalisé a un prix."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu producto",
+  "lines": {
+   "a": "Una pieza única. Tres semanas de trabajo. Todos se asombran. Solo uno puede comprarla.",
+   "b": "Busca algo que hagas veinte veces igual de bien.",
+   "c": "Con un pequeño cambio se vuelve personal: un nombre, un color.",
+   "d": "Cuidado con juguetes, cosmética y comida. Hay reglas estrictas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Bueno para empezar?",
+    "left": "Sí",
+    "right": "Difícil",
+    "cards": [
+     "Llavero de madera, 20 min",
+     "Armario a medida",
+     "Tarjetas con dibujo propio",
+     "Crema para piel sensible"
+    ],
+    "tip": "¿Rápido, repetible, seguro?",
+    "why": "Exacto. Empezar simple es empezar listo."
+   },
+   "t2": {
+    "q": "Un nombre te lleva 5 minutos más. ¿Cuánto extra?",
+    "right": "2 €",
+    "wrong": [
+     "Nada, por amable",
+     "20 €"
+    ],
+    "tip": "Cinco minutos también son trabajo.",
+    "why": "Muy bien. Lo personal puede costar."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu produto",
+  "lines": {
+   "a": "Uma peça única. Três semanas de trabalho. Todos se admiram. Só um pode comprar.",
+   "b": "Ache algo que você faça vinte vezes com a mesma qualidade.",
+   "c": "Com uma pequena mudança fica pessoal: um nome, uma cor.",
+   "d": "Cuidado com brinquedos, cosméticos e comida. Há regras rígidas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Bom para começar?",
+    "left": "Sim",
+    "right": "Difícil",
+    "cards": [
+     "Chaveiro de madeira, 20 min",
+     "Armário sob medida",
+     "Cartões com desenho próprio",
+     "Creme para pele sensível"
+    ],
+    "tip": "Rápido, repetível, seguro?",
+    "why": "Exato. Começar simples é começar esperto."
+   },
+   "t2": {
+    "q": "Um nome leva 5 minutos a mais. Quanto a mais?",
+    "right": "2 €",
+    "wrong": [
+     "Nada, por gentileza",
+     "20 €"
+    ],
+    "tip": "Cinco minutos também são trabalho.",
+    "why": "Muito bem. Personalizado pode custar."
+   }
+  }
+ }
+}

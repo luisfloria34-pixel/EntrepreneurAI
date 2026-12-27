@@ -1,0 +1,184 @@
+{
+ "de": {
+  "title": "Dein erster Auftrag",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Der Käufer schickt einen ^1:*Screenshot. | Aber ein Bild ist ^2:#kein *Geld.",
+    0.55
+   ],
+   [
+    "b",
+    "Geld ist da? Dann: ^1:*gut verpacken, ^2:*Adresse prüfen, ^3:_Beleg aufheben.",
+    0.55
+   ],
+   [
+    "c",
+    "Ein fremder ^1:*Link zum Bezahlen? | Nicht ^2:#öffnen. So klauen Betrüger _Kontodaten.",
+    0.55
+   ],
+   [
+    "d",
+    "Angekommen? Frag nach einer ^1:_Bewertung. | Sie bringt den ^2:#nächsten Käufer.",
+    0.55
+   ],
+   [
+    "e",
+    "Schreib *alles auf: ^1:Einnahme, ^2:Ausgabe, ^3:Datum. | Vom ^4:_ersten _Verkauf an.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Wann schickst du das Paket los?",
+    "right": "Wenn das Geld bei mir ist",
+    "wrong": [
+     "Sofort, er hat ja ein Bild",
+     "Morgen, er klingt nett"
+    ],
+    "tip": "Bilder kann man fälschen.",
+    "why": "Richtig. Schau selbst ins Konto oder in die App."
+   },
+   "t2": {
+    "q": "Bring es in die richtige Reihenfolge.",
+    "pairs": [
+     [
+      "Zuerst",
+      "Geld prüfen"
+     ],
+     [
+      "Dann",
+      "Gut verpacken"
+     ],
+     [
+      "Danach",
+      "Abschicken, Beleg behalten"
+     ],
+     [
+      "Zum Schluss",
+      "Um Bewertung bitten"
+     ]
+    ],
+    "tip": "Was muss davor passiert sein?",
+    "why": "Sauber. So geht dir kein Paket und kein Geld verloren."
+   },
+   "t3": {
+    "q": "Sicher oder Betrug?",
+    "left": "Sicher",
+    "right": "Betrug",
+    "cards": [
+     [
+      "Zahlung steht in deiner App",
+      0
+     ],
+     [
+      "SMS: Hier Geld abholen",
+      1
+     ],
+     [
+      "Käufer holt ab und zahlt bar",
+      0
+     ],
+     [
+      "Schick mir mal deinen Code",
+      1
+     ]
+    ],
+    "tip": "Will jemand Daten, Codes oder einen Klick?",
+    "why": "Stark. Codes und Passwörter gibst du niemandem. Nie."
+   }
+  }
+ },
+ "en": {
+  "title": "Your first order",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "The buyer sends a ^1:*screenshot. | But a picture is ^2:#not *money.",
+    0.55
+   ],
+   [
+    "b",
+    "Money is there? Then: ^1:*pack it well, ^2:*check the address, ^3:_keep the receipt.",
+    0.55
+   ],
+   [
+    "c",
+    "A strange ^1:payment *link? | Don't ^2:#open~it. That is how scammers steal _account _data.",
+    0.55
+   ],
+   [
+    "d",
+    "Has it arrived? Ask for a ^1:_review. | It brings the ^2:#next buyer.",
+    0.55
+   ],
+   [
+    "e",
+    "Write *everything down: ^1:income, ^2:cost, ^3:date. | From your ^4:_first _sale on.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "When do you send the parcel?",
+    "right": "When the money has reached me",
+    "wrong": [
+     "Now, he has a picture",
+     "Tomorrow, he sounds nice"
+    ],
+    "tip": "Pictures can be faked.",
+    "why": "Right. Check your account or the app yourself."
+   },
+   "t2": {
+    "q": "Put it in the right order.",
+    "pairs": [
+     [
+      "First",
+      "Check the money"
+     ],
+     [
+      "Then",
+      "Pack it well"
+     ],
+     [
+      "After that",
+      "Send it, keep the receipt"
+     ],
+     [
+      "Finally",
+      "Ask for a review"
+     ]
+    ],
+    "tip": "What has to happen before that?",
+    "why": "Clean. That way you lose no parcel and no money."
+   },
+   "t3": {
+    "q": "Safe or scam?",
+    "left": "Safe",
+    "right": "Scam",
+    "cards": [
+     [
+      "Payment shows in your app",
+      0
+     ],
+     [
+      "Text: collect your money here",
+      1
+     ],
+     [
+      "Buyer picks up and pays cash",
+      0
+     ],
+     [
+      "Just send me your code",
+      1
+     ]
+    ],
+    "tip": "Does someone want data, codes or a click?",
+    "why": "Strong. You never give codes or passwords to anyone."
+   }
+  }
+ }
+}

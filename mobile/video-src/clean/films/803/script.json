@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Schöne Fotos",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Auf dem *Foto: ^1:ein *Anhänger. | ^2:Ist er ^3:_daumengroß? ^4:Oder ein #Türschild?",
+    0.55
+   ],
+   [
+    "b",
+    "*Vier=4 Fotos beantworten alles: ^1:*ganz, ^2:*nah, ^3:*in *der *Hand, ^4:_im _Einsatz.",
+    0.55
+   ],
+   [
+    "c",
+    "*Fenster, ^1:*helles *Papier darunter, ^2:*kein *Blitz. | ^3:_Fertig ist das *Studio.",
+    0.55
+   ],
+   [
+    "d",
+    "Mach die Farbe *nicht ^1:*schöner als echt. | ^2:Sonst kommt das *Paket ^3:#zurück.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welches Foto zeigt die Größe am besten?",
+    "right": "Anhänger in der Hand",
+    "wrong": [
+     "Anhänger vor weißem Grund",
+     "Ganz nah mit Unschärfe"
+    ],
+    "tip": "Was kennt jeder von der Größe her?",
+    "why": "Genau. Eine Hand braucht kein Lineal."
+   },
+   "t2": {
+    "q": "Gutes Produktfoto?",
+    "left": "Gut",
+    "right": "Noch mal",
+    "cards": [
+     [
+      "Tageslicht, klar, Farbe echt",
+      0
+     ],
+     [
+      "Unterm Küchenlicht, gelb",
+      1
+     ],
+     [
+      "Bild aus einem anderen Shop",
+      1
+     ],
+     [
+      "Am Rucksack, draußen",
+      0
+     ]
+    ],
+    "tip": "Sieht der Käufer, was wirklich ankommt?",
+    "why": "Sauber. Ehrliche Fotos kommen nicht zurück."
+   }
+  }
+ },
+ "en": {
+  "title": "Nice photos",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "In the *photo: ^1:a *key *ring. | ^2:Is it ^3:_thumb-sized? ^4:Or a #door~sign?",
+    0.55
+   ],
+   [
+    "b",
+    "*Four=4 photos answer everything: ^1:*whole, ^2:*close, ^3:*in *a *hand, ^4:_in _use.",
+    0.55
+   ],
+   [
+    "c",
+    "A *window, ^1:*white *paper underneath, ^2:*no *flash. | ^3:_There is your *studio.",
+    0.55
+   ],
+   [
+    "d",
+    "*Don't make the colour ^1:*nicer than real. | ^2:Or the *parcel comes ^3:#back.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which photo shows the size best?",
+    "right": "Key ring in a hand",
+    "wrong": [
+     "Key ring on white",
+     "Very close and blurry"
+    ],
+    "tip": "What size does everyone know?",
+    "why": "Exactly. A hand needs no ruler."
+   },
+   "t2": {
+    "q": "Good product photo?",
+    "left": "Good",
+    "right": "Again",
+    "cards": [
+     [
+      "Daylight, clear, true colour",
+      0
+     ],
+     [
+      "Kitchen light, yellow",
+      1
+     ],
+     [
+      "Picture from another shop",
+      1
+     ],
+     [
+      "On a backpack, outside",
+      0
+     ]
+    ],
+    "tip": "Does the buyer see what will arrive?",
+    "why": "Clean. Honest photos don't come back."
+   }
+  }
+ }
+}

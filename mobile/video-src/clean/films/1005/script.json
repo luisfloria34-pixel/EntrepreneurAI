@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Privat schützen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Ein *harmloser Clip. ^1:Im *Fenster: ^2:das *Straßenschild. | ^3:Jetzt wissen ^4:#alle, wo du wohnst.",
+    0.55
+   ],
+   [
+    "b",
+    "*Prüf vor dem *Posten: ^1:*Fenster, ^2:*Post und *Ausweise, ^3:*Schullogo, ^4:_Standort.",
+    0.55
+   ],
+   [
+    "c",
+    "*Andere *im *Bild? ^1:*Vorher *fragen. | ^2:Bei *Kindern ^3:_die _Eltern. ^4:Sonst #rausschneiden.",
+    0.55
+   ],
+   [
+    "d",
+    "*Poste *später, ^1:wenn du *schon *weg bist. | ^2:Und bei *Drohungen: ^3:*Screenshot, *blockieren, ^4:_Hilfe _holen.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Darf das im Clip bleiben?",
+    "left": "Bleibt",
+    "right": "Raus",
+    "cards": [
+     [
+      "Topf mit Nudeln",
+      0
+     ],
+     [
+      "Paket mit deiner Adresse",
+      1
+     ],
+     [
+      "Trikot mit Schulnamen",
+      1
+     ],
+     [
+      "Weiße Wand",
+      0
+     ]
+    ],
+    "tip": "Könnte dich damit jemand finden?",
+    "why": "Sauber. Zehn Sekunden Prüfen schützen dich lange."
+   },
+   "t2": {
+    "q": "Jemand schreibt: Schick ein Foto, sonst veröffentliche ich etwas. Was tust du?",
+    "right": "Nichts schicken, sofort Hilfe holen",
+    "wrong": [
+     "Ein Foto schicken, dann ist Ruhe",
+     "Allein damit klarkommen"
+    ],
+    "tip": "Es hört nie nach einem Foto auf.",
+    "why": "Richtig. Das ist strafbar, und du bist nicht schuld."
+   }
+  }
+ },
+ "en": {
+  "title": "Protect privacy",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "A *harmless clip. ^1:In the *window: ^2:the *street *sign. | ^3:Now ^4:#everyone knows where you live.",
+    0.55
+   ],
+   [
+    "b",
+    "*Check before *posting: ^1:*window, ^2:*letters and *ID, ^3:*school *logo, ^4:_location.",
+    0.55
+   ],
+   [
+    "c",
+    "*Other *people *in *it? ^1:*Ask *first. | ^2:With *children ^3:_ask _the _parents. ^4:Or #cut~it.",
+    0.55
+   ],
+   [
+    "d",
+    "*Post *later, ^1:when you have *already *left. | ^2:And with *threats: ^3:*screenshot, *block, ^4:_get _help.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "May this stay in the clip?",
+    "left": "Stays",
+    "right": "Cut",
+    "cards": [
+     [
+      "A pot of pasta",
+      0
+     ],
+     [
+      "Parcel with your address",
+      1
+     ],
+     [
+      "Shirt with your school's name",
+      1
+     ],
+     [
+      "White wall",
+      0
+     ]
+    ],
+    "tip": "Could someone find you with it?",
+    "why": "Clean. Ten seconds of checking protect you for long."
+   },
+   "t2": {
+    "q": "Someone writes: send a photo or I'll publish something. What do you do?",
+    "right": "Send nothing, get help at once",
+    "wrong": [
+     "Send one, then it's over",
+     "Deal with it alone"
+    ],
+    "tip": "It never stops after one photo.",
+    "why": "Right. That is a crime, and it is not your fault."
+   }
+  }
+ }
+}

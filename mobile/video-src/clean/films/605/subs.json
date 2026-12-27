@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Premières ventes",
+  "lines": {
+   "a": "Fini ne veut pas dire vendu. Quelqu’un doit le voir.",
+   "b": "Aide d’abord : un conseil, un exemple, puis le lien.",
+   "c": "Sur cent visiteurs, deux achètent peut-être. C’est normal, pas un échec.",
+   "d": "Dans les groupes : lis les règles, demande, puis publie."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel post amène des acheteurs ?",
+    "right": "Comment je planifie 3 examens en 10 min",
+    "wrong": [
+     "Achetez mon modèle !!!",
+     "Lien en bio."
+    ],
+    "tip": "Lequel t’aide gratuitement ?",
+    "why": "Exact. Utile d’abord, vendre ensuite."
+   },
+   "t2": {
+    "q": "Deux sur cent achètent. Combien de visiteurs pour dix ventes ?",
+    "right": "500",
+    "wrong": [
+     "100",
+     "1 000"
+    ],
+    "tip": "Dix, c’est cinq fois deux.",
+    "why": "Bravo. Tu connais ton objectif de la semaine."
+   }
+  }
+ },
+ "es": {
+  "title": "Primeras ventas",
+  "lines": {
+   "a": "Terminado no es vendido. Alguien tiene que verlo.",
+   "b": "Ayuda primero: un consejo, un ejemplo, luego el enlace.",
+   "c": "De cien visitantes compran quizá dos. Es normal, no un fallo.",
+   "d": "En grupos: lee las reglas, pregunta y publica."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué post trae compradores?",
+    "right": "Así planeo 3 exámenes en 10 minutos",
+    "wrong": [
+     "¡¡¡Compren mi plantilla!!!",
+     "Link en la bio."
+    ],
+    "tip": "¿Cuál te ayuda gratis?",
+    "why": "Exacto. Primero útil, luego vender."
+   },
+   "t2": {
+    "q": "Compran dos de cien. ¿Cuántos visitantes para diez ventas?",
+    "right": "500",
+    "wrong": [
+     "100",
+     "1.000"
+    ],
+    "tip": "Diez es cinco veces dos.",
+    "why": "Muy bien. Ya sabes tu meta de la semana."
+   }
+  }
+ },
+ "pt": {
+  "title": "Primeiras vendas",
+  "lines": {
+   "a": "Pronto não é vendido. Alguém precisa ver.",
+   "b": "Ajude primeiro: uma dica, um exemplo, depois o link.",
+   "c": "De cem visitantes talvez dois comprem. É normal, não um fracasso.",
+   "d": "Em grupos: leia as regras, pergunte e poste."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual post traz compradores?",
+    "right": "Como planejo 3 provas em 10 minutos",
+    "wrong": [
+     "Comprem meu modelo!!!",
+     "Link na bio."
+    ],
+    "tip": "Qual ajuda de graça?",
+    "why": "Exato. Primeiro útil, depois vender."
+   },
+   "t2": {
+    "q": "Dois em cem compram. Quantos visitantes para dez vendas?",
+    "right": "500",
+    "wrong": [
+     "100",
+     "1.000"
+    ],
+    "tip": "Dez é cinco vezes dois.",
+    "why": "Muito bem. Agora sabe sua meta da semana."
+   }
+  }
+ }
+}

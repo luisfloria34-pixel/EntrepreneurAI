@@ -1,0 +1,148 @@
+{
+ "de": {
+  "title": "Wähle deinen Kunden",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Zwei Stände auf dem Markt. ^1:Einer verkauft *alles. | ^2:Einer nur _Kinderkleidung.",
+    0.55
+   ],
+   [
+    "b",
+    "Beschreib deinen Kunden *genau: ^1:*Wer ist er? ^2:*Was will er? ^3:_Wo findest du ihn?",
+    0.55
+   ],
+   [
+    "c",
+    "^1:*Alle ist #niemand. | ^2:Eltern aus deinem Viertel: Das ist _jemand.",
+    0.55
+   ],
+   [
+    "d",
+    "Starte dort, wo du dich *auskennst: ^1:Hobby, ^2:Schule, ^3:Familie. | Da hörst du Probleme #zuerst.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Eine Mutter sucht eine Kinderhose. Wohin geht sie?",
+    "right": "Zum Stand für Kinderkleidung",
+    "wrong": [
+     "Zum Stand mit allem",
+     "Zu keinem von beiden"
+    ],
+    "tip": "Wo findet sie die Hose schneller?",
+    "why": "Genau. Klares Angebot, klarer Kunde."
+   },
+   "t2": {
+    "q": "Klar oder schwammig?",
+    "left": "Klar",
+    "right": "Schwammig",
+    "cards": [
+     [
+      "Eltern mit Kita-Kindern im Viertel",
+      0
+     ],
+     [
+      "Alle Leute mit Handy",
+      1
+     ],
+     [
+      "Hobby-Angler in meinem Verein",
+      0
+     ],
+     [
+      "Jeder, der Geld hat",
+      1
+     ]
+    ],
+    "tip": "Könntest du die Person morgen treffen?",
+    "why": "Super. Einen klaren Kunden kannst du finden und fragen."
+   },
+   "t3": {
+    "q": "Du spielst seit Jahren Konsole. Welche Nische passt?",
+    "right": "Gebrauchte Konsolenspiele",
+    "wrong": [
+     "Goldschmuck",
+     "Designertaschen"
+    ],
+    "tip": "Wo erkennst du einen guten Preis sofort?",
+    "why": "Richtig. Dein Wissen ist dein Vorsprung."
+   }
+  }
+ },
+ "en": {
+  "title": "Choose your customer",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Two stalls at the market. ^1:One sells *everything. | ^2:One sells only _kids' _clothes.",
+    0.55
+   ],
+   [
+    "b",
+    "Describe your customer *exactly: ^1:*Who is it? ^2:*What do they want? ^3:_Where do you find them?",
+    0.55
+   ],
+   [
+    "c",
+    "^1:*Everyone is #no~one. | ^2:Parents on your street: that is _someone.",
+    0.55
+   ],
+   [
+    "d",
+    "Start where you *know your way around: ^1:hobby, ^2:school, ^3:family. | There you hear problems #first.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "A mother needs kids' trousers. Where does she go?",
+    "right": "To the kids' clothes stall",
+    "wrong": [
+     "To the stall with everything",
+     "To neither of them"
+    ],
+    "tip": "Where does she find them faster?",
+    "why": "Exactly. Clear offer, clear customer."
+   },
+   "t2": {
+    "q": "Clear or vague?",
+    "left": "Clear",
+    "right": "Vague",
+    "cards": [
+     [
+      "Parents of nursery kids nearby",
+      0
+     ],
+     [
+      "Everyone with a phone",
+      1
+     ],
+     [
+      "Hobby anglers in my club",
+      0
+     ],
+     [
+      "Anyone with money",
+      1
+     ]
+    ],
+    "tip": "Could you meet that person tomorrow?",
+    "why": "Great. A clear customer can be found and asked."
+   },
+   "t3": {
+    "q": "You have played consoles for years. Which niche fits?",
+    "right": "Used console games",
+    "wrong": [
+     "Gold jewellery",
+     "Designer bags"
+    ],
+    "tip": "Where do you spot a good price at once?",
+    "why": "Right. What you know is your head start."
+   }
+  }
+ }
+}

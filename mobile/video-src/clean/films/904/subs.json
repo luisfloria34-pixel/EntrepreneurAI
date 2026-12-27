@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Authenticité",
+  "lines": {
+   "a": "Chaussures de marque. Neuves cent quatre-vingts euros. Ici trente-cinq. Chance ? Ou contrefaçon ?",
+   "b": "Signes d’alerte : pas de reçu, coutures de travers, beaucoup de tailles, pression.",
+   "c": "Vendre des contrefaçons est illégal. Même sans le savoir, tu auras des ennuis.",
+   "d": "La règle est simple : le doute veut dire non."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Le vendeur dit : reçu perdu, mais c’est du vrai ! Que fais-tu ?",
+    "right": "Partir poliment",
+    "wrong": [
+     "Acheter, il semble honnête",
+     "Acheter et revendre vite"
+    ],
+    "tip": "Qui prend le risque s’il ment ?",
+    "why": "Exact. Le doute veut dire non. Toujours."
+   },
+   "t2": {
+    "q": "Acheter ou éviter ?",
+    "left": "Acheter",
+    "right": "Éviter",
+    "cards": [
+     "Veste avec ticket, marché",
+     "Sac de luxe, 25 €, neuf, aujourd’hui",
+     "Jeu complet, 4 €",
+     "Casque sans numéro de série"
+    ],
+    "tip": "Peux-tu expliquer l’origine ?",
+    "why": "Bravo. Mieux vaut un jeu qu’un doute."
+   }
+  }
+ },
+ "es": {
+  "title": "Autenticidad",
+  "lines": {
+   "a": "Zapatillas de marca. Nuevas ciento ochenta euros. Aquí treinta y cinco. ¿Suerte? ¿O falsas?",
+   "b": "Señales de alerta: sin recibo, costuras torcidas, muchas tallas, prisa.",
+   "c": "Vender falsificaciones es ilegal. Incluso sin saberlo, tendrás problemas.",
+   "d": "La regla es simple: la duda significa no."
+  },
+  "tasks": {
+   "t1": {
+    "q": "El vendedor dice: perdí el recibo, ¡pero son auténticas! ¿Qué haces?",
+    "right": "Irme con amabilidad",
+    "wrong": [
+     "Comprar, parece honesto",
+     "Comprar y revender rápido"
+    ],
+    "tip": "¿Quién corre el riesgo si miente?",
+    "why": "Exacto. La duda es no. Siempre."
+   },
+   "t2": {
+    "q": "¿Comprar o alejarse?",
+    "left": "Comprar",
+    "right": "Alejarse",
+    "cards": [
+     "Chaqueta con ticket, mercadillo",
+     "Bolso de lujo, 25 €, solo hoy",
+     "Juego completo, 4 €",
+     "Auriculares sin número de serie"
+    ],
+    "tip": "¿Puedes explicar el origen?",
+    "why": "Muy bien. Mejor juegos que dolores de cabeza."
+   }
+  }
+ },
+ "pt": {
+  "title": "Autenticidade",
+  "lines": {
+   "a": "Tênis de marca. Novo cento e oitenta euros. Aqui trinta e cinco. Sorte? Ou falso?",
+   "b": "Sinais de alerta: sem recibo, costuras tortas, muitos tamanhos, pressa.",
+   "c": "Vender falsificações é ilegal. Mesmo sem saber, dá problema.",
+   "d": "A regra é simples: dúvida significa não."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O vendedor diz: perdi o recibo, mas é original! O que faz?",
+    "right": "Sair com gentileza",
+    "wrong": [
+     "Comprar, parece honesto",
+     "Comprar e revender rápido"
+    ],
+    "tip": "Quem assume o risco se ele mentir?",
+    "why": "Exato. Dúvida é não. Sempre."
+   },
+   "t2": {
+    "q": "Comprar ou evitar?",
+    "left": "Comprar",
+    "right": "Evitar",
+    "cards": [
+     "Jaqueta com nota, feira",
+     "Bolsa de luxo, 25 €, só hoje",
+     "Jogo completo, 4 €",
+     "Fone sem número de série"
+    ],
+    "tip": "Consegue explicar a origem?",
+    "why": "Muito bem. Melhor jogos do que dor de cabeça."
+   }
+  }
+ }
+}

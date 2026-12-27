@@ -1,0 +1,113 @@
+{
+ "fr": {
+  "title": "Augmenter ses prix",
+  "lines": {
+   "a": "Ta semaine est pleine et tout le monde dit oui tout de suite. Ton prix est trop bas.",
+   "b": "Dix clients à quinze font cent cinquante euros. Neuf à dix-huit font cent soixante-deux.",
+   "c": "Préviens quatre semaines avant. Court, aimable, sans t’excuser.",
+   "d": "Les nouveaux clients paient le nouveau prix tout de suite. Les anciens ont un peu de temps."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Dix clients paient quinze euros. Tu passes à dix-huit. Combien doivent rester pour ne pas gagner moins ?",
+    "low": "C’est encore moins qu’avant.",
+    "tip": "Bien, mais moins suffit.",
+    "why": "Neuf. Un client peut partir, et tu as plus de temps."
+   },
+   "t2": {
+    "q": "Comment le dis-tu à tes clients ?",
+    "right": "Dès mars, c’est 18 €. Merci de votre confiance !",
+    "wrong": [
+     "Pardon, je suis désolé, mais je dois …",
+     "Je ne dis rien. Je prends plus."
+    ],
+    "tip": "Clair et aimable. Tu n’as rien fait de mal.",
+    "why": "Exact. Bon prix, bonne conscience."
+   },
+   "t3": {
+    "q": "Mme Klein dit : c’est trop pour moi. Que proposes-tu ?",
+    "right": "Seulement les grandes vitres, 12 €",
+    "wrong": [
+     "Tout comme avant, en secret",
+     "Alors cherchez quelqu’un d’autre"
+    ],
+    "tip": "Moins cher veut dire moins de travail.",
+    "why": "Bravo. Elle reste, et ton tarif aussi."
+   }
+  }
+ },
+ "es": {
+  "title": "Subir los precios",
+  "lines": {
+   "a": "Tu semana está llena y todos dicen sí al instante. Tu precio es demasiado bajo.",
+   "b": "Diez clientes a quince son ciento cincuenta euros. Nueve a dieciocho son ciento sesenta y dos.",
+   "c": "Avisa cuatro semanas antes. Breve, amable, sin disculpas.",
+   "d": "Los nuevos pagan el precio nuevo ya. Los antiguos tienen algo de tiempo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Diez clientes pagan quince euros. Subes a dieciocho. ¿Cuántos deben quedarse para no ganar menos?",
+    "low": "Todavía es menos que antes.",
+    "tip": "Bien, pero bastan menos.",
+    "why": "Nueve. Uno puede irse, y tienes más tiempo."
+   },
+   "t2": {
+    "q": "¿Cómo se lo dices a tus clientes?",
+    "right": "Desde marzo cuesta 18 €. ¡Gracias por su confianza!",
+    "wrong": [
+     "Perdón, lo siento mucho, pero tengo que …",
+     "No lo digo. Cobro más y ya."
+    ],
+    "tip": "Claro y amable. No hiciste nada malo.",
+    "why": "Exacto. Buen precio, buena conciencia."
+   },
+   "t3": {
+    "q": "La señora Klein dice: es demasiado. ¿Qué ofreces?",
+    "right": "Solo las ventanas grandes por 12 €",
+    "wrong": [
+     "Todo como antes, en secreto",
+     "Pues busque a otro"
+    ],
+    "tip": "Menos precio significa menos trabajo.",
+    "why": "Muy bien. Ella se queda, y tu tarifa también."
+   }
+  }
+ },
+ "pt": {
+  "title": "Aumentar os preços",
+  "lines": {
+   "a": "Sua semana está cheia e todos dizem sim na hora. Seu preço está baixo demais.",
+   "b": "Dez clientes a quinze são cento e cinquenta euros. Nove a dezoito são cento e sessenta e dois.",
+   "c": "Avise quatro semanas antes. Curto, gentil, sem desculpas.",
+   "d": "Novos clientes pagam o novo preço já. Os antigos ganham um tempo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Dez clientes pagam quinze euros. Você sobe para dezoito. Quantos precisam ficar para não ganhar menos?",
+    "low": "Ainda é menos que antes.",
+    "tip": "Bom, mas menos já basta.",
+    "why": "Nove. Um pode sair, e você tem mais tempo."
+   },
+   "t2": {
+    "q": "Como você conta aos clientes?",
+    "right": "A partir de março custa 18 €. Obrigado pela confiança!",
+    "wrong": [
+     "Desculpa, sinto muito, mas preciso …",
+     "Não conto. Só cobro mais."
+    ],
+    "tip": "Claro e gentil. Você não fez nada errado.",
+    "why": "Exato. Preço justo, consciência limpa."
+   },
+   "t3": {
+    "q": "A sra. Klein diz: é demais para mim. O que oferece?",
+    "right": "Só as janelas grandes por 12 €",
+    "wrong": [
+     "Tudo como antes, em segredo",
+     "Então procure outra pessoa"
+    ],
+    "tip": "Preço menor significa menos trabalho.",
+    "why": "Muito bem. Ela fica, e o seu valor também."
+   }
+  }
+ }
+}

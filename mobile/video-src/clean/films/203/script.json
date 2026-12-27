@@ -1,0 +1,90 @@
+{
+ "de": {
+  "title": "Dein Paket",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Was *kostet ein Logo? | Ohne Paket beginnt ^1:#endloses Fragen.",
+    0.55
+   ],
+   [
+    "b",
+    "Ein *Paket sagt vier Dinge: ^1:*Inhalt, ^2:*Preis, ^3:*Termin, ^4:_Korrekturen.",
+    0.55
+   ],
+   [
+    "c",
+    "Rechne *rückwärts: ^1:*vier=4 Stunden Arbeit, ^2:*sechzig~Euro.=60~€. | Das sind ^3:_fünfzehn~Euro=15~€ pro Stunde.",
+    0.55
+   ],
+   [
+    "d",
+    "Mehr Wünsche? ^1:_Gern. Gegen ^2:#Aufpreis. | So bleibt es für beide *fair.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was hätte das verhindert?",
+    "right": "Klarer Umfang vorher",
+    "wrong": [
+     "Ein schönerer Entwurf",
+     "Ein niedrigerer Preis"
+    ],
+    "tip": "Was wusste der Kunde nicht?",
+    "why": "Genau. Wer Grenzen kennt, respektiert sie meistens."
+   },
+   "t2": {
+    "q": "Dein Paket kostet sechzig Euro. Du willst mindestens zwölf Euro pro Stunde. Wie viele Stunden darfst du höchstens brauchen?",
+    "low": "Du hast noch Luft.",
+    "tip": "So bleibt zu wenig pro Stunde.",
+    "why": "Fünf Stunden. Danach arbeitest du unter Wert."
+   }
+  }
+ },
+ "en": {
+  "title": "Your package",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "What does a logo *cost? | Without a package, ^1:#endless questions begin.",
+    0.55
+   ],
+   [
+    "b",
+    "A *package says four things: ^1:*content, ^2:*price, ^3:*date, ^4:_changes.",
+    0.55
+   ],
+   [
+    "c",
+    "Work *backwards: ^1:*four=4 hours of work, ^2:*sixty~euros.=€60. | That is ^3:_fifteen~euros=€15 an hour.",
+    0.55
+   ],
+   [
+    "d",
+    "More wishes? ^1:_Sure. For ^2:#extra. | That keeps it *fair for both.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What would have prevented this?",
+    "right": "A clear scope beforehand",
+    "wrong": [
+     "A prettier draft",
+     "A lower price"
+    ],
+    "tip": "What did the customer not know?",
+    "why": "Exactly. People who know the limits mostly respect them."
+   },
+   "t2": {
+    "q": "Your package costs sixty euros. You want at least twelve euros an hour. How many hours may you need at most?",
+    "low": "You still have room.",
+    "tip": "That leaves too little per hour.",
+    "why": "Five hours. After that you work below your worth."
+   }
+  }
+ }
+}

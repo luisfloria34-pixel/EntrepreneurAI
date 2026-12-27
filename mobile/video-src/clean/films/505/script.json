@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Angebot schreiben",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Mach mal schnell eine *Website. ^1:Was kostet das? | ^2:#Stopp. Erst der ^3:_Umfang.",
+    0.55
+   ],
+   [
+    "b",
+    "Schreib *fünf=5 Dinge auf: ^1:*Seiten, ^2:*Fotos, ^3:*Preis, ^4:_Termin _und _Korrekturen.",
+    0.55
+   ],
+   [
+    "c",
+    "So kommt der *Preis zustande: ^1:*Aufbau, ^2:*Fotos, ^3:*Korrekturen. | Zusammen ^4:_zwölf=12 _Stunden.",
+    0.55
+   ],
+   [
+    "d",
+    "Nimm die ^1:_Hälfte *vorher. | ^2:Dann ist es für *beide ^3:#ernst.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Zweihundertvierzig Euro für zwölf Stunden. Was ist das pro Stunde?",
+    "right": "20 €",
+    "wrong": [
+     "12 €",
+     "24 €"
+    ],
+    "tip": "Teil den Preis durch zwölf.",
+    "why": "Richtig. Rechne das vor jedem Angebot aus."
+   },
+   "t2": {
+    "q": "Nach zwei Korrekturen will er noch einen Shop. Was sagst du?",
+    "right": "Gern, dafür mache ich ein neues Angebot.",
+    "wrong": [
+     "Na gut, ist im Preis drin.",
+     "Nein, niemals!"
+    ],
+    "tip": "Ein Shop ist kein Komma.",
+    "why": "Stark. Mehr Umfang, neuer Preis, gute Stimmung."
+   }
+  }
+ },
+ "en": {
+  "title": "Write the offer",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Just make a quick *website. ^1:How much? | ^2:#Stop. First the ^3:_scope.",
+    0.55
+   ],
+   [
+    "b",
+    "Write down *five=5 things: ^1:*pages, ^2:*photos, ^3:*price, ^4:_date _and _changes.",
+    0.55
+   ],
+   [
+    "c",
+    "This is how the *price is made: ^1:*building, ^2:*photos, ^3:*changes. | Together ^4:_twelve=12 _hours.",
+    0.55
+   ],
+   [
+    "d",
+    "Take ^1:_half *up *front. | ^2:Then it is ^3:#serious for *both.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Two hundred forty euros for twelve hours. How much per hour?",
+    "right": "€20",
+    "wrong": [
+     "€12",
+     "€24"
+    ],
+    "tip": "Divide the price by twelve.",
+    "why": "Right. Work this out before every offer."
+   },
+   "t2": {
+    "q": "After two changes he also wants a shop. What do you say?",
+    "right": "Sure, I'll make a new offer for that.",
+    "wrong": [
+     "Fine, it's included.",
+     "No, never!"
+    ],
+    "tip": "A shop is not a comma.",
+    "why": "Strong. More scope, new price, good mood."
+   }
+  }
+ }
+}

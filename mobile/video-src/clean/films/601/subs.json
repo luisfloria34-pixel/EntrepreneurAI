@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Le problème d’abord",
+  "lines": {
+   "a": "Personne n’a besoin d’un modèle. On a besoin de moins de stress en semaine d’examen.",
+   "b": "Écoute les phrases comme : j’oublie toujours… Je suis perdu… Ce sont des idées de produits.",
+   "c": "Puis vérifie si ça vaut de l’argent : que font-ils ? Que leur coûte ce problème ? Cherchent-ils déjà ?",
+   "d": "Ne copie pas un best-seller. Demande aux acheteurs ce qui manque."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle phrase est une bonne idée ?",
+    "right": "Je rate toujours les délais.",
+    "wrong": [
+     "Le violet est ma couleur préférée.",
+     "Les modèles sont à la mode."
+    ],
+    "tip": "Où quelqu’un a-t-il mal ?",
+    "why": "Exact. D’abord le problème, ensuite le produit."
+   },
+   "t2": {
+    "q": "Signe de demande ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Trois personnes le demandent",
+     "Maman adore",
+     "Ils paient déjà pour ça",
+     "L’idée me plaît"
+    ],
+    "tip": "Avis ou comportement ?",
+    "why": "Bravo. Qui paie ou demande dit vrai."
+   }
+  }
+ },
+ "es": {
+  "title": "Primero el problema",
+  "lines": {
+   "a": "Nadie necesita una plantilla. La gente necesita menos estrés en exámenes.",
+   "b": "Escucha frases como: siempre olvido… No tengo control… Son ideas de producto.",
+   "c": "Luego comprueba si vale dinero: ¿qué hacen hoy? ¿Qué les cuesta? ¿Ya lo buscan?",
+   "d": "No copies un superventas. Pregunta qué le falta."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué frase es buena idea?",
+    "right": "Siempre se me pasan las entregas.",
+    "wrong": [
+     "El morado es mi color favorito.",
+     "Las plantillas están de moda."
+    ],
+    "tip": "¿Dónde le duele a alguien?",
+    "why": "Exacto. Primero el dolor, luego el producto."
+   },
+   "t2": {
+    "q": "¿Señal de demanda?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Tres personas lo piden",
+     "A mamá le encanta",
+     "Ya pagan por algo parecido",
+     "Me gusta la idea"
+    ],
+    "tip": "¿Opinión o conducta?",
+    "why": "Muy bien. Quien paga o pregunta dice la verdad."
+   }
+  }
+ },
+ "pt": {
+  "title": "Problema primeiro",
+  "lines": {
+   "a": "Ninguém precisa de um modelo. As pessoas precisam de menos estresse nas provas.",
+   "b": "Ouça frases como: eu sempre esqueço… Não tenho controle… São ideias de produto.",
+   "c": "Depois veja se vale dinheiro: o que fazem hoje? O que custa a eles? Já procuram?",
+   "d": "Não copie um campeão de vendas. Pergunte o que falta nele."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual frase é uma boa ideia?",
+    "right": "Sempre perco prazos.",
+    "wrong": [
+     "Roxo é minha cor favorita.",
+     "Modelos estão na moda."
+    ],
+    "tip": "Onde dói em alguém?",
+    "why": "Exato. Primeiro a dor, depois o produto."
+   },
+   "t2": {
+    "q": "Sinal de demanda?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Três pessoas pedem",
+     "Mamãe adorou",
+     "Já pagam por algo parecido",
+     "Eu gosto da ideia"
+    ],
+    "tip": "Opinião ou comportamento?",
+    "why": "Muito bem. Quem paga ou pergunta diz a verdade."
+   }
+  }
+ }
+}

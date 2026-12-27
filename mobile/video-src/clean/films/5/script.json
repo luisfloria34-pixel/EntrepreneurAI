@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Testen statt raten",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Viele kaufen zuerst ^1:viel *Ware. | ^2:#Zweihundert~Euro=200~€ weg, und ^3:keiner will sie.",
+    0.55
+   ],
+   [
+    "b",
+    "Ein Test hat *drei Teile: ^1:kleine *Menge, ^2:kurze *Zeit, ^3:_klare _Zahl.",
+    0.55
+   ],
+   [
+    "c",
+    "Keine Anfragen? Ändere nur ^1:#eine *Sache. | Zuerst das ^2:*Foto, dann den ^3:*Titel, dann den ^4:*Preis.",
+    0.55
+   ],
+   [
+    "d",
+    "^1:Altes Foto: *null=0 Anfragen. ^2:Neues Foto: _vier.=4. | Jetzt weißt du, was #wirkt.",
+    0.55
+   ],
+   [
+    "e",
+    "Auch ein Test ohne Käufer ^1:_spart dir *Geld. | Du verlierst ^2:#wenig und lernst viel.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was wäre schlauer gewesen?",
+    "right": "Eine Hülle testen",
+    "wrong": [
+     "Gleich hundert kaufen",
+     "Geld dafür leihen"
+    ],
+    "tip": "Wo verlierst du am wenigsten, wenn es schiefgeht?",
+    "why": "Genau. Erst Beweis, dann Geld."
+   },
+   "t2": {
+    "q": "Warum änderst du nur eine Sache?",
+    "right": "So sehe ich, was geholfen hat",
+    "wrong": [
+     "Weil es schneller geht",
+     "Weil das alle machen"
+    ],
+    "tip": "Stell dir vor, du änderst drei Dinge. Was hat gewirkt?",
+    "why": "Richtig. So denken Forscher. Und gute Verkäufer."
+   },
+   "t3": {
+    "q": "Alles probiert, drei Wochen, keiner will es. Und jetzt?",
+    "right": "Etwas anderes testen",
+    "wrong": [
+     "Noch zwanzig davon kaufen",
+     "Für immer aufhören"
+    ],
+    "tip": "Der Test hat dir etwas gesagt. Hör drauf.",
+    "why": "Stark. Du verlierst eine Idee, nicht dein Geld."
+   }
+  }
+ },
+ "en": {
+  "title": "Test, don't guess",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Many people buy ^1:lots of *stock first. | ^2:#Two~hundred~euros=€200 gone, and ^3:nobody wants it.",
+    0.55
+   ],
+   [
+    "b",
+    "A test has *three parts: ^1:small *amount, ^2:short *time, ^3:a _clear _number.",
+    0.55
+   ],
+   [
+    "c",
+    "No requests? Change only ^1:#one *thing. | First the ^2:*photo, then the ^3:*title, then the ^4:*price.",
+    0.55
+   ],
+   [
+    "d",
+    "^1:Old photo: *zero=0 requests. ^2:New photo: _four.=4. | Now you know what #works.",
+    0.55
+   ],
+   [
+    "e",
+    "Even a test without buyers ^1:_saves you *money. | You lose ^2:#little and learn a lot.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What would have been smarter?",
+    "right": "Test one case",
+    "wrong": [
+     "Buy a hundred at once",
+     "Borrow money for it"
+    ],
+    "tip": "Where do you lose least if it fails?",
+    "why": "Exactly. Proof first, money second."
+   },
+   "t2": {
+    "q": "Why change only one thing?",
+    "right": "So I see what helped",
+    "wrong": [
+     "Because it is faster",
+     "Because everyone does it"
+    ],
+    "tip": "Imagine you change three things. Which one worked?",
+    "why": "Right. That is how scientists think. Good sellers too."
+   },
+   "t3": {
+    "q": "You tried everything for three weeks. Nobody wants it. Now what?",
+    "right": "Test something else",
+    "wrong": [
+     "Buy twenty more",
+     "Quit forever"
+    ],
+    "tip": "The test told you something. Listen.",
+    "why": "Strong. You lose an idea, not your money."
+   }
+  }
+ }
+}

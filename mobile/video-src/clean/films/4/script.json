@@ -1,0 +1,120 @@
+{
+ "de": {
+  "title": "Dein Preis",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Eine Lampe. ^1:Eingekauft für *vier~Euro,=4~€, ^2:verkauft für *fünfzehn.=15~€. | Klingt nach _elf~Euro=11~€ Gewinn.",
+    0.55
+   ],
+   [
+    "b",
+    "Dann kommen ^1:*Versand und ^2:*Karton. | Übrig bleiben ^3:#drei~Euro.=3~€.",
+    0.55
+   ],
+   [
+    "c",
+    "Zähl *immer alles: ^1:Einkauf, ^2:Versand, ^3:Gebühren und ^4:_deine _Zeit.",
+    0.55
+   ],
+   [
+    "d",
+    "Schau, was andere wirklich ^2:*bezahlt haben. | Nicht, was Verkäufer ^1:sich #wünschen.",
+    0.55
+   ],
+   [
+    "e",
+    "Umsatz ist *nicht Gewinn. | ^1:_Gewinn ist, was #bleibt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Du zahlst noch sechs Euro Versand und zwei Euro für den Karton. Was bleibt?",
+    "right": "3 €",
+    "wrong": [
+     "11 €",
+     "7 €"
+    ],
+    "tip": "Zieh alles ab: vier, sechs und zwei.",
+    "why": "Richtig. Aus elf Euro wurden drei."
+   },
+   "t2": {
+    "q": "Einkauf vier Euro. Den Versand zahlt der Käufer. Ab welchem Preis machst du acht Euro Gewinn?",
+    "low": "Das ist noch zu wenig Gewinn.",
+    "tip": "Passt, geht aber schon mit weniger.",
+    "why": "Zwölf Euro. Rechne immer vom Gewinn rückwärts."
+   },
+   "t3": {
+    "q": "Welche Zahl zählt für deinen Preis?",
+    "right": "22 €, dafür ging sie weg",
+    "wrong": [
+     "40 €, so viel will einer",
+     "60 €, der Neupreis"
+    ],
+    "tip": "Wünschen kann man sich viel.",
+    "why": "Genau. Verkauft zählt."
+   }
+  }
+ },
+ "en": {
+  "title": "Your price",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "A lamp. ^1:Bought for *four~euros,=€4, ^2:sold for *fifteen.=€15. | Sounds like _eleven~euros=€11 profit.",
+    0.55
+   ],
+   [
+    "b",
+    "Then come ^1:*shipping and ^2:the *box. | What is left: ^3:#three~euros.=€3.",
+    0.55
+   ],
+   [
+    "c",
+    "*Always count everything: ^1:purchase, ^2:shipping, ^3:fees and ^4:_your _time.",
+    0.55
+   ],
+   [
+    "d",
+    "Look at what others really ^2:*paid. | Not at what sellers ^1:#wish for.",
+    0.55
+   ],
+   [
+    "e",
+    "Revenue is *not profit. | ^1:_Profit is what #stays.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "You also pay six euros shipping and two for the box. What is left?",
+    "right": "€3",
+    "wrong": [
+     "€11",
+     "€7"
+    ],
+    "tip": "Take off everything: four, six and two.",
+    "why": "Right. Eleven euros became three."
+   },
+   "t2": {
+    "q": "You paid four euros. The buyer pays shipping. From which price do you make eight euros profit?",
+    "low": "That is still too little profit.",
+    "tip": "That works, but less is enough.",
+    "why": "Twelve euros. Always work back from the profit."
+   },
+   "t3": {
+    "q": "Which number counts for your price?",
+    "right": "€22, it sold for that",
+    "wrong": [
+     "€40, someone asks that",
+     "€60, the price when new"
+    ],
+    "tip": "People can wish for a lot.",
+    "why": "Exactly. Sold is what counts."
+   }
+  }
+ }
+}

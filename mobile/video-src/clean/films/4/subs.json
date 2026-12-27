@@ -1,0 +1,116 @@
+{
+ "fr": {
+  "title": "Ton prix",
+  "lines": {
+   "a": "Une lampe. Achetée quatre euros, vendue quinze. Ça semble faire onze euros de bénéfice.",
+   "b": "Puis viennent l’envoi et le carton. Il reste trois euros.",
+   "c": "Compte toujours tout : achat, envoi, frais et ton temps.",
+   "d": "Regarde ce que les autres ont vraiment payé. Pas ce que les vendeurs espèrent.",
+   "e": "Le chiffre d’affaires n’est pas le bénéfice. Le bénéfice, c’est ce qui reste."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Tu paies encore six euros d’envoi et deux de carton. Que reste-t-il ?",
+    "right": "3 €",
+    "wrong": [
+     "11 €",
+     "7 €"
+    ],
+    "tip": "Retire tout : quatre, six et deux.",
+    "why": "Oui. Onze euros sont devenus trois."
+   },
+   "t2": {
+    "q": "Achat : quatre euros. L’acheteur paie l’envoi. À partir de quel prix gagnes-tu huit euros ?",
+    "low": "Ce n’est pas encore assez.",
+    "tip": "Ça marche, mais moins suffit.",
+    "why": "Douze euros. Pars toujours du bénéfice."
+   },
+   "t3": {
+    "q": "Quel chiffre compte pour ton prix ?",
+    "right": "22 €, vendue à ce prix",
+    "wrong": [
+     "40 €, quelqu’un le demande",
+     "60 €, le prix neuf"
+    ],
+    "tip": "On peut toujours espérer.",
+    "why": "Exact. Seul le vendu compte."
+   }
+  }
+ },
+ "es": {
+  "title": "Tu precio",
+  "lines": {
+   "a": "Una lámpara. Comprada por cuatro euros, vendida por quince. Suena a once euros de ganancia.",
+   "b": "Luego vienen el envío y la caja. Quedan tres euros.",
+   "c": "Cuenta siempre todo: compra, envío, comisiones y tu tiempo.",
+   "d": "Mira lo que otros pagaron de verdad. No lo que desean los vendedores.",
+   "e": "Ingresos no son ganancia. Ganancia es lo que queda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pagas además seis euros de envío y dos de caja. ¿Qué queda?",
+    "right": "3 €",
+    "wrong": [
+     "11 €",
+     "7 €"
+    ],
+    "tip": "Resta todo: cuatro, seis y dos.",
+    "why": "Correcto. Once euros se quedaron en tres."
+   },
+   "t2": {
+    "q": "Compra: cuatro euros. El comprador paga el envío. ¿Desde qué precio ganas ocho euros?",
+    "low": "Todavía es poca ganancia.",
+    "tip": "Vale, pero basta con menos.",
+    "why": "Doce euros. Calcula siempre desde la ganancia."
+   },
+   "t3": {
+    "q": "¿Qué número cuenta para tu precio?",
+    "right": "22 €, se vendió por eso",
+    "wrong": [
+     "40 €, alguien lo pide",
+     "60 €, el precio nuevo"
+    ],
+    "tip": "Desear es gratis.",
+    "why": "Exacto. Cuenta lo vendido."
+   }
+  }
+ },
+ "pt": {
+  "title": "Seu preço",
+  "lines": {
+   "a": "Uma luminária. Comprada por quatro euros, vendida por quinze. Parece dar onze euros de lucro.",
+   "b": "Depois vêm o envio e a caixa. Sobram três euros.",
+   "c": "Conte sempre tudo: compra, envio, taxas e o seu tempo.",
+   "d": "Veja o que os outros pagaram de verdade. Não o que vendedores desejam.",
+   "e": "Receita não é lucro. Lucro é o que sobra."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Você ainda paga seis euros de envio e dois da caixa. O que sobra?",
+    "right": "3 €",
+    "wrong": [
+     "11 €",
+     "7 €"
+    ],
+    "tip": "Tire tudo: quatro, seis e dois.",
+    "why": "Certo. Onze euros viraram três."
+   },
+   "t2": {
+    "q": "Compra: quatro euros. O comprador paga o envio. A partir de que preço você ganha oito euros?",
+    "low": "Ainda é pouco lucro.",
+    "tip": "Dá, mas menos já basta.",
+    "why": "Doze euros. Calcule sempre a partir do lucro."
+   },
+   "t3": {
+    "q": "Qual número vale para o seu preço?",
+    "right": "22 €, foi vendida por isso",
+    "wrong": [
+     "40 €, alguém pede isso",
+     "60 €, o preço nova"
+    ],
+    "tip": "Desejar é de graça.",
+    "why": "Exato. Vale o que foi vendido."
+   }
+  }
+ }
+}

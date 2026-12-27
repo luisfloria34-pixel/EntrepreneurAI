@@ -1,0 +1,156 @@
+{
+ "de": {
+  "title": "Deine Zahlen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Zweihundert~Euro=200~€ auf dem Konto. | ^1:Gehören die *dir? ^2:#Nicht~ganz.",
+    0.55
+   ],
+   [
+    "b",
+    "Erst gehen ^1:*Kosten weg: *siebzig.=70. | Dann ^2:eine *Rücklage für Steuern: *vierzig.=40. | ^3:_Neunzig~Euro=90~€ bleiben.",
+    0.55
+   ],
+   [
+    "c",
+    "Ein _Termin im Monat reicht: ^1:*Einnahmen, ^2:*Ausgaben, ^3:*Rücklage, ^4:#ein~Satz dazu.",
+    0.55
+   ],
+   [
+    "d",
+    "Wie viel Rücklage? ^1:Das hängt vom *Land und vom *Gewinn ab. | ^2:_Frag *Eltern oder Steuerberatung.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Zweihundert Euro Umsatz, siebzig Euro Kosten, vierzig Euro Rücklage. Was bleibt?",
+    "right": "90 €",
+    "wrong": [
+     "130 €",
+     "160 €"
+    ],
+    "tip": "Beides abziehen, nicht nur eins.",
+    "why": "Genau. Nur das darfst du ausgeben."
+   },
+   "t2": {
+    "q": "Einnahme oder Ausgabe?",
+    "left": "Einnahme",
+    "right": "Ausgabe",
+    "cards": [
+     [
+      "Frau Klein zahlt 18 €",
+      0
+     ],
+     [
+      "Neuer Schwamm, 3 €",
+      1
+     ],
+     [
+      "Gebühr der Plattform",
+      1
+     ],
+     [
+      "Trinkgeld, 2 €",
+      0
+     ],
+     [
+      "Busticket zum Kunden",
+      1
+     ]
+    ],
+    "tip": "Kommt Geld rein, oder geht es raus?",
+    "why": "Sauber. Auch kleine Beträge zählen."
+   },
+   "t3": {
+    "q": "Im Juni: mehr Umsatz, aber weniger übrig. Wo schaust du zuerst?",
+    "right": "Bei den Kosten",
+    "wrong": [
+     "Bei den Followern",
+     "Beim Wetter"
+    ],
+    "tip": "Was steht zwischen Umsatz und Rest?",
+    "why": "Richtig. Zahlen erzählen dir, wo es leckt."
+   }
+  }
+ },
+ "en": {
+  "title": "Your numbers",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Two~hundred~euros=€200 in the account. | ^1:Are they *yours? ^2:#Not~quite.",
+    0.55
+   ],
+   [
+    "b",
+    "First ^1:*costs go off: *seventy.=70. | Then ^2:*savings for taxes: *forty.=40. | ^3:_Ninety~euros=€90 stay.",
+    0.55
+   ],
+   [
+    "c",
+    "One _date a month is enough: ^1:*income, ^2:*costs, ^3:*savings, ^4:#one~sentence on it.",
+    0.55
+   ],
+   [
+    "d",
+    "How much to save? ^1:That depends on your *country and *profit. | ^2:_Ask your *parents or a tax adviser.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Two hundred euros revenue, seventy costs, forty savings. What is left?",
+    "right": "€90",
+    "wrong": [
+     "€130",
+     "€160"
+    ],
+    "tip": "Take off both, not just one.",
+    "why": "Exactly. Only that is yours to spend."
+   },
+   "t2": {
+    "q": "Income or cost?",
+    "left": "Income",
+    "right": "Cost",
+    "cards": [
+     [
+      "Ms Klein pays €18",
+      0
+     ],
+     [
+      "New sponge, €3",
+      1
+     ],
+     [
+      "Platform fee",
+      1
+     ],
+     [
+      "Tip, €2",
+      0
+     ],
+     [
+      "Bus ticket to a customer",
+      1
+     ]
+    ],
+    "tip": "Does money come in or go out?",
+    "why": "Clean. Small amounts count too."
+   },
+   "t3": {
+    "q": "In June: more revenue, but less left. Where do you look first?",
+    "right": "At the costs",
+    "wrong": [
+     "At the followers",
+     "At the weather"
+    ],
+    "tip": "What stands between revenue and the rest?",
+    "why": "Right. Numbers tell you where it leaks."
+   }
+  }
+ }
+}

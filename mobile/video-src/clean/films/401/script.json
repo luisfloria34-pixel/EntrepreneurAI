@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Dein Fach",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Du musst *kein Genie sein. | ^1:Du musst nur _zwei=2 *Schritte weiter sein.",
+    0.55
+   ],
+   [
+    "b",
+    "Wähl *ein *Fach und ^1:_eine _Stufe. | Mathe, Klasse fünf=5 bis sieben.=7. ^2:#Fertig.",
+    0.55
+   ],
+   [
+    "c",
+    "Teste dich: ^1:Kannst du es *ohne *Buch erklären? ^2:Mit *Beispiel? ^3:In _zwei _Minuten?",
+    0.55
+   ],
+   [
+    "d",
+    "Eng *starten heißt ^1:*weniger vorbereiten. | Und du wirst ^2:_schnell _besser.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Du bist in der Neunten, gut in Mathe, okay in Englisch. Womit startest du?",
+    "right": "Mathe, Klasse 5 bis 7",
+    "wrong": [
+     "Mathe und Englisch, alle Klassen",
+     "Mathe fürs Abitur"
+    ],
+    "tip": "Was erklärst du ohne Vorbereitung?",
+    "why": "Genau. Sicher sein schlägt breit sein."
+   },
+   "t2": {
+    "q": "Beim Erklären merkst du: Prozent sitzt nicht. Was tust du?",
+    "right": "Erst selbst üben, dann anbieten",
+    "wrong": [
+     "Trotzdem anbieten, merkt keiner",
+     "Den Schüler rechnen lassen und schweigen"
+    ],
+    "tip": "Der Schüler verlässt sich auf dich.",
+    "why": "Stark. Ehrlich zu dir selbst, gut für alle."
+   }
+  }
+ },
+ "en": {
+  "title": "Your subject",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "You don't have to be a *genius. | ^1:You just have to be _two=2 *steps ahead.",
+    0.55
+   ],
+   [
+    "b",
+    "Pick *one *subject and ^1:_one _level. | Maths, years five=5 to seven.=7. ^2:#Done.",
+    0.55
+   ],
+   [
+    "c",
+    "Test yourself: ^1:can you explain it *without *a *book? ^2:With an *example? ^3:In _two _minutes?",
+    0.55
+   ],
+   [
+    "d",
+    "Starting *narrow means ^1:*less preparation. | And you get ^2:_better _fast.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "You are in year nine, good at maths, okay at English. Where do you start?",
+    "right": "Maths, years 5 to 7",
+    "wrong": [
+     "Maths and English, all years",
+     "Maths for final exams"
+    ],
+    "tip": "What can you explain without preparing?",
+    "why": "Exactly. Being sure beats being broad."
+   },
+   "t2": {
+    "q": "While explaining you notice: percent is shaky. What do you do?",
+    "right": "Practise first, then offer it",
+    "wrong": [
+     "Offer it anyway, nobody notices",
+     "Let the pupil work and say nothing"
+    ],
+    "tip": "The pupil relies on you.",
+    "why": "Strong. Honest with yourself, good for everyone."
+   }
+  }
+ }
+}

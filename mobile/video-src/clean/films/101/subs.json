@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Choisis un service",
+  "lines": {
+   "a": "Je fais tout dans la maison. Personne ne retient ça.",
+   "b": "Prends un seul service. Tu le maîtrises. On en a souvent besoin. Il est vite fait.",
+   "c": "Compte aussi le trajet. Une heure de travail, trente minutes de route. Ça fait une heure et demie.",
+   "d": "Cherche des clients dans une seule rue. Moins de trajet, plus d’argent par heure.",
+   "e": "Ta phrase : je nettoie des vélos dans le quartier nord. Le samedi, quinze euros."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Bon premier service ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Nettoyer des vélos",
+     "Réparer des toits",
+     "Promener des chiens",
+     "Réparer des prises"
+    ],
+    "tip": "Peux-tu le faire sans danger ?",
+    "why": "Exact. Toits et électricité, c’est pour les pros."
+   },
+   "t2": {
+    "q": "Quinze euros pour une heure et demie. Combien par heure ?",
+    "right": "10 €",
+    "wrong": [
+     "15 €",
+     "30 €"
+    ],
+    "tip": "Divise quinze par un et demi.",
+    "why": "Oui. Le trajet mange un tiers de ton temps."
+   },
+   "t3": {
+    "q": "Quel samedi rapporte plus par heure ?",
+    "right": "Trois vélos dans un immeuble",
+    "wrong": [
+     "Trois vélos dans trois quartiers",
+     "Un vélo en périphérie"
+    ],
+    "tip": "Où te déplaces-tu le moins ?",
+    "why": "Bravo. Un immeuble, trois missions, aucun trajet."
+   }
+  }
+ },
+ "es": {
+  "title": "Elige un servicio",
+  "lines": {
+   "a": "Hago de todo en casa. Nadie se acuerda de eso.",
+   "b": "Toma un solo servicio. Lo dominas. La gente lo necesita a menudo. Se hace rápido.",
+   "c": "Cuenta también el camino. Una hora de trabajo, treinta minutos de viaje. Es hora y media.",
+   "d": "Busca clientes en una sola calle. Menos camino, más dinero por hora.",
+   "e": "Tu frase: limpio bicis en el barrio norte. Los sábados, quince euros."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Buen primer servicio?",
+    "left": "Sí",
+    "right": "No",
+    "cards": [
+     "Limpiar bicis",
+     "Reparar tejados",
+     "Pasear perros",
+     "Reparar enchufes"
+    ],
+    "tip": "¿Puedes hacerlo sin peligro?",
+    "why": "Exacto. Tejados y electricidad son para profesionales."
+   },
+   "t2": {
+    "q": "Quince euros por hora y media. ¿Cuánto por hora?",
+    "right": "10 €",
+    "wrong": [
+     "15 €",
+     "30 €"
+    ],
+    "tip": "Divide quince entre uno y medio.",
+    "why": "Correcto. El camino se come un tercio de tu tiempo."
+   },
+   "t3": {
+    "q": "¿Qué sábado da más por hora?",
+    "right": "Tres bicis en un edificio",
+    "wrong": [
+     "Tres bicis en tres barrios",
+     "Una bici en las afueras"
+    ],
+    "tip": "¿Dónde te mueves menos?",
+    "why": "Muy bien. Un edificio, tres trabajos, sin caminos."
+   }
+  }
+ },
+ "pt": {
+  "title": "Escolha um serviço",
+  "lines": {
+   "a": "Faço de tudo em casa. Ninguém se lembra disso.",
+   "b": "Escolha um só serviço. Você faz com segurança. As pessoas precisam muito. Fica pronto rápido.",
+   "c": "Conte também o caminho. Uma hora de trabalho, trinta minutos de trajeto. É uma hora e meia.",
+   "d": "Procure clientes em uma só rua. Menos trajeto, mais dinheiro por hora.",
+   "e": "Sua frase: limpo bicicletas no bairro norte. Aos sábados, quinze euros."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Bom primeiro serviço?",
+    "left": "Sim",
+    "right": "Não",
+    "cards": [
+     "Limpar bicicletas",
+     "Consertar telhados",
+     "Passear com cães",
+     "Consertar tomadas"
+    ],
+    "tip": "Você consegue fazer sem perigo?",
+    "why": "Exato. Telhado e eletricidade são para profissionais."
+   },
+   "t2": {
+    "q": "Quinze euros por uma hora e meia. Quanto por hora?",
+    "right": "10 €",
+    "wrong": [
+     "15 €",
+     "30 €"
+    ],
+    "tip": "Divida quinze por um e meio.",
+    "why": "Certo. O trajeto come um terço do seu tempo."
+   },
+   "t3": {
+    "q": "Qual sábado rende mais por hora?",
+    "right": "Três bicicletas em um prédio",
+    "wrong": [
+     "Três bicicletas em três bairros",
+     "Uma bicicleta na periferia"
+    ],
+    "tip": "Onde você se desloca menos?",
+    "why": "Muito bem. Um prédio, três trabalhos, sem trajeto."
+   }
+  }
+ }
+}

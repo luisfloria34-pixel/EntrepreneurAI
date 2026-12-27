@@ -1,0 +1,166 @@
+{
+ "de": {
+  "title": "Der erste Kontakt",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Deine erste *Nachricht ist da. ^1:Mia fragt: _Noch _zu _haben?",
+    0.55
+   ],
+   [
+    "b",
+    "Gute Antworten sind ^1:*schnell, ^2:*freundlich und enden mit einer ^3:#Frage.",
+    0.55
+   ],
+   [
+    "c",
+    "Dann kommt: ^1:Letzter *Preis? | Kenn deine ^2:#Grenze, bevor du antwortest.",
+    0.55
+   ],
+   [
+    "d",
+    "Ein *Nein ist normal. ^1:Bleib _freundlich. | Der ^2:#Nächste kommt.",
+    0.55
+   ],
+   [
+    "e",
+    "Triff Fremde nur ^1:*draußen, ^2:bei *Tag und ^3:nie *allein. | Unter achtzehn=18 wissen deine ^4:_Eltern Bescheid.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was schreibst du zurück?",
+    "right": "Ja! Abholen oder verschicken?",
+    "wrong": [
+     "Ja.",
+     "Wer will das wissen?"
+    ],
+    "tip": "Mach ihr den nächsten Schritt leicht.",
+    "why": "Freundlich, und es geht direkt weiter.",
+    "who": "Mia",
+    "msg": "Hallo, ist die Jacke noch da?"
+   },
+   "t2": {
+    "q": "Dein Wunsch: 18 €. Deine Grenze: 15 €. Was antwortest du?",
+    "right": "Für 17 € gehört sie dir.",
+    "wrong": [
+     "Okay, dann 5 €.",
+     "Frechheit! Vergiss es."
+    ],
+    "tip": "Lass Platz zum Handeln, aber bleib über deiner Grenze.",
+    "why": "Stark. Ein ruhiges Gegenangebot, und du hast noch Luft.",
+    "who": "Mia",
+    "msg": "Letzter Preis? Ich gebe 5 €."
+   },
+   "t3": {
+    "q": "Gute Idee für die Übergabe?",
+    "left": "Sicher",
+    "right": "Lieber nicht",
+    "cards": [
+     [
+      "Bahnhof, 15 Uhr, mit Bruder",
+      0
+     ],
+     [
+      "Abends in seiner Wohnung",
+      1
+     ],
+     [
+      "Vor dem Supermarkt, mittags",
+      0
+     ],
+     [
+      "Ins Auto steigen, kurz testen",
+      1
+     ]
+    ],
+    "tip": "Sind andere Leute da, und weiß jemand Bescheid?",
+    "why": "Genau. Kein Verkauf ist ein Risiko wert."
+   }
+  }
+ },
+ "en": {
+  "title": "The first contact",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Your first *message is here. ^1:Mia asks: _still _available?",
+    0.55
+   ],
+   [
+    "b",
+    "Good answers are ^1:*fast, ^2:*friendly and end with a ^3:#question.",
+    0.55
+   ],
+   [
+    "c",
+    "Then comes: ^1:*lowest price? | Know your ^2:#limit before you answer.",
+    0.55
+   ],
+   [
+    "d",
+    "A *no is normal. ^1:Stay _friendly. | The ^2:#next one will come.",
+    0.55
+   ],
+   [
+    "e",
+    "Meet strangers only ^1:in *public, ^2:in *daylight and ^3:never *alone. | Under eighteen,=18, your ^4:_parents know about it.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What do you write back?",
+    "right": "Yes! Pick up or ship?",
+    "wrong": [
+     "Yes.",
+     "Who wants to know?"
+    ],
+    "tip": "Make the next step easy for her.",
+    "why": "Friendly, and it moves right on.",
+    "who": "Mia",
+    "msg": "Hi, is the jacket still available?"
+   },
+   "t2": {
+    "q": "Your goal: €18. Your limit: €15. What do you answer?",
+    "right": "For €17 it is yours.",
+    "wrong": [
+     "Okay, €5 then.",
+     "How rude! Forget it."
+    ],
+    "tip": "Leave room to haggle, but stay above your limit.",
+    "why": "Strong. A calm counter-offer, and you still have room.",
+    "who": "Mia",
+    "msg": "Lowest price? I'll give €5."
+   },
+   "t3": {
+    "q": "Good idea for the handover?",
+    "left": "Safe",
+    "right": "Better not",
+    "cards": [
+     [
+      "Station, 3 pm, with my brother",
+      0
+     ],
+     [
+      "At his flat in the evening",
+      1
+     ],
+     [
+      "Outside the supermarket at noon",
+      0
+     ],
+     [
+      "Get in the car for a quick test",
+      1
+     ]
+    ],
+    "tip": "Are other people around, and does someone know?",
+    "why": "Exactly. No sale is worth a risk."
+   }
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Eigene Motive",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Eine bekannte *Figur aufs Shirt? ^1:Geht *schnell. | ^2:Und wird ^3:#richtig~teuer.",
+    0.55
+   ],
+   [
+    "b",
+    "Drei Dinge sind ^1:*tabu: ^2:*Marken, ^3:*Figuren, ^4:_fremde _Sprüche _und _Liedtexte.",
+    0.55
+   ],
+   [
+    "c",
+    "Sicher ist: ^1:*selbst *gezeichnet, ^2:*selbst *geschrieben ^3:oder mit _Lizenz _für _Verkauf.",
+    0.55
+   ],
+   [
+    "d",
+    "*KI-Bilder? ^1:Prüf die *Regeln vom Programm. | ^2:Und *nie: ^3:im Stil einer _bekannten _Figur.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Darfst du das drucken?",
+    "left": "Ja",
+    "right": "Nein",
+    "cards": [
+     [
+      "Eigene Zeichnung vom Hecht",
+      0
+     ],
+     [
+      "Logo einer Sportmarke, leicht verändert",
+      1
+     ],
+     [
+      "Eigener Spruch über Kaffee",
+      0
+     ],
+     [
+      "Zeile aus einem Popsong",
+      1
+     ]
+    ],
+    "tip": "Hast du es wirklich selbst erfunden?",
+    "why": "Sauber. Leicht verändert reicht nicht."
+   },
+   "t2": {
+    "q": "Du findest ein schönes Bild im Netz, ohne Angaben. Was tust du?",
+    "right": "Nicht nutzen, selbst zeichnen",
+    "wrong": [
+     "Nutzen, steht ja nichts dabei",
+     "Farbe ändern und nutzen"
+    ],
+    "tip": "Kein Hinweis heißt nicht: erlaubt.",
+    "why": "Genau. Jedes Bild gehört jemandem."
+   }
+  }
+ },
+ "en": {
+  "title": "Own designs",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "A famous *character on a shirt? ^1:That is *quick. | ^2:And gets ^3:#really~expensive.",
+    0.55
+   ],
+   [
+    "b",
+    "Three things are ^1:*off *limits: ^2:*brands, ^3:*characters, ^4:_other _people's _quotes _and _lyrics.",
+    0.55
+   ],
+   [
+    "c",
+    "Safe is: ^1:*drawn *yourself, ^2:*written *yourself ^3:or with a _licence _to _sell.",
+    0.55
+   ],
+   [
+    "d",
+    "*AI pictures? ^1:Check the *rules of the tool. | ^2:And *never: ^3:in the style of a _famous _character.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "May you print this?",
+    "left": "Yes",
+    "right": "No",
+    "cards": [
+     [
+      "Your own drawing of a pike",
+      0
+     ],
+     [
+      "A sports logo, slightly changed",
+      1
+     ],
+     [
+      "Your own line about coffee",
+      0
+     ],
+     [
+      "A line from a pop song",
+      1
+     ]
+    ],
+    "tip": "Did you really invent it yourself?",
+    "why": "Clean. Slightly changed is not enough."
+   },
+   "t2": {
+    "q": "You find a nice picture online, no details. What do you do?",
+    "right": "Don't use it, draw my own",
+    "wrong": [
+     "Use it, nothing says I can't",
+     "Change the colour and use it"
+    ],
+    "tip": "No notice does not mean allowed.",
+    "why": "Exactly. Every picture belongs to someone."
+   }
+  }
+ }
+}

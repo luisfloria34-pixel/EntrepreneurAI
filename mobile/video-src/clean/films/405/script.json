@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Eltern informieren",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Eltern sehen die Stunde *nicht. | ^1:Ohne *Nachricht fragen sie sich: ^2:_Bringt _das _was?",
+    0.55
+   ],
+   [
+    "b",
+    "Schreib nach *vier=4 Stunden ^1:_drei=3 *Sätze: ^2:Was *klappt. ^3:Was noch *hakt. ^4:Was *kommt.",
+    0.55
+   ],
+   [
+    "c",
+    "Versprich *nie eine Note. | ^1:Die Note schreibt ^2:*Tim. Du hilfst beim ^3:_Üben.",
+    0.55
+   ],
+   [
+    "d",
+    "Lob *vor den Eltern, ^1:aber *konkret: | ^2:Er hat heute _nicht _aufgegeben.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher Stand ist gut?",
+    "right": "Brüche klappen, Textaufgaben üben wir.",
+    "wrong": [
+     "Läuft super, keine Sorge!",
+     "Tim ist leider nicht so schlau."
+    ],
+    "tip": "Welcher Satz sagt etwas Genaues?",
+    "why": "Genau. Ehrlich, freundlich, mit Plan."
+   },
+   "t2": {
+    "q": "Der Vater fragt: Schafft er eine Zwei? Was sagst du?",
+    "right": "Das kann ich nicht versprechen. Er holt auf.",
+    "wrong": [
+     "Klar, garantiert!",
+     "Eher nicht, vergessen Sie es."
+    ],
+    "tip": "Was weißt du sicher?",
+    "why": "Richtig. Ehrlichkeit hält länger als Hoffnung."
+   }
+  }
+ },
+ "en": {
+  "title": "Update parents",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Parents *don't see the lesson. | ^1:Without a *message they wonder: ^2:_is _it _working?",
+    0.55
+   ],
+   [
+    "b",
+    "After *four=4 lessons write ^1:_three=3 *sentences: ^2:what *works. ^3:What is *stuck. ^4:What *comes next.",
+    0.55
+   ],
+   [
+    "c",
+    "*Never promise a mark. | ^1:The mark is up to ^2:*Tim. You help him ^3:_practise.",
+    0.55
+   ],
+   [
+    "d",
+    "Praise him *in front of the parents, ^1:but be *specific: | ^2:today he _did _not _give _up.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which update is good?",
+    "right": "Fractions work, we practise word problems.",
+    "wrong": [
+     "Going great, don't worry!",
+     "Tim is sadly not that bright."
+    ],
+    "tip": "Which one says something precise?",
+    "why": "Exactly. Honest, friendly, with a plan."
+   },
+   "t2": {
+    "q": "The father asks: will he get a B? What do you say?",
+    "right": "I can't promise. He is catching up.",
+    "wrong": [
+     "Sure, guaranteed!",
+     "Not likely, forget it."
+    ],
+    "tip": "What do you know for sure?",
+    "why": "Right. Honesty lasts longer than hope."
+   }
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Produktseite",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Online kann *keiner blättern. | ^1:Also *zeig, ^2:was _drin _ist.",
+    0.55
+   ],
+   [
+    "b",
+    "Die Seite braucht: ^1:*Ergebnis, ^2:*Vorschau, ^3:*Inhalt, ^4:_Preis _und _Format.",
+    0.55
+   ],
+   [
+    "c",
+    "Tricks wie ^1:*falsche *Countdowns oder ^2:*erfundene *Sterne ^3:sind #verboten.",
+    0.55
+   ],
+   [
+    "d",
+    "Sag auch, für *wen es ^1:#nicht passt. | ^2:Das spart _Rückgaben ^3:und schafft *Vertrauen.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welche Überschrift verkauft besser?",
+    "right": "Prüfungswoche planen in 10 Minuten",
+    "wrong": [
+     "PDF-Datei, 1 Seite, 300 dpi",
+     "Der beste Planer der Welt!!!"
+    ],
+    "tip": "Was hat der Käufer davon?",
+    "why": "Genau. Erst das Ergebnis, dann die Technik."
+   },
+   "t2": {
+    "q": "Ehrlich oder Trick?",
+    "left": "Ehrlich",
+    "right": "Trick",
+    "cards": [
+     [
+      "Drei echte Vorschaubilder",
+      0
+     ],
+     [
+      "Timer, der neu startet",
+      1
+     ],
+     [
+      "Rabatt bis Sonntag, wirklich",
+      0
+     ],
+     [
+      "1.000 Käufer, dabei sind es 4",
+      1
+     ]
+    ],
+    "tip": "Würdest du es deiner Schwester so erzählen?",
+    "why": "Sauber. Wer ehrlich verkauft, verkauft zweimal."
+   }
+  }
+ },
+ "en": {
+  "title": "Product page",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Online *nobody can flip through it. | ^1:So *show ^2:what is _inside.",
+    0.55
+   ],
+   [
+    "b",
+    "The page needs: ^1:*result, ^2:*preview, ^3:*contents, ^4:_price _and _format.",
+    0.55
+   ],
+   [
+    "c",
+    "Tricks like ^1:*fake *countdowns or ^2:*invented *stars ^3:are #illegal.",
+    0.55
+   ],
+   [
+    "d",
+    "Also say *who it is ^1:#not for. | ^2:That saves _refunds ^3:and builds *trust.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which headline sells better?",
+    "right": "Plan your exam week in 10 minutes",
+    "wrong": [
+     "PDF file, 1 page, 300 dpi",
+     "The best planner in the world!!!"
+    ],
+    "tip": "What does the buyer get out of it?",
+    "why": "Exactly. Result first, details second."
+   },
+   "t2": {
+    "q": "Honest or a trick?",
+    "left": "Honest",
+    "right": "Trick",
+    "cards": [
+     [
+      "Three real preview pictures",
+      0
+     ],
+     [
+      "A timer that restarts",
+      1
+     ],
+     [
+      "Discount until Sunday, for real",
+      0
+     ],
+     [
+      "1,000 buyers, but really 4",
+      1
+     ]
+    ],
+    "tip": "Would you tell your sister this?",
+    "why": "Clean. Sell honestly and you sell twice."
+   }
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Bien apprendre ici",
+  "lines": {
+   "a": "Bienvenue. Tu n’as encore rien besoin de savoir.",
+   "b": "Voici comment : regarder la vidéo, réfléchir avec, puis le faire soi-même.",
+   "c": "Sans répéter, on oublie vite. Court et souvent vaut mieux que long et une seule fois.",
+   "d": "Dix minutes par jour suffisent. L’appli te le rappelle. C’est parti."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qu’est-ce qui te fait vraiment progresser ?",
+    "right": "Essayer soi-même",
+    "wrong": [
+     "Seulement regarder",
+     "Tout apprendre par cœur"
+    ],
+    "tip": "Personne n’apprend le vélo en regardant.",
+    "why": "Exact. C’est pourquoi chaque vidéo finit par une petite mission."
+   },
+   "t2": {
+    "q": "Tu choisis une mauvaise réponse. C’est grave ?",
+    "right": "Non, j’apprends avec",
+    "wrong": [
+     "Oui, quelle honte",
+     "Oui, j’arrête"
+    ],
+    "tip": "Où les erreurs coûtent-elles moins qu’ici ?",
+    "why": "Oui. Ici, les erreurs ne coûtent rien. Dehors, si."
+   }
+  }
+ },
+ "es": {
+  "title": "Así aprendes bien",
+  "lines": {
+   "a": "Bienvenido. Todavía no tienes que saber nada.",
+   "b": "Funciona así: ver el vídeo, pensar con él y luego hacerlo tú.",
+   "c": "Sin repetir, se olvida rápido. Corto y a menudo gana a largo y una vez.",
+   "d": "Diez minutos al día bastan. La app te lo recuerda. Vamos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué te hace mejorar de verdad?",
+    "right": "Probarlo tú mismo",
+    "wrong": [
+     "Solo mirar",
+     "Aprender todo de memoria"
+    ],
+    "tip": "Nadie aprende a montar en bici mirando.",
+    "why": "Exacto. Por eso cada vídeo termina con una pequeña misión."
+   },
+   "t2": {
+    "q": "Tocas una respuesta mala. ¿Es grave?",
+    "right": "No, así aprendo",
+    "wrong": [
+     "Sí, qué vergüenza",
+     "Sí, lo dejo"
+    ],
+    "tip": "¿Dónde son más baratos los errores que aquí?",
+    "why": "Correcto. Aquí los errores no cuestan nada. Fuera sí."
+   }
+  }
+ },
+ "pt": {
+  "title": "Como aprender bem",
+  "lines": {
+   "a": "Bem-vindo. Você ainda não precisa saber nada.",
+   "b": "Funciona assim: ver o vídeo, pensar junto e depois fazer você mesmo.",
+   "c": "Sem repetir, a gente esquece rápido. Curto e sempre vence longo e uma vez.",
+   "d": "Dez minutos por dia bastam. O app lembra você. Vamos lá."
+  },
+  "tasks": {
+   "t1": {
+    "q": "O que faz você melhorar de verdade?",
+    "right": "Tentar você mesmo",
+    "wrong": [
+     "Só assistir",
+     "Decorar tudo"
+    ],
+    "tip": "Ninguém aprende a andar de bicicleta olhando.",
+    "why": "Exato. Por isso cada vídeo termina com uma pequena missão."
+   },
+   "t2": {
+    "q": "Você toca em uma resposta errada. Isso é ruim?",
+    "right": "Não, aprendo com isso",
+    "wrong": [
+     "Sim, que vergonha",
+     "Sim, eu paro"
+    ],
+    "tip": "Onde erros são mais baratos do que aqui?",
+    "why": "Certo. Aqui os erros não custam nada. Lá fora, sim."
+   }
+  }
+ }
+}

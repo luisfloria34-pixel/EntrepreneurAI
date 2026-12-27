@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Élargis la gamme",
+  "lines": {
+   "a": "Un porte-clés marche. Maintenant bougies, savon, sacs ? Doucement.",
+   "b": "Le nouveau qui utilise le même matériel et les mêmes outils est facile.",
+   "c": "Ou fais un lot : un à huit, trois à vingt. Un colis, plus de ventes.",
+   "d": "Ce qui ne se vend pas s’en va. Fais de la place aux meilleures ventes."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel ajout est le plus malin ?",
+    "right": "Marque-pages en chutes de bois",
+    "wrong": [
+     "Pulls tricotés",
+     "Crème maison"
+    ],
+    "tip": "Quel matériel as-tu déjà ?",
+    "why": "Exact. Même bois, même scie, nouveau produit."
+   },
+   "t2": {
+    "q": "Lot de trois à vingt euros. Coût : quatre euros pièce. Que reste-t-il ?",
+    "right": "8 €",
+    "wrong": [
+     "16 €",
+     "4 €"
+    ],
+    "tip": "Trois fois quatre font douze.",
+    "why": "Bravo. Huit au lieu de quatre, un seul colis."
+   }
+  }
+ },
+ "es": {
+  "title": "Amplía",
+  "lines": {
+   "a": "Un llavero se vende. ¿Ahora velas, jabón, bolsos? Despacio.",
+   "b": "Lo nuevo con el mismo material y las mismas herramientas es fácil.",
+   "c": "O haz un pack: uno a ocho, tres a veinte. Un paquete, más ingresos.",
+   "d": "Lo que no se vende, fuera. Haz sitio a lo más vendido."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué ampliación es más lista?",
+    "right": "Marcapáginas de restos de madera",
+    "wrong": [
+     "Jerséis de punto",
+     "Crema casera"
+    ],
+    "tip": "¿Qué material ya tienes?",
+    "why": "Exacto. Misma madera, misma sierra, nuevo producto."
+   },
+   "t2": {
+    "q": "Pack de tres por veinte euros. Coste: cuatro cada uno. ¿Qué queda?",
+    "right": "8 €",
+    "wrong": [
+     "16 €",
+     "4 €"
+    ],
+    "tip": "Tres por cuatro son doce.",
+    "why": "Muy bien. Ocho en vez de cuatro, un solo paquete."
+   }
+  }
+ },
+ "pt": {
+  "title": "Amplie",
+  "lines": {
+   "a": "Um chaveiro vende. Agora velas, sabonetes, bolsas? Devagar.",
+   "b": "O novo com o mesmo material e as mesmas ferramentas é fácil.",
+   "c": "Ou faça um kit: um por oito, três por vinte. Um pacote, mais receita.",
+   "d": "O que não vende sai. Abra espaço para os mais vendidos."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual ampliação é mais esperta?",
+    "right": "Marcadores de sobras de madeira",
+    "wrong": [
+     "Suéteres de tricô",
+     "Creme caseiro"
+    ],
+    "tip": "Que material você já tem?",
+    "why": "Exato. Mesma madeira, mesma serra, novo produto."
+   },
+   "t2": {
+    "q": "Kit de três por vinte euros. Custo: quatro cada. O que sobra?",
+    "right": "8 €",
+    "wrong": [
+     "16 €",
+     "4 €"
+    ],
+    "tip": "Três vezes quatro são doze.",
+    "why": "Muito bem. Oito em vez de quatro, um só pacote."
+   }
+  }
+ }
+}

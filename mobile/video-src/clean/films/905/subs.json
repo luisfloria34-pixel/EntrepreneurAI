@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Vends en sécurité",
+  "lines": {
+   "a": "Je paie tout de suite ! Clique juste sur ce lien. Stop.",
+   "b": "Trois arnaques : faux lien, trop payé, paiement entre amis sans protection.",
+   "c": "Reste dans l’appli : chat, paiement, envoi. Là, tu es protégé.",
+   "d": "Tu as cliqué ? Préviens tes parents, appelle la banque, change le mot de passe. N’aie pas honte."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Normal ou arnaque ?",
+    "left": "Normal",
+    "right": "Arnaque",
+    "cards": [
+     "La veste est encore là ?",
+     "Payé 50 € de trop, renvoie",
+     "Tu descends à 18 € ?",
+     "Mon coursier veut ta carte"
+    ],
+    "tip": "Un vrai acheteur demande-t-il ça ?",
+    "why": "Exact. Négocier oui, demander des données non."
+   },
+   "t2": {
+    "q": "Il écrit : paie entre amis, sans frais ! Que dis-tu ?",
+    "right": "Non, seulement avec protection",
+    "wrong": [
+     "D’accord, deux euros gagnés",
+     "D’accord, mais vite"
+    ],
+    "tip": "Et si rien n’arrive ?",
+    "why": "Bravo. Deux euros valent mieux que tout perdre."
+   }
+  }
+ },
+ "es": {
+  "title": "Vende seguro",
+  "lines": {
+   "a": "¡Pago ya! Solo haz clic en este enlace. Alto.",
+   "b": "Tres trucos: enlace falso, pago de más, pago entre amigos sin protección.",
+   "c": "Quédate en la app: chat, pago, envío. Ahí estás protegido.",
+   "d": "¿Hiciste clic? Dilo a tus padres, llama al banco, cambia la contraseña. No te avergüences."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Normal o estafa?",
+    "left": "Normal",
+    "right": "Estafa",
+    "cards": [
+     "¿Sigue la chaqueta?",
+     "Pagué 50 € de más, devuélvelos",
+     "¿Lo bajas a 18 €?",
+     "Mi mensajero necesita tu tarjeta"
+    ],
+    "tip": "¿Un comprador real pediría eso?",
+    "why": "Exacto. Regatear sí, pedir datos no."
+   },
+   "t2": {
+    "q": "Escribe: paga como amigos, ¡sin comisión! ¿Qué dices?",
+    "right": "No, solo con protección",
+    "wrong": [
+     "Claro, ahorro dos euros",
+     "Vale, pero rápido"
+    ],
+    "tip": "¿Y si no llega nada?",
+    "why": "Muy bien. Dos euros cuestan menos que perderlo todo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Venda seguro",
+  "lines": {
+   "a": "Pago agora! Só clique neste link. Pare.",
+   "b": "Três golpes: link falso, pagou a mais, pagamento entre amigos sem proteção.",
+   "c": "Fique no app: chat, pagamento, envio. Lá você está protegido.",
+   "d": "Clicou? Conte aos pais, ligue para o banco, troque a senha. Não tenha vergonha."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Normal ou golpe?",
+    "left": "Normal",
+    "right": "Golpe",
+    "cards": [
+     "A jaqueta ainda está aí?",
+     "Paguei 50 € a mais, devolva",
+     "Faz por 18 €?",
+     "Meu entregador precisa do seu cartão"
+    ],
+    "tip": "Um comprador real pediria isso?",
+    "why": "Exato. Pechinchar sim, pedir dados não."
+   },
+   "t2": {
+    "q": "Ele escreve: pague como amigos, sem taxa! O que diz?",
+    "right": "Não, só com proteção",
+    "wrong": [
+     "Claro, poupo dois euros",
+     "Ok, mas rápido"
+    ],
+    "tip": "E se nada chegar?",
+    "why": "Muito bem. Dois euros custam menos que perder tudo."
+   }
+  }
+ }
+}

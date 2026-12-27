@@ -1,0 +1,156 @@
+{
+ "de": {
+  "title": "Dein Angebot",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Auf diese Anzeige schreibt #niemand: | ^1:Verkaufe *Sachen.",
+    0.55
+   ],
+   [
+    "b",
+    "Ein gutes Angebot sagt *vier Dinge: ^1:*Was, ^2:*Zustand, ^3:*Preis, ^4:_Übergabe.",
+    0.55
+   ],
+   [
+    "c",
+    "Käufer tippen ^1:*genaue *Wörter in die Suche. | Die gehören in deinen ^2:#Titel.",
+    0.55
+   ],
+   [
+    "d",
+    "Zeig *Fehler ^1:_offen. | Das schafft Vertrauen und spart ^2:#Ärger.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Gehört das in die Anzeige?",
+    "left": "Rein",
+    "right": "Raus",
+    "cards": [
+     [
+      "Jeansjacke Herren, M, blau",
+      0
+     ],
+     [
+      "Schönes Teil!!!",
+      1
+     ],
+     [
+      "Kleiner Fleck am Ärmel",
+      0
+     ],
+     [
+      "Ich bin 1,75 m groß",
+      1
+     ],
+     [
+      "22 €, Versand möglich",
+      0
+     ]
+    ],
+    "tip": "Hilft das dem Käufer beim Entscheiden?",
+    "why": "Sauber. Alles Wichtige, nichts Überflüssiges."
+   },
+   "t2": {
+    "q": "Welchen Titel findet man?",
+    "right": "Jeansjacke Herren M blau",
+    "wrong": [
+     "Tolles Teil, fast wie neu!",
+     "Schau mal rein, lohnt sich"
+    ],
+    "tip": "Was würdest du selbst in die Suche tippen?",
+    "why": "Genau diese Wörter tippen Käufer ein."
+   },
+   "t3": {
+    "q": "Du entdeckst noch ein Loch in der Tasche. Was tust du?",
+    "right": "Foto machen und dazuschreiben",
+    "wrong": [
+     "Erst sagen, wenn er fragt",
+     "Loch im Bild wegmachen"
+    ],
+    "tip": "Er sieht es spätestens zu Hause.",
+    "why": "Stark. Ehrlich verkauft sich besser und bleibt verkauft."
+   }
+  }
+ },
+ "en": {
+  "title": "Your offer",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "#Nobody answers this ad: | ^1:Selling *stuff.",
+    0.55
+   ],
+   [
+    "b",
+    "A good offer says *four things: ^1:*what, ^2:*condition, ^3:*price, ^4:_handover.",
+    0.55
+   ],
+   [
+    "c",
+    "Buyers type ^1:*exact *words into the search. | They belong in your ^2:#title.",
+    0.55
+   ],
+   [
+    "d",
+    "Show *flaws ^1:_openly. | That builds trust and saves ^2:#trouble.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Does this belong in the ad?",
+    "left": "In",
+    "right": "Out",
+    "cards": [
+     [
+      "Denim jacket, men, M, blue",
+      0
+     ],
+     [
+      "Nice thing!!!",
+      1
+     ],
+     [
+      "Small stain on the sleeve",
+      0
+     ],
+     [
+      "I am 1.75 m tall",
+      1
+     ],
+     [
+      "€22, shipping possible",
+      0
+     ]
+    ],
+    "tip": "Does it help the buyer decide?",
+    "why": "Clean. Everything important, nothing extra."
+   },
+   "t2": {
+    "q": "Which title gets found?",
+    "right": "Denim jacket men M blue",
+    "wrong": [
+     "Great piece, almost new!",
+     "Take a look, worth it"
+    ],
+    "tip": "What would you type into the search?",
+    "why": "Buyers type exactly those words."
+   },
+   "t3": {
+    "q": "You find a hole in the pocket. What do you do?",
+    "right": "Take a photo and mention it",
+    "wrong": [
+     "Say it only when asked",
+     "Edit the hole out"
+    ],
+    "tip": "He will see it at home at the latest.",
+    "why": "Strong. Honest sells better and stays sold."
+   }
+  }
+ }
+}

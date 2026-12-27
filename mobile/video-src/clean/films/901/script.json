@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Eigenes zuerst",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Dein *Schrank ist ein ^1:_Lager. | *Kostenlos ^2:und #ohne~Risiko.",
+    0.55
+   ],
+   [
+    "b",
+    "Frag bei jedem Teil: ^1:Seit *einem *Jahr nicht benutzt? ^2:*Funktioniert es? ^3:_Gehört es *mir?",
+    0.55
+   ],
+   [
+    "c",
+    "Du übst dabei *alles: ^1:*Foto, ^2:*Text, ^3:*Verhandeln, ^4:_Verpacken.",
+    0.55
+   ],
+   [
+    "d",
+    "Vom *ersten *Geld ^1:gibst du *nicht *alles aus. | ^2:Das ist dein ^3:_Startkapital.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Damit starten?",
+    "left": "Ja",
+    "right": "Nein",
+    "cards": [
+     [
+      "Mein altes Skateboard",
+      0
+     ],
+     [
+      "Papas Uhr aus der Schublade",
+      1
+     ],
+     [
+      "Zu kleine Winterjacke",
+      0
+     ],
+     [
+      "20 Handyhüllen auf Kredit",
+      1
+     ]
+    ],
+    "tip": "Gehört es dir, und kostet es dich nichts?",
+    "why": "Genau. Erst fragen, dann verkaufen. Auch zu Hause."
+   },
+   "t2": {
+    "q": "Du hast 35 € verdient. Was ist der klügste nächste Schritt?",
+    "right": "Ein Teil für 10 € testen",
+    "wrong": [
+     "Alles in ein Teil stecken",
+     "100 € dazu leihen"
+    ],
+    "tip": "Was, wenn es keiner will?",
+    "why": "Stark. Klein testen, Rest behalten."
+   }
+  }
+ },
+ "en": {
+  "title": "Own things first",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Your *wardrobe is a ^1:_warehouse. | *Free ^2:and #without~risk.",
+    0.55
+   ],
+   [
+    "b",
+    "Ask about each item: ^1:unused for *a *year? ^2:Does it *work? ^3:_Is it *mine?",
+    0.55
+   ],
+   [
+    "c",
+    "You practise *everything: ^1:*photo, ^2:*text, ^3:*haggling, ^4:_packing.",
+    0.55
+   ],
+   [
+    "d",
+    "*Don't spend ^1:all of the *first *money. | ^2:It is your ^3:_starting _capital.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Start with this?",
+    "left": "Yes",
+    "right": "No",
+    "cards": [
+     [
+      "My old skateboard",
+      0
+     ],
+     [
+      "Dad's watch from the drawer",
+      1
+     ],
+     [
+      "Winter jacket, too small",
+      0
+     ],
+     [
+      "20 phone cases on credit",
+      1
+     ]
+    ],
+    "tip": "Is it yours, and does it cost nothing?",
+    "why": "Exactly. Ask first, then sell. At home too."
+   },
+   "t2": {
+    "q": "You made €35. What is the smartest next step?",
+    "right": "Test one item for €10",
+    "wrong": [
+     "Put it all into one item",
+     "Borrow another €100"
+    ],
+    "tip": "What if nobody wants it?",
+    "why": "Strong. Test small, keep the rest."
+   }
+  }
+ }
+}

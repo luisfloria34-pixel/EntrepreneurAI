@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Bewertung sammeln",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Eine echte *Stimme wiegt mehr als ^1:_zehn=10 *Versprechen.",
+    0.55
+   ],
+   [
+    "b",
+    "Frag nach dem *Ergebnis: ^1:Was ist jetzt _anders? | Nicht nur: ^2:War es gut?",
+    0.55
+   ],
+   [
+    "c",
+    "Dann hol dir die ^1:_Erlaubnis: | ^2:*Name, ^3:*Satz, ^4:*Ort, wo er steht.",
+    0.55
+   ],
+   [
+    "d",
+    "Nie *erfinden, nie *verändern. | ^1:Das ist in der EU ^2:#verboten und kostet _Vertrauen.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher Satz verkauft am besten für dich?",
+    "right": "Gäste finden die Preise jetzt sofort.",
+    "wrong": [
+     "War super, gerne wieder!",
+     "Netter Kontakt, alles gut."
+    ],
+    "tip": "Wo steht, was sich geändert hat?",
+    "why": "Genau. Ein Ergebnis kann sich jeder vorstellen."
+   },
+   "t2": {
+    "q": "Okay oder nicht?",
+    "left": "Okay",
+    "right": "Nicht okay",
+    "cards": [
+     [
+      "Echtes Zitat mit Erlaubnis",
+      0
+     ],
+     [
+      "Freund schreibt als Kunde",
+      1
+     ],
+     [
+      "Satz schöner umschreiben",
+      1
+     ],
+     [
+      "Vorname und Laden nennen, gefragt",
+      0
+     ]
+    ],
+    "tip": "Hat ein echter Kunde das genau so gesagt?",
+    "why": "Sauber. So bleibt dein Name gut."
+   }
+  }
+ },
+ "en": {
+  "title": "Collect reviews",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "One real *voice weighs more than ^1:_ten=10 *promises.",
+    0.55
+   ],
+   [
+    "b",
+    "Ask about the *result: ^1:what is _different now? | Not just: ^2:was it good?",
+    0.55
+   ],
+   [
+    "c",
+    "Then get ^1:_permission: | ^2:*name, ^3:*quote, ^4:*where it will appear.",
+    0.55
+   ],
+   [
+    "d",
+    "Never *invent, never *change. | ^1:In the EU that is ^2:#illegal, and it costs _trust.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which sentence sells best for you?",
+    "right": "Guests now find the prices at once.",
+    "wrong": [
+     "Was great, any time again!",
+     "Nice contact, all good."
+    ],
+    "tip": "Which one says what changed?",
+    "why": "Exactly. Everyone can picture a result."
+   },
+   "t2": {
+    "q": "Okay or not?",
+    "left": "Okay",
+    "right": "Not okay",
+    "cards": [
+     [
+      "Real quote with permission",
+      0
+     ],
+     [
+      "Friend writes as a customer",
+      1
+     ],
+     [
+      "Rewriting the quote to sound nicer",
+      1
+     ],
+     [
+      "First name and shop, asked",
+      0
+     ]
+    ],
+    "tip": "Did a real customer say exactly that?",
+    "why": "Clean. That keeps your name good."
+   }
+  }
+ }
+}

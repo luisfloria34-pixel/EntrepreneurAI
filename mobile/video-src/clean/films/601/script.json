@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Problem zuerst",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Niemand *braucht eine Vorlage. | Leute brauchen ^1:_weniger _Stress ^2:in der *Prüfungswoche.",
+    0.55
+   ],
+   [
+    "b",
+    "Hör auf *Sätze wie: ^1:Ich vergesse *immer … ^2:Ich habe *keinen Überblick … | Das sind ^3:_Produktideen.",
+    0.55
+   ],
+   [
+    "c",
+    "Dann *prüf, ob es Geld wert ist: ^1:Was *machen sie heute? ^2:Was *kostet sie das? ^3:_Suchen sie schon danach?",
+    0.55
+   ],
+   [
+    "d",
+    "*Kopier keinen Bestseller. | ^1:Frag Käufer, was daran ^2:_fehlt.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Welcher Satz ist eine gute Produktidee?",
+    "right": "Ich verpasse ständig Abgaben.",
+    "wrong": [
+     "Lila ist meine Lieblingsfarbe.",
+     "Vorlagen sind gerade im Trend."
+    ],
+    "tip": "Wo tut es jemandem weh?",
+    "why": "Genau. Schmerz zuerst, Produkt danach."
+   },
+   "t2": {
+    "q": "Zeichen für Nachfrage?",
+    "left": "Ja",
+    "right": "Nein",
+    "cards": [
+     [
+      "Drei Leute fragen danach",
+      0
+     ],
+     [
+      "Mama findet es toll",
+      1
+     ],
+     [
+      "Sie zahlen schon für etwas Ähnliches",
+      0
+     ],
+     [
+      "Mir gefällt die Idee",
+      1
+     ]
+    ],
+    "tip": "Meinung oder Verhalten?",
+    "why": "Stark. Wer zahlt oder fragt, sagt die Wahrheit."
+   }
+  }
+ },
+ "en": {
+  "title": "Problem first",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Nobody *needs a template. | People need ^1:_less _stress ^2:in *exam *week.",
+    0.55
+   ],
+   [
+    "b",
+    "Listen for *lines like: ^1:I *always forget … ^2:I have *no overview … | Those are ^3:_product _ideas.",
+    0.55
+   ],
+   [
+    "c",
+    "Then *check if it is worth money: ^1:what do they *do today? ^2:What does it *cost them? ^3:Are they already _searching?",
+    0.55
+   ],
+   [
+    "d",
+    "*Don't copy a bestseller. | ^1:Ask buyers what it is ^2:_missing.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Which line is a good product idea?",
+    "right": "I keep missing deadlines.",
+    "wrong": [
+     "Purple is my favourite colour.",
+     "Templates are trendy right now."
+    ],
+    "tip": "Where does it hurt someone?",
+    "why": "Exactly. Pain first, product second."
+   },
+   "t2": {
+    "q": "A sign of demand?",
+    "left": "Yes",
+    "right": "No",
+    "cards": [
+     [
+      "Three people ask for it",
+      0
+     ],
+     [
+      "Mum thinks it's great",
+      1
+     ],
+     [
+      "They already pay for something similar",
+      0
+     ],
+     [
+      "I like the idea",
+      1
+     ]
+    ],
+    "tip": "Opinion or behaviour?",
+    "why": "Strong. People who pay or ask tell the truth."
+   }
+  }
+ }
+}

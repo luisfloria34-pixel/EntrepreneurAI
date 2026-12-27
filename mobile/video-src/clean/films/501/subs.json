@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Clients sans site",
+  "lines": {
+   "a": "Le coiffeur du coin. Tu le cherches en ligne. Rien.",
+   "b": "Cherche des commerces avec trois signes : pas de site, vieux horaires, beaucoup de clients.",
+   "c": "Que perd le commerce ? Celui qui ne trouve pas va chez le voisin.",
+   "d": "Note-en dix. Nom, problème, prochaine étape."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Une visite vaut-elle le coup ?",
+    "left": "Oui",
+    "right": "Non",
+    "cards": [
+     "Boulangerie pleine sans site",
+     "Chaîne avec équipe web",
+     "Peintre, site de 2009",
+     "Commerce qui ferme bientôt"
+    ],
+    "tip": "A-t-il des clients et un problème en ligne ?",
+    "why": "Exact. Bon commerce, mauvais site : ton client."
+   },
+   "t2": {
+    "q": "Comment abordes-tu le coiffeur ?",
+    "right": "En ligne, vous ouvrez le lundi. C’est vrai ?",
+    "wrong": [
+     "Il vous faut vite un site !",
+     "Je vends des sites. Intéressé ?"
+    ],
+    "tip": "Montre son problème, pas ton produit.",
+    "why": "Bravo. Maintenant, il veut en savoir plus."
+   }
+  }
+ },
+ "es": {
+  "title": "Sin web",
+  "lines": {
+   "a": "El peluquero de la esquina. Lo buscas en internet. Nada.",
+   "b": "Busca negocios con tres señales: sin web, horarios viejos, muchos clientes.",
+   "c": "¿Qué pierde la tienda? Quien no la encuentra va al vecino.",
+   "d": "Apunta diez. Nombre, problema, siguiente paso."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Vale la pena ir?",
+    "left": "Ir",
+    "right": "Dejar",
+    "cards": [
+     "Panadería llena sin web",
+     "Cadena con equipo web",
+     "Pintor, web de 2009",
+     "Tienda que cierra pronto"
+    ],
+    "tip": "¿Tiene clientes y un problema en la red?",
+    "why": "Exacto. Buen negocio, mala web: tu cliente."
+   },
+   "t2": {
+    "q": "¿Cómo le hablas al peluquero?",
+    "right": "En internet pone que abre los lunes. ¿Es así?",
+    "wrong": [
+     "¡Necesita una web ya!",
+     "Vendo webs. ¿Le interesa?"
+    ],
+    "tip": "Muestra su problema, no tu producto.",
+    "why": "Muy bien. Ahora quiere saber más."
+   }
+  }
+ },
+ "pt": {
+  "title": "Sem site",
+  "lines": {
+   "a": "O cabeleireiro da esquina. Você procura online. Nada.",
+   "b": "Procure negócios com três sinais: sem site, horários antigos, muitos clientes.",
+   "c": "O que a loja perde? Quem não acha vai ao vizinho.",
+   "d": "Anote dez. Nome, problema, próximo passo."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Vale uma visita?",
+    "left": "Ir",
+    "right": "Pular",
+    "cards": [
+     "Padaria cheia sem site",
+     "Rede com equipe web",
+     "Pintor, site de 2009",
+     "Loja que fecha mês que vem"
+    ],
+    "tip": "Tem clientes e um problema online?",
+    "why": "Exato. Bom negócio, site ruim: seu cliente."
+   },
+   "t2": {
+    "q": "Como você aborda o cabeleireiro?",
+    "right": "Online diz que abre às segundas. É verdade?",
+    "wrong": [
+     "Você precisa urgente de um site!",
+     "Vendo sites. Interessa?"
+    ],
+    "tip": "Mostre o problema dele, não o seu produto.",
+    "why": "Muito bem. Agora ele quer saber mais."
+   }
+  }
+ }
+}

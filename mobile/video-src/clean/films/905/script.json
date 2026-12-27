@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Sicher verkaufen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Ich *zahle *sofort! ^1:Klick nur auf *diesen *Link. | ^2:#Stopp.",
+    0.55
+   ],
+   [
+    "b",
+    "*Drei Tricks: ^1:*falscher *Link, ^2:*zu *viel *überwiesen, ^3:_Freunde-Zahlung _ohne _Schutz.",
+    0.55
+   ],
+   [
+    "c",
+    "Bleib *in der *App: ^1:*Chat, ^2:*Zahlung, ^3:*Versand. | ^4:Da bist du _geschützt.",
+    0.55
+   ],
+   [
+    "d",
+    "*Doch geklickt? ^1:*Sofort *Eltern sagen, ^2:*Bank anrufen, ^3:*Passwort ändern. | ^4:_Schäm dich nicht.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Normal oder Betrug?",
+    "left": "Normal",
+    "right": "Betrug",
+    "cards": [
+     [
+      "Ist die Jacke noch da?",
+      0
+     ],
+     [
+      "50 € zu viel gezahlt, schick zurück",
+      1
+     ],
+     [
+      "Kannst du bis 18 € runtergehen?",
+      0
+     ],
+     [
+      "Mein Kurier braucht deine Kartennummer",
+      1
+     ]
+    ],
+    "tip": "Fragt ein echter Käufer so etwas?",
+    "why": "Genau. Handeln ist normal, Daten verlangen nicht."
+   },
+   "t2": {
+    "q": "Er schreibt: Zahl als Freunde, spart Gebühren! Was sagst du?",
+    "right": "Nein, nur mit Käuferschutz",
+    "wrong": [
+     "Klar, zwei Euro gespart",
+     "Okay, aber beeil dich"
+    ],
+    "tip": "Was passiert, wenn nichts ankommt?",
+    "why": "Stark. Zwei Euro Gebühr sind billiger als alles verlieren."
+   }
+  }
+ },
+ "en": {
+  "title": "Sell safely",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "I'll *pay *right *away! ^1:Just click *this *link. | ^2:#Stop.",
+    0.55
+   ],
+   [
+    "b",
+    "*Three tricks: ^1:*fake *link, ^2:*paid *too *much, ^3:_friends _payment _without _protection.",
+    0.55
+   ],
+   [
+    "c",
+    "Stay *in the *app: ^1:*chat, ^2:*payment, ^3:*shipping. | ^4:There you are _protected.",
+    0.55
+   ],
+   [
+    "d",
+    "*Clicked anyway? ^1:Tell your *parents *now, ^2:call the *bank, ^3:change your *password. | ^4:_Don't be ashamed.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Normal or scam?",
+    "left": "Normal",
+    "right": "Scam",
+    "cards": [
+     [
+      "Is the jacket still available?",
+      0
+     ],
+     [
+      "Paid €50 too much, send it back",
+      1
+     ],
+     [
+      "Can you go down to €18?",
+      0
+     ],
+     [
+      "My courier needs your card number",
+      1
+     ]
+    ],
+    "tip": "Would a real buyer ask that?",
+    "why": "Exactly. Haggling is normal, asking for data is not."
+   },
+   "t2": {
+    "q": "He writes: pay as friends, saves fees! What do you say?",
+    "right": "No, only with buyer protection",
+    "wrong": [
+     "Sure, saves two euros",
+     "Okay, but hurry"
+    ],
+    "tip": "What if nothing arrives?",
+    "why": "Strong. A two-euro fee is cheaper than losing it all."
+   }
+  }
+ }
+}

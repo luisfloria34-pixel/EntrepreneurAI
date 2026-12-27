@@ -1,0 +1,95 @@
+{
+ "fr": {
+  "title": "Premier stand",
+  "lines": {
+   "a": "En ligne, tu ne sais pas pourquoi personne n’achète. Au stand, tu l’entends.",
+   "b": "Emporte : dix pièces, prix affiché, monnaie, carnet.",
+   "c": "Reste debout, souris, demande. Pas : je peux aider ? Mais : c’est pour qui ?",
+   "d": "Le soir, tu comptes : qu’a-t-on touché ? Acheté ? Demandé ?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Une femme prend le porte-clés. Que dis-tu ?",
+    "right": "C’est du vieux chêne. C’est pour qui ?",
+    "wrong": [
+     "Huit euros. Vous achetez ?",
+     "Rien, je regarde mon téléphone"
+    ],
+    "tip": "Une petite histoire et une question.",
+    "why": "Exact. On achète des histoires."
+   },
+   "t2": {
+    "q": "Neuf personnes demandent du bleu. Que fais-tu ?",
+    "right": "Cinq bleus pour samedi",
+    "wrong": [
+     "En commander deux cents",
+     "Ignorer, le rouge est mieux"
+    ],
+    "tip": "Teste leur souhait en petit.",
+    "why": "Bravo. Tester, puis produire."
+   }
+  }
+ },
+ "es": {
+  "title": "Primer puesto",
+  "lines": {
+   "a": "En internet no sabes por qué nadie compra. En el puesto lo oyes.",
+   "b": "Lleva: diez piezas, precio, cambio, libreta.",
+   "c": "De pie, sonríe, pregunta. No: ¿le ayudo? Sino: ¿para quién busca?",
+   "d": "Por la noche cuentas: ¿qué tocaron? ¿Qué compraron? ¿Qué pidieron?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Una mujer toma el llavero. ¿Qué dices?",
+    "right": "Es de roble viejo. ¿Para quién es?",
+    "wrong": [
+     "Ocho euros. ¿Lo compra?",
+     "Nada, miro el móvil"
+    ],
+    "tip": "Una pequeña historia y una pregunta.",
+    "why": "Exacto. La gente compra historias."
+   },
+   "t2": {
+    "q": "Nueve personas piden azul. ¿Qué haces?",
+    "right": "Cinco azules para el sábado",
+    "wrong": [
+     "Pedir doscientos azules",
+     "Ignorar, el rojo es mejor"
+    ],
+    "tip": "Prueba su deseo en pequeño.",
+    "why": "Muy bien. Primero probar, luego más."
+   }
+  }
+ },
+ "pt": {
+  "title": "Primeira banca",
+  "lines": {
+   "a": "Online você não sabe por que ninguém compra. Na barraca você ouve.",
+   "b": "Leve: dez peças, preço, troco, caderno.",
+   "c": "Em pé, sorria, pergunte. Não: posso ajudar? Mas: é para quem?",
+   "d": "À noite você conta: o que pegaram? O que compraram? O que pediram?"
+  },
+  "tasks": {
+   "t1": {
+    "q": "Uma mulher pega o chaveiro. O que você diz?",
+    "right": "É de carvalho antigo. É para quem?",
+    "wrong": [
+     "Oito euros. Vai levar?",
+     "Nada, olho o celular"
+    ],
+    "tip": "Uma pequena história e uma pergunta.",
+    "why": "Exato. Pessoas compram histórias."
+   },
+   "t2": {
+    "q": "Nove pessoas pedem azul. O que faz?",
+    "right": "Cinco azuis para sábado",
+    "wrong": [
+     "Pedir duzentos azuis",
+     "Ignorar, vermelho é mais bonito"
+    ],
+    "tip": "Teste o desejo em pequena escala.",
+    "why": "Muito bem. Primeiro testar, depois fazer mais."
+   }
+  }
+ }
+}

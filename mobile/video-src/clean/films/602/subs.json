@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Mini version",
+  "lines": {
+   "a": "Prévoir cinquante pages, construire trois mois, et personne n’en veut.",
+   "b": "Construis la plus petite chose qui aide déjà. Une page. Un après-midi.",
+   "c": "Supprime ce qui est joli mais pas nécessaire : couleurs, extras, pages bonus.",
+   "d": "Utilise-le toi-même. Une semaine. Tu sauras ce qui agace."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Version un ou plus tard ?",
+    "left": "Version 1",
+    "right": "Plus tard",
+    "cards": [
+     "Cases pour chaque jour",
+     "Douze couleurs",
+     "Place pour la tâche clé",
+     "Une appli en plus"
+    ],
+    "tip": "Est-ce utile sans ça ?",
+    "why": "Exact. Petit départ, vite apprendre."
+   },
+   "t2": {
+    "q": "Tu l’utilises trois jours, puis plus. Que veut dire ça ?",
+    "right": "Quelque chose est trop pénible",
+    "wrong": [
+     "Je suis paresseux",
+     "Les plans ne marchent jamais"
+    ],
+    "tip": "Tes acheteurs arrêteraient aussi.",
+    "why": "Bravo. Plus simple, pas plus joli."
+   }
+  }
+ },
+ "es": {
+  "title": "Mini versión",
+  "lines": {
+   "a": "Planear cincuenta páginas, construir tres meses, y nadie lo quiere.",
+   "b": "Construye lo mínimo que ya ayude. Una página. Una tarde.",
+   "c": "Quita lo bonito pero innecesario: colores, extras, páginas extra.",
+   "d": "Úsalo tú mismo. Una semana. Así sabes qué molesta."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Versión uno o después?",
+    "left": "Versión 1",
+    "right": "Después",
+    "cards": [
+     "Casillas por día",
+     "Doce colores",
+     "Espacio para la tarea clave",
+     "Una app aparte"
+    ],
+    "tip": "¿Ayuda sin eso?",
+    "why": "Exacto. Empieza pequeño, aprende rápido."
+   },
+   "t2": {
+    "q": "Lo usas tres días y paras. ¿Qué significa?",
+    "right": "Algo cuesta demasiado",
+    "wrong": [
+     "Soy vago",
+     "Los planes nunca funcionan"
+    ],
+    "tip": "Tus compradores también pararían.",
+    "why": "Muy bien. Más fácil, no más bonito."
+   }
+  }
+ },
+ "pt": {
+  "title": "Mini versão",
+  "lines": {
+   "a": "Planejar cinquenta páginas, construir três meses, e ninguém quer.",
+   "b": "Construa o mínimo que já ajude. Uma página. Uma tarde.",
+   "c": "Corte o que é bonito mas não necessário: cores, extras, páginas bônus.",
+   "d": "Use você mesmo. Por uma semana. Aí sabe o que incomoda."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Versão um ou depois?",
+    "left": "Versão 1",
+    "right": "Depois",
+    "cards": [
+     "Campos por dia",
+     "Doze cores",
+     "Espaço para a tarefa principal",
+     "Um app junto"
+    ],
+    "tip": "Ajuda sem isso?",
+    "why": "Exato. Comece pequeno, aprenda rápido."
+   },
+   "t2": {
+    "q": "Você usa três dias e para. O que isso significa?",
+    "right": "Algo dá trabalho demais",
+    "wrong": [
+     "Sou preguiçoso",
+     "Planos nunca funcionam"
+    ],
+    "tip": "Seus compradores também parariam.",
+    "why": "Muito bem. Mais fácil, não mais bonito."
+   }
+  }
+ }
+}

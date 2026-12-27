@@ -1,0 +1,144 @@
+{
+ "de": {
+  "title": "Zuverlässig liefern",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Talent ist gut. ^1:*Pünktlich ist ^2:_besser. | Denn darauf kann man ^3:#bauen.",
+    0.55
+   ],
+   [
+    "b",
+    "Drei Nachrichten reichen: ^1:*bestätigen, ^2:am Vortag *erinnern, ^3:danach _nachfragen.",
+    0.55
+   ],
+   [
+    "c",
+    "Du schaffst es nicht? ^1:Sag #sofort Bescheid. | Und nenn gleich einen ^2:_neuen _Termin.",
+    0.55
+   ],
+   [
+    "d",
+    "Mach ^1:*vorher und ^2:*nachher ein Foto. | Das zeigt deine Arbeit und ^3:_schützt dich.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Was schreibst du wann?",
+    "pairs": [
+     [
+      "Nach der Zusage",
+      "Termin bestätigen"
+     ],
+     [
+      "Am Vortag",
+      "Kurz erinnern"
+     ],
+     [
+      "Du kommst später",
+      "Neue Uhrzeit nennen"
+     ],
+     [
+      "Nach der Arbeit",
+      "Fragen, ob alles passt"
+     ]
+    ],
+    "tip": "Was will die Kundin in dem Moment wissen?",
+    "why": "Sauber. Wer schreibt, wirkt wie ein Profi."
+   },
+   "t2": {
+    "q": "Du bist krank. Um 10 Uhr wartet Frau Klein. Was schreibst du um 7?",
+    "right": "Ich bin krank. Passt Dienstag um 16 Uhr?",
+    "wrong": [
+     "Nichts. Sie merkt es ja um 10.",
+     "Mein Hund hat den Plan gefressen."
+    ],
+    "tip": "Früh, ehrlich, mit Lösung.",
+    "why": "Genau. Absagen ist okay. Verschwinden nicht."
+   },
+   "t3": {
+    "q": "Der Kunde sagt: Der Kratzer ist von dir! Was hilft jetzt?",
+    "right": "Mein Foto von vorher",
+    "wrong": [
+     "Lauter reden als er",
+     "Nicht mehr antworten"
+    ],
+    "tip": "Was beweist, wie es vorher aussah?",
+    "why": "Richtig. Ruhig zeigen, kurz klären, weitermachen."
+   }
+  }
+ },
+ "en": {
+  "title": "Deliver reliably",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Talent is good. ^1:Being *on *time is ^2:_better. | Because people can ^3:#count~on~it.",
+    0.55
+   ],
+   [
+    "b",
+    "Three messages are enough: ^1:*confirm, ^2:*remind the day before, ^3:_follow _up after.",
+    0.55
+   ],
+   [
+    "c",
+    "You can't make it? ^1:Say so #at~once. | And offer a ^2:_new _date right away.",
+    0.55
+   ],
+   [
+    "d",
+    "Take a photo ^1:*before and ^2:*after. | It shows your work and ^3:_protects you.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "What do you write when?",
+    "pairs": [
+     [
+      "After the yes",
+      "Confirm the date"
+     ],
+     [
+      "The day before",
+      "Send a short reminder"
+     ],
+     [
+      "You are late",
+      "Give the new time"
+     ],
+     [
+      "After the job",
+      "Ask if all is well"
+     ]
+    ],
+    "tip": "What does the customer want to know then?",
+    "why": "Clean. Writing makes you look like a pro."
+   },
+   "t2": {
+    "q": "You are ill. Ms Klein is waiting at 10. What do you write at 7?",
+    "right": "I am ill. Does Tuesday at 4 work?",
+    "wrong": [
+     "Nothing. She will notice at 10.",
+     "My dog ate the schedule."
+    ],
+    "tip": "Early, honest, with a solution.",
+    "why": "Exactly. Cancelling is okay. Vanishing is not."
+   },
+   "t3": {
+    "q": "The customer says: you made that scratch! What helps now?",
+    "right": "My photo from before",
+    "wrong": [
+     "Talking louder than him",
+     "Not answering any more"
+    ],
+    "tip": "What proves how it looked before?",
+    "why": "Right. Show it calmly, clear it up, move on."
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "fr": {
+  "title": "Échantillon",
+  "lines": {
+   "a": "À l’écran : parfait. Sur le t-shirt : trop sombre.",
+   "b": "Commande un exemplaire. Porte-le. Lave-le. Regarde encore.",
+   "c": "Vérifie quatre choses : couleur, taille, tissu, délai.",
+   "d": "L’exemplaire sert aussi pour les photos. Les vraies images battent tout montage."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Pourquoi commander ton propre t-shirt ?",
+    "right": "Pour trouver les défauts avant le client",
+    "wrong": [
+     "Pour simuler une vente",
+     "Parce que c’est amusant"
+    ],
+    "tip": "Qui le verrait en premier sinon ?",
+    "why": "Exact. Un exemplaire coûte moins que dix retours."
+   },
+   "t2": {
+    "q": "Vendre ou corriger ?",
+    "left": "Vendre",
+    "right": "Corriger",
+    "cards": [
+     "L’impression tient après trois lavages",
+     "Texte difficile à lire",
+     "Motif de travers",
+     "Couleurs comme prévu"
+    ],
+    "tip": "Paierais-tu pour ça ?",
+    "why": "Parfait. Ton œil est le dernier contrôle."
+   }
+  }
+ },
+ "es": {
+  "title": "Muestra",
+  "lines": {
+   "a": "En pantalla: perfecto. En la camiseta: demasiado oscuro.",
+   "b": "Pide una muestra. Póntela. Lávala. Mírala otra vez.",
+   "c": "Revisa cuatro cosas: color, talla, tela, plazo de entrega.",
+   "d": "La muestra es también tu modelo de fotos. Las imágenes reales ganan a cualquier montaje."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Por qué pides tu propia camiseta?",
+    "right": "Para ver fallos antes que el cliente",
+    "wrong": [
+     "Para que parezca una venta",
+     "Porque los paquetes molan"
+    ],
+    "tip": "¿Quién lo notaría primero si no?",
+    "why": "Exacto. Una muestra cuesta menos que diez devoluciones."
+   },
+   "t2": {
+    "q": "¿Vender o corregir?",
+    "left": "Vender",
+    "right": "Corregir",
+    "cards": [
+     "El estampado aguanta tres lavados",
+     "Texto casi ilegible",
+     "Diseño torcido",
+     "Colores como se planeó"
+    ],
+    "tip": "¿Pagarías tú por eso?",
+    "why": "Perfecto. Tu ojo es el último control."
+   }
+  }
+ },
+ "pt": {
+  "title": "Amostra",
+  "lines": {
+   "a": "Na tela: perfeito. Na camiseta: escuro demais.",
+   "b": "Peça uma amostra. Vista. Lave. Olhe de novo.",
+   "c": "Confira quatro coisas: cor, tamanho, tecido, prazo de entrega.",
+   "d": "A amostra também é sua modelo de fotos. Imagens reais vencem qualquer montagem."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Por que pedir sua própria camiseta?",
+    "right": "Para achar defeitos antes do cliente",
+    "wrong": [
+     "Para parecer uma venda",
+     "Porque pacotes são legais"
+    ],
+    "tip": "Quem perceberia primeiro?",
+    "why": "Exato. Uma amostra custa menos que dez devoluções."
+   },
+   "t2": {
+    "q": "Vender ou corrigir?",
+    "left": "Vender",
+    "right": "Corrigir",
+    "cards": [
+     "A estampa aguenta três lavagens",
+     "Texto quase ilegível",
+     "Estampa torta",
+     "Cores como planejado"
+    ],
+    "tip": "Você pagaria por isso?",
+    "why": "Perfeito. Seu olho é o último controle."
+   }
+  }
+ }
+}

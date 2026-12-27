@@ -1,0 +1,128 @@
+{
+ "de": {
+  "title": "Ehrlich beschreiben",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Top *Zustand! ^1:Beim Auspacken: ^2:*ein *Riss. | ^3:Der Käufer ist ^4:#sauer.",
+    0.55
+   ],
+   [
+    "b",
+    "Schreib *Mängel ^1:*genau: ^2:*wo, ^3:*wie *groß, ^4:_mit _Foto.",
+    0.55
+   ],
+   [
+    "c",
+    "*Wörter wie ^1:*super, ^2:*mega, ^3:*selten ^4:sagen #nichts.",
+    0.55
+   ],
+   [
+    "d",
+    "*Maße *sparen *Fragen: ^1:*Länge, ^2:*Breite, ^3:*Größe. | ^4:Und weniger _Rückgaben.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Du siehst den Riss vor dem Einstellen. Was tust du?",
+    "right": "Fotografieren und nennen",
+    "wrong": [
+     "Jacke so falten, dass man nichts sieht",
+     "Hoffen, dass es keiner merkt"
+    ],
+    "tip": "Er merkt es in zehn Sekunden.",
+    "why": "Genau. Ein gezeigter Fehler ist kein Streit."
+   },
+   "t2": {
+    "q": "Hilft dem Käufer oder leer?",
+    "left": "Hilft",
+    "right": "Leer",
+    "cards": [
+     [
+      "Ärmellänge 62 cm",
+      0
+     ],
+     [
+      "Ein absolutes Must-have",
+      1
+     ],
+     [
+      "Akku hält noch 5 Stunden",
+      0
+     ],
+     [
+      "Schnell sein lohnt sich!",
+      1
+     ]
+    ],
+    "tip": "Kann man es nachmessen?",
+    "why": "Sauber. Fakten verkaufen leiser, aber besser."
+   }
+  }
+ },
+ "en": {
+  "title": "Describe honestly",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Top *condition! ^1:When unpacking: ^2:*a *tear. | ^3:The buyer is ^4:#angry.",
+    0.55
+   ],
+   [
+    "b",
+    "Describe *flaws ^1:*exactly: ^2:*where, ^3:*how *big, ^4:_with _a _photo.",
+    0.55
+   ],
+   [
+    "c",
+    "*Words like ^1:*super, ^2:*mega, ^3:*rare ^4:say #nothing.",
+    0.55
+   ],
+   [
+    "d",
+    "*Measurements *save *questions: ^1:*length, ^2:*width, ^3:*size. | ^4:And fewer _returns.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "You see the tear before listing. What do you do?",
+    "right": "Photograph and mention it",
+    "wrong": [
+     "Fold the jacket to hide it",
+     "Hope nobody notices"
+    ],
+    "tip": "He'll notice in ten seconds.",
+    "why": "Exactly. A flaw you show is no argument."
+   },
+   "t2": {
+    "q": "Helps the buyer or empty?",
+    "left": "Helps",
+    "right": "Empty",
+    "cards": [
+     [
+      "Sleeve length 62 cm",
+      0
+     ],
+     [
+      "An absolute must-have",
+      1
+     ],
+     [
+      "Battery still lasts 5 hours",
+      0
+     ],
+     [
+      "Be quick!",
+      1
+     ]
+    ],
+    "tip": "Can you measure it?",
+    "why": "Clean. Facts sell quietly, but better."
+   }
+  }
+ }
+}

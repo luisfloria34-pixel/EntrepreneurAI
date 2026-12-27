@@ -1,0 +1,90 @@
+{
+ "de": {
+  "title": "Kosten kennen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Material ^1:*zwei~Euro.=2~€. Verkauf ^2:*acht.=8~€. | ^3:Sechs~Euro=6~€ *Gewinn? ^4:#Falsch.",
+    0.55
+   ],
+   [
+    "b",
+    "Dazu kommen: ^1:*Verpackung *eins,=1~€, ^2:*Gebühr *eins,=1~€, ^3:*dreißig=30 Minuten *Arbeit.",
+    0.55
+   ],
+   [
+    "c",
+    "Vier~Euro=4~€ für eine ^1:*halbe *Stunde. | ^2:Das sind ^3:_acht~Euro=8~€ pro *Stunde.",
+    0.55
+   ],
+   [
+    "d",
+    "*Drei Hebel: ^1:*Preis hoch, ^2:*Material günstiger, ^3:_zehn=10 _auf _einmal machen.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Vier Euro bleiben, du brauchst dreißig Minuten. Stundenlohn?",
+    "right": "8 €",
+    "wrong": [
+     "4 €",
+     "12 €"
+    ],
+    "tip": "In einer Stunde schaffst du zwei.",
+    "why": "Genau. Jetzt weißt du, ob sich dein Preis lohnt."
+   },
+   "t2": {
+    "q": "Vier Euro Kosten pro Stück. In einer Stunde schaffst du drei. Welcher Verkaufspreis bringt mindestens fünfzehn Euro pro Stunde?",
+    "low": "Das sind weniger als fünfzehn Euro.",
+    "tip": "Passt, aber weniger reicht schon.",
+    "why": "Neun Euro. Fünf Euro Gewinn, dreimal pro Stunde."
+   }
+  }
+ },
+ "en": {
+  "title": "Know costs",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "Material ^1:*two~euros.=€2. Price ^2:*eight.=€8. | ^3:Six~euros=€6 *profit? ^4:#Wrong.",
+    0.55
+   ],
+   [
+    "b",
+    "Add: ^1:*packaging *one,=€1, ^2:*fee *one,=€1, ^3:*thirty=30 minutes of *work.",
+    0.55
+   ],
+   [
+    "c",
+    "Four~euros=€4 for ^1:*half *an *hour. | ^2:That is ^3:_eight~euros=€8 an *hour.",
+    0.55
+   ],
+   [
+    "d",
+    "*Three levers: ^1:raise the *price, ^2:cheaper *material, ^3:_make _ten=10 _at _once.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Four euros left, thirty minutes of work. Hourly pay?",
+    "right": "€8",
+    "wrong": [
+     "€4",
+     "€12"
+    ],
+    "tip": "You make two in an hour.",
+    "why": "Exactly. Now you know if your price pays off."
+   },
+   "t2": {
+    "q": "Four euros cost per piece. You make three an hour. Which price brings at least fifteen euros an hour?",
+    "low": "That is less than fifteen euros.",
+    "tip": "Works, but less is enough.",
+    "why": "Nine euros. Five euros profit, three times an hour."
+   }
+  }
+ }
+}

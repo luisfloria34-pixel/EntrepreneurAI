@@ -1,0 +1,98 @@
+{
+ "de": {
+  "title": "Lernen aus Zahlen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Zehn=10 Motive online. ^1:Welches ist *gut? | ^2:Dein Bauch sagt *acht.=8. ^3:Die ^4:#Zahlen sagen *drei.=3.",
+    0.55
+   ],
+   [
+    "b",
+    "Schau auf *drei Zahlen: ^1:*gesehen, ^2:*angeklickt, ^3:_gekauft.",
+    0.55
+   ],
+   [
+    "c",
+    "Sie sagen dir, *wo es klemmt: | ^1:*Kein *Klick? ^2:Bild oder Titel. ^3:*Kein *Kauf? ^4:_Preis _oder _Text.",
+    0.55
+   ],
+   [
+    "d",
+    "Einmal im *Monat: ^1:*drei behalten, ^2:*drei verbessern, ^3:*drei _ersetzen.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "Tausend sehen es, kaum einer klickt. Was änderst du?",
+    "right": "Bild und Titel",
+    "wrong": [
+     "Den Umtausch-Text",
+     "Den Druckanbieter"
+    ],
+    "tip": "Was sieht man vor dem Klick?",
+    "why": "Genau. Du reparierst die Stelle, wo es klemmt."
+   },
+   "t2": {
+    "q": "Motiv 3 läuft super. Was kommt als Nächstes?",
+    "right": "Gleiche Idee auf Tasse und Mütze",
+    "wrong": [
+     "Komplett neue Zielgruppe",
+     "Motiv 8 noch mal versuchen"
+    ],
+    "tip": "Was wollen diese Leute offenbar?",
+    "why": "Stark. Bau aus, was schon zieht."
+   }
+  }
+ },
+ "en": {
+  "title": "Learn from numbers",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Ten=10 designs online. ^1:Which is *good? | ^2:Your gut says *eight.=8. ^3:The ^4:#numbers say *three.=3.",
+    0.55
+   ],
+   [
+    "b",
+    "Look at *three numbers: ^1:*seen, ^2:*clicked, ^3:_bought.",
+    0.55
+   ],
+   [
+    "c",
+    "They tell you *where it is stuck: | ^1:*no *click? ^2:Picture or title. ^3:*No *sale? ^4:_Price _or _text.",
+    0.55
+   ],
+   [
+    "d",
+    "Once a *month: ^1:keep *three, ^2:improve *three, ^3:_replace *three.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "t1": {
+    "q": "A thousand see it, hardly anyone clicks. What do you change?",
+    "right": "Picture and title",
+    "wrong": [
+     "The returns text",
+     "The print provider"
+    ],
+    "tip": "What do people see before the click?",
+    "why": "Exactly. You fix the spot where it is stuck."
+   },
+   "t2": {
+    "q": "Design 3 does great. What comes next?",
+    "right": "Same idea on a mug and cap",
+    "wrong": [
+     "A totally new group",
+     "Try design 8 again"
+    ],
+    "tip": "What do these people clearly want?",
+    "why": "Strong. Build on what already works."
+   }
+  }
+ }
+}

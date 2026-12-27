@@ -1,0 +1,137 @@
+{
+ "fr": {
+  "title": "Obtenir une recommandation",
+  "lines": {
+   "a": "Ton meilleur vendeur, ce n’est pas toi. C’est ton client satisfait.",
+   "b": "Pose une question précise : qui d’autre dans l’immeuble a des vitres sales ? Là, un nom lui vient.",
+   "c": "Un client en amène deux. Ces deux en amènent quatre. Tu grandis sans pub.",
+   "d": "Dis merci : un message, une petite remise, et sois sincère.",
+   "e": "Ça marche régulièrement ? Vérifie l’inscription et les impôts. Avant dix-huit ans, d’abord avec tes parents."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quelle question te donne un nom ?",
+    "right": "Qui d’autre ici a un vélo ?",
+    "wrong": [
+     "Vous connaissez quelqu’un ?",
+     "Vous me faites de la pub ?"
+    ],
+    "tip": "Avec quelle question vois-tu un visage ?",
+    "why": "Exact. Petite question, nom précis."
+   },
+   "t2": {
+    "q": "Correct ou pas ?",
+    "left": "Correct",
+    "right": "Pas correct",
+    "cards": [
+     "Demander un avis à une vraie cliente",
+     "Inventer un avis",
+     "3 € de remise en merci",
+     "Donner un numéro sans demander"
+    ],
+    "tip": "Tout le monde est au courant, et tout est vrai ?",
+    "why": "Parfait. Les faux avis sont interdits dans beaucoup de pays."
+   },
+   "t3": {
+    "q": "Elle dit : personne ne me vient. Et maintenant ?",
+    "right": "Pas de souci. Voici ma carte.",
+    "wrong": [
+     "Réfléchissez encore !",
+     "Alors je ne reviens plus."
+    ],
+    "tip": "Demander oui, insister non.",
+    "why": "Bravo. Reste aimable, et elle pensera à toi."
+   }
+  }
+ },
+ "es": {
+  "title": "Consigue una recomendación",
+  "lines": {
+   "a": "Tu mejor vendedor no eres tú. Es tu cliente contento.",
+   "b": "Pregunta algo concreto: ¿quién más en el edificio tiene ventanas sucias? Entonces se le ocurre alguien.",
+   "c": "Un cliente trae dos. Esos traen cuatro. Así creces sin publicidad.",
+   "d": "Di gracias: un mensaje, un pequeño descuento, y de corazón.",
+   "e": "¿Va con regularidad? Revisa el registro y los impuestos. Con menos de dieciocho, primero con tus padres."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué pregunta te da un nombre?",
+    "right": "¿Quién más aquí tiene bici?",
+    "wrong": [
+     "¿Conoce a alguien?",
+     "¿Me hace publicidad?"
+    ],
+    "tip": "¿Con cuál ves una cara enseguida?",
+    "why": "Exacto. Pregunta pequeña, nombre claro."
+   },
+   "t2": {
+    "q": "¿Justo o injusto?",
+    "left": "Justo",
+    "right": "Injusto",
+    "cards": [
+     "Pedir reseña a una clienta real",
+     "Inventar una reseña",
+     "3 € de descuento como gracias",
+     "Pasar un número sin permiso"
+    ],
+    "tip": "¿Todos lo saben y todo es verdad?",
+    "why": "Perfecto. Las reseñas falsas están prohibidas en muchos países."
+   },
+   "t3": {
+    "q": "Ella dice: no se me ocurre nadie. ¿Y ahora?",
+    "right": "Sin problema. Aquí está mi tarjeta.",
+    "wrong": [
+     "¡Piénselo otra vez!",
+     "Entonces no vuelvo."
+    ],
+    "tip": "Preguntar sí, presionar no.",
+    "why": "Muy bien. Sé amable y se acordará de ti."
+   }
+  }
+ },
+ "pt": {
+  "title": "Conseguir uma indicação",
+  "lines": {
+   "a": "Seu melhor vendedor não é você. É o seu cliente feliz.",
+   "b": "Pergunte algo concreto: quem mais no prédio tem janelas sujas? Aí ela lembra de alguém.",
+   "c": "Um cliente traz dois. Esses trazem quatro. Você cresce sem anúncio.",
+   "d": "Agradeça: uma mensagem, um pequeno desconto, com sinceridade.",
+   "e": "Está regular? Verifique registro e impostos. Com menos de dezoito, primeiro com seus pais."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual pergunta rende um nome?",
+    "right": "Quem mais aqui tem bicicleta?",
+    "wrong": [
+     "Conhece alguém?",
+     "Faz propaganda de mim?"
+    ],
+    "tip": "Com qual você vê um rosto na hora?",
+    "why": "Exato. Pergunta pequena, nome claro."
+   },
+   "t2": {
+    "q": "Justo ou injusto?",
+    "left": "Justo",
+    "right": "Injusto",
+    "cards": [
+     "Pedir avaliação a uma cliente real",
+     "Inventar uma avaliação",
+     "3 € de desconto como obrigado",
+     "Passar um número sem pedir"
+    ],
+    "tip": "Todos sabem e é tudo verdade?",
+    "why": "Perfeito. Avaliações falsas são proibidas em muitos países."
+   },
+   "t3": {
+    "q": "Ela diz: não lembro de ninguém. E agora?",
+    "right": "Sem problema. Aqui está meu cartão.",
+    "wrong": [
+     "Pense de novo!",
+     "Então não volto mais."
+    ],
+    "tip": "Perguntar sim, pressionar não.",
+    "why": "Muito bem. Seja gentil e ela vai lembrar de você."
+   }
+  }
+ }
+}

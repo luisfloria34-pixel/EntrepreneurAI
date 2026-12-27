@@ -1,0 +1,98 @@
+{
+ "fr": {
+  "title": "Début fort",
+  "lines": {
+   "a": "Salut tout le monde, aujourd’hui je vous montre… Parti. Balayé.",
+   "b": "Commence par le résultat, une question ou une erreur.",
+   "c": "Puis tiens la promesse. Vite. Chaque phrase mérite la suivante.",
+   "d": "Du putaclic ? Cliqué une fois, plus jamais. Ne promets que ce que tu montres."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Quel début te retient ?",
+    "right": "Trois euros, quatre personnes, dix minutes",
+    "wrong": [
+     "Salut, je suis de retour !",
+     "Avant tout : abonnez-vous"
+    ],
+    "tip": "Qu’est-ce que j’y gagne ?",
+    "why": "Exact. L’intérêt d’abord."
+   },
+   "t2": {
+    "q": "Ordonne le clip.",
+    "pairs": [
+     "Dîner pour 2 euros",
+     "Ingrédients en 3 secondes",
+     "Cuisson en accéléré",
+     "Assiette finie, un conseil"
+    ],
+    "tip": "D’abord intriguer, puis montrer.",
+    "why": "Parfait. Quinze secondes, rien de perdu."
+   }
+  }
+ },
+ "es": {
+  "title": "Inicio fuerte",
+  "lines": {
+   "a": "Hola a todos, hoy les enseño… Fuera. Deslizado.",
+   "b": "Empieza con el resultado, una pregunta o un error.",
+   "c": "Luego cumple la promesa. Rápido. Cada frase se gana la siguiente.",
+   "d": "¿Clickbait? Un clic y nunca más. Promete solo lo que enseñas."
+  },
+  "tasks": {
+   "t1": {
+    "q": "¿Qué inicio te engancha?",
+    "right": "Tres euros, cuatro personas, diez minutos",
+    "wrong": [
+     "¡Hola, he vuelto!",
+     "Antes de nada: suscríbete"
+    ],
+    "tip": "¿Qué gano en dos segundos?",
+    "why": "Exacto. El beneficio va primero."
+   },
+   "t2": {
+    "q": "Ordena el clip.",
+    "pairs": [
+     "Cena por 2 euros",
+     "Ingredientes en 3 segundos",
+     "Cocinar a cámara rápida",
+     "Plato listo, un consejo"
+    ],
+    "tip": "Primero intriga, luego muestra.",
+    "why": "Perfecto. Quince segundos, nada perdido."
+   }
+  }
+ },
+ "pt": {
+  "title": "Começo forte",
+  "lines": {
+   "a": "Oi pessoal, hoje vou mostrar… Foi. Passaram.",
+   "b": "Comece com o resultado, uma pergunta ou um erro.",
+   "c": "Depois cumpra a promessa. Rápido. Cada frase conquista a próxima.",
+   "d": "Clickbait? Um clique e nunca mais. Prometa só o que mostra."
+  },
+  "tasks": {
+   "t1": {
+    "q": "Qual começo prende você?",
+    "right": "Três euros, quatro pessoas, dez minutos",
+    "wrong": [
+     "Oi, voltei!",
+     "Antes de tudo: inscreva-se"
+    ],
+    "tip": "O que eu ganho em dois segundos?",
+    "why": "Exato. O benefício vem primeiro."
+   },
+   "t2": {
+    "q": "Ordene o clipe.",
+    "pairs": [
+     "Jantar por 2 euros",
+     "Ingredientes em 3 segundos",
+     "Cozinhar acelerado",
+     "Prato pronto, uma dica"
+    ],
+    "tip": "Primeiro intrigue, depois mostre.",
+    "why": "Perfeito. Quinze segundos, nada desperdiçado."
+   }
+  }
+ }
+}
