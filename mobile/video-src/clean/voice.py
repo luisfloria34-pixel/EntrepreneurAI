@@ -1,9 +1,15 @@
 # usage: voice.py <mission> [lang...] -> cache/<mission>.<lang>.json: track, word times and the spoken parts of the tasks
 import sys,json,re,difflib,os,hashlib,subprocess,base64,numpy as np,soundfile as sf,scipy.signal as ss
-from supertonic import TTS
-from faster_whisper import WhisperModel
 MS=sys.argv[1].split(',');LS=sys.argv[2:] or ['de','en']
-tts=TTS();st=tts.get_voice_style('M1');sr=tts.sample_rate;wm=WhisperModel('small',device='cpu',compute_type='int8');os.makedirs('cache/wav',exist_ok=True)
+sr=44100;tts=st=wm=None
+def load(): # slow to start, only needed for new sentences
+    global tts,st,wm
+    if tts:return
+    from supertonic import TTS
+    from faster_whisper import WhisperModel
+    tts=TTS();st=tts.get_voice_style('M1');wm=WhisperModel('small',device='cpu',compute_type='int8');assert tts.sample_rate==sr
+os.makedirs('cache/wav',exist_ok=True)
+TEMPO,GAP,BREATH=.87,.45,.38 # calm: stretched voice, longer pauses between lines and between sentences
 n=lambda s:re.sub(r'\W','',s.lower());low=[]
 def parse(line): # [cue, style, spoken, shown]; shown None = new paragraph
     o=[]
@@ -15,6 +21,7 @@ K=lambda say,lg:'cache/wav/'+hashlib.md5((lg+say).encode()).hexdigest()[:12]
 def prepare(says,lg):
     # speaks everything first, then listens to it in blocks of up to 26 seconds; unclear sentences get a new take
     todo=[s for s in dict.fromkeys(says) if not os.path.exists(K(s,lg)+'.json')];best={}
+    if todo:load()
     for sd in range(4):
         if not todo:break
         X={}
@@ -35,7 +42,18 @@ def prepare(says,lg):
     for s,(r,x,w,h) in best.items():
         if r<(.72 if re.search(r'\d',h) else .9):low.append((lg,round(r,2),s,'->',h))
         sf.write(K(s,lg)+'.wav',x,sr);json.dump(w,open(K(s,lg)+'.json','w'))
-def speak(say,lg):return sf.read(K(say,lg)+'.wav')[0],json.load(open(K(say,lg)+'.json'))
+def speak(say,lg):
+    # adds a breath after every sentence inside a line, in the quietest spot between the two words
+    f=f'{K(say,lg)}.{TEMPO}.wav'
+    if not os.path.exists(f):subprocess.run(['ffmpeg','-y','-v','error','-i',K(say,lg)+'.wav','-af',f'apad=pad_dur=0.15,rubberband=tempo={TEMPO}:formant=preserved:pitchq=quality:window=standard','-ar',str(sr),f],check=True)
+    x=sf.read(f)[0];on=np.where(np.abs(x)>.012)[0];x=x[:on[-1]+int(.08*sr)];W=[(w,a/TEMPO,b/TEMPO) for w,a,b in json.load(open(K(say,lg)+'.json'))];out=[];sh=0;cut=0;A=[]
+    for i,(w,a,b) in enumerate(W):
+        out.append((w,a+sh,b+sh))
+        if re.search(r'[.!?:]["”»]?$',w.strip()) and i+1<len(W):
+            u,v=int(max(0,b-.12)*sr),int((W[i+1][1]+.12)*sr);e=np.convolve(np.abs(x[u:v]),np.ones(int(.03*sr)),'same')
+            if len(e)<int(.05*sr) or e.min()/(.03*sr)>.012:continue # no quiet spot: leave it alone
+            m=u+int(e.argmin());A+=[x[cut:m],np.zeros(int(BREATH*sr))];cut=m;sh+=BREATH
+    return np.concatenate(A+[x[cut:]]),out
 def mp3(x,f):
     x=x*(.12/np.sqrt(np.mean(x[np.abs(x)>.02]**2)));sf.write('/tmp/q.wav',np.clip(x,-1,1),sr)
     subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/q.wav','-ar','24000','-ac','1','-b:a','32k',f],check=True);return base64.b64encode(open(f,'rb').read()).decode()
@@ -56,7 +74,7 @@ for M in MS:
               if not w:out.append(None);continue
               s=m.get(p);s=float(np.interp(p,ks or [0],[m[q] for q in ks] or [0])) if s is None else s
               s=t if p==0 else max(t+min(s,dur),last+.05);last=s;out.append([w[0],w[1],w[3],round(s,3)]);p+=len(n(w[2]))
-          O.append([k,round(t,3),round(t+dur,3),out]);A+=[x,np.zeros(int(gap*sr))];t+=dur+gap
+          O.append([k,round(t,3),round(t+dur,3),out]);gap+=GAP;A+=[x,np.zeros(int(gap*sr))];t+=dur+gap
       clips={}
       for g in S[lg]['tasks'].values():
           for q in('q','tip','low','why'):

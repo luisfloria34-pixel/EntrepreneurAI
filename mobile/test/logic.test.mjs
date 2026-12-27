@@ -192,3 +192,32 @@ test('film language', async () => {
   assert.deepEqual(filmLang('en:0', 'de'), { lang: 'en', captions: false });
   assert.deepEqual(filmLang('es', 'de'), { lang: 'es', captions: true });
 });
+
+test('one lesson a day, the task comes first', async () => {
+  const { gate, openTask, leftToday, planned, coachLine, chapterMissions } = await import('../src/lib/logic.ts');
+  const x = { course: 'S', done: [1], exams: {}, proofs: { 1: '2026-12-26' }, due: null }, day = '2026-12-27';
+  assert.equal(gate(2, x, day), 'open');
+  assert.equal(gate(1, x, day), 'open');
+  assert.equal(gate(3, x, day), 'later');
+  assert.equal(gate(0, x, day), 'open');
+  const busy = { ...x, due: { id: 2, day } };
+  assert.equal(gate(2, busy, day), 'open');
+  assert.equal(gate(3, busy, day), 'task');
+  assert.equal(gate(3, { ...busy, done: [1, 2], proofs: { 2: day } }, day), 'tomorrow');
+  assert.equal(gate(3, { ...busy, done: [1, 2], proofs: { 2: day } }, '2026-12-28'), 'open');
+  assert.equal(openTask({ ...busy, exams: { 1: [day, 9] } }), null); // a passed exam closes the chapter
+  assert.equal(gate(5, { ...busy, exams: { 1: [day, 9] } }, day), 'open');
+  assert.equal(gate(301, { ...x, done: chapterMissions('S', 1), exams: { 1: [day, 9] }, proofs: {} }, day), 'open');
+  assert.deepEqual(leftToday(new Date(2026, 11, 27, 21, 15)), { h: 2, m: 45 });
+  const now = new Date(2026, 11, 27, 12), base = { goal: null, hour: 18, lastDay: null, streak: 0, next: 'V', t: (k) => k };
+  assert.ok(planned({ ...base, due: { day, title: 'A' } }, now).some((n) => n.title === 'dueT' && n.date.getHours() === 19));
+  assert.ok(!planned({ ...base, due: null }, now).some((n) => n.title === 'dueT'));
+  assert.equal(coachLine({ step: null, done: 1, streak: 1, lastDay: null, hasGoal: false, task: true }, now).key, 'cl_due');
+});
+test('prompt files and programs are complete', async () => {
+  const { APPS } = await import('../src/content/apps.ts');
+  for (const a of APPS) { assert.equal(a.what.length, 5); assert.match(a.url, /^https:/); }
+  const P = JSON.parse(fs.readFileSync(new URL('../src/content/prompts.json', import.meta.url)));
+  for (const id in P) for (const l of ['de', 'en', 'fr', 'es', 'pt']) assert.match(P[id][l].text, /^# /);
+  for (const m of MODELS) assert.ok(Object.keys(P).some((id) => Math.floor(id / 100) === MODELS.indexOf(m) + 1), m);
+});

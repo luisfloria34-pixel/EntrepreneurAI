@@ -64,3 +64,7 @@ Kein Tracking, keine Werbung, kein Verkauf von Daten. Chat geht an Groq (USA), n
 - Rechtstexte, Steuer- und Gewerbe-Aussagen (Anwalt, Steuerberater)
 - Französisch, Spanisch, Portugiesisch (Muttersprachler)
 - Alles einmal auf echtem iPhone und Android
+
+## Eine Lektion pro Tag (27.12.2026)
+- Nach jedem Film gibt es eine Aufgabe bis Mitternacht. Ohne Beweisfoto bleibt alles Weitere gesperrt, mit Beweisfoto öffnet die nächste Lektion am nächsten Tag (`gate` in `src/lib/logic.ts`).
+- Für Apple und Google wichtig: Prüfer müssen alles sehen können. Das Prüfer-Konto braucht deshalb einen weit fortgeschrittenen Stand (Prüfungen bestanden), und die Notiz an die Prüfer muss die Tagessperre erklären.

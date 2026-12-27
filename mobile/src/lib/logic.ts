@@ -32,6 +32,27 @@ export function nextStep(model: Model, done: number[], exams: Exams): Step | nul
   }
   return null;
 }
+/** The task of the last film: it counts until the end of `day`, and everything else waits for its proof */
+export type Due = { id: number; day: string };
+type Progress = { course: Model; done: number[]; exams: Exams; proofs: Record<number, string>; due: Due | null };
+const closed = (x: Pick<Progress, 'course' | 'exams'>, id: number) => !!x.exams[examKey(id > 100 ? MODELS[Math.floor(id / 100) - 1] : x.course, levelOf(id))];
+/** Does this film still ask for a proof? */
+export const givesTask = (id: number, x: Pick<Progress, 'course' | 'done' | 'exams'>) => !!id && !x.done.includes(id) && !closed(x, id);
+export const openTask = (x: Omit<Progress, 'proofs'>): Due | null => (x.due && givesTask(x.due.id, x) ? x.due : null);
+/** One lesson a day: 'task' = a proof is missing, 'tomorrow' = today's lesson is done, 'later' = steps before it are missing */
+export function gate(id: number, x: Progress, today: string): 'open' | 'task' | 'tomorrow' | 'later' {
+  if (!givesTask(id, x)) return 'open';
+  const task = openTask(x);
+  if (task) return task.id === id ? 'open' : 'task';
+  const step = nextStep(x.course, x.done, x.exams);
+  if (step?.kind !== 'film' || step.id !== id) return 'later';
+  return Object.values(x.proofs).includes(today) ? 'tomorrow' : 'open';
+}
+/** Hours and minutes until midnight */
+export function leftToday(now: Date) {
+  const min = Math.max(1, Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime()) / 60000));
+  return { h: Math.floor(min / 60), m: min % 60 };
+}
 export const stepsDone = (model: Model, done: number[], exams: Exams) =>
   ([1, 2, 3] as const).reduce((sum, ch) => { const all = chapterMissions(model, ch); return sum + (exams[examKey(model, ch)] ? all.length + 1 : all.filter((m) => done.includes(m)).length); }, 0);
 
@@ -170,10 +191,11 @@ export const running = (end: string | null | undefined, now = Date.now()) => !!e
 export const daysUntil = (end: string, now = Date.now()) => Math.max(0, Math.ceil((Date.parse(end) - now) / 86400000));
 
 /** What the coach says today. He gives the task, waits for the proof and notices when something is wrong. */
-export type CoachSays = { key: 'cl_first' | 'cl_done' | 'cl_risk' | 'cl_back' | 'cl_exam' | 'cl_goal' | 'cl_go' | 'cl_all'; mood: Mood };
+export type CoachSays = { key: 'cl_first' | 'cl_done' | 'cl_risk' | 'cl_back' | 'cl_exam' | 'cl_goal' | 'cl_go' | 'cl_all' | 'cl_due'; mood: Mood };
 export type Mood = 'calm' | 'happy' | 'worried';
-export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean; proof?: boolean }, now: Date): CoachSays {
+export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean; proof?: boolean; task?: boolean }, now: Date): CoachSays {
   const today = dayKey(now), live = liveStreak(x.streak, x.lastDay, today);
+  if (x.task) return { key: 'cl_due', mood: now.getHours() >= 18 ? 'worried' : 'calm' };
   if (!x.step) return { key: 'cl_all', mood: 'happy' };
   // a training keeps the flame, but the task of the day is still open
   if (x.lastDay === today && x.proof !== false) return x.step.kind === 'exam' ? { key: 'cl_exam', mood: 'happy' } : { key: 'cl_done', mood: 'happy' };
@@ -184,9 +206,9 @@ export function coachLine(x: { step: Step | null; done: number; streak: number; 
   return { key: x.hasGoal && now.getDate() % 2 ? 'cl_goal' : 'cl_go', mood: 'calm' };
 }
 
-export type Reminders = { trialEnd?: string | null; goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; t: (k: string) => string };
+export type Reminders = { trialEnd?: string | null; goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; due?: { day: string; title: string } | null; t: (k: string) => string };
 /** What will be sent when. Pure, so it can be tested. */
-export function planned({ trialEnd, goal, hour, lastDay, streak, next, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
+export function planned({ trialEnd, goal, hour, lastDay, streak, next, due, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
   if (hour === null) return [];
   const today = dayKey(now), out = [];
   const at = (day: string, h: number, min = 0) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d, h, min); };
@@ -197,6 +219,9 @@ export function planned({ trialEnd, goal, hour, lastDay, streak, next, t }: Remi
     if (!forGoal && !next) continue;
     out.push({ date, title: t(forGoal ? 'notifTitle' : 'notifNextT'), body: forGoal ? t('notifBody').replace('{g}', goal.text).replace('{n}', String(goalStats(goal, 0, day).daysLeft)) : t('notifNext').replace('{v}', next) });
   }
+  // the open task ends tonight
+  const ends = due?.day === today ? at(today, 19, 30) : null;
+  if (due && ends && ends > now) out.push({ date: ends, title: t('dueT'), body: t('dueB').replace('{v}', due.title) });
   // the day on which the streak would break
   const days = liveStreak(streak, lastDay, today);
   const last = lastDay === today ? addDays(today, 1) : today;

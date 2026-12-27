@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { courseInfo, lesson, position } from '../../src/content';
-import { chapterMissions, examKey, mayOpen, nextStep, STEPS, stepsDone, type Chapter } from '../../src/lib/logic';
+import { chapterMissions, dayKey, examKey, gate, mayOpen, nextStep, STEPS, stepsDone, type Chapter } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, Icon, P, Pressable, Screen, Segments, Silver, Text, Title, type IconName } from '../../src/ui';
@@ -11,10 +11,11 @@ const INDENT = [30, 90, 120, 70, 20];
 const NODES: [IconName, string, string][] = [['play', 'watch', 'videosSub'], ['hand', 's2', 's2d'], ['camera', 'sendPhoto', 'proofOpen'], ['bolt', 's4', 's4d']];
 
 export default function Paths() {
-  const { t, lang, done, exams, model } = useStore();
+  const { t, lang, done, exams, model, proofs, due } = useStore();
   const course = model ?? 'L';
   const step = nextStep(course, done, exams);
   const next = step?.kind === 'film' ? step.id : 0;
+  const locked = !!next && gate(next, { course, done, exams, proofs, due }, dayKey()) !== 'open';
   const plan = usePlan();
   const banner = (ch: Chapter, m: number, active: boolean) => {
     const ok = m ? done.includes(m) : !!exams[examKey(course, ch)]; // m = 0: the exam of the chapter
@@ -51,7 +52,7 @@ export default function Paths() {
               <Pressable key={s} accessibilityRole="button" disabled={!start} onPress={() => router.push(mayOpen(plan, ch, true) ? `/lesson/${m}` : '/paywall')} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginLeft: INDENT[s] }}>
                 <View style={{ borderRadius: 34, paddingBottom: 6, backgroundColor: start ? '#7D8595' : tone('#0F1630') }}>
                   {start
-                    ? <Silver style={{ width: 66, height: 60, borderRadius: 33, alignItems: 'center', justifyContent: 'center' }}><Icon name="play" size={26} color={C.ink} /></Silver>
+                    ? <Silver style={{ width: 66, height: 60, borderRadius: 33, alignItems: 'center', justifyContent: 'center' }}><Icon name={locked ? 'lock' : 'play'} size={26} color={C.ink} /></Silver>
                     : <View style={{ width: 66, height: 60, borderRadius: 33, backgroundColor: tone('#1B2440'), alignItems: 'center', justifyContent: 'center' }}><Icon name={icon} size={24} color={tone(tone('#7F8CAB'))} /></View>}
                 </View>
                 <View style={{ flexShrink: 1 }}><P bold>{t(title)}</P><P dim small>{t(sub)}</P></View>

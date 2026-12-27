@@ -4,20 +4,21 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Chips } from '../src/chips';
 import { courseInfo, lesson } from '../src/content';
-import { courseMissions, levelOf, mayOpen, MODELS } from '../src/lib/logic';
+import { courseMissions, dayKey, gate, levelOf, mayOpen, MODELS } from '../src/lib/logic';
 import { usePlan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
 import { C, Card, Icon, IconTile, P, Pressable, Screen, Title } from '../src/ui';
 
 export default function Videos() {
-  const { t, lang, model, videoAt } = useStore();
+  const { t, lang, model, videoAt, done, exams, proofs, due } = useStore();
   const [at, setAt] = useState(MODELS.indexOf(model ?? 'L')); // -1 = every film of every course
   const course = MODELS[at] ?? model ?? 'L';
   const plan = usePlan();
   const row = (id: number, title = lesson(lang, id, t)?.title, c = course) => {
-    const open = !id || mayOpen(plan, levelOf(id), c === (model ?? 'L'));
+    const paid = !id || mayOpen(plan, levelOf(id), c === (model ?? 'L'));
+    const open = paid && (videoAt[id] === -1 || gate(id, { course: c, done, exams, proofs, due }, dayKey()) === 'open');
     return (
-    <Pressable key={id} accessibilityRole="button" onPress={() => router.push(open ? `/video/${id}?c=${c}` : '/paywall')}>
+    <Pressable key={id} accessibilityRole="button" onPress={() => router.push(open ? `/video/${id}?c=${c}` : paid ? `/lesson/${id}` : '/paywall')}>
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12 }}><IconTile name={open ? 'play' : 'lock'} silver={open} /><P bold style={{ flex: 1 }}>{title}</P>{videoAt[id] === -1 ? <Icon name="check" color={C.soft} /> : <Icon name="next" size={18} color={C.sub} />}</Card>
     </Pressable>
     );

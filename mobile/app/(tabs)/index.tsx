@@ -6,7 +6,8 @@ import { courseInfo, lesson } from '../../src/content';
 import { cases, FREE_CASES } from '../../src/content/cases';
 import { CoachBubble } from '../../src/coach';
 import { GoalCard } from '../../src/goalcard';
-import { coachLine, dayKey, liveStreak, mayOpen, nextStep, STEPS, stepsDone } from '../../src/lib/logic';
+import { coachLine, dayKey, gate, liveStreak, mayOpen, nextStep, openTask, STEPS, stepsDone } from '../../src/lib/logic';
+import { DeadlineCard, OpensCard } from '../../src/deadline';
 import { FlameCard, useFlame } from '../../src/flamecard';
 import { usePlan, useTrial } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
@@ -14,7 +15,7 @@ import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, 
 import { tone } from '../../src/look';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, due, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -22,10 +23,13 @@ export default function Today() {
   const doneToday = lastDay === today;
   const proof = Object.values(proofs).includes(today); // the flame can also live from a training
   const next = nextStep(course, done, exams);
-  const film = next?.kind === 'film' ? lesson(lang, next.id, t) : null;
+  const x = { course, done, exams, proofs, due };
+  const task = openTask(x); // watched, proof still missing
+  const film = task ? lesson(lang, task.id, t) : next?.kind === 'film' ? lesson(lang, next.id, t) : null;
+  const wait = !task && next?.kind === 'film' && gate(next.id, x, today) === 'tomorrow';
   const finished = stepsDone(course, done, exams);
 
-  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal, proof }, now);
+  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal, proof, task: !!task }, now);
 
   const plan = usePlan();
   const trial = useTrial();
@@ -95,11 +99,12 @@ export default function Today() {
             <P dim small style={{ flex: 1 }}>{t(`lv${next.ch}`)} · {t('stepOf').replace('{a}', String(finished + 1)).replace('{b}', String(STEPS))}</P>
             {mayOpen(plan, next.ch, true) ? null : <Icon name="lock" size={16} color={C.sub} />}
           </View>
+          {task ? <P small bold style={{ color: C.warn }}>{t('dueTask')}</P> : null}
           <H size={24}>{film?.title ?? t('exam')}</H>
           <P dim>{film?.task ?? t('examRules')}</P>
           <Segments count={STEPS} filled={finished} height={6} silver />
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name={proof ? 'check' : 'camera'} size={18} color={proof ? C.soft : C.warn} /><P small bold style={{ color: proof ? C.soft : C.warn, flex: 1 }}>{t(proof ? 'proofSent' : 'proofOpen')}</P></View>
-          <Button pill title={t(next.kind === 'exam' ? 'toExam' : 'continueBtn')} onPress={() => router.push(!mayOpen(plan, next.ch, true) ? '/paywall' : next.kind === 'exam' ? `/exam/${next.ch}` : `/lesson/${next.id}`)} />
+          {task ? <DeadlineCard due={task} /> : wait ? <OpensCard /> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Icon name={proof ? 'check' : 'camera'} size={18} color={proof ? C.soft : C.warn} /><P small bold style={{ color: proof ? C.soft : C.warn, flex: 1 }}>{t(proof ? 'proofSent' : 'proofOpen')}</P></View>}
+          {wait ? <Button variant="ghost" title={t('cards')} onPress={() => router.push('/cards')} /> : task ? <Button pill title={t('sendPhoto')} onPress={() => router.push(`/lesson/${task.id}?step=task`)} /> : <Button pill title={t(next.kind === 'exam' ? 'toExam' : 'continueBtn')} onPress={() => router.push(!mayOpen(plan, next.ch, true) ? '/paywall' : next.kind === 'exam' ? `/exam/${next.ch}` : `/lesson/${next.id}`)} />}
           <Button variant="link" title={t(next.kind === 'film' && next.ch === 1 ? 'skipBtn' : 'seePlan')} onPress={() => router.push(next.kind === 'film' && next.ch === 1 ? '/exam/1' : '/paths')} />
         </Card>
       ) : <Card><P>{t('allDone')}</P></Card>}

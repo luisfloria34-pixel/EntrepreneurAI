@@ -8,7 +8,7 @@ import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { lesson } from '../content';
-import { dayKey, nextStep, nextStreak, type Exams, type Goal, type Model, type Review, type Biz, type Lead } from './logic';
+import { dayKey, levelOf, MODELS, nextStep, nextStreak, openTask, type Due, type Exams, type Goal, type Model, type Review, type Biz, type Lead } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { setLook, type Look } from '../look';
 import { scheduleReminders } from './remind';
@@ -30,6 +30,8 @@ type Local = {
   exams: Exams;
   paid: { plan: 'plus' | 'pro'; end: string } | null; // last known subscription, for the time without a network
   heard: string | null; // how this person found the app
+  due: Due | null; // task of the last film, until its proof is sent
+  filmRate: number; // speed of the films
   filmDark: boolean; // films on black instead of white
   sub: string | null; // film language, see video/lang.ts; null = app language
   preview: 'plus' | 'pro' | 'free' | null; // plan taken in Expo Go or a beta build, never in a release build
@@ -45,13 +47,13 @@ type Local = {
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'filmDark', 'exams', 'look', 'biz', 'cases'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'filmDark', 'filmRate', 'due', 'exams', 'look', 'biz', 'cases'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
   done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
-  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, filmDark: false, preview: null, look: 'navy', trialEnd: null, trialSeen: false, biz: null, cases: {}, leads: [], dealSeen: 0, paywallSeen: null,
+  goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, filmDark: false, filmRate: 1, due: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, biz: null, cases: {}, leads: [], dealSeen: 0, paywallSeen: null,
 };
 
 // the plain smile was the coach before there was a mascot
@@ -171,6 +173,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const set = (p: Partial<Local>) => {
     if (p.lang && p.sub === undefined) p = { ...p, sub: null }; // films follow the new app language
+    const task = now.current.due; // a task of the old trade does not block the new one
+    if (p.model && task && levelOf(task.id) === 2 && MODELS[Math.floor(task.id / 100) - 1] !== p.model) p = { ...p, due: null };
     const before = now.current;
     now.current = { ...before, ...p };
     setS((x) => ({ ...x, ...p }));
@@ -200,6 +204,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const x = now.current;
     now.current = { ...x, done: [...x.done, mission], xp: x.xp + 50, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day, proofs: { ...x.proofs, [mission]: day } };
     setS(now.current);
+    if (x.due?.id === mission) set({ due: null });
   };
 
   const keepFlame = () => {
@@ -228,9 +233,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const x = now.current, step = x.model ? nextStep(x.model, x.done, x.exams) : null;
     const say = (k: string) => (LANGS[x.lang] as Record<string, string>)[k] ?? k;
     const next = step?.kind === 'film' ? lesson(x.lang, step.id, say)?.title ?? '' : step ? say('exam') : '';
-    return scheduleReminders({ trialEnd: x.paid ? null : x.trialEnd, goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, next, t: say }, ask);
+    const task = openTask({ course: x.model ?? 'L', done: x.done, exams: x.exams, due: x.due });
+    return scheduleReminders({ due: task ? { day: task.day, title: lesson(x.lang, task.id, say)?.title ?? '' } : null, trialEnd: x.paid ? null : x.trialEnd, goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, next, t: say }, ask);
   };
   // renew the reminders on start and whenever something they mention changes
-  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams, s.trialEnd]);
+  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams, s.trialEnd, s.due]);
   return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, keepFlame, remind, reset }}>{children}</Ctx.Provider>;
 }

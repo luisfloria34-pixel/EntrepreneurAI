@@ -7,8 +7,9 @@ import { Image, View } from 'react-native';
 import { CoachBubble } from '../../src/coach';
 import { lesson, position } from '../../src/content';
 import { promptFile } from '../../src/content/prompts';
-import { dayKey, levelOf, liveStreak, mayOpen, stepsToCert } from '../../src/lib/logic';
+import { dayKey, gate, levelOf, liveStreak, mayOpen, nextStep, openTask, stepsToCert } from '../../src/lib/logic';
 import { usePlan, useTrial } from '../../src/lib/plan';
+import { DeadlineCard, OpensCard } from '../../src/deadline';
 import { FlameCard } from '../../src/flamecard';
 import { Mascot } from '../../src/mascot';
 import { useStore } from '../../src/lib/store';
@@ -17,7 +18,7 @@ import { Benefit, Button, C, Card, Flame, goBack, H, Hero, Icon, IconTile, Input
 import { tone } from '../../src/look';
 
 export default function Lesson() {
-  const { t, lang, model, complete, known, done, exams, streak, lastDay, videoAt, remind } = useStore();
+  const { t, lang, model, complete, known, done, exams, streak, lastDay, videoAt, remind, proofs, due } = useStore();
   const params = useLocalSearchParams<{ id: string; step?: string }>();
   const n = Number(params.id) || 1;
   const course = model ?? 'L';
@@ -52,6 +53,8 @@ export default function Lesson() {
   const leave = () => (first.current && !known ? router.replace('/save') : goBack());
 
   const cert = stepsToCert(course, done, exams);
+  const x = { course, done, exams, proofs, due };
+  const task = openTask(x), lock = gate(n, x, dayKey());
   if (step === 'done') return (
     <Screen page={step} gap={16} footer={<Button title={t('next')} onPress={leave} />}>
       <View style={{ marginTop: 26 }}><Mascot size={210} mood="happy" /></View>
@@ -62,6 +65,7 @@ export default function Lesson() {
         ))}
       </View>
       <CoachBubble mood="happy" text={t(days > 1 ? 'cl_proofN' : 'cl_proof').replace('{n}', String(days))} />
+      {nextStep(course, done, exams)?.kind === 'film' ? <OpensCard /> : null}
       {cert ? <P dim center>{t(cert.left > 1 ? 'certLeft' : 'certLeft1').replace('{n}', String(cert.left))}</P> : null}
       {plan === null || typeof trial === 'number' ? <FlameCard /> : null}
     </Screen>
@@ -70,6 +74,16 @@ export default function Lesson() {
   if (!sent && plan !== undefined && !mayOpen(plan, levelOf(n), true)) return (
     <Screen back footer={<Button title={t('plans')} onPress={() => router.push('/paywall')} />}>
       <Hero icon="crown" title={l.title} sub={t('lockPlus')} />
+    </Screen>
+  );
+
+  // one lesson a day, and only after the proof of the last one
+  if (!sent && lock !== 'open') return (
+    <Screen back footer={lock === 'task'
+      ? <Button title={t('toTask')} onPress={() => router.replace(`/lesson/${task!.id}?step=task`)} />
+      : <Button variant="ghost" title={t('cards')} onPress={() => router.replace('/cards')} />}>
+      <Hero icon="lock" title={l.title} sub={lock === 'task' ? t('lockTask').replace('{v}', lesson(lang, task!.id, t)?.title ?? '') : t(lock === 'tomorrow' ? 'lockDay' : 'lockStep')} />
+      {lock === 'task' ? <DeadlineCard due={task!} /> : lock === 'tomorrow' ? <OpensCard /> : null}
     </Screen>
   );
 
@@ -82,6 +96,7 @@ export default function Lesson() {
     </>}>
       <P dim small>{t('mission').toUpperCase()} {nr} · {t('min10')}</P>
       <Title size={34}>{l.title}</Title>
+      {task?.id === n ? <DeadlineCard due={task} /> : null}
       <Pressable accessibilityRole="button" accessibilityLabel={t('watch')} onPress={() => router.push(sent ? `/video/${n}?c=${course}` : `/video/${n}`)} style={{ aspectRatio: 16 / 9, borderRadius: 22, borderWidth: 2, borderColor: tone('#2B4A8C'), backgroundColor: tone('#060A18'), overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
         {still(n, lang) ? <Image source={still(n, lang)} style={{ position: 'absolute', width: '100%', height: '100%' }} /> : null}
         <Silver style={{ width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' }}><Icon name={seen || sent ? 'check' : 'play'} size={34} color={C.ink} /></Silver>
@@ -107,6 +122,7 @@ export default function Lesson() {
     <Screen page={step} back={() => setStep('film')} gap={14} footer={<Button title={t('sendPhoto')} disabled={!photo} onPress={finish} />}>
       <P dim small>{t('mission').toUpperCase()} {nr}</P>
       <Title size={34}>{t('proofTitle')}</Title>
+      {task?.id === n ? <DeadlineCard due={task} /> : null}
       <CoachBubble text={l.task} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('takePhoto')} onPress={() => take(true)} style={{ height: 220, borderRadius: 24, borderWidth: 3, borderStyle: photo ? 'solid' : 'dashed', borderColor: C.soft, backgroundColor: tone('#0E1730'), alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' }}>
         {photo ? <Image source={{ uri: photo.uri }} style={{ width: '100%', height: '100%' }} /> : <><Icon name="camera" size={52} color={C.soft} /><P bold>{t('takePhoto')}</P></>}

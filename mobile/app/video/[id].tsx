@@ -6,13 +6,13 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, BackHandler, Dimensions, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { courseMissions, levelOf, mayOpen, MODELS, type Model } from '../../src/lib/logic';
+import { courseMissions, dayKey, gate, givesTask, levelOf, mayOpen, MODELS, openTask, type Model } from '../../src/lib/logic';
 import { usePlan } from '../../src/lib/plan';
 import { useStore } from '../../src/lib/store';
 import { C, goBack, Pressable, Text } from '../../src/ui';
 import { hasVideo, videoPage } from '../../src/video';
 
-type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string; load?: boolean; i?: number; go?: boolean } | { t: 'dark'; on: boolean } | { t: 'done' | 'next' | 'close' | 'error' | 'beat' };
+type Message = { t: 'pos'; i: number } | { t: 'sub'; s: string; load?: boolean; i?: number; go?: boolean } | { t: 'dark'; on: boolean } | { t: 'rate'; r: number } | { t: 'done' | 'next' | 'close' | 'error' | 'beat' };
 
 /** Turns the phone upright and waits until it has happened (at most a second) */
 async function turnUpright() {
@@ -30,9 +30,15 @@ export default function VideoScreen() {
   const params = useLocalSearchParams<{ id: string; c?: string }>();
   const id = Number(params.id);
   const listed = MODELS.find((m) => m === params.c) as Model | undefined; // opened from the video list of this course
-  const { ready, videoAt, lang, sub, filmDark, model, done, set } = useStore();
+  const { ready, videoAt, lang, sub, filmDark, filmRate, model, done, exams, proofs, due, set } = useStore();
   const plan = usePlan();
-  const open = !id || done.includes(id) || mayOpen(plan, levelOf(id), !listed || listed === (model ?? 'L'));
+  const x = { course: listed ?? model ?? 'L', done, exams, proofs, due };
+  const paid = !id || done.includes(id) || mayOpen(plan, levelOf(id), !listed || listed === (model ?? 'L'));
+  const free = (film: number) => videoAt[film] === -1 || gate(film, x, dayKey()) === 'open';
+  const allowed = useRef<number | null>(null); // decided once per film: finishing it must not close it
+  if (ready && paid && free(id)) allowed.current = id;
+  const open = paid && allowed.current === id;
+  const task = givesTask(id, x) && gate(id, x, dayKey()) === 'open';
   const ok = hasVideo(id);
   const following = listed ? courseMissions(listed)[courseMissions(listed).indexOf(id) + 1] : undefined;
 
@@ -48,7 +54,7 @@ export default function VideoScreen() {
 
   useEffect(() => {
     if (!ready) return;
-    if (!open) { leave(() => router.replace('/paywall')); return; }
+    if (!open) { leave(() => router.replace(paid ? `/lesson/${id}` : '/paywall')); return; }
     if (!ok) { router.replace(`/lesson/${id}`); return; }
     Orientation.lockAsync(Orientation.OrientationLock.LANDSCAPE).catch(() => {});
     // safety net for exits that did not go through leave()
@@ -72,7 +78,7 @@ export default function VideoScreen() {
     from.current = null;
     scene.current = at?.i ?? Math.max(0, videoAt[id] ?? 0);
     beat.current = Date.now() + 8000; // time to load
-    videoPage(id, at?.i ?? videoAt[id] ?? 0, !listed ? 'Zur Mission' : following ? 'Nächstes Video' : 'Fertig', lang, at ? at.sub : sub, filmDark, at?.go).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
+    videoPage(id, at?.i ?? videoAt[id] ?? 0, !listed || task ? 'Zur Mission' : following && free(following) ? 'Nächstes Video' : 'Fertig', lang, at ? at.sub : sub, filmDark, at?.go, filmRate).then((page) => { if (current) setHtml(page); }).catch(() => { if (current) leave(goBack); });
     return () => { current = false; };
   }, [ready, ok, open, id, lang, turn]);
 
@@ -104,12 +110,14 @@ export default function VideoScreen() {
       if (m.load) { from.current = { id, i: m.i ?? 0, go: !!m.go, sub: m.s }; setTurn((n) => n + 1); } // the other voice; otherwise the page has switched by itself
     }
     else if (m.t === 'dark') set({ filmDark: m.on });
+    else if (m.t === 'rate') set({ filmRate: m.r });
     else if (m.t === 'done') {
-      set({ videoAt: { ...videoAt, [id]: -1 } }); // -1 = watched
+      // -1 = watched; the task counts from now until the end of the day
+      set({ videoAt: { ...videoAt, [id]: -1 }, ...(task && !openTask(x) ? { due: { id, day: dayKey() } } : {}) });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } else if (m.t === 'next') {
-      if (!listed) leave(() => router.replace(`/lesson/${id}?step=task`));
-      else if (following) router.setParams({ id: String(following) }); // stays in landscape
+      if (!listed || task) leave(() => router.replace(`/lesson/${id}?step=task`));
+      else if (following && free(following)) router.setParams({ id: String(following) }); // stays in landscape
       else leave(goBack);
     } else if (m.t === 'close') leave(goBack);
   };

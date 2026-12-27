@@ -16,12 +16,12 @@ async function read(module: number): Promise<string> {
 }
 
 /** Page for one lesson. `scene` is where to resume, `go` starts without the start screen. */
-export async function videoPage(mission: number, scene: number, end: string, app = 'de', sub: string | null = null, dark = false, go = false) {
+export async function videoPage(mission: number, scene: number, end: string, app = 'de', sub: string | null = null, dark = false, go = false, rate = 1) {
   const { lang, captions } = filmLang(sub, app);
   const voice = lang === 'de' ? 'de' : 'en';
   const data = JSON.parse(await read(DATA[mission][voice])) as { next: string };
   const js = (x: unknown) => JSON.stringify(x).replace(/</g, '\\u003c');
   // 'Zur Mission' is the default label; the film knows a better one
   const label = end === 'Zur Mission' ? data.next : end === 'Fertig' ? (voice === 'de' ? 'Fertig' : 'Done') : voice === 'de' ? end : 'Next video';
-  return PLAYER.replace('/*DATA*/', () => `window.DATA=${js(data)};window.CFG=${js({ id: mission, start: scene, end: label, app: 1, go })};window.SUB=${js(captions ? lang : 'off')};window.LANG=${js(lang)};window.DARK=${js(dark)}`).replace('/*SCENES*/', () => SCENES[mission]);
+  return PLAYER.replace('/*DATA*/', () => `window.DATA=${js(data)};window.CFG=${js({ id: mission, start: scene, end: label, app: 1, go, rate })};window.SUB=${js(captions ? lang : 'off')};window.LANG=${js(lang)};window.DARK=${js(dark)}`).replace('/*SCENES*/', () => SCENES[mission]);
 }
