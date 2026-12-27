@@ -1,0 +1,167 @@
+{
+ "fr": {
+  "title": "Chiffres et croissance",
+  "lines": {
+   "a": "Le mois est fini. La propriétaire demande : est-ce que ça a servi ?",
+   "b": "Les likes disent peu. Compte les messages, les appels, les réservations.",
+   "c": "Ton rapport a besoin de trois phrases. Ce qui a marché. Ce qui n’a pas marché. Ce qu’on change.",
+   "d": "Les clients satisfaits connaissent d’autres commerces. Demande une recommandation.",
+   "e": "Cinq commerces, quarante heures. Maintenant, tu es complet.",
+   "f": "Maintenant, trois leviers : augmenter le prix pour les nouveaux. Confier le montage. Rester dans un seul métier.",
+   "g": "Un exemple : un monteur coûte quatre-vingts euros par commerce et t’économise quatre heures. Une heure libre te coûte donc vingt euros.",
+   "h": "Factures, impôts, contrats : règle ça tôt. Avant dix-huit ans, parles-en d’abord à tes parents.",
+   "i": "Le modèle de rapport est fourni avec cette vidéo. À toi de jouer."
+  },
+  "tasks": {
+   "top": {
+    "q": "Que met-on en haut du rapport ?",
+    "left": "En haut",
+    "right": "En marge",
+    "cards": [
+     "15 réservations via Instagram",
+     "900 likes",
+     "12 demandes au lieu de 5",
+     "40 nouveaux abonnés"
+    ],
+    "tip": "Qu’est-ce que le commerce ressent au comptoir ?",
+    "why": "Réservations et demandes d’abord. Les likes, c’est du décor."
+   },
+   "honest": {
+    "q": "Les vues ont baissé. Qu’écris-tu ?",
+    "right": "Moins de vues. On teste des vidéos plus courtes.",
+    "wrong": [
+     "Tout s’est super bien passé, on continue !",
+     "Rien. Personne ne le verra peut-être."
+    ],
+    "tip": "Un jour, elle vérifiera elle-même. Et alors ?",
+    "why": "Bravo. Un problème avec un plan crée la confiance."
+   },
+   "full": {
+    "q": "Tu es complet et un nouveau commerce te contacte. Que fais-tu ?",
+    "right": "Annoncer un prix plus haut",
+    "wrong": [
+     "Travailler la nuit",
+     "Proposer une remise"
+    ],
+    "tip": "Ton temps est devenu rare. Que devient ce qui est rare ?",
+    "why": "Exact. Être complet, c’est le meilleur moment pour de nouveaux prix."
+   },
+   "more": {
+    "q": "Chaque commerce prend maintenant quatre heures au lieu de huit. Combien en quarante heures ?",
+    "tip": "Cela dépasse tes quarante heures.",
+    "low": "Il y a encore de la place pour un commerce.",
+    "why": "Dix au lieu de cinq. Avant impôts, il te reste plus, même avec le monteur."
+   }
+  }
+ },
+ "es": {
+  "title": "Números y crecimiento",
+  "lines": {
+   "a": "El mes terminó. La dueña pregunta: ¿ha servido?",
+   "b": "Los likes dicen poco. Cuenta mensajes, llamadas y reservas.",
+   "c": "Tu informe necesita tres frases. Qué fue bien. Qué fue mal. Qué cambiamos.",
+   "d": "Los clientes contentos conocen otras tiendas. Pide una recomendación.",
+   "e": "Cinco tiendas, cuarenta horas. Ahora estás lleno.",
+   "f": "Ahora tres palancas: subir el precio a los nuevos. Delegar la edición. Quedarte en un sector.",
+   "g": "Un ejemplo: un editor cuesta ochenta euros por tienda y te ahorra cuatro horas. Una hora libre te cuesta veinte euros.",
+   "h": "Facturas, impuestos, contratos: acláralo pronto. Si tienes menos de dieciocho, primero con tus padres.",
+   "i": "La plantilla del informe viene con este vídeo. Ahora te toca a ti."
+  },
+  "tasks": {
+   "top": {
+    "q": "¿Qué va arriba en el informe?",
+    "left": "Arriba",
+    "right": "Al margen",
+    "cards": [
+     "15 reservas por Instagram",
+     "900 likes",
+     "12 consultas en vez de 5",
+     "40 seguidores nuevos"
+    ],
+    "tip": "¿Qué nota la tienda en el mostrador?",
+    "why": "Primero reservas y consultas. Los likes son adorno."
+   },
+   "honest": {
+    "q": "Las vistas bajaron. ¿Qué escribes?",
+    "right": "Menos vistas. Ahora probamos vídeos más cortos.",
+    "wrong": [
+     "¡Todo fue genial, seguimos igual!",
+     "Nada. Quizá nadie lo nota."
+    ],
+    "tip": "Un día lo mirará ella misma. ¿Y entonces?",
+    "why": "Muy bien. Problema más plan crea confianza."
+   },
+   "full": {
+    "q": "Estás lleno y llama una tienda nueva. ¿Qué haces?",
+    "right": "Dar un precio más alto",
+    "wrong": [
+     "Trabajar de noche",
+     "Ofrecer un descuento"
+    ],
+    "tip": "Tu tiempo es escaso. ¿Qué pasa con lo escaso?",
+    "why": "Exacto. Estar lleno es el mejor momento para nuevos precios."
+   },
+   "more": {
+    "q": "Cada tienda lleva ahora cuatro horas en vez de ocho. ¿Cuántas caben en cuarenta horas?",
+    "tip": "Eso supera tus cuarenta horas.",
+    "low": "Todavía cabe otra tienda.",
+    "why": "Diez en vez de cinco. Antes de impuestos te queda más, aunque pagues al editor."
+   }
+  }
+ },
+ "pt": {
+  "title": "Números e crescimento",
+  "lines": {
+   "a": "O mês acabou. A dona pergunta: valeu a pena?",
+   "b": "Curtidas dizem pouco. Conte mensagens, ligações e reservas.",
+   "c": "Seu relatório precisa de três frases. O que foi bem. O que foi mal. O que mudamos.",
+   "d": "Clientes satisfeitos conhecem outras lojas. Peça uma indicação.",
+   "e": "Cinco lojas, quarenta horas. Agora você está lotado.",
+   "f": "Agora três alavancas: subir o preço para novos. Passar a edição para alguém. Ficar em um só ramo.",
+   "g": "Um exemplo: um editor custa oitenta euros por loja e poupa quatro horas. Uma hora livre custa então vinte euros.",
+   "h": "Faturas, impostos, contratos: resolva cedo. Se tem menos de dezoito, primeiro com seus pais.",
+   "i": "O modelo de relatório vem com este vídeo. Agora é a sua vez."
+  },
+  "tasks": {
+   "top": {
+    "q": "O que vai no topo do relatório?",
+    "left": "No topo",
+    "right": "À parte",
+    "cards": [
+     "15 reservas pelo Instagram",
+     "900 curtidas",
+     "12 perguntas em vez de 5",
+     "40 novos seguidores"
+    ],
+    "tip": "O que a loja sente no balcão?",
+    "why": "Reservas e perguntas primeiro. Curtidas são enfeite."
+   },
+   "honest": {
+    "q": "As visualizações caíram. O que você escreve?",
+    "right": "Menos visualizações. Vamos testar vídeos mais curtos.",
+    "wrong": [
+     "Tudo foi ótimo, vamos continuar assim!",
+     "Nada. Talvez ninguém perceba."
+    ],
+    "tip": "Um dia ela mesma vai olhar. E aí?",
+    "why": "Muito bem. Problema com plano gera confiança."
+   },
+   "full": {
+    "q": "Você está lotado e uma nova loja procura. O que faz?",
+    "right": "Dar um preço mais alto",
+    "wrong": [
+     "Trabalhar à noite",
+     "Oferecer desconto"
+    ],
+    "tip": "Seu tempo ficou escasso. O que acontece com o que é escasso?",
+    "why": "Exato. Agenda cheia é o melhor momento para novos preços."
+   },
+   "more": {
+    "q": "Cada loja leva agora quatro horas em vez de oito. Quantas cabem em quarenta horas?",
+    "tip": "Isso passa das suas quarenta horas.",
+    "low": "Ainda cabe mais uma loja.",
+    "why": "Dez em vez de cinco. Antes dos impostos sobra mais, mesmo pagando o editor."
+   }
+  }
+ }
+}

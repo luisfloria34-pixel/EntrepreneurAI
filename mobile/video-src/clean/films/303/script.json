@@ -1,0 +1,214 @@
+{
+ "de": {
+  "title": "Angebot und Preis",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "So verkaufen *Anfänger: ^bad:acht=8 Posts für ^eur:#achtzig~Euro.=80~€.",
+    0.6
+   ],
+   [
+    "b",
+    "Mit ^h:_zehn=10 _Stunden Arbeit bleiben ^w:#acht~Euro=8~€ pro Stunde.",
+    0.4
+   ],
+   [
+    "c",
+    "Verkauf *keine ^p:*Posts. | Verkauf ein ^res:_Ergebnis.",
+    0.4
+   ],
+   [
+    "d",
+    "Zum Beispiel: ^ex:*mehr *Gäste zum *Frühstück. | Das versteht jede Inhaberin ^now:_sofort.",
+    0.6
+   ],
+   [
+    "e",
+    "So rechnest du den *Preis: | ^s1:*Stunden mal Stundensatz, plus ^s2:*Werkzeuge, plus ^s3:_Puffer.",
+    0.7
+   ],
+   [
+    "f",
+    "Zeig dann ^three:_drei=3 _Pakete. | ^p1:*Klein, ^p2:*mittel, ^p3:*groß. Oft gewinnt ^mid:die #Mitte.",
+    0.4
+   ],
+   [
+    "g",
+    "Setz klare *Grenzen: ^l1:_Posts, ^l2:_Korrekturen, ^l3:_Antwortzeit. | Sonst arbeitest du ^free:#gratis.",
+    0.6
+   ],
+   [
+    "h",
+    "Der Kunde sagt: ^exp:#zu~teuer. | Dann mach das *Paket ^small:_kleiner. ^rate:Nicht deinen *Stundensatz.",
+    0.5
+   ],
+   [
+    "i",
+    "Alles passt auf ^one:_eine _Seite. | Die ^tpl:*Vorlage bekommst du zum Video.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "wage": {
+    "q": "Acht Posts dauern hier zehn Stunden. Was bleibt pro Stunde?",
+    "right": "8 €",
+    "wrong": [
+     "80 €",
+     "18 €"
+    ],
+    "tip": "Teil den Preis durch die Stunden.",
+    "why": "Genau. Und davon gehen noch Werkzeuge und Steuern ab."
+   },
+   "result": {
+    "q": "Ergebnis oder nur Arbeit?",
+    "left": "Ergebnis",
+    "right": "Nur Arbeit",
+    "cards": [
+     [
+      "Mehr Gäste am Dienstag",
+      0
+     ],
+     [
+      "12 Posts im Monat",
+      1
+     ],
+     [
+      "3 Reels und 5 Stories",
+      1
+     ],
+     [
+      "Freie Termine gefüllt",
+      0
+     ]
+    ],
+    "tip": "Frag dich: Merkt die Inhaberin das in der Kasse?",
+    "why": "Posts sind dein Weg. Verkauft wird das Ziel."
+   },
+   "rate": {
+    "q": "Dein Paket kostet dreihundert Euro. Du willst mindestens dreißig Euro pro Stunde. Wie lange darf es höchstens dauern?",
+    "tip": "Schau auf den Stundenlohn. Er ist jetzt zu niedrig.",
+    "low": "Du hast noch Luft. Es geht länger.",
+    "why": "Zehn Stunden. Plan aber nur acht, dann hast du Puffer."
+   },
+   "expensive": {
+    "who": "Inhaberin",
+    "msg": "300 € sind mir zu viel.",
+    "q": "Was antwortest du?",
+    "right": "Dann starten wir kleiner: 5 Posts für 190 €.",
+    "wrong": [
+     "Okay, alles zusammen für 150 €.",
+     "Schade. Dann eben nicht, tschüss."
+    ],
+    "tip": "Weniger Geld heißt weniger Arbeit, nicht weniger Wert.",
+    "why": "Stark. Dein Stundensatz bleibt, und die Tür bleibt offen."
+   }
+  }
+ },
+ "en": {
+  "title": "Offer and price",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "This is how *beginners sell: ^bad:eight=8 posts for ^eur:#eighty~euros.=€80.",
+    0.6
+   ],
+   [
+    "b",
+    "With ^h:_ten=10 _hours of work, that is ^w:#eight~euros=€8 an hour.",
+    0.4
+   ],
+   [
+    "c",
+    "Don't sell ^p:*posts. | Sell a ^res:_result.",
+    0.4
+   ],
+   [
+    "d",
+    "For example: ^ex:*more *breakfast *guests. | Every owner gets that ^now:_right _away.",
+    0.6
+   ],
+   [
+    "e",
+    "Here is how you build the *price: | ^s1:*hours times hourly rate, plus ^s2:*tools, plus ^s3:a _buffer.",
+    0.7
+   ],
+   [
+    "f",
+    "Then show ^three:_three=3 _packages. | ^p1:*Small, ^p2:*medium, ^p3:*large. Often the ^mid:#middle wins.",
+    0.4
+   ],
+   [
+    "g",
+    "Set clear *limits: ^l1:_posts, ^l2:_changes, ^l3:_reply _time. | Otherwise you work ^free:for #free.",
+    0.6
+   ],
+   [
+    "h",
+    "The customer says: ^exp:#too~expensive. | Then make the *package ^small:_smaller. ^rate:Not your *hourly *rate.",
+    0.5
+   ],
+   [
+    "i",
+    "It all fits on ^one:_one _page. | The ^tpl:*template comes with this video.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "wage": {
+    "q": "Eight posts take ten hours here. What is left per hour?",
+    "right": "€8",
+    "wrong": [
+     "€80",
+     "€18"
+    ],
+    "tip": "Divide the price by the hours.",
+    "why": "Exactly. And tools and taxes still come out of that."
+   },
+   "result": {
+    "q": "Result or just work?",
+    "left": "Result",
+    "right": "Just work",
+    "cards": [
+     [
+      "More guests on Tuesdays",
+      0
+     ],
+     [
+      "12 posts a month",
+      1
+     ],
+     [
+      "3 reels and 5 stories",
+      1
+     ],
+     [
+      "Free slots filled",
+      0
+     ]
+    ],
+    "tip": "Ask yourself: does the owner notice it in the till?",
+    "why": "Posts are your road. You sell the destination."
+   },
+   "rate": {
+    "q": "Your package costs three hundred euros. You want at least thirty euros an hour. How long may it take at most?",
+    "tip": "Look at the hourly pay. It is too low now.",
+    "low": "You still have room. It can take longer.",
+    "why": "Ten hours. But plan only eight, then you have a buffer."
+   },
+   "expensive": {
+    "who": "Owner",
+    "msg": "€300 is too much for me.",
+    "q": "What do you answer?",
+    "right": "Then we start smaller: 5 posts for €190.",
+    "wrong": [
+     "Okay, everything for €150.",
+     "Too bad. Then forget it, bye."
+    ],
+    "tip": "Less money means less work, not less value.",
+    "why": "Strong. Your rate stays, and the door stays open."
+   }
+  }
+ }
+}

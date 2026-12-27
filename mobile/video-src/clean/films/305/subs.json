@@ -1,0 +1,200 @@
+{
+ "fr": {
+  "title": "Livrer avec l’IA",
+  "lines": {
+   "a": "Douze posts par mois. En huit heures. Voici comment.",
+   "b": "Un jour de tournage. Une heure dans le commerce. Douze images.",
+   "c": "La lumière de la fenêtre, jamais le flash. Tiens chaque plan immobile cinq secondes.",
+   "d": "Le chatbot écrit trois versions. Tu en choisis une et tu la rends humaine.",
+   "e": "La propriétaire reçoit un lien. Elle dit oui ou à modifier. Délai : deux jours.",
+   "f": "Trois règles : les visages seulement avec accord. La musique seulement avec licence. Les images d’IA montrées honnêtement.",
+   "g": "Programme tout en une fois. Ensuite, dix minutes par jour suffisent pour répondre.",
+   "h": "La liste de plans et les prompts sont fournis avec cette vidéo."
+  },
+  "tasks": {
+   "photo": {
+    "q": "Quelle prise sera réussie ?",
+    "right": "Près de la fenêtre, de près",
+    "wrong": [
+     "Avec flash, d’en haut",
+     "De loin, avec zoom"
+    ],
+    "tip": "Pense à la lumière et à la distance.",
+    "why": "Lumière du jour et proximité. Pas besoin de plus de matériel."
+   },
+   "spot": {
+    "q": "Une ligne sonne comme un robot. Touche-la.",
+    "file": [
+     "Ton : chaleureux, court",
+     "Nouveau : gâteau au citron",
+     "Dès vendredi, 4,20 €"
+    ],
+    "post": [
+     "Vendredi, le citron arrive.",
+     "Plonge dans un monde de délices.",
+     "La part à 4,20 €.",
+     "Quel parfum te manque ?"
+    ],
+    "tip": "Cette ligne dit quelque chose de concret. Cherche la vide.",
+    "why": "Exact. Ça sonne bien, ça ne dit rien. Supprime ces phrases."
+   },
+   "legal": {
+    "q": "Ça peut aller en ligne ?",
+    "left": "Publier",
+    "right": "Stop",
+    "cards": [
+     "Photo du gâteau, prix vérifié",
+     "Client sur la photo, pas demandé",
+     "Tube sans licence",
+     "L’équipe est d’accord",
+     "Gâteau d’IA vendu comme vrai"
+    ],
+    "tip": "Manque-t-il un accord, ou l’image trompe-t-elle ?",
+    "why": "Parfait. En cas de doute, demande d’abord, poste ensuite."
+   },
+   "days": {
+    "q": "Quatre jours de travail. Que se passe-t-il quand ?",
+    "pairs": [
+     "Filmer",
+     "Monter et écrire",
+     "Obtenir l’accord",
+     "Tout programmer"
+    ],
+    "tip": "Rien n’est programmé sans accord.",
+    "why": "Parfait. Le reste du mois tourne presque seul."
+   }
+  }
+ },
+ "es": {
+  "title": "Entregar con IA",
+  "lines": {
+   "a": "Doce posts al mes. En ocho horas. Así se hace.",
+   "b": "Un día de grabación. Una hora en la tienda. Doce tomas.",
+   "c": "Luz de la ventana, nunca del flash. Mantén cada toma quieta cinco segundos.",
+   "d": "El chatbot escribe tres versiones. Eliges una y la haces humana.",
+   "e": "La dueña recibe un enlace. Dice sí o cambiar. Plazo: dos días.",
+   "f": "Tres reglas: caras solo con permiso. Música solo con licencia. Imágenes de IA mostradas con honestidad.",
+   "g": "Programa todo de una vez. Después bastan diez minutos al día para responder.",
+   "h": "La lista de tomas y los prompts vienen con este vídeo."
+  },
+  "tasks": {
+   "photo": {
+    "q": "¿Qué toma saldrá bien?",
+    "right": "Junto a la ventana, de cerca",
+    "wrong": [
+     "Con flash, desde arriba",
+     "De lejos, con zoom"
+    ],
+    "tip": "Piensa en la luz y la distancia.",
+    "why": "Luz natural y cercanía. No necesitas más equipo."
+   },
+   "spot": {
+    "q": "Una línea suena a robot. Tócala.",
+    "file": [
+     "Tono: cálido, breve",
+     "Nuevo: tarta de limón",
+     "Desde el viernes, 4,20 €"
+    ],
+    "post": [
+     "El viernes llega el limón.",
+     "Sumérgete en un mundo de placer.",
+     "El trozo por 4,20 €.",
+     "¿Qué sabor echas de menos?"
+    ],
+    "tip": "Esa línea dice algo concreto. Busca la vacía.",
+    "why": "Exacto. Suena grande y no dice nada. Borra frases así."
+   },
+   "legal": {
+    "q": "¿Puede publicarse?",
+    "left": "Publicar",
+    "right": "Alto",
+    "cards": [
+     "Foto de tarta, precio revisado",
+     "Cliente en la foto, sin preguntar",
+     "Canción famosa sin licencia",
+     "El equipo aceptó",
+     "Tarta de IA vendida como real"
+    ],
+    "tip": "¿Falta un permiso o la imagen engaña?",
+    "why": "Perfecto. Si dudas, pregunta primero y publica después."
+   },
+   "days": {
+    "q": "Cuatro días de trabajo. ¿Qué pasa cuándo?",
+    "pairs": [
+     "Grabar",
+     "Editar y escribir",
+     "Pedir aprobación",
+     "Programar todo"
+    ],
+    "tip": "Nada se programa sin aprobación.",
+    "why": "Perfecto. El resto del mes va casi solo."
+   }
+  }
+ },
+ "pt": {
+  "title": "Entregar com IA",
+  "lines": {
+   "a": "Doze posts por mês. Em oito horas. Veja como.",
+   "b": "Um dia de gravação. Uma hora na loja. Doze cenas.",
+   "c": "Luz da janela, nunca do flash. Segure cada cena parada por cinco segundos.",
+   "d": "O chatbot escreve três versões. Você escolhe uma e a deixa humana.",
+   "e": "A dona recebe um link. Ela diz sim ou mudar. Prazo: dois dias.",
+   "f": "Três regras: rostos só com permissão. Música só com licença. Imagens de IA mostradas com honestidade.",
+   "g": "Agende tudo de uma vez. Depois, dez minutos por dia bastam para responder.",
+   "h": "A lista de cenas e os prompts vêm com este vídeo."
+  },
+  "tasks": {
+   "photo": {
+    "q": "Qual cena vai ficar boa?",
+    "right": "Perto da janela, bem de perto",
+    "wrong": [
+     "Com flash, de cima",
+     "De longe, com zoom"
+    ],
+    "tip": "Pense na luz e na distância.",
+    "why": "Luz do dia e proximidade. Não precisa de mais equipamento."
+   },
+   "spot": {
+    "q": "Uma linha soa como robô. Toque nela.",
+    "file": [
+     "Tom: caloroso, curto",
+     "Novo: bolo de limão",
+     "A partir de sexta, 4,20 €"
+    ],
+    "post": [
+     "Sexta chega o limão.",
+     "Mergulhe em um mundo de prazer.",
+     "A fatia por 4,20 €.",
+     "Qual sabor falta para você?"
+    ],
+    "tip": "Essa linha diz algo concreto. Procure a vazia.",
+    "why": "Exato. Soa grande, não diz nada. Corte frases assim."
+   },
+   "legal": {
+    "q": "Pode ir para o ar?",
+    "left": "Postar",
+    "right": "Pare",
+    "cards": [
+     "Foto do bolo, preço conferido",
+     "Cliente na foto, sem perguntar",
+     "Música famosa sem licença",
+     "A equipe concordou",
+     "Bolo de IA vendido como real"
+    ],
+    "tip": "Falta uma permissão ou a imagem engana?",
+    "why": "Perfeito. Na dúvida, pergunte antes e poste depois."
+   },
+   "days": {
+    "q": "Quatro dias de trabalho. O que acontece quando?",
+    "pairs": [
+     "Filmar",
+     "Editar e escrever",
+     "Pedir aprovação",
+     "Agendar tudo"
+    ],
+    "tip": "Nada é agendado sem aprovação.",
+    "why": "Perfeito. O resto do mês anda quase sozinho."
+   }
+  }
+ }
+}

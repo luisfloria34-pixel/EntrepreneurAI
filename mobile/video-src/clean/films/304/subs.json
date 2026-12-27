@@ -1,0 +1,185 @@
+{
+ "fr": {
+  "title": "Gagner des clients",
+  "lines": {
+   "a": "Des e-mails publicitaires à des commerces inconnus ? Dans beaucoup de pays, c’est interdit sans accord.",
+   "b": "Mieux : vas-y en personne. Choisis dix commerces près de chez toi.",
+   "c": "Vérifie chaque profil. Vieux posts ? Photos sombres ? Pas de réponses ? C’est ta chance.",
+   "d": "Ne viens jamais les mains vides. Crée trois exemples de posts pour ce commerce précis.",
+   "e": "Va à une heure calme. Il te faut une seule phrase.",
+   "f": "Ensuite : montrer, attendre, écouter. Celui qui pose les questions mène la conversation.",
+   "g": "Compte honnêtement, par exemple : dix visites, trois discussions, un client.",
+   "h": "Un non, c’est normal. Demande : puis-je revenir dans quatre semaines ?",
+   "i": "Note chaque visite dans ta liste. Le guide est fourni avec cette vidéo."
+  },
+  "tasks": {
+   "fit": {
+    "q": "Bon premier client ?",
+    "left": "J’y vais",
+    "right": "Plutôt pas",
+    "cards": [
+     "Café plein, dernier post il y a 6 mois",
+     "Chaîne avec son équipe marketing",
+     "Coiffeur aux photos sombres",
+     "Commerce qui poste bien chaque jour"
+    ],
+    "tip": "Demande-toi : de bons produits, mais un profil faible ?",
+    "why": "Bons produits, profil faible. C’est là que tu aides le plus."
+   },
+   "when": {
+    "q": "Quand vas-tu au café ?",
+    "right": "Mardi, 15 h",
+    "wrong": [
+     "Samedi, 10 h",
+     "Vendredi, 12 h 30"
+    ],
+    "tip": "À cette heure, il y a la queue au comptoir.",
+    "why": "Exact. Peu de clients, donc du temps pour parler."
+   },
+   "open": {
+    "q": "Quelle phrase ouvre la porte ?",
+    "right": "J’ai préparé trois idées pour votre café. Je peux vous montrer ?",
+    "wrong": [
+     "Je fais du social media pour les entreprises. Vous en avez besoin ?",
+     "Votre profil est mauvais. Il faut vraiment poster plus !"
+    ],
+    "tip": "Cette phrase parle de toi ou sonne comme un reproche.",
+    "why": "Oui. Tu apportes quelque chose et tu demandes la permission."
+   },
+   "busy": {
+    "who": "Propriétaire",
+    "msg": "Pas le temps là.",
+    "q": "Que dis-tu ?",
+    "right": "Pas de souci. Jeudi à 15 h, ça va ?",
+    "wrong": [
+     "Ça ne prend vraiment que trente minutes !",
+     "D’accord, je ne dérange plus."
+    ],
+    "tip": "Reste aimable et ouvre la porte suivante.",
+    "why": "Bravo. Un rendez-vous fixe vaut mieux qu’un peut-être."
+   }
+  }
+ },
+ "es": {
+  "title": "Conseguir clientes",
+  "lines": {
+   "a": "¿Correos de publicidad a tiendas que no conoces? En muchos países está prohibido sin permiso.",
+   "b": "Mejor: ve en persona. Busca diez tiendas cerca de ti.",
+   "c": "Revisa cada perfil. ¿Posts viejos? ¿Fotos oscuras? ¿Sin respuestas? Es tu oportunidad.",
+   "d": "Nunca vayas con las manos vacías. Crea tres posts de ejemplo para esa tienda.",
+   "e": "Ve a una hora tranquila. Solo necesitas una frase.",
+   "f": "Después: enseñar, esperar, escuchar. Quien pregunta dirige la conversación.",
+   "g": "Calcula con honestidad, por ejemplo: diez visitas, tres conversaciones, un cliente.",
+   "h": "Un no es normal. Pregunta: ¿puedo volver en cuatro semanas?",
+   "i": "Apunta cada visita en tu lista. La guía viene con este vídeo."
+  },
+  "tasks": {
+   "fit": {
+    "q": "¿Buen primer cliente?",
+    "left": "Ir",
+    "right": "Mejor no",
+    "cards": [
+     "Cafetería llena, último post hace 6 meses",
+     "Cadena con su propio equipo de marketing",
+     "Peluquería con fotos oscuras",
+     "Tienda que publica bien a diario"
+    ],
+    "tip": "Pregúntate: ¿buenos productos, pero un perfil flojo?",
+    "why": "Buenos productos, perfil flojo. Ahí ayudas más."
+   },
+   "when": {
+    "q": "¿Cuándo vas a la cafetería?",
+    "right": "Martes, 15 h",
+    "wrong": [
+     "Sábado, 10 h",
+     "Viernes, 12:30 h"
+    ],
+    "tip": "A esa hora hay cola en la barra.",
+    "why": "Exacto. Pocos clientes, así que hay tiempo para hablar."
+   },
+   "open": {
+    "q": "¿Qué frase abre la puerta?",
+    "right": "Preparé tres ideas para su cafetería. ¿Se las enseño?",
+    "wrong": [
+     "Hago redes sociales para empresas. ¿Quizá lo necesita?",
+     "Su perfil se ve mal. ¡Tiene que publicar mucho más!"
+    ],
+    "tip": "Esa frase habla de ti o suena a reproche.",
+    "why": "Correcto. Traes algo y pides permiso."
+   },
+   "busy": {
+    "who": "Dueño",
+    "msg": "Ahora no tengo tiempo.",
+    "q": "¿Qué dices?",
+    "right": "Sin problema. ¿Le va bien el jueves a las 15?",
+    "wrong": [
+     "¡De verdad son solo treinta minutos!",
+     "Vale, ya no molesto más."
+    ],
+    "tip": "Sé amable y abre la siguiente puerta.",
+    "why": "Muy bien. Una cita fija gana a cualquier quizá."
+   }
+  }
+ },
+ "pt": {
+  "title": "Conquistar clientes",
+  "lines": {
+   "a": "E-mails de propaganda para lojas desconhecidas? Em muitos países, sem permissão é proibido.",
+   "b": "Melhor: vá até lá. Escolha dez lojas perto de você.",
+   "c": "Confira cada perfil. Posts antigos? Fotos escuras? Sem respostas? É a sua chance.",
+   "d": "Nunca chegue de mãos vazias. Crie três posts de exemplo para essa loja.",
+   "e": "Vá em um horário calmo. Você só precisa de uma frase.",
+   "f": "Depois: mostrar, esperar, ouvir. Quem pergunta conduz a conversa.",
+   "g": "Calcule com honestidade, por exemplo: dez visitas, três conversas, um cliente.",
+   "h": "Um não é normal. Pergunte: posso voltar em quatro semanas?",
+   "i": "Anote cada visita na sua lista. O roteiro vem com este vídeo."
+  },
+  "tasks": {
+   "fit": {
+    "q": "Bom primeiro cliente?",
+    "left": "Vou lá",
+    "right": "Melhor não",
+    "cards": [
+     "Café cheio, último post há 6 meses",
+     "Rede com equipe de marketing própria",
+     "Cabeleireiro com fotos escuras",
+     "Loja que posta bem todo dia"
+    ],
+    "tip": "Pergunte-se: bons produtos, mas perfil fraco?",
+    "why": "Bons produtos, perfil fraco. É aí que você mais ajuda."
+   },
+   "when": {
+    "q": "Quando você vai ao café?",
+    "right": "Terça, 15 h",
+    "wrong": [
+     "Sábado, 10 h",
+     "Sexta, 12h30"
+    ],
+    "tip": "Nesse horário há fila no balcão.",
+    "why": "Exato. Poucos clientes, então há tempo para conversar."
+   },
+   "open": {
+    "q": "Qual frase abre a porta?",
+    "right": "Fiz três ideias para o seu café. Posso mostrar?",
+    "wrong": [
+     "Faço redes sociais para empresas. Você precisa disso?",
+     "Seu perfil está ruim. Você precisa postar muito mais!"
+    ],
+    "tip": "Essa frase fala de você ou soa como crítica.",
+    "why": "Certo. Você traz algo e pede permissão."
+   },
+   "busy": {
+    "who": "Dono",
+    "msg": "Agora não tenho tempo.",
+    "q": "O que você diz?",
+    "right": "Sem problema. Quinta às 15 h funciona?",
+    "wrong": [
+     "São só trinta minutinhos mesmo!",
+     "Tudo bem, não incomodo mais."
+    ],
+    "tip": "Seja gentil e abra a próxima porta.",
+    "why": "Muito bem. Um horário marcado vale mais que um talvez."
+   }
+  }
+ }
+}

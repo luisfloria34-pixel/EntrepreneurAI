@@ -1,0 +1,173 @@
+{
+ "fr": {
+  "title": "Offre et prix",
+  "lines": {
+   "a": "Voilà comment vendent les débutants : huit posts pour quatre-vingts euros.",
+   "b": "Avec dix heures de travail, il reste huit euros de l’heure.",
+   "c": "Ne vends pas des posts. Vends un résultat.",
+   "d": "Par exemple : plus de clients au petit-déjeuner. Chaque propriétaire comprend ça tout de suite.",
+   "e": "Voici comment calculer le prix : heures fois taux horaire, plus les outils, plus une marge.",
+   "f": "Montre ensuite trois formules. Petite, moyenne, grande. Souvent, celle du milieu gagne.",
+   "g": "Fixe des limites claires : posts, corrections, délai de réponse. Sinon, tu travailles gratuitement.",
+   "h": "Le client dit : trop cher. Alors réduis la formule. Pas ton taux horaire.",
+   "i": "Tout tient sur une page. Le modèle est fourni avec cette vidéo."
+  },
+  "tasks": {
+   "wage": {
+    "q": "Ici, huit posts prennent dix heures. Que reste-t-il par heure ?",
+    "right": "8 €",
+    "wrong": [
+     "80 €",
+     "18 €"
+    ],
+    "tip": "Divise le prix par les heures.",
+    "why": "Exact. Et il faut encore retirer les outils et les impôts."
+   },
+   "result": {
+    "q": "Résultat ou simple travail ?",
+    "left": "Résultat",
+    "right": "Travail",
+    "cards": [
+     "Plus de clients le mardi",
+     "12 posts par mois",
+     "3 reels et 5 stories",
+     "Créneaux libres remplis"
+    ],
+    "tip": "Demande-toi : la propriétaire le voit-elle dans la caisse ?",
+    "why": "Les posts sont ton chemin. Tu vends la destination."
+   },
+   "rate": {
+    "q": "Ta formule coûte trois cents euros. Tu veux au moins trente euros de l’heure. Combien de temps au maximum ?",
+    "tip": "Regarde le taux horaire. Il est trop bas.",
+    "low": "Il te reste de la marge. Cela peut durer plus.",
+    "why": "Dix heures. Mais n’en prévois que huit, pour garder une marge."
+   },
+   "expensive": {
+    "who": "Propriétaire",
+    "msg": "300 €, c’est trop pour moi.",
+    "q": "Que réponds-tu ?",
+    "right": "Alors on commence plus petit : 5 posts pour 190 €.",
+    "wrong": [
+     "D’accord, le tout pour 150 €.",
+     "Dommage. Alors tant pis, au revoir."
+    ],
+    "tip": "Moins d’argent veut dire moins de travail, pas moins de valeur.",
+    "why": "Bravo. Ton taux reste, et la porte reste ouverte."
+   }
+  }
+ },
+ "es": {
+  "title": "Oferta y precio",
+  "lines": {
+   "a": "Así venden los principiantes: ocho posts por ochenta euros.",
+   "b": "Con diez horas de trabajo quedan ocho euros por hora.",
+   "c": "No vendas posts. Vende un resultado.",
+   "d": "Por ejemplo: más clientes para desayunar. Eso lo entiende cualquier dueña al instante.",
+   "e": "Así calculas el precio: horas por tarifa, más herramientas, más un margen.",
+   "f": "Luego enseña tres paquetes. Pequeño, mediano, grande. Muchas veces gana el del medio.",
+   "g": "Pon límites claros: posts, correcciones, tiempo de respuesta. Si no, trabajas gratis.",
+   "h": "El cliente dice: demasiado caro. Entonces reduce el paquete. No tu tarifa.",
+   "i": "Todo cabe en una página. La plantilla viene con este vídeo."
+  },
+  "tasks": {
+   "wage": {
+    "q": "Aquí, ocho posts llevan diez horas. ¿Cuánto queda por hora?",
+    "right": "8 €",
+    "wrong": [
+     "80 €",
+     "18 €"
+    ],
+    "tip": "Divide el precio entre las horas.",
+    "why": "Exacto. Y de ahí salen aún herramientas e impuestos."
+   },
+   "result": {
+    "q": "¿Resultado o solo trabajo?",
+    "left": "Resultado",
+    "right": "Solo trabajo",
+    "cards": [
+     "Más clientes los martes",
+     "12 posts al mes",
+     "3 reels y 5 historias",
+     "Huecos libres llenos"
+    ],
+    "tip": "Pregúntate: ¿lo nota la dueña en la caja?",
+    "why": "Los posts son tu camino. Vendes el destino."
+   },
+   "rate": {
+    "q": "Tu paquete cuesta trescientos euros. Quieres al menos treinta euros por hora. ¿Cuánto puede durar como máximo?",
+    "tip": "Mira el pago por hora. Ahora es demasiado bajo.",
+    "low": "Aún tienes margen. Puede durar más.",
+    "why": "Diez horas. Pero planea solo ocho y tendrás margen."
+   },
+   "expensive": {
+    "who": "Dueña",
+    "msg": "300 € es demasiado para mí.",
+    "q": "¿Qué respondes?",
+    "right": "Entonces empezamos más pequeño: 5 posts por 190 €.",
+    "wrong": [
+     "Vale, todo por 150 €.",
+     "Qué pena. Pues nada, adiós."
+    ],
+    "tip": "Menos dinero significa menos trabajo, no menos valor.",
+    "why": "Muy bien. Tu tarifa se queda y la puerta sigue abierta."
+   }
+  }
+ },
+ "pt": {
+  "title": "Oferta e preço",
+  "lines": {
+   "a": "É assim que iniciantes vendem: oito posts por oitenta euros.",
+   "b": "Com dez horas de trabalho, sobram oito euros por hora.",
+   "c": "Não venda posts. Venda um resultado.",
+   "d": "Por exemplo: mais clientes no café da manhã. Toda dona entende isso na hora.",
+   "e": "É assim que você calcula o preço: horas vezes valor da hora, mais ferramentas, mais uma folga.",
+   "f": "Depois mostre três pacotes. Pequeno, médio, grande. Muitas vezes ganha o do meio.",
+   "g": "Defina limites claros: posts, correções, tempo de resposta. Senão você trabalha de graça.",
+   "h": "O cliente diz: caro demais. Então diminua o pacote. Não o valor da sua hora.",
+   "i": "Tudo cabe em uma página. O modelo vem com este vídeo."
+  },
+  "tasks": {
+   "wage": {
+    "q": "Aqui, oito posts levam dez horas. Quanto sobra por hora?",
+    "right": "8 €",
+    "wrong": [
+     "80 €",
+     "18 €"
+    ],
+    "tip": "Divida o preço pelas horas.",
+    "why": "Exato. E daí ainda saem ferramentas e impostos."
+   },
+   "result": {
+    "q": "Resultado ou só trabalho?",
+    "left": "Resultado",
+    "right": "Só trabalho",
+    "cards": [
+     "Mais clientes na terça",
+     "12 posts por mês",
+     "3 reels e 5 stories",
+     "Horários vagos preenchidos"
+    ],
+    "tip": "Pergunte-se: a dona percebe isso no caixa?",
+    "why": "Posts são o caminho. Você vende o destino."
+   },
+   "rate": {
+    "q": "Seu pacote custa trezentos euros. Você quer pelo menos trinta euros por hora. Quanto tempo pode levar no máximo?",
+    "tip": "Olhe o valor da hora. Agora está baixo demais.",
+    "low": "Ainda há folga. Pode levar mais.",
+    "why": "Dez horas. Mas planeje só oito, para ter folga."
+   },
+   "expensive": {
+    "who": "Dona",
+    "msg": "300 € é demais para mim.",
+    "q": "O que você responde?",
+    "right": "Então começamos menor: 5 posts por 190 €.",
+    "wrong": [
+     "Tudo bem, tudo por 150 €.",
+     "Que pena. Então deixa, tchau."
+    ],
+    "tip": "Menos dinheiro significa menos trabalho, não menos valor.",
+    "why": "Muito bem. Seu valor fica, e a porta continua aberta."
+   }
+  }
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "de": {
+  "title": "Liefern mit KI",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "^p:_Zwölf=12 _Posts im Monat. | In ^t:#acht~Stunden.=8~Stunden. So geht es.",
+    0.4
+   ],
+   [
+    "b",
+    "^d1:*Ein *Drehtag. ^d2:Eine *Stunde im Laden. ^d3:_Zwölf=12 _Motive.",
+    0.4
+   ],
+   [
+    "c",
+    "Licht vom ^win:*Fenster, *nie vom Blitz. | Halt jede Aufnahme ^five:_fünf=5 _Sekunden still.",
+    0.6
+   ],
+   [
+    "d",
+    "Der *Chatbot schreibt ^v:_drei=3 _Versionen. | Du nimmst ^one:*eine und machst sie ^hum:#menschlich.",
+    0.7
+   ],
+   [
+    "e",
+    "Die Inhaberin bekommt ^link:*einen *Link. | Sie sagt ^ok:_Ja oder ^chg:*Ändern. Frist: ^dl:#zwei~Tage.=2~Tage.",
+    0.5
+   ],
+   [
+    "f",
+    "Drei *Regeln: | ^r1:_Gesichter nur mit Erlaubnis. ^r2:_Musik nur mit Lizenz. ^r3:_KI-Bilder ehrlich zeigen.",
+    0.6
+   ],
+   [
+    "g",
+    "Plan alles ^sch:*auf *einmal. | Danach reichen ^ten:_zehn=10 _Minuten am Tag für Antworten.",
+    0.6
+   ],
+   [
+    "h",
+    "^f1:*Drehliste und ^f2:*Prompts bekommst du _zum _Video.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "photo": {
+    "q": "Welche Aufnahme wird gut?",
+    "right": "Am Fenster, nah dran",
+    "wrong": [
+     "Mit Blitz, von oben",
+     "Von weitem, mit Zoom"
+    ],
+    "tip": "Denk an Licht und Abstand.",
+    "why": "Tageslicht und Nähe. Mehr Technik brauchst du nicht."
+   },
+   "spot": {
+    "q": "Eine Zeile klingt nach Roboter. Tipp sie an.",
+    "file": [
+     "Ton: du, warm, kurz",
+     "Neu: Zitronenkuchen",
+     "Ab Freitag, 4,20 €"
+    ],
+    "post": [
+     "Freitag kommt Zitrone.",
+     "Tauch ein in eine Welt voller Genuss.",
+     "Das Stück für 4,20 €.",
+     "Welche Sorte fehlt dir noch?"
+    ],
+    "right": 1,
+    "tip": "Die Zeile sagt etwas Konkretes. Such die leere.",
+    "why": "Genau. Klingt groß, sagt nichts. Streich solche Sätze."
+   },
+   "legal": {
+    "q": "Darf das online?",
+    "left": "Posten",
+    "right": "Stopp",
+    "cards": [
+     [
+      "Kuchenfoto, Preis geprüft",
+      0
+     ],
+     [
+      "Gast im Bild, nicht gefragt",
+      1
+     ],
+     [
+      "Chart-Song ohne Lizenz",
+      1
+     ],
+     [
+      "Team hat zugestimmt",
+      0
+     ],
+     [
+      "KI-Kuchen als echter verkauft",
+      1
+     ]
+    ],
+    "tip": "Fehlt eine Erlaubnis, oder täuscht das Bild jemanden?",
+    "why": "Sauber. Im Zweifel erst fragen, dann posten."
+   },
+   "days": {
+    "q": "Vier Arbeitstage. Was passiert wann?",
+    "pairs": [
+     [
+      "Tag 1",
+      "Drehen"
+     ],
+     [
+      "Tag 2",
+      "Schneiden und schreiben"
+     ],
+     [
+      "Tag 3",
+      "Freigabe holen"
+     ],
+     [
+      "Tag 4",
+      "Alles einplanen"
+     ]
+    ],
+    "tip": "Ohne Freigabe wird nichts eingeplant.",
+    "why": "Perfekt. Der Rest vom Monat läuft fast allein."
+   }
+  }
+ },
+ "en": {
+  "title": "Deliver with AI",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "^p:_Twelve=12 _posts a month. | In ^t:#eight~hours.=8~hours. Here is how.",
+    0.4
+   ],
+   [
+    "b",
+    "^d1:*One *shooting *day. ^d2:One *hour in the shop. ^d3:_Twelve=12 _shots.",
+    0.4
+   ],
+   [
+    "c",
+    "Light from the ^win:*window, *never from the flash. | Hold every shot still for ^five:_five=5 _seconds.",
+    0.6
+   ],
+   [
+    "d",
+    "The *chatbot writes ^v:_three=3 _versions. | You pick ^one:*one and make it ^hum:#human.",
+    0.7
+   ],
+   [
+    "e",
+    "The owner gets ^link:*one *link. | She says ^ok:_yes or ^chg:*change. Deadline: ^dl:#two~days.=2~days.",
+    0.5
+   ],
+   [
+    "f",
+    "Three *rules: | ^r1:_faces only with permission. ^r2:_Music only with a licence. ^r3:_AI _images shown honestly.",
+    0.6
+   ],
+   [
+    "g",
+    "Schedule it ^sch:*all *at *once. | After that, ^ten:_ten=10 _minutes a day for replies are enough.",
+    0.6
+   ],
+   [
+    "h",
+    "The ^f1:*shot *list and the ^f2:*prompts come _with _this _video.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "photo": {
+    "q": "Which shot turns out well?",
+    "right": "By the window, close up",
+    "wrong": [
+     "With flash, from above",
+     "From far away, with zoom"
+    ],
+    "tip": "Think of light and distance.",
+    "why": "Daylight and closeness. You need no more gear."
+   },
+   "spot": {
+    "q": "One line sounds like a robot. Tap it.",
+    "file": [
+     "Tone: warm, short",
+     "New: lemon cake",
+     "From Friday, €4.20"
+    ],
+    "post": [
+     "Lemon arrives on Friday.",
+     "Dive into a world full of delight.",
+     "€4.20 a slice.",
+     "Which flavour do you miss?"
+    ],
+    "right": 1,
+    "tip": "That line says something concrete. Find the empty one.",
+    "why": "Exactly. Sounds big, says nothing. Cut lines like that."
+   },
+   "legal": {
+    "q": "Can this go online?",
+    "left": "Post it",
+    "right": "Stop",
+    "cards": [
+     [
+      "Cake photo, price checked",
+      0
+     ],
+     [
+      "Guest in the picture, not asked",
+      1
+     ],
+     [
+      "Chart song without a licence",
+      1
+     ],
+     [
+      "The team agreed",
+      0
+     ],
+     [
+      "AI cake sold as the real one",
+      1
+     ]
+    ],
+    "tip": "Is a permission missing, or does the picture mislead?",
+    "why": "Clean. If in doubt, ask first, then post."
+   },
+   "days": {
+    "q": "Four work days. What happens when?",
+    "pairs": [
+     [
+      "Day 1",
+      "Film"
+     ],
+     [
+      "Day 2",
+      "Cut and write"
+     ],
+     [
+      "Day 3",
+      "Get approval"
+     ],
+     [
+      "Day 4",
+      "Schedule everything"
+     ]
+    ],
+    "tip": "Nothing gets scheduled without approval.",
+    "why": "Perfect. The rest of the month nearly runs itself."
+   }
+  }
+ }
+}

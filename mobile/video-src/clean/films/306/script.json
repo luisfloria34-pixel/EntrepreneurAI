@@ -1,0 +1,210 @@
+{
+ "de": {
+  "title": "Zahlen und Wachsen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "Der Monat ist *vorbei. | Die Inhaberin fragt: ^q:Hat es etwas #gebracht?",
+    0.5
+   ],
+   [
+    "b",
+    "*Likes zeigen ^lk:*wenig. | Zähl ^n1:_Nachrichten, ^n2:_Anrufe, ^n3:_Reservierungen.",
+    0.6
+   ],
+   [
+    "c",
+    "Dein Bericht braucht *drei *Sätze. | ^s1:Was lief _gut. ^s2:Was lief *schlecht. ^s3:Was wir #ändern.",
+    0.6
+   ],
+   [
+    "d",
+    "Zufriedene Kunden kennen *andere Läden. | Frag nach einer ^ref:_Empfehlung.",
+    0.4
+   ],
+   [
+    "e",
+    "Fünf=5 Läden, ^h:*vierzig=40 *Stunden. | Jetzt bist du ^full:#voll.",
+    0.6
+   ],
+   [
+    "f",
+    "Jetzt drei *Hebel: | ^p1:_Preis für Neue erhöhen. ^p2:_Schnitt abgeben. ^p3:Bei _einer _Branche bleiben.",
+    0.4
+   ],
+   [
+    "g",
+    "Ein *Beispiel: Der Cutter kostet ^c1:*achtzig~Euro=80~€ pro Laden und spart dir ^c2:*vier=4 *Stunden. | Deine freie Stunde kostet also ^c3:#zwanzig~Euro.=20~€.",
+    0.7
+   ],
+   [
+    "h",
+    "*Rechnungen, *Steuern, *Verträge: ^par:Klär das _früh. | Unter ^age:#achtzehn=18 zuerst mit deinen *Eltern.",
+    0.4
+   ],
+   [
+    "i",
+    "Die ^tpl:*Berichtsvorlage bekommst du zum Video. | Jetzt bist ^you:_du dran.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "top": {
+    "q": "Was steht im Bericht ganz oben?",
+    "left": "Ganz oben",
+    "right": "Nur am Rand",
+    "cards": [
+     [
+      "15 Reservierungen über Instagram",
+      0
+     ],
+     [
+      "900 Likes",
+      1
+     ],
+     [
+      "12 Anfragen statt 5",
+      0
+     ],
+     [
+      "40 neue Follower",
+      1
+     ]
+    ],
+    "tip": "Was davon merkt der Laden an der Theke?",
+    "why": "Reservierungen und Anfragen zuerst. Likes sind Beiwerk."
+   },
+   "honest": {
+    "q": "Die Aufrufe sind gefallen. Was schreibst du?",
+    "right": "Weniger Aufrufe. Wir testen jetzt kürzere Videos.",
+    "wrong": [
+     "Alles super gelaufen, weiter so wie bisher!",
+     "Nichts. Vielleicht merkt es ja keiner."
+    ],
+    "tip": "Irgendwann schaut sie selbst nach. Was dann?",
+    "why": "Stark. Problem plus Plan schafft Vertrauen."
+   },
+   "full": {
+    "q": "Du bist voll, und ein neuer Laden fragt an. Was tust du?",
+    "right": "Höheren Preis nennen",
+    "wrong": [
+     "Nachts arbeiten",
+     "Rabatt anbieten"
+    ],
+    "tip": "Deine Zeit ist knapp geworden. Was passiert mit knappen Dingen?",
+    "why": "Genau. Volle Bücher sind der beste Moment für neue Preise."
+   },
+   "more": {
+    "q": "Jeder Laden braucht jetzt vier statt acht Stunden. Wie viele Läden passen in vierzig Stunden?",
+    "tip": "Das sprengt deine vierzig Stunden.",
+    "low": "Da passt noch ein Laden rein.",
+    "why": "Zehn statt fünf. Vor Steuern bleibt mehr, obwohl der Cutter kostet."
+   }
+  }
+ },
+ "en": {
+  "title": "Numbers and growth",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "The month is *over. | The owner asks: ^q:Did it #work?",
+    0.5
+   ],
+   [
+    "b",
+    "*Likes show ^lk:*little. | Count ^n1:_messages, ^n2:_calls, ^n3:_bookings.",
+    0.6
+   ],
+   [
+    "c",
+    "Your report needs *three *sentences. | ^s1:What went _well. ^s2:What went *badly. ^s3:What we #change.",
+    0.6
+   ],
+   [
+    "d",
+    "Happy customers know *other shops. | Ask for a ^ref:_referral.",
+    0.4
+   ],
+   [
+    "e",
+    "Five=5 shops, ^h:*forty=40 *hours. | Now you are ^full:#full.",
+    0.6
+   ],
+   [
+    "f",
+    "Now three *levers: | ^p1:_raise the price for new shops. ^p2:_Hand _over the editing. ^p3:Stay with _one _trade.",
+    0.4
+   ],
+   [
+    "g",
+    "An *example: an editor costs ^c1:*eighty~euros=€80 per shop and saves you ^c2:*four=4 *hours. | So a free hour costs you ^c3:#twenty~euros.=€20.",
+    0.7
+   ],
+   [
+    "h",
+    "*Invoices, *taxes, *contracts: ^par:sort that out _early. | Under ^age:#eighteen,=18, start with your *parents.",
+    0.4
+   ],
+   [
+    "i",
+    "The ^tpl:*report *template comes with this video. | Now it is ^you:_your turn.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "top": {
+    "q": "What goes at the top of the report?",
+    "left": "At the top",
+    "right": "Only a side note",
+    "cards": [
+     [
+      "15 bookings via Instagram",
+      0
+     ],
+     [
+      "900 likes",
+      1
+     ],
+     [
+      "12 questions instead of 5",
+      0
+     ],
+     [
+      "40 new followers",
+      1
+     ]
+    ],
+    "tip": "Which of these does the shop feel at the counter?",
+    "why": "Bookings and questions first. Likes are decoration."
+   },
+   "honest": {
+    "q": "Views have dropped. What do you write?",
+    "right": "Fewer views. We are now testing shorter videos.",
+    "wrong": [
+     "Everything went great, keep going like this!",
+     "Nothing. Maybe nobody notices."
+    ],
+    "tip": "One day she will check herself. What then?",
+    "why": "Strong. A problem plus a plan builds trust."
+   },
+   "full": {
+    "q": "You are full, and a new shop asks. What do you do?",
+    "right": "Quote a higher price",
+    "wrong": [
+     "Work at night",
+     "Offer a discount"
+    ],
+    "tip": "Your time has become scarce. What happens to scarce things?",
+    "why": "Exactly. Being fully booked is the best moment for new prices."
+   },
+   "more": {
+    "q": "Each shop now takes four hours instead of eight. How many shops fit into forty hours?",
+    "tip": "That breaks your forty hours.",
+    "low": "There is room for one more shop.",
+    "why": "Ten instead of five. Before tax you keep more, even though the editor costs money."
+   }
+  }
+ }
+}

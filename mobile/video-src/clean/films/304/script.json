@@ -1,0 +1,222 @@
+{
+ "de": {
+  "title": "Kunden gewinnen",
+  "next": "Zur Mission",
+  "lines": [
+   [
+    "a",
+    "*Werbe-Mails an fremde Läden? | ^no:#Ohne~Zustimmung ist das in Deutschland *verboten.",
+    0.4
+   ],
+   [
+    "b",
+    "Besser: ^go:*Geh *hin. | Such ^ten:_zehn=10 _Läden in deiner Nähe.",
+    0.4
+   ],
+   [
+    "c",
+    "Prüf jedes *Profil. | ^k1:*Alte Beiträge? ^k2:*Dunkle Fotos? ^k3:*Keine Antworten? Das ist deine ^ch:_Chance.",
+    0.6
+   ],
+   [
+    "d",
+    "Komm *nie mit leeren Händen. | Bau ^b:_drei=3 _Beispielposts für genau ^this:*diesen Laden.",
+    0.7
+   ],
+   [
+    "e",
+    "Geh in einer ^calm:#ruhigen *Stunde. | Du brauchst nur ^one:_einen _Satz.",
+    0.6
+   ],
+   [
+    "f",
+    "Danach: ^z:*zeigen, ^w:*warten, ^ask:_zuhören. | Wer fragt, ^lead:*führt das Gespräch.",
+    0.5
+   ],
+   [
+    "g",
+    "Rechne *ehrlich, zum Beispiel: | ^r1:_zehn=10 *Besuche, ^r2:_drei=3 *Gespräche, ^r3:#ein=1 *Kunde.",
+    0.5
+   ],
+   [
+    "h",
+    "Ein ^no:*Nein ist *normal. | Frag: ^four:Darf ich in _vier _Wochen wiederkommen?",
+    0.6
+   ],
+   [
+    "i",
+    "Schreib jeden Besuch in deine ^list:*Liste. | Den ^tpl:_Leitfaden bekommst du zum Video.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "fit": {
+    "q": "Guter erster Kunde?",
+    "left": "Hingehen",
+    "right": "Eher nicht",
+    "cards": [
+     [
+      "Volles Café, letzter Post vor 6 Monaten",
+      0
+     ],
+     [
+      "Kette mit eigener Marketing-Abteilung",
+      1
+     ],
+     [
+      "Friseur mit dunklen Fotos",
+      0
+     ],
+     [
+      "Laden postet täglich und gut",
+      1
+     ]
+    ],
+    "tip": "Frag dich: Hat der Laden gute Ware, aber ein schwaches Profil?",
+    "why": "Gute Ware, schwaches Profil. Dort hilfst du am meisten."
+   },
+   "when": {
+    "q": "Wann gehst du ins Café?",
+    "right": "Dienstag, 15 Uhr",
+    "wrong": [
+     "Samstag, 10 Uhr",
+     "Freitag, 12:30 Uhr"
+    ],
+    "tip": "Da steht eine Schlange an der Theke.",
+    "why": "Genau. Kaum Gäste, also Zeit zum Reden."
+   },
+   "open": {
+    "q": "Welcher Satz öffnet die Tür?",
+    "right": "Ich habe drei Ideen für Ihr Café gebaut. Darf ich sie zeigen?",
+    "wrong": [
+     "Ich mache Social Media für Firmen. Brauchen Sie das vielleicht?",
+     "Ihr Profil sieht schlecht aus. Sie müssen dringend mehr posten!"
+    ],
+    "tip": "Der Satz dreht sich um dich oder klingt nach Vorwurf.",
+    "why": "Richtig. Du bringst etwas mit und fragst um Erlaubnis."
+   },
+   "busy": {
+    "who": "Inhaber",
+    "msg": "Gerade keine Zeit.",
+    "q": "Was sagst du?",
+    "right": "Kein Problem. Passt Donnerstag um 15 Uhr?",
+    "wrong": [
+     "Es dauert wirklich nur dreißig Minuten!",
+     "Okay, dann störe ich nicht mehr."
+    ],
+    "tip": "Bleib freundlich und mach die nächste Tür auf.",
+    "why": "Stark. Ein fester Termin schlägt jedes Vielleicht."
+   }
+  }
+ },
+ "en": {
+  "title": "Win customers",
+  "next": "To the mission",
+  "lines": [
+   [
+    "a",
+    "*Marketing emails to shops you don't know? | In many countries that is ^no:#not~allowed without *consent.",
+    0.4
+   ],
+   [
+    "b",
+    "Better: ^go:*walk *in. | Pick ^ten:_ten=10 _shops near you.",
+    0.4
+   ],
+   [
+    "c",
+    "Check every *profile. | ^k1:*Old posts? ^k2:*Dark photos? ^k3:*No replies? That is your ^ch:_chance.",
+    0.6
+   ],
+   [
+    "d",
+    "*Never come empty-handed. | Make ^b:_three=3 _sample _posts for exactly ^this:*this shop.",
+    0.7
+   ],
+   [
+    "e",
+    "Go at a ^calm:#quiet *hour. | You only need ^one:_one _sentence.",
+    0.6
+   ],
+   [
+    "f",
+    "After that: ^z:*show, ^w:*wait, ^ask:_listen. | Whoever asks ^lead:*leads the conversation.",
+    0.5
+   ],
+   [
+    "g",
+    "Be *honest with the numbers, for example: | ^r1:_ten=10 *visits, ^r2:_three=3 *talks, ^r3:#one=1 *customer.",
+    0.5
+   ],
+   [
+    "h",
+    "A ^no:*no is *normal. | Ask: ^four:May I come back in _four _weeks?",
+    0.6
+   ],
+   [
+    "i",
+    "Put every visit into your ^list:*list. | The ^tpl:_script comes with this video.",
+    0.8
+   ]
+  ],
+  "tasks": {
+   "fit": {
+    "q": "Good first customer?",
+    "left": "Go there",
+    "right": "Rather not",
+    "cards": [
+     [
+      "Busy café, last post 6 months ago",
+      0
+     ],
+     [
+      "Chain with its own marketing team",
+      1
+     ],
+     [
+      "Hairdresser with dark photos",
+      0
+     ],
+     [
+      "Shop that posts daily and well",
+      1
+     ]
+    ],
+    "tip": "Ask yourself: good products, but a weak profile?",
+    "why": "Good products, weak profile. That is where you help most."
+   },
+   "when": {
+    "q": "When do you visit the café?",
+    "right": "Tuesday, 3 pm",
+    "wrong": [
+     "Saturday, 10 am",
+     "Friday, 12:30 pm"
+    ],
+    "tip": "There is a queue at the counter then.",
+    "why": "Exactly. Few guests, so there is time to talk."
+   },
+   "open": {
+    "q": "Which sentence opens the door?",
+    "right": "I made three ideas for your café. May I show you?",
+    "wrong": [
+     "I do social media for companies. Do you maybe need that?",
+     "Your profile looks bad. You really have to post more!"
+    ],
+    "tip": "That one is about you, or it sounds like blame.",
+    "why": "Right. You bring something and ask for permission."
+   },
+   "busy": {
+    "who": "Owner",
+    "msg": "No time right now.",
+    "q": "What do you say?",
+    "right": "No problem. Does Thursday at 3 work?",
+    "wrong": [
+     "It really only takes thirty minutes!",
+     "Okay, I won't bother you again."
+    ],
+    "tip": "Stay friendly and open the next door.",
+    "why": "Strong. A fixed date beats any maybe."
+   }
+  }
+ }
+}
