@@ -1,3 +1,4 @@
+import {PAGES,NAMES,KEY,CSS as GCSS,guide,sitemap,llms,ld} from './pages.js';
 // Stands in front of the static site: brings texts up to date (prices, chapter 1 free, launch offer). Everything else passes through.
 const N='\u00a0';
 const T={
@@ -36,13 +37,47 @@ export function change(html,path){
   html=html.replace(/(<p class="go">.*?<\/p>\s*<p class="note">.*?<\/p>)/s,m=>m+'<a class="offer" href="#beta"><i>'+o[0]+'</i><b>'+o[1]+'</b><span>'+o[2]+'</span></a>');
   return html.replace(/(<section class="end" id="beta">.*?<p class="lead">.*?<\/p>)/s,m=>m+'<div class="deal" id="offer"><h3>'+o[1]+'</h3><p>'+o[2]+'</p><ol><li>'+o[3]+'</li><li>'+o[4]+'</li></ol><p class="note">'+o[5]+'</p></div>');
 }
+// Moving to an own domain: connect it to this Worker, then change ORIGIN only. The old address then forwards with 301.
+const OLD='https://app.entrepreneurai.workers.dev',ORIGIN=OLD;
+const HOME={
+de:['Business für Anfänger lernen: die App | EntrepreneurAI','Business für Anfänger, Schritt für Schritt: passendes Geschäftsmodell finden, täglich kurz lernen, echte Aufgaben machen. Mit KI-Coach. Kapitel 1 ist gratis.','Die App zeigt dir jeden Tag den nächsten Schritt. Für alle, die bei null anfangen.','Business für Anfänger: Die App zeigt dir jeden Tag den nächsten Schritt.'],
+en:['Learn Business for Beginners: the App | EntrepreneurAI','Business for beginners, step by step: find a model that fits you, learn a little every day, do real tasks. With an AI coach. Chapter 1 is free.','The app shows you the next step every day. For everyone starting from zero.','Business for beginners: the app shows you the next step every day.'],
+fr:['Business pour débutants : l’app | EntrepreneurAI'],es:['Negocios para principiantes: la app | EntrepreneurAI'],pt:['Negócios para iniciantes: o app | EntrepreneurAI']};
+const GUIDE={de:['Ratgeber','/de/business-fuer-anfaenger','Business für Anfänger','/de/geschaeftsideen-fuer-anfaenger','Geschäftsideen','Alle zehn Ideen im Vergleich'],en:['Guide','/en/business-for-beginners','Business for beginners','/en/business-ideas-for-beginners','Business ideas','Compare all ten ideas']};
+export function links(html,path){
+  const g=GUIDE[path.slice(1,3)];if(!g)return html;
+  return html.replace(/<a href="[^"]*#faq">[^<]*<\/a>/g,m=>m+'<a href="'+g[1]+'">'+g[0]+'</a>').replace('<nav aria-label="Footer">',m=>m+'<a href="'+g[1]+'">'+g[2]+'</a><a href="'+g[3]+'">'+g[4]+'</a>');
+}
+export function seo(html,path){
+  const l=path.slice(1,3),h=HOME[l],g=GUIDE[l];
+  if(path==='/')return html.replace('</head>',()=>ld({'@context':'https://schema.org','@type':'WebSite',name:'EntrepreneurAI',url:OLD+'/',publisher:{'@type':'Organization',name:'EntrepreneurAI',url:OLD+'/',logo:OLD+'/apple-touch-icon.png'}})+'</head>');
+  if(!h||!/^\/\w\w\/?$/.test(path))return html;
+  const old=(html.match(/<title>(.*?)<\/title>/)||[])[1],desc=(html.match(/<meta name="description" content="([^"]*)"/)||[])[1];
+  if(old)html=html.split(old).join(h[0]);
+  if(h[1]&&desc)html=html.split(desc).join(h[1]);
+  if(h[2])html=html.replace(h[2],h[3]);
+  if(g)html=html.replace(/(<section class="models".*?<\/h2>)/s,m=>m+'<p class="all"><a href="'+g[3]+'">'+g[5]+'</a></p>').replace('</head>','<link rel="stylesheet" href="/guide.css"></head>');
+  if(l==='de')for(const n in NAMES)html=html.replace('<li>'+n+'</li>','<li><a href="/de/'+NAMES[n]+'">'+n+'</a></li>');
+  return html;
+}
+const own=s=>ORIGIN===OLD?s:s.split(OLD).join(ORIGIN);
+const file=(body,type)=>new Response(body,{headers:{'content-type':type+'; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}});
 export default{async fetch(req,env){
-  const u=new URL(req.url);
-  if(u.pathname==='/offer.css')return new Response(CSS,{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}});
-  // no conditional request: a cached old page would answer 304 and keep the old prices
-  const q=new Headers(req.headers);if(T[u.pathname.slice(1,3)]){q.delete('if-none-match');q.delete('if-modified-since')}
-  const r=await env.ASSETS.fetch(new Request(req,{headers:q}));
-  if(req.method!=='GET'||r.status!==200||!(r.headers.get('content-type')||'').includes('text/html'))return r;
+  const u=new URL(req.url),p=u.pathname,read=req.method==='GET'||req.method==='HEAD';
+  if(ORIGIN!==OLD&&u.origin===OLD&&read)return Response.redirect(ORIGIN+p+u.search,301);
+  if(p==='/offer.css')return file(CSS,'text/css');
+  if(p==='/guide.css')return file(GCSS,'text/css');
+  if(p==='/'+KEY+'.txt')return file(KEY,'text/plain');
+  if(p==='/llms.txt')return file(own(llms(OLD)),'text/plain');
+  if(read&&p.endsWith('/')&&Object.hasOwn(PAGES,p.slice(0,-1)))return Response.redirect(u.origin+p.slice(0,-1)+u.search,301);
+  const g=read&&Object.hasOwn(PAGES,p),plain=p==='/sitemap.xml'||p==='/robots.txt';
+  // no conditional request: a cached old page would answer 304 and keep the old texts
+  const q=new Headers(req.headers);if(g||plain||p==='/'||T[p.slice(1,3)]){q.delete('if-none-match');q.delete('if-modified-since')}
+  const r=await env.ASSETS.fetch(g?new Request(u.origin+p.slice(0,4)+'support',{headers:q}):new Request(req,{headers:q}));
+  if((req.method!=='GET'&&!g)||r.status!==200)return r;
   const h=new Headers(r.headers);h.delete('etag');h.delete('content-length');
-  return new Response(change(await r.text(),u.pathname),{status:200,headers:h});
+  if(plain){let s=await r.text();if(p==='/sitemap.xml')s=s.replace('</urlset>',()=>sitemap(OLD)+'\n</urlset>');return new Response(own(s),{status:200,headers:h})}
+  if(!(r.headers.get('content-type')||'').includes('text/html'))return r;
+  const t=await r.text();
+  return new Response(own(links(g?guide(t,p,OLD):seo(change(t,p),p),p)),{status:200,headers:h});
 }};
