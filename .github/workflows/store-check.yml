@@ -1,0 +1,34 @@
+# Before a store build: is the purchase key set at Expo? Prints yes or no, never a value.
+name: Store check
+on:
+  push:
+    branches: [v2]
+    paths: ['.github/workflows/store-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: Settings of the store build
+        run: |
+          EXPO_TOKEN="$(printf %s "$EXPO_TOKEN" | tr -d '[:space:]')"
+          echo "::add-mask::$EXPO_TOKEN"
+          export EXPO_TOKEN
+          npx --yes eas-cli@latest env:list --environment production --format long --non-interactive > /tmp/env.txt 2>/tmp/err.txt || { echo "list failed"; grep -v -i token /tmp/err.txt | head -5; }
+          grep -oE "EXPO_PUBLIC_[A-Z_]+" /tmp/env.txt | sort -u || true
+          if grep -q "appl_" /tmp/env.txt; then echo "RESULT apple key: starts with appl_"; else echo "RESULT apple key: no appl_ value visible"; fi
+          if grep -qE "(sk_|test_)[A-Za-z0-9]{8}" /tmp/env.txt; then echo "RESULT warning: a secret or test key is set"; fi
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
