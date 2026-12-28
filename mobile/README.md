@@ -25,3 +25,6 @@ Expo app (iOS + Android), Supabase backend. Languages: de, en, fr, es, pt.
 - [ ] RevenueCat products: entitlements `plus`, `pro`
 - [ ] Legal texts checked by a lawyer; native speaker check of fr/es/pt
 - [ ] Test on real devices
+
+## react-native-purchases stays at 11.1.1
+CocoaPods takes no new packages since 2 December 2026. 11.1.1 is the last version whose iOS part (PurchasesHybridCommon 20.16.0) is there; 12.x breaks the iOS build. Update only together with an Expo SDK that installs it through Swift Package Manager.
