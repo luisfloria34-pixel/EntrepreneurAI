@@ -26,7 +26,7 @@ jobs:
           EXPO_TOKEN="$(printf %s "$EXPO_TOKEN" | tr -d '[:space:]')"
           echo "::add-mask::$EXPO_TOKEN"
           export EXPO_TOKEN
-          npx --yes eas-cli@latest env:list --environment production --format long --non-interactive > /tmp/env.txt 2>/tmp/err.txt || { echo "list failed"; grep -v -i token /tmp/err.txt | head -5; }
+          npx --yes eas-cli@latest env:list --environment production --format long > /tmp/env.txt 2>/tmp/err.txt || { echo "list failed"; grep -v -i token /tmp/err.txt | head -5; }
           grep -oE "EXPO_PUBLIC_[A-Z_]+" /tmp/env.txt | sort -u || true
           if grep -q "appl_" /tmp/env.txt; then echo "RESULT apple key: starts with appl_"; else echo "RESULT apple key: no appl_ value visible"; fi
           if grep -qE "(sk_|test_)[A-Za-z0-9]{8}" /tmp/env.txt; then echo "RESULT warning: a secret or test key is set"; fi
