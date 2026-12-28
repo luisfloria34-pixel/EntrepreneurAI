@@ -68,3 +68,7 @@ Kein Tracking, keine Werbung, kein Verkauf von Daten. Chat geht an Groq (USA), n
 ## Eine Lektion pro Tag (27.12.2026)
 - Nach jedem Film gibt es eine Aufgabe bis Mitternacht. Ohne Beweisfoto bleibt alles Weitere gesperrt, mit Beweisfoto öffnet die nächste Lektion am nächsten Tag (`gate` in `src/lib/logic.ts`).
 - Für Apple und Google wichtig: Prüfer müssen alles sehen können. Das Prüfer-Konto braucht deshalb einen weit fortgeschrittenen Stand (Prüfungen bestanden), und die Notiz an die Prüfer muss die Tagessperre erklären.
+
+## Flammen-Schutz und Flamme zu zweit (28.12.2026)
+- Braucht `supabase/migrations/0018_shield_friends.sql`. Solange die nicht live ist, zeigt die App beides nicht (`duo` im Store). Danach erscheint es beim nächsten Start von selbst.
+- Datenschutztext in der App ist ergänzt (Name, Flamme, letzter aktiver Tag für verbundene Freunde). Die Angaben in den Stores vor dem Einreichen damit abgleichen.

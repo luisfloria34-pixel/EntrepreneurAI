@@ -8,7 +8,7 @@ import es from '../i18n/es.json';
 import fr from '../i18n/fr.json';
 import pt from '../i18n/pt.json';
 import { lesson } from '../content';
-import { dayKey, levelOf, MODELS, nextStep, nextStreak, openTask, type Due, type Exams, type Goal, type Model, type Review, type Biz, type Lead } from './logic';
+import { dayKey, levelOf, MODELS, moveFlame, nextStep, openTask, type Due, type Exams, type Goal, type Model, type Review, type Biz, type Lead } from './logic';
 import { account, flush, push, setAccount, type Entry, type Photo } from './queue';
 import { setLook, type Look } from '../look';
 import { scheduleReminders } from './remind';
@@ -21,7 +21,7 @@ export type Key = keyof typeof de;
 
 type Local = {
   lang: Lang; coachName: string; model: Model | null; ageBand: 'under16' | '16plus' | null;
-  done: number[]; streak: number; lastDay: string | null; xp: number; aiConsent: boolean;
+  done: number[]; streak: number; lastDay: string | null; shields: number; frozen: string[]; duo: boolean; xp: number; aiConsent: boolean;
   name: string; tone: number;
   goal: Goal | null; remindHour: number | null; goalSeen: string | null;
   avatar: string; coachAvatar: string; earnings: Earning[]; proofs: Record<number, string>;
@@ -47,12 +47,13 @@ type Local = {
 export type Earning = Entry;
 
 // parts of the state that are stored together in profiles.extra
-const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'sub', 'filmDark', 'filmRate', 'due', 'exams', 'look', 'biz', 'cases'] as const;
+const EXTRA = ['goal', 'remindHour', 'avatar', 'coachAvatar', 'tone', 'videoAt', 'review', 'heard', 'frozen', 'sub', 'filmDark', 'filmRate', 'due', 'exams', 'look', 'biz', 'cases'] as const;
 const extraOf = (s: Local) => Object.fromEntries(EXTRA.map((k) => [k, s[k]]));
 const initial: Local = {
   lang: 'en', // everyone starts in English; quiz question 9 and the settings change it
   coachName: 'Max', model: null, ageBand: null,
-  done: [], streak: 0, lastDay: null, xp: 0, aiConsent: false, name: '', tone: 0,
+  done: [], streak: 0, lastDay: null, shields: 0, frozen: [], duo: false, // duo: the server knows shields and friends (migration 0018)
+   xp: 0, aiConsent: false, name: '', tone: 0,
   goal: null, remindHour: 18, goalSeen: null, avatar: 'money', coachAvatar: 'bull', earnings: [], proofs: {}, videoAt: {}, review: {}, exams: {}, paid: null, heard: null, sub: null, filmDark: false, filmRate: 1, due: null, preview: null, look: 'navy', trialEnd: null, trialSeen: false, biz: null, cases: {}, leads: [], dealSeen: 0, paywallSeen: null,
 };
 
@@ -142,7 +143,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
       setParentOk(!!n.parent_consent_at);
       setS((x) => face({
-        ...x, ...extra, earnings, proofs: Object.fromEntries(c.map((r) => [r.mission, r.day])), xp: n.xp, streak: n.streak, lastDay: n.last_day, ageBand: n.age_band, coachName: n.coach_name,
+        ...x, ...extra, earnings, proofs: Object.fromEntries(c.map((r) => [r.mission, r.day])), xp: n.xp, streak: n.streak, lastDay: n.last_day, shields: n.shields ?? 0, duo: n.shields !== undefined, ageBand: n.age_band, coachName: n.coach_name,
         name: n.display_name === 'Gründer' ? '' : n.display_name ?? '', // the database default is no name
         lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
         aiConsent: !!n.ai_consent_at, done: c.map((r) => r.mission as number),
@@ -202,17 +203,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const day = dayKey();
     push({ k: 'mission', mission, day, note, photo, at: Date.now() }, true);
     const x = now.current;
-    now.current = { ...x, done: [...x.done, mission], xp: x.xp + 50, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day, proofs: { ...x.proofs, [mission]: day } };
+    now.current = { ...x, done: [...x.done, mission], xp: x.xp + 50, ...moveFlame({ streak: x.streak, lastDay: x.lastDay, shields: x.shields, frozen: x.frozen }, day), proofs: { ...x.proofs, [mission]: day } };
     setS(now.current);
-    if (x.due?.id === mission) set({ due: null });
+    if (x.due?.id === mission || now.current.frozen !== x.frozen) set({ due: x.due?.id === mission ? null : x.due, frozen: now.current.frozen });
   };
 
   const keepFlame = () => {
     const x = now.current, day = dayKey();
     if (x.lastDay === day) return;
     push({ k: 'keep', day }, true);
-    now.current = { ...x, streak: nextStreak(x.streak, x.lastDay, day), lastDay: day };
+    now.current = { ...x, ...moveFlame({ streak: x.streak, lastDay: x.lastDay, shields: x.shields, frozen: x.frozen }, day) };
     setS(now.current);
+    if (now.current.frozen !== x.frozen) set({ frozen: now.current.frozen });
   };
 
   const reset = async (fresh = false) => {
@@ -234,9 +236,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const say = (k: string) => (LANGS[x.lang] as Record<string, string>)[k] ?? k;
     const next = step?.kind === 'film' ? lesson(x.lang, step.id, say)?.title ?? '' : step ? say('exam') : '';
     const task = openTask({ course: x.model ?? 'L', done: x.done, exams: x.exams, due: x.due });
-    return scheduleReminders({ due: task ? { day: task.day, title: lesson(x.lang, task.id, say)?.title ?? '' } : null, trialEnd: x.paid ? null : x.trialEnd, goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, next, t: say }, ask);
+    // what was learned comes back as a reminder; before the first lesson it is the next one
+    const known = x.done.length ? x.done : step?.kind === 'film' ? [step.id] : [];
+    const tips = known.map((id) => lesson(x.lang, id, say)?.remember ?? '').filter(Boolean);
+    return scheduleReminders({ due: task ? { day: task.day, title: lesson(x.lang, task.id, say)?.title ?? '' } : null, trialEnd: x.paid ? null : x.trialEnd, goal: x.goal, hour: x.remindHour, lastDay: x.lastDay, streak: x.streak, shields: x.shields, next, coach: x.coachName, tips, t: say }, ask);
   };
   // renew the reminders on start and whenever something they mention changes
-  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.model, s.exams, s.trialEnd, s.due]);
+  useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.shields, s.coachName, s.model, s.exams, s.trialEnd, s.due]);
   return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, keepFlame, remind, reset }}>{children}</Ctx.Provider>;
 }

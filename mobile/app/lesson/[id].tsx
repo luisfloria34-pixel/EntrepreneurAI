@@ -7,9 +7,10 @@ import { Image, View } from 'react-native';
 import { CoachBubble } from '../../src/coach';
 import { lesson, position } from '../../src/content';
 import { promptFile } from '../../src/content/prompts';
-import { dayKey, gate, levelOf, liveStreak, mayOpen, nextStep, openTask, stepsToCert } from '../../src/lib/logic';
+import { addDays, dayKey, gate, levelOf, liveStreak, mayOpen, nextStep, openTask, stepsToCert } from '../../src/lib/logic';
 import { usePlan, useTrial } from '../../src/lib/plan';
 import { DeadlineCard, OpensCard } from '../../src/deadline';
+import { MiniStart } from '../../src/ministart';
 import { FlameCard } from '../../src/flamecard';
 import { Mascot } from '../../src/mascot';
 import { useStore } from '../../src/lib/store';
@@ -18,7 +19,7 @@ import { Benefit, Button, C, Card, Flame, goBack, H, Hero, Icon, IconTile, Input
 import { tone } from '../../src/look';
 
 export default function Lesson() {
-  const { t, lang, model, complete, known, done, exams, streak, lastDay, videoAt, remind, proofs, due } = useStore();
+  const { t, lang, model, complete, known, done, exams, streak, lastDay, videoAt, remind, proofs, due, shields, frozen } = useStore();
   const params = useLocalSearchParams<{ id: string; step?: string }>();
   const n = Number(params.id) || 1;
   const course = model ?? 'L';
@@ -33,7 +34,7 @@ export default function Lesson() {
   const [note, setNote] = useState('');
   const [msg, setMsg] = useState('');
   const first = useRef(done.length === 0);
-  const days = liveStreak(streak, lastDay, dayKey());
+  const days = liveStreak(streak, lastDay, dayKey(), shields);
   const take = async (camera: boolean) => {
     setMsg('');
     try {
@@ -65,6 +66,7 @@ export default function Lesson() {
         ))}
       </View>
       <CoachBubble mood="happy" text={t(days > 1 ? 'cl_proofN' : 'cl_proof').replace('{n}', String(days))} />
+      {frozen.includes(addDays(dayKey(), -1)) ? <P center bold>{t('shUsed')}</P> : null}
       {nextStep(course, done, exams)?.kind === 'film' ? <OpensCard /> : null}
       {cert ? <P dim center>{t(cert.left > 1 ? 'certLeft' : 'certLeft1').replace('{n}', String(cert.left))}</P> : null}
       {plan === null || typeof trial === 'number' ? <FlameCard /> : null}
@@ -124,6 +126,7 @@ export default function Lesson() {
       <Title size={34}>{t('proofTitle')}</Title>
       {task?.id === n ? <DeadlineCard due={task} /> : null}
       <CoachBubble text={l.task} />
+      {photo ? null : <MiniStart />}
       <Pressable accessibilityRole="button" accessibilityLabel={t('takePhoto')} onPress={() => take(true)} style={{ height: 220, borderRadius: 24, borderWidth: 3, borderStyle: photo ? 'solid' : 'dashed', borderColor: C.soft, backgroundColor: tone('#0E1730'), alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' }}>
         {photo ? <Image source={{ uri: photo.uri }} style={{ width: '100%', height: '100%' }} /> : <><Icon name="camera" size={52} color={C.soft} /><P bold>{t('takePhoto')}</P></>}
       </Pressable>

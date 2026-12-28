@@ -87,14 +87,31 @@ export const dayKey = (d = new Date()) =>
 const diffDays = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
 export function nextStreak(streak: number, last: string | null, day: string): number {
-  if (!last) return 1;
-  const d = diffDays(last, day);
-  return d <= 0 ? streak : d === 1 ? streak + 1 : 1;
+  return moveFlame({ streak, lastDay: last, shields: 0, frozen: [] }, day).streak;
+}
+export type FlameState = { streak: number; lastDay: string | null; shields: number; frozen: string[] };
+/** The same rule as move_flame on the server: a missed day costs a shield instead of the flame, every 7 days bring one, two at most */
+export function moveFlame(x: FlameState, day: string): FlameState {
+  if (!x.lastDay) return { ...x, streak: 1, lastDay: day };
+  const missed = diffDays(x.lastDay, day) - 1;
+  if (missed < 0) return x;
+  if (missed > x.shields) return { ...x, streak: 1, lastDay: day, frozen: [] };
+  const streak = x.streak + 1, shields = x.shields - missed;
+  const saved = Array.from({ length: missed }, (_, i) => addDays(x.lastDay!, i + 1));
+  return { streak, lastDay: day, shields: streak % 7 ? shields : Math.min(2, shields + 1), frozen: [...x.frozen, ...saved].slice(-10) };
+}
+/** What each of the last days was: done, saved by a shield, or nothing */
+export function flameDay(x: FlameState, day: string): 'done' | 'saved' | null {
+  if (!x.lastDay || day > x.lastDay) return null;
+  if (x.frozen.includes(day)) return 'saved';
+  return diffDays(day, x.lastDay) - x.frozen.filter((f) => f > day).length < x.streak ? 'done' : null;
 }
 
-/** Streak still alive? (done today or yesterday) */
-export const liveStreak = (streak: number, last: string | null, today: string) =>
-  last && diffDays(last, today) <= 1 ? streak : 0;
+/** Streak still alive? (done today or yesterday, or covered by shields) */
+export const liveStreak = (streak: number, last: string | null, today: string, shields = 0) =>
+  last && diffDays(last, today) <= 1 + shields ? streak : 0;
+/** Would the flame go out tonight? */
+export const lastChance = (last: string | null, today: string, shields = 0) => !!last && diffDays(last, today) > shields;
 
 export type Goal = { text: string; start: string; end: string; amount: number; why?: number };
 
@@ -191,44 +208,45 @@ export const running = (end: string | null | undefined, now = Date.now()) => !!e
 export const daysUntil = (end: string, now = Date.now()) => Math.max(0, Math.ceil((Date.parse(end) - now) / 86400000));
 
 /** What the coach says today. He gives the task, waits for the proof and notices when something is wrong. */
-export type CoachSays = { key: 'cl_first' | 'cl_done' | 'cl_risk' | 'cl_back' | 'cl_exam' | 'cl_goal' | 'cl_go' | 'cl_all' | 'cl_due'; mood: Mood };
+export type CoachSays = { key: 'cl_first' | 'cl_done' | 'cl_risk' | 'cl_back' | 'cl_exam' | 'cl_goal' | 'cl_go' | 'cl_all' | 'cl_due' | 'cl_shield'; mood: Mood };
 export type Mood = 'calm' | 'happy' | 'worried';
-export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean; proof?: boolean; task?: boolean }, now: Date): CoachSays {
-  const today = dayKey(now), live = liveStreak(x.streak, x.lastDay, today);
+export function coachLine(x: { step: Step | null; done: number; streak: number; lastDay: string | null; hasGoal: boolean; proof?: boolean; task?: boolean; shields?: number }, now: Date): CoachSays {
+  const today = dayKey(now), live = liveStreak(x.streak, x.lastDay, today, x.shields);
   if (x.task) return { key: 'cl_due', mood: now.getHours() >= 18 ? 'worried' : 'calm' };
   if (!x.step) return { key: 'cl_all', mood: 'happy' };
   // a training keeps the flame, but the task of the day is still open
   if (x.lastDay === today && x.proof !== false) return x.step.kind === 'exam' ? { key: 'cl_exam', mood: 'happy' } : { key: 'cl_done', mood: 'happy' };
   if (!x.done) return { key: 'cl_first', mood: 'calm' };
-  if (live > 0 && x.lastDay !== today && now.getHours() >= 18) return { key: 'cl_risk', mood: 'worried' };
+  if (live > 0 && x.lastDay !== today && now.getHours() >= 18) return { key: lastChance(x.lastDay, today, x.shields) ? 'cl_risk' : 'cl_shield', mood: 'worried' };
   if (!live) return { key: 'cl_back', mood: 'calm' };
   if (x.step.kind === 'exam') return { key: 'cl_exam', mood: 'calm' };
   return { key: x.hasGoal && now.getDate() % 2 ? 'cl_goal' : 'cl_go', mood: 'calm' };
 }
 
-export type Reminders = { trialEnd?: string | null; goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; next: string; due?: { day: string; title: string } | null; t: (k: string) => string };
-/** What will be sent when. Pure, so it can be tested. */
-export function planned({ trialEnd, goal, hour, lastDay, streak, next, due, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
+export type Reminders = { trialEnd?: string | null; goal: Goal | null; hour: number | null; lastDay: string | null; streak: number; shields?: number; next: string; coach: string; tips: string[]; due?: { day: string; title: string } | null; t: (k: string) => string };
+const QUIET = 5; // days without opening the app until the reminders stop by themselves
+/** What will be sent when. Pure, so it can be tested. Every message teaches something, two a day at most, and after QUIET days there is a goodbye instead of more noise. */
+export function planned({ trialEnd, goal, hour, lastDay, streak, shields = 0, next, coach, tips, due, t }: Reminders, now: Date): { date: Date; title: string; body: string }[] {
   if (hour === null) return [];
-  const today = dayKey(now), out = [];
+  const today = dayKey(now), out: { date: Date; title: string; body: string }[] = [];
   const at = (day: string, h: number, min = 0) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d, h, min); };
-  for (let i = 0; i < 30; i++) {
+  const add = (date: Date, title: string, body: string) => { if (date > now) out.push({ date, title: title.replace('{c}', coach), body }); };
+  const ends = due?.day === today; // the open task ends tonight, that is the one message that counts
+  for (let i = 0; i <= QUIET; i++) {
     const day = addDays(today, i), date = at(day, hour);
-    if (date <= now || day === lastDay) continue;
-    const forGoal = goal && day <= goal.end;
-    if (!forGoal && !next) continue;
-    out.push({ date, title: t(forGoal ? 'notifTitle' : 'notifNextT'), body: forGoal ? t('notifBody').replace('{g}', goal.text).replace('{n}', String(goalStats(goal, 0, day).daysLeft)) : t('notifNext').replace('{v}', next) });
+    if (day === lastDay || (ends && !i && hour >= 17)) continue;
+    if (i === QUIET) add(date, t('quietT'), t('quietB'));
+    else if (goal && day <= goal.end && i % 2) add(date, t('notifTitle'), t('notifBody').replace('{g}', goal.text).replace('{n}', String(goalStats(goal, 0, day).daysLeft)));
+    else if (!next) continue;
+    else if (tips.length) add(date, t('tipT'), t('tipB').replace('{r}', tips[(now.getDate() + i) % tips.length]).replace('{v}', next));
+    else add(date, t('notifNextT'), t('notifNext').replace('{v}', next));
   }
-  // the open task ends tonight
-  const ends = due?.day === today ? at(today, 19, 30) : null;
-  if (due && ends && ends > now) out.push({ date: ends, title: t('dueT'), body: t('dueB').replace('{v}', due.title) });
-  // the day on which the streak would break
-  const days = liveStreak(streak, lastDay, today);
-  const last = lastDay === today ? addDays(today, 1) : today;
-  const evening = at(last, 20, 30);
-  if (days > 0 && hour < 20 && evening > now) out.push({ date: evening, title: t('notifStreakT').replace('{n}', String(days)), body: t('notifStreak') });
+  if (ends && due) add(at(today, 19, 30), t('dueT'), t('dueB').replace('{v}', due.title));
+  // the evening on which the flame would really go out, shields included
+  const days = liveStreak(streak, lastDay, today, shields);
+  const last = lastDay ? addDays(lastDay, 1 + shields) : today;
+  if (days > 0 && hour < 20 && !(ends && last === today)) add(at(last, 20, 30), t('notifStreakT').replace('{n}', String(days)), t('notifStreak'));
   // the day before the trial ends, so nobody is surprised
-  const soon = trialEnd ? new Date(Date.parse(trialEnd) - 86400000) : null;
-  if (soon && soon > now) out.push({ date: soon, title: t('trialSoonT'), body: t('trialSoon') });
+  if (trialEnd) add(new Date(Date.parse(trialEnd) - 86400000), t('trialSoonT'), t('trialSoon'));
   return out;
 }

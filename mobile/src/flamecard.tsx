@@ -3,15 +3,25 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { dayKey, liveStreak, nextTier, streakDeal, TIERS } from './lib/logic';
 import { useStore } from './lib/store';
-import { C, Card, Flame, Icon, P, Pressable, Silver, Text } from './ui';
+import { C, Card, Flame, Icon, IconTile, P, Pressable, Silver, Text } from './ui';
 
 /** Days of the streak, the discount that is earned now and the next one */
 export function useFlame() {
-  const { t, streak, lastDay, exams } = useStore();
-  const live = liveStreak(streak, lastDay, dayKey());
+  const { t, streak, lastDay, shields, exams } = useStore();
+  const live = liveStreak(streak, lastDay, dayKey(), shields);
   const off = streakDeal(live, exams), next = nextTier(live, exams);
   const say = !next ? '' : t(next.left > 1 ? 'flNext' : next.left ? 'flNext1' : 'flExam').replace('{n}', String(next.left)).replace('{p}', String(next.off));
   return { live, off, next, say };
+}
+
+export function ShieldCard() {
+  const { t, shields, duo } = useStore();
+  if (!duo) return null;
+  return (
+    <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <IconTile name="shield" silver={shields > 0} /><View style={{ flex: 1, gap: 2 }}><P bold>{t('shT').replace('{n}', String(shields))}</P><P dim small>{t('shD')}</P></View>
+    </Card>
+  );
 }
 
 export function FlameCard({ href = '/rewards' }: { href?: '/rewards' | '/paywall' | null }) {

@@ -6,7 +6,7 @@ import { courseInfo, lesson } from '../../src/content';
 import { cases, FREE_CASES } from '../../src/content/cases';
 import { CoachBubble } from '../../src/coach';
 import { GoalCard } from '../../src/goalcard';
-import { coachLine, dayKey, gate, liveStreak, mayOpen, nextStep, openTask, STEPS, stepsDone } from '../../src/lib/logic';
+import { coachLine, dayKey, flameDay, gate, lastChance, liveStreak, mayOpen, nextStep, openTask, STEPS, stepsDone } from '../../src/lib/logic';
 import { DeadlineCard, OpensCard } from '../../src/deadline';
 import { FlameCard, useFlame } from '../../src/flamecard';
 import { usePlan, useTrial } from '../../src/lib/plan';
@@ -15,11 +15,11 @@ import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, 
 import { tone } from '../../src/look';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, due, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, shields, frozen, duo, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, due, known, set } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
-  const live = liveStreak(streak, lastDay, today);
+  const live = liveStreak(streak, lastDay, today, shields);
   const doneToday = lastDay === today;
   const proof = Object.values(proofs).includes(today); // the flame can also live from a training
   const next = nextStep(course, done, exams);
@@ -29,7 +29,7 @@ export default function Today() {
   const wait = !task && next?.kind === 'film' && gate(next.id, x, today) === 'tomorrow';
   const finished = stepsDone(course, done, exams);
 
-  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal, proof, task: !!task }, now);
+  const says = coachLine({ step: next, done: done.length, streak, lastDay, hasGoal: !!goal, proof, task: !!task, shields }, now);
 
   const plan = usePlan();
   const trial = useTrial();
@@ -46,15 +46,15 @@ export default function Today() {
     // the offer: once right after the start (before any account), when the 3 days of Plus are over, then every 3 days while free
     if (typeof trial === 'number' && !trialSeen) { set({ trialSeen: true }); router.push('/unlocked?plan=plus&trial=1'); return; }
     const over = trial === 'over' && !!paywallSeen && paywallSeen < dayKey(new Date(trialEnd!));
-    if (plan === null && (!paywallSeen || over || Date.parse(today) - Date.parse(paywallSeen) >= 3 * 86400000)) {
+    // never before the first own success: first the app has to be worth it
+    if (plan === null && done.length && (!paywallSeen || over || Date.parse(today) - Date.parse(paywallSeen) >= 3 * 86400000)) {
       set({ paywallSeen: today }); router.push('/paywall?intro=1');
     }
-  }, [goal, goalSeen, today, plan, paywallSeen, trial, trialSeen, deal, dealSeen, flame.live]));
+  }, [goal, goalSeen, today, plan, paywallSeen, trial, trialSeen, deal, dealSeen, flame.live, done.length]));
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i, 12);
-    const back = lastDay ? Math.round((Date.parse(lastDay) - Date.parse(dayKey(d))) / 86400000) : -1;
-    return { label: d.toLocaleDateString(lang, { weekday: 'short' }).slice(0, 2), isToday: i === 6, ok: live > 0 && back >= 0 && back < live };
+    return { label: d.toLocaleDateString(lang, { weekday: 'short' }).slice(0, 2), isToday: i === 6, is: live > 0 ? flameDay({ streak, lastDay, shields, frozen }, dayKey(d)) : null };
   });
 
   return (
@@ -80,7 +80,9 @@ export default function Today() {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         {week.map((d, i) => (
           <View key={i} style={{ alignItems: 'center', gap: 8 }}>
-            {d.ok ? (
+            {d.is === 'saved' ? (
+              <View accessibilityLabel={t('shUsed')} style={{ width: 38, height: 38, borderRadius: 19, marginBottom: 3, borderWidth: 2, borderColor: C.soft, alignItems: 'center', justifyContent: 'center' }}><Icon name="shield" size={18} color={C.soft} /></View>
+            ) : d.is ? (
               <View style={{ backgroundColor: '#7D8595', borderRadius: 19, paddingBottom: 3 }}>
                 <Silver style={{ width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.ink, fontWeight: '800' }}>✓</Text></Silver>
               </View>
@@ -123,6 +125,13 @@ export default function Today() {
           </Silver>
         </Pressable>
       ) : null}
+      {duo && done.length ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push('/friends')} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
+          <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 }}>
+            <IconTile name="users" /><View style={{ flex: 1 }}><P bold>{t('frT')}</P><P dim small>{t('frHome')}</P></View><Icon name="next" size={18} color={C.sub} />
+          </Card>
+        </Pressable>
+      ) : null}
       {!known && done.length ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/save')} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderColor: C.soft }}>
@@ -148,7 +157,7 @@ export default function Today() {
         <>
           <H size={20}>{t('now')}</H>
           <Card>
-            {doneToday ? <P>{t('safeToday')}</P> : (
+            {doneToday ? <P>{t('safeToday')}</P> : !lastChance(lastDay, today, shields) ? <P>{t('cl_shield')}</P> : (
               <>
                 <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
                   <H size={34}>{t('hours').replace('{n}', String(Math.max(1, 24 - now.getHours())))}</H><P>{t('untilEnd')}</P>

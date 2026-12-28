@@ -86,4 +86,49 @@ do $$ begin
   assert (select count(*) from (select beta_spot(id, true) r from beta_signups where email like 'p%') x where r = 'ok') = 98;
   assert beta_spot((select id from beta_signups where email = 'eva@x.de'), true) = 'full';
 end $$;
+-- shields: one missed day costs a shield, two are too many, day 7 brings a new one
+insert into auth.users values ('00000000-0000-0000-0000-0000000000f1', 'f1@x.de', now()), ('00000000-0000-0000-0000-0000000000f2', 'f2@x.de', now()), ('00000000-0000-0000-0000-0000000000f3', 'f3@x.de', now());
+update profiles set age_band = '16plus', display_name = 'Ana' where id = '00000000-0000-0000-0000-0000000000f1';
+update profiles set age_band = '16plus', display_name = 'Bo' where id = '00000000-0000-0000-0000-0000000000f2';
+update profiles set age_band = 'under16' where id = '00000000-0000-0000-0000-0000000000f3';
+do $$ declare u uuid := '00000000-0000-0000-0000-0000000000f1'; p profiles;
+begin
+  perform move_flame(u, '2026-01-01', 0); perform move_flame(u, '2026-01-02', 0); perform move_flame(u, '2026-01-02', 0);
+  select * into p from profiles where id = u; assert p.streak = 2 and p.shields = 1;
+  perform move_flame(u, '2026-01-04', 0); select * into p from profiles where id = u; assert p.streak = 3 and p.shields = 0, 'shield used';
+  perform move_flame(u, '2026-01-06', 0); select * into p from profiles where id = u; assert p.streak = 1 and p.shields = 0, 'no shield left';
+  for i in 7..12 loop perform move_flame(u, ('2026-01-' || lpad(i::text, 2, '0'))::date, 0); end loop;
+  select * into p from profiles where id = u; assert p.streak = 7 and p.shields = 1, 'a week brings a shield';
+end $$;
+set role authenticated;
+select must_fail($q$select move_flame(auth.uid(), current_date, 0)$q$);
+select must_fail($q$select * from friends$q$);
+select must_fail($q$select * from friend_codes$q$);
+select must_fail($q$update profiles set shields = 2$q$);
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000f3', false);
+select must_fail($q$select friend_code()$q$);
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000f1', false);
+select set_config('test.code', friend_code(), false);
+do $$ begin
+  assert friend_code() = current_setting('test.code') and length(friend_code()) = 8;
+  assert add_friend(friend_code()) = 'self'; assert add_friend('ZZZZZZZZ') = 'unknown'; assert add_friend(null) = 'unknown';
+  perform keep_streak(current_date);
+end $$;
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000f2', false);
+do $$ begin
+  assert add_friend(lower(current_setting('test.code'))) = 'ok'; assert add_friend(current_setting('test.code')) = 'ok';
+  assert (select count(*) = 1 and max(name) = 'Ana' and max(together) = 0 from my_friends());
+  perform keep_streak(current_date);
+  assert (select together = 1 and active = current_date from my_friends()), 'both were active';
+end $$;
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000f3', false);
+select must_fail($q$select add_friend('AAAAAAAA')$q$);
+do $$ begin assert (select count(*) from my_friends()) = 0, 'others see nothing'; perform remove_friend('00000000-0000-0000-0000-0000000000f1'); end $$;
+select set_config('test.uid', '00000000-0000-0000-0000-0000000000f1', false);
+do $$ begin
+  assert (select name = 'Bo' and flame = 1 and together = 1 from my_friends());
+  perform remove_friend('00000000-0000-0000-0000-0000000000f2');
+  assert (select count(*) from my_friends()) = 0 and friend_code() <> current_setting('test.code'), 'old code is dead';
+end $$;
+reset role;
 \echo ALL_RLS_TESTS_PASSED

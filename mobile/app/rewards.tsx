@@ -1,7 +1,7 @@
 // The streak earns a real discount on the yearly plans.
 import { router } from 'expo-router';
 import { View } from 'react-native';
-import { FlameCard, useFlame } from '../src/flamecard';
+import { FlameCard, ShieldCard, useFlame } from '../src/flamecard';
 import { TIERS } from '../src/lib/logic';
 import { usePlan } from '../src/lib/plan';
 import { useStore } from '../src/lib/store';
@@ -20,6 +20,7 @@ export default function Rewards() {
       <Mascot size={150} mood={off ? 'happy' : live ? 'calm' : 'worried'} lit={live > 0} />
       <Title size={32} center>{t('rewardsT')}</Title>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}><Flame color={live ? C.warn : C.sub} /><H size={22}>{live} {t('days')} · {xp} XP</H></View>
+      <ShieldCard />
       {plan === 'pro' ? null : <FlameCard href={off ? '/paywall' : null} />}
       <Card style={{ gap: 14 }}>
         {TIERS.map((x) => <Benefit key={x.need} icon={live >= x.need && (!x.exam || exams['1']) ? 'check' : 'lock'} title={`−${x.off} %`} sub={t(`flRule${x.need}`)} />)}
