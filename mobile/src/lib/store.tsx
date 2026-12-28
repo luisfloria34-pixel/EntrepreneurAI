@@ -69,6 +69,7 @@ type Store = Local & {
   keepFlame: () => void; // a training, a review or a passed exam also counts for the streak
   known: boolean; // this phone belongs to an account, even if the session cannot be renewed right now
   reset: (fresh?: boolean) => Promise<void>; // fresh = like a new install, language included
+  refresh: () => Promise<void>; // reads the account again
 };
 const Ctx = createContext<Store>(null as never);
 export const useStore = () => useContext(Ctx);
@@ -97,10 +98,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { if (ready) AsyncStorage.setItem('state.v2', JSON.stringify(s)).catch(() => {}); }, [s, ready]);
 
   // after sign-in: a new account receives the guest progress, an existing one wins over the device
-  useEffect(() => {
-    if (!supabase || !session || !ready) return;
-    const db = supabase;
-    (async () => {
+  // runs at the sign-in and again when a screen is pulled down
+  const refresh = async () => {
+      if (!supabase || !session || !ready) return;
+      const db = supabase;
       const id = session.user.id;
       await setAccount(id);
       setKnown(true);
@@ -148,7 +149,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         lang: n.locale as Lang, model: (n.business_model as Model | null) ?? x.model,
         aiConsent: !!n.ai_consent_at, done: c.map((r) => r.mission as number),
       }));
-    })().catch(() => {}).finally(() => setSyncedId(session.user.id));
+  };
+  useEffect(() => {
+    if (!supabase || !session || !ready) return;
+    refresh().catch(() => {}).finally(() => setSyncedId(session.user.id));
   }, [session?.user.id, ready]);
 
   // a test plan chosen before the sign-in reaches the server as soon as there is an account
@@ -243,5 +247,5 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
   // renew the reminders on start and whenever something they mention changes
   useEffect(() => { if (ready) remind(); }, [ready, s.goal, s.remindHour, s.lang, s.lastDay, s.shields, s.coachName, s.model, s.exams, s.trialEnd, s.due]);
-  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, keepFlame, remind, reset }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ ...s, ready: ready && authReady, synced: !session || syncedId === session.user.id, session, known: known || !!session, parentOk, t, set, complete, keepFlame, remind, reset, refresh }}>{children}</Ctx.Provider>;
 }

@@ -4,7 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, ImageBackground, Keyboard, KeyboardAvoidingView, Platform, Pressable as RNPressable, ScrollView, StyleSheet, Text as RNText, TextInput, useWindowDimensions, View, type GestureResponderEvent, type PressableProps, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, DeviceEventEmitter, Easing, ImageBackground, Keyboard, KeyboardAvoidingView, Platform, Pressable as RNPressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, useWindowDimensions, View, type GestureResponderEvent, type PressableProps, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient as Grad, Path, Stop } from 'react-native-svg';
 
@@ -68,16 +68,27 @@ export function useKeyboard() {
   return open;
 }
 
+export const toTop = (tab: string) => { DeviceEventEmitter.emit(`top:${tab}`); };
+
 export const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-export function Screen({ children, footer, pinned, page, back, left, right, tabs, gap = 12, image, sheet }: { image?: number; sheet?: boolean; // image = own background; sheet = shown as a card over the last screen (iOS)
+export function Screen({ children, footer, pinned, page, back, left, right, tabs, gap = 12, image, sheet, onRefresh }: { image?: number; sheet?: boolean; // image = own background; sheet = shown as a card over the last screen (iOS)
   children?: React.ReactNode; footer?: React.ReactNode; pinned?: boolean; page?: string | number; // pinned = the footer holds a text field and never moves; page = a new value starts at the top again
-  back?: boolean | (() => void); left?: React.ReactNode; right?: React.ReactNode; tabs?: boolean; gap?: number }) {
+  back?: boolean | (() => void); left?: React.ReactNode; right?: React.ReactNode; tabs?: boolean | string; gap?: number; // tabs = name of the tab
+  onRefresh?: () => Promise<unknown> }) { // pull down to load again
   const i = useSafeAreaInsets();
   const kb = useKeyboard();
   const bottom = kb ? 8 : tabs ? i.bottom + 84 : i.bottom + 16;
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [page]);
+  // the open tab tapped again: back to the top, as in every other app
+  useEffect(() => {
+    if (typeof tabs !== 'string') return;
+    const s = DeviceEventEmitter.addListener(`top:${tabs}`, () => scroll.current?.scrollTo({ y: 0, animated: true }));
+    return () => s.remove();
+  }, [tabs]);
+  const [pulling, setPulling] = useState(false);
+  const pull = () => { setPulling(true); tap(); const end = () => setPulling(false); Promise.race([onRefresh!(), new Promise((r) => setTimeout(r, 8000))]).then(end, end); };
   // Small phone, open keyboard or huge font: the buttons scroll with the content instead of covering it.
   const { height } = useWindowDimensions();
   const [footH, setFootH] = useState(0);
@@ -86,7 +97,7 @@ export function Screen({ children, footer, pinned, page, back, left, right, tabs
   return (
     <ImageBackground source={image ?? BG[look()]} style={{ flex: 1, backgroundColor: C.bg }} resizeMode="cover" imageStyle={{ width: '100%', height: '100%' }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-        <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1, paddingTop: sheet && Platform.OS === 'ios' ? 18 : i.top + 10, paddingHorizontal: 22, paddingBottom: footer && !inline ? 30 : tabs ? bottom + 16 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
+        <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1, paddingTop: sheet && Platform.OS === 'ios' ? 18 : i.top + 10, paddingHorizontal: 22, paddingBottom: footer && !inline ? 30 : tabs ? bottom + 16 : bottom, gap }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false} refreshControl={onRefresh ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={C.soft} colors={[C.navy]} progressViewOffset={i.top} /> : undefined}>
           {back || left || right ? (
             <View style={st.topRow}>
               {back ? <Pressable accessibilityRole="button" accessibilityLabel="‹" onPress={typeof back === 'function' ? back : goBack} style={st.backBtn}><Text style={st.backTxt}>‹</Text></Pressable> : left ?? <View />}
@@ -242,6 +253,7 @@ const ICONS = {
   phone: 'M7 2h10v20H7zM11 18h2',
   clock: 'M12 3a9 9 0 1 0 .01 0M12 7v5l3.5 2',
   bolt: 'M13 2L4 14h7l-1 8 10-13h-7z',
+  gear: 'M4 7h9M19 7h1M16 4.5a2.5 2.5 0 1 0 .01 0M4 17h1M11 17h9M8 14.5a2.5 2.5 0 1 0 .01 0',
   store: 'M4 9l1.5-5h13L20 9M4 9h16v11H4zM10 20v-6h4v6',
 };
 export type IconName = keyof typeof ICONS;

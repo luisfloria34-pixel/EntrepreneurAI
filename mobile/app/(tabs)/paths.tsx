@@ -11,7 +11,7 @@ const INDENT = [30, 90, 120, 70, 20];
 const NODES: [IconName, string, string][] = [['play', 'watch', 'videosSub'], ['hand', 's2', 's2d'], ['camera', 'sendPhoto', 'proofOpen'], ['bolt', 's4', 's4d']];
 
 export default function Paths() {
-  const { t, lang, done, exams, model, proofs, due } = useStore();
+  const { t, lang, done, exams, model, proofs, due, known, refresh } = useStore();
   const course = model ?? 'L';
   const step = nextStep(course, done, exams);
   const next = step?.kind === 'film' ? step.id : 0;
@@ -34,7 +34,7 @@ export default function Paths() {
     );
   };
   return (
-    <Screen tabs gap={14}>
+    <Screen tabs="paths" gap={14} onRefresh={known ? refresh : undefined}>
       <Title>{t('tabPaths')}</Title>
       <Pressable accessibilityRole="button" onPress={() => router.push('/courses')} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, paddingVertical: 6 }}>
         <P bold style={{ flex: 1 }}>{courseInfo(lang, course).name}</P><P dim small>{t('switch')} ›</P>

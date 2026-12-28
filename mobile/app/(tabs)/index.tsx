@@ -1,7 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { View } from 'react-native';
-import { Avatar } from '../../src/avatars';
 import { courseInfo, lesson } from '../../src/content';
 import { cases, FREE_CASES } from '../../src/content/cases';
 import { CoachBubble } from '../../src/coach';
@@ -15,7 +14,7 @@ import { Button, C, Card, Flame, H, Icon, IconTile, Navy, P, Pressable, Screen, 
 import { tone } from '../../src/look';
 
 export default function Today() {
-  const { t, lang, name, coachName, streak, lastDay, shields, frozen, duo, done, model, avatar, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, due, known, set } = useStore();
+  const { t, lang, name, coachName, streak, lastDay, shields, frozen, duo, done, model, goal, goalSeen, exams, paywallSeen, trialEnd, trialSeen, dealSeen, cases: solved, proofs, due, known, set, refresh } = useStore();
   const course = model ?? 'L';
   const now = new Date();
   const today = dayKey(now);
@@ -58,7 +57,7 @@ export default function Today() {
   });
 
   return (
-    <Screen tabs gap={14}>
+    <Screen tabs="index" gap={14} onRefresh={known ? refresh : undefined}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <P dim small style={{ flexShrink: 1 }}>{now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}</P>
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
@@ -69,9 +68,6 @@ export default function Today() {
           ) : null}
           <Pressable accessibilityRole="button" accessibilityLabel={`Streak ${live}`} onPress={() => router.push('/rewards')} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: tone('rgba(20,34,72,0.85)') }}>
             <Flame /><Text style={{ color: C.soft, fontWeight: '800' }}>{live}</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('tabProfile')} onPress={() => router.push('/profile')} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: C.soft, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}>
-            <Avatar id={avatar} size={40} />
           </Pressable>
         </View>
       </View>

@@ -1,17 +1,20 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
-import { Avatar } from '../src/avatars';
-import { courseInfo } from '../src/content';
-import { dayKey, liveStreak } from '../src/lib/logic';
-import { useStore } from '../src/lib/store';
-import { Button, Card, H, P, Rows, Screen } from '../src/ui';
+import { Avatar } from '../../src/avatars';
+import { courseInfo } from '../../src/content';
+import { dayKey, liveStreak } from '../../src/lib/logic';
+import { useStore } from '../../src/lib/store';
+import { Button, C, Card, Icon, P, Pressable, Rows, Screen, Title } from '../../src/ui';
 
 export default function Profile() {
-  const { t, lang, name, model, session, streak, lastDay, shields, duo, xp, exams, avatar } = useStore();
+  const { t, lang, name, model, session, streak, lastDay, shields, duo, xp, exams, avatar, known, refresh } = useStore();
   const since = session ? new Date(session.user.created_at).toLocaleDateString(lang, { month: 'long', year: 'numeric' }) : '';
   return (
-    <Screen back right={<Button variant="link" title={t('settings')} onPress={() => router.push('/settings')} />}>
-      <H>{t('tabProfile')}</H>
+    <Screen tabs="profile" gap={14} onRefresh={known ? refresh : undefined}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Title>{t('tabProfile')}</Title>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('settings')} onPress={() => router.push('/settings')} hitSlop={6} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}><Icon name="gear" color="#FFFFFF" /></Pressable>
+      </View>
       <Avatar id={avatar} size={96} />
       <Card>
         <P bold style={{ fontSize: 22 }}>{name || session?.user.email || 'EntrepreneurAI'}</P>

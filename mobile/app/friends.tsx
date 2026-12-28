@@ -45,7 +45,7 @@ export default function Friends() {
   ]);
 
   return (
-    <Screen back>
+    <Screen back onRefresh={load}>
       <Title>{t('frT')}</Title>
       <P dim>{t('frSub')}</P>
       {list?.map((f) => {

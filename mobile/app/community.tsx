@@ -50,7 +50,7 @@ export default function Community() {
   const action = (label: string, onPress: () => void) => <Text accessibilityRole="button" onPress={onPress} style={{ color: C.text, textDecorationLine: 'underline', fontSize: 14, paddingVertical: 6 }}>{label}</Text>;
 
   return (
-    <Screen back pinned={writing} footer={!canPost ? (!ageBand ? <Button title={t('age')} onPress={() => router.push('/age')} /> : undefined) : writing ? <>
+    <Screen back pinned={writing} onRefresh={() => load()} footer={!canPost ? (!ageBand ? <Button title={t('age')} onPress={() => router.push('/age')} /> : undefined) : writing ? <>
       <Input autoFocus value={text} onChangeText={setText} placeholder={t('writePost')} maxLength={500} multiline />
       <Button title={t('publish')} disabled={text.trim().length < 3} onPress={async () => { if (await run(supabase!.from('posts').insert({ body: text.trim() }))) { setText(''); setWriting(false); } }} />
     </> : <Button title={t('writePost')} onPress={() => setWriting(true)} />}>

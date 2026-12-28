@@ -1,14 +1,14 @@
 // The cockpit of the own business: numbers, decisions to train, customers to call.
 import { router } from 'expo-router';
 import { View } from 'react-native';
-import { CoachBubble } from '../../src/coach';
-import { cases } from '../../src/content/cases';
-import { useAdvice } from '../../src/advice';
-import { GoalCard, money } from '../../src/goalcard';
-import { bizStats, dayKey } from '../../src/lib/logic';
-import { useStore } from '../../src/lib/store';
-import { Mascot } from '../../src/mascot';
-import { Button, C, Card, H, Icon, IconTile, P, Pressable, Screen, Segments, Title, type IconName } from '../../src/ui';
+import { CoachBubble } from '../src/coach';
+import { cases } from '../src/content/cases';
+import { useAdvice } from '../src/advice';
+import { GoalCard, money } from '../src/goalcard';
+import { bizStats, dayKey } from '../src/lib/logic';
+import { useStore } from '../src/lib/store';
+import { Mascot } from '../src/mascot';
+import { Button, C, Card, H, Icon, IconTile, P, Pressable, Screen, Segments, Title, type IconName } from '../src/ui';
 
 export default function Business() {
   const { t, lang, biz, leads, cases: solved } = useStore();
@@ -28,7 +28,7 @@ export default function Business() {
     <View key={label} style={{ width: '48%', gap: 2 }}><P dim small>{label}</P><H size={24}>{value}</H>{bad ? <View style={{ height: 3, width: 28, borderRadius: 2, backgroundColor: C.danger }} /> : null}</View>
   );
   return (
-    <Screen tabs gap={14}>
+    <Screen back gap={14}>
       <View><Title>{t('tabBiz')}</Title><P dim>{t('bizSub')}</P></View>
       {s ? (
         <>
