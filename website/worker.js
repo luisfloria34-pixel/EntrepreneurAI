@@ -1,4 +1,6 @@
-import {PAGES,NAMES,KEY,CSS as GCSS,guide,sitemap,llms,ld} from './pages.js';
+import {count,privacy,quick} from './count.js';
+import {notes} from './notes.js';
+import {PAGES,NAMES,EN_NAMES,KEY,CSS as GCSS,guide,sitemap,llms,ld} from './pages.js';
 import {fresh} from './fresh.js';
 // Stands in front of the static site: brings texts up to date (prices, chapter 1 free, launch offer). Everything else passes through.
 const N='\u00a0';
@@ -24,10 +26,12 @@ r:[['Aprender é grátis.','O capítulo 1 é grátis.'],['Plus e Pro dão mais c
 p:['Capítulo 1: vídeos e prova','Seu modelo de negócio completo','Os 10 modelos completos'],
 t:[[' são grátis. Plus e Pro aumentam as perguntas diárias ao coach de IA: 3 sem assinatura, 30 com Plus, 100 com Pro.',': o capítulo 1 é grátis. O Plus abre todo o seu modelo de negócio, o Pro os dez. Perguntas ao coach de IA por dia: 3 sem assinatura, 30 com Plus, 100 com Pro. Uma conta nova pode testar o Plus uma vez por 3 dias, sem pagar. O teste termina sozinho.']]}
 };
+// Instagram button and heading of the small print
+const INSTA='https://www.instagram.com/entrepreneurai.app/',BTN={de:['Unser Instagram öffnen','So läuft es genau'],en:['Open our Instagram','How it works in detail'],fr:['Voir notre Instagram','Le détail de l’offre'],es:['Abrir nuestro Instagram','Cómo funciona en detalle'],pt:['Abrir nosso Instagram','Como funciona em detalhe']};
 const PRICES=[['134,99','239,99'],['15,99','29,99'],['8,99','14,99'],['37,88','59,89'],['56,89','119,89'],['70','119,99']];
 const swap=(h,list)=>{for(const [a,b] of list)h=h.split(a).join('\u0001'+b+'\u0002');return h.replace(/[\u0001\u0002]/g,'')};
 const prices=(h,l)=>swap(h,PRICES.flatMap(([a,b])=>l==='en'?[['€'+a.replace(',','.'),'€'+b.replace(',','.')]]:[[a+N+'€',b+N+'€'],[a+' €',b+' €']]));
-const CSS='.offer{margin-top:26px;padding:20px 22px;max-width:480px;border-radius:24px;background:#0A1230e6;box-shadow:0 0 0 1.5px #C2C7D0;display:grid;gap:6px;text-decoration:none;color:inherit}.offer b{font:800 clamp(25px,3.4vw,32px)/1.1 var(--display)}.offer i{justify-self:start;font-style:normal;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;background:var(--ag);color:#08090C}.offer span{color:var(--soft);line-height:1.4}.deal{margin-top:28px;max-width:560px;padding:26px 24px;border-radius:28px;background:#0A1230f2;box-shadow:0 0 0 1.5px #C2C7D0;display:grid;gap:14px}.deal h3{font-size:clamp(28px,4vw,38px);line-height:1.05}.deal ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:d}.deal li{counter-increment:d;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;line-height:1.4;font-weight:600}.deal li::before{content:counter(d);width:38px;height:38px;border-radius:50%;background:var(--ag);color:#08090C;display:grid;place-items:center;font-weight:800}.deal .note{color:var(--soft)}@media(max-width:700px){.offer{margin-top:17svh}}.gets{font-weight:600;color:inherit;opacity:.82;line-height:1.35;min-height:2.7em}';
+const CSS='.offer{margin-top:26px;padding:20px 22px;max-width:480px;border-radius:24px;background:#0A1230e6;box-shadow:0 0 0 1.5px #C2C7D0;display:grid;gap:6px;text-decoration:none;color:inherit}.offer b{font:800 clamp(25px,3.4vw,32px)/1.1 var(--display)}.offer i{justify-self:start;font-style:normal;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;background:var(--ag);color:#08090C}.offer span{color:var(--soft);line-height:1.4}.deal{margin-top:28px;max-width:560px;padding:26px 24px;border-radius:28px;background:#0A1230f2;box-shadow:0 0 0 1.5px #C2C7D0;display:grid;gap:14px}.deal h3{font-size:clamp(28px,4vw,38px);line-height:1.05}.deal ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:d}.deal li{counter-increment:d;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;line-height:1.4;font-weight:600}.deal li::before{content:counter(d);width:38px;height:38px;border-radius:50%;background:var(--ag);color:#08090C;display:grid;place-items:center;font-weight:800}.deal .note{color:var(--soft);padding-top:10px}.deal .insta{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 18px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #C2C7D0;text-decoration:none;color:inherit;font-weight:700}.deal summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:4px}@media(max-width:700px){.offer{margin-top:17svh}}.gets{font-weight:600;color:inherit;opacity:.82;line-height:1.35;min-height:2.7em}';
 export function change(html,path){
   const l=(path.match(/^\/(de|en|fr|es|pt)(\/|$)/)||[])[1],d=T[l];if(!d)return html;
   html=prices(html,l);
@@ -36,7 +40,7 @@ export function change(html,path){
   ['Free','Plus','Pro'].forEach((n,i)=>{html=html.replace('<h3>'+n+'</h3>','<h3>'+n+'</h3><p class="gets">'+d.p[i]+'</p>')});
   html=html.replace('</head>','<link rel="stylesheet" href="/offer.css"></head>');
   html=html.replace(/(<p class="go">.*?<\/p>\s*<p class="note">.*?<\/p>)/s,m=>m+'<a class="offer" href="#beta"><i>'+o[0]+'</i><b>'+o[1]+'</b><span>'+o[2]+'</span></a>');
-  return html.replace(/(<section class="end" id="beta">.*?<p class="lead">.*?<\/p>)/s,m=>m+'<div class="deal" id="offer"><h3>'+o[1]+'</h3><p>'+o[2]+'</p><ol><li>'+o[3]+'</li><li>'+o[4]+'</li></ol><p class="note">'+o[5]+'</p></div>');
+  return html.replace(/(<section class="end" id="beta">.*?<p class="lead">.*?<\/p>)/s,m=>m+'<div class="deal" id="offer"><h3>'+o[1]+'</h3><p>'+o[2]+'</p><ol><li>'+o[3]+'</li><li><span>'+o[4]+'<br><a class="insta" href="'+INSTA+'" rel="noopener" target="_blank">'+BTN[l][0]+'</a></span></li></ol><details><summary>'+BTN[l][1]+'</summary><p class="note">'+o[5]+'</p></details></div>');
 }
 // Moving to an own domain: connect it to this Worker, then change ORIGIN only. The old address then forwards with 301.
 const OLD='https://app.entrepreneurai.workers.dev',ORIGIN=OLD;
@@ -58,8 +62,8 @@ export function seo(html,path){
   if(h[1]&&desc)html=html.split(desc).join(h[1]);
   if(h[2])html=html.replace(h[2],h[3]);
   if(g)html=html.replace(/(<section class="models".*?<\/h2>)/s,m=>m+'<p class="all"><a href="'+g[3]+'">'+g[5]+'</a></p>').replace('</head>','<link rel="stylesheet" href="/guide.css"></head>');
-  if(l==='de')for(const n in NAMES)html=html.replace('<li>'+n+'</li>','<li><a href="/de/'+NAMES[n]+'">'+n+'</a></li>');
-  return html;
+  const names={de:NAMES,en:EN_NAMES}[l]||{};for(const n in names)html=html.replace('<li>'+n+'</li>','<li><a href="/'+l+'/'+names[n]+'">'+n+'</a></li>');
+  return html.replace('/assets/site.js','/site.js');
 }
 const own=s=>ORIGIN===OLD?s:s.split(OLD).join(ORIGIN);
 const file=(body,type)=>new Response(body,{headers:{'content-type':type+'; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}});
@@ -69,6 +73,7 @@ export default{async fetch(req,env){
   if(p==='/offer.css')return file(CSS,'text/css');
   if(p==='/guide.css')return file(GCSS,'text/css');
   if(p==='/'+KEY+'.txt')return file(KEY,'text/plain');
+  if(read&&p==='/site.js'){const r=await env.ASSETS.fetch(new Request(u.origin+'/assets/site.js'));return r.ok?file(quick(await r.text()),'text/javascript'):r}
   if(p==='/llms.txt')return file(own(llms(OLD)),'text/plain');
   if(read&&p.endsWith('/')&&Object.hasOwn(PAGES,p.slice(0,-1)))return Response.redirect(u.origin+p.slice(0,-1)+u.search,301);
   if(p.startsWith('/m/')){const r=await env.MEDIA.fetch(req);if(r.status>=400)return r;const h=new Headers(r.headers);h.set('cache-control','public, max-age=86400');h.set('x-content-type-options','nosniff');
@@ -84,6 +89,6 @@ export default{async fetch(req,env){
   const h=new Headers(r.headers);h.delete('etag');h.delete('content-length');
   if(plain){let s=await r.text();if(p==='/sitemap.xml')s=s.replace('</urlset>',()=>sitemap(OLD)+'\n</urlset>');return new Response(own(s),{status:200,headers:h})}
   if(!(r.headers.get('content-type')||'').includes('text/html'))return r;
-  const t=await r.text();
-  return new Response(own(links(g?guide(t,p,OLD):seo(fresh(change(t,p),p),p),p)),{status:200,headers:h});
+  const t=await r.text();count(env,req,u);
+  return new Response(own(notes(links(g?guide(t,p,OLD):privacy(seo(fresh(change(t,p),p),p),p),p),p)),{status:200,headers:h});
 }};

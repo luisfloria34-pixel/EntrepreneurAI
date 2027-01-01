@@ -1,0 +1,22 @@
+// Counts page views without cookies, IP address or any visitor id. Cloudflare Analytics Engine, dataset "web_views", kept 3 months.
+// blobs: path, language, country, device, source site, campaign, person/bot, entry/inner
+const BOT=/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|node|headless|lighthouse|monitor|^$/i;
+export function count(env,req,u){
+  try{
+    if(!env.VIEWS||req.method!=='GET'||u.pathname.startsWith('/admin')||/prefetch|prerender/.test(req.headers.get('sec-purpose')||req.headers.get('purpose')||''))return;
+    const a=req.headers.get('user-agent')||'';let from='';try{from=new URL(req.headers.get('referer')).hostname}catch{}
+    const inner=from===u.hostname,tag=(u.searchParams.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);
+    env.VIEWS.writeDataPoint({indexes:[u.pathname.slice(0,90)],doubles:[1],blobs:[u.pathname.slice(0,120),(u.pathname.match(/^\/(\w\w)(\/|$)/)||[])[1]||'',req.cf?.country||'',/iphone|ipad/i.test(a)?'ios':/android/i.test(a)?'android':'desktop',inner?'':from,tag,BOT.test(a)?'bot':'person',inner?'inner':'entry']});
+  }catch{}
+}
+// Privacy page: says what is counted. [old short line, new short line, end of the paragraph on this website, addition, old date, new date]
+const V={
+de:['nutzt kein Tracking.','verfolgt dich nicht. Wir zählen nur Seitenaufrufe, ohne dich zu erkennen.','Fremde Dienste werden nicht geladen.','Für die Statistik zählen wir Aufrufe: Seite, Sprache, Land, Gerätetyp, verweisende Website oder Kampagne und Zeitpunkt. IP-Adresse oder Kennung speichern wir dabei nicht, ein Profil entsteht nicht. Die Zählung läuft bei Cloudflare und wird nach drei Monaten gelöscht. Rechtsgrundlage: berechtigtes Interesse, die Seite zu verbessern (Art. 6 Abs. 1 f DSGVO).','27. Dezember 2026','1. Januar 2027'],
+en:['uses no tracking.','does not follow you around. We only count page views, without recognising you.','No third-party services are loaded.','For statistics we count views: page, language, country, device type, referring website or campaign, and time. We do not store an IP address or identifier with them, and no profile is created. The count runs at Cloudflare and is deleted after three months. Legal basis: legitimate interest in improving the site (Art. 6(1)(f) GDPR).','27 December 2026','1 January 2027'],
+fr:['n’utilise aucun suivi.','ne te suit pas. Nous comptons seulement les pages vues, sans te reconnaître.','Aucun service tiers n’est chargé.','Pour les statistiques, nous comptons les visites : page, langue, pays, type d’appareil, site ou campagne d’origine et heure. Nous n’enregistrons ni adresse IP ni identifiant avec ces données, et aucun profil n’est créé. Le comptage se fait chez Cloudflare et est supprimé après trois mois. Base : intérêt légitime à améliorer le site (art. 6, par. 1, f RGPD).','27 décembre 2026','1er janvier 2027'],
+es:['no hace seguimiento.','no te sigue. Solo contamos páginas vistas, sin reconocerte.','No se cargan servicios de terceros.','Para las estadísticas contamos las visitas: página, idioma, país, tipo de dispositivo, web o campaña de origen y hora. No guardamos con ello la dirección IP ni un identificador, y no se crea ningún perfil. El recuento se hace en Cloudflare y se borra a los tres meses. Base: interés legítimo en mejorar la web (art. 6.1.f RGPD).','27 de diciembre de 2026','1 de enero de 2027'],
+pt:['não faz rastreamento.','não segue você. Contamos só as páginas vistas, sem reconhecer você.','Nenhum serviço de terceiros é carregado.','Para estatísticas, contamos as visitas: página, idioma, país, tipo de aparelho, site ou campanha de origem e horário. Não gravamos endereço IP nem identificador com isso, e nenhum perfil é criado. A contagem é feita na Cloudflare e apagada após três meses. Base: interesse legítimo em melhorar o site (art. 6(1)(f) do RGPD).','27 de dezembro de 2026','1 de janeiro de 2027']};
+export const PRIVACY={'/de/datenschutz':'de','/en/privacy':'en','/fr/confidentialite':'fr','/es/privacidad':'es','/pt/privacidade':'pt'};
+export function privacy(h,p){const v=V[PRIVACY[p]];if(!v)return h;return h.replace(v[0],()=>v[1]).replace(v[2],()=>v[2]+' '+v[3]).replace(v[4],()=>v[5])}
+// Start page intro: same animation, about 1.3 instead of 2.8 seconds
+export const quick=s=>[['duration: 950, delay: n * 45','duration: 430, delay: n * 18'],['T1 = 1330','T1 = 560'],['}, 2150);','}, 900);'],['duration: 620','duration: 380']].reduce((a,[x,y])=>a.replace(x,y),s);
